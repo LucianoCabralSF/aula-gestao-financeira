@@ -3,10 +3,13 @@
 // Lê eventos do GitHub, aplica o protocolo (.agents/PROTOCOL.md) e decide quem age em seguida.
 // Toda decisão passa por: interruptor geral, autorização do autor, idempotência, trava e limites.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const RAIZ = process.env.GITHUB_WORKSPACE || process.cwd();
-const CFG = JSON.parse(readFileSync(join(RAIZ, '.agents/CONFIG.json'), 'utf8'));
+// No Actions o orquestrador roda de uma cópia fora do branch da tarefa, com o CONFIG ao lado.
+const AQUI = dirname(fileURLToPath(import.meta.url));
+const CFG = JSON.parse(readFileSync(existsSync(join(AQUI, 'CONFIG.json')) ? join(AQUI, 'CONFIG.json') : join(RAIZ, '.agents/CONFIG.json'), 'utf8'));
 const REPO = process.env.GITHUB_REPOSITORY;
 const TOKEN = process.env.GITHUB_TOKEN;
 const ATIVO = (process.env.AGENTES_ATIVOS || '').trim().toLowerCase() === 'sim';
@@ -107,7 +110,61 @@ export function interpretarRevisaoSemProtocolo(estadoRevisao, texto) {
 
 // ---------- Ações ----------
 async function acionarClaude(n, modo, motivo) {
-  await gh('POST', `/repos/${REPO}/actions/workflows/agentes-claude.yml/dispatches`, { ref: 'main', inputs: { issue: String(n), modo, motivo: String(motivo).slice(0, 200) } });
+  // Retentativas saem do mesmo ref da execução que falhou (AGENTES_REF); o resto, do main.
+  const ref = process.env.AGENTES_REF || 'main';
+  const inputs = { issue: String(n), modo, motivo: String(motivo).slice(0, 200) };
+  // Em teste de falha temporária, a nova tentativa simula de novo para provar que não há 2ª repetição.
+  if (process.env.SIMULAR === 'temporaria') inputs.simular_falha = 'temporaria';
+  await gh('POST', `/repos/${REPO}/actions/workflows/agentes-claude.yml/dispatches`, { ref, inputs });
+}
+
+// ---------- Diagnóstico de falhas ----------
+// Ordem dos passos do executor; o primeiro com outcome "failure" é a origem da falha.
+export const PASSOS_EXECUTOR = [
+  ['prep', 'Preparar'], ['branch', 'Preparar branch'], ['simular', 'Simulação de falha (teste)'], ['claude', 'Claude executa a tarefa'],
+  ['verificar', 'Verificar resultado do Claude'], ['protegidos', 'Conferir caminhos protegidos'], ['pub', 'Commit, push e PR'], ['entregar', 'Publicar entrega'],
+];
+// Classifica a causa a partir do passo que falhou e do texto do erro. Ordem importa.
+export function classificarFalha(passo, texto) {
+  const t = String(texto || '');
+  const trecho = t.trim().split('\n').filter(Boolean).slice(-3).join(' | ').slice(0, 300) || '(sem mensagem de erro registrada)';
+  if (/error_max_turns|max[_ -]?turns|maximum number of turns|limite de intera/i.test(t)) return { tipo: 'limite', motivo: 'O Claude atingiu o limite de interações (max-turns) sem concluir.', trecho };
+  if (/caminho protegido/i.test(t)) return { tipo: 'permanente', motivo: 'A entrega alterou um caminho protegido (.github, CONFIG, SECURITY ou orquestrador).', trecho };
+  if (/(?:HTTP\/?[\d.]*|status(?: code)?|code|API Error:?|erro|error)\s*[:=(]?\s*(?:429|500|502|503|504|529)\b|overloaded|rate.?limit|ETIMEDOUT|ECONNRESET|EAI_AGAIN|socket hang up|timed? ?out|Could not resolve host|No server is currently available|temporarily unavailable|Service Unavailable|Bad Gateway/i.test(t))
+    return { tipo: 'temporaria', motivo: 'Falha temporária de rede ou de serviço (GitHub/Anthropic indisponível ou sobrecarregado).', trecho };
+  if (/\b401\b|\b403\b|Bad credentials|authentication|unauthorized|non-human actor|permission/i.test(t)) return { tipo: 'permanente', motivo: 'Falha de autenticação ou permissão.', trecho };
+  return { tipo: 'desconhecida', motivo: `Causa desconhecida no passo "${passo}".`, trecho };
+}
+// Lê o resultado final do Claude (execution_file: JSON em lista ou em linhas).
+export function resultadoDoClaude(conteudo) {
+  if (!conteudo) return null;
+  let itens = [];
+  try { const j = JSON.parse(conteudo); itens = Array.isArray(j) ? j : [j]; }
+  catch { itens = conteudo.split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); }
+  return [...itens].reverse().find(i => i && i.type === 'result') || null;
+}
+function diagnosticoDoAmbiente() {
+  let passos = {};
+  try { passos = JSON.parse(process.env.PASSOS_JSON || '{}'); } catch { passos = {}; }
+  const falho = PASSOS_EXECUTOR.find(([id]) => passos[id]?.outcome === 'failure') || ['?', 'passo não identificado'];
+  const dir = process.env.FALHA_DIR || TMP;
+  const ler = f => { try { return readFileSync(join(dir, f), 'utf8'); } catch { return ''; } };
+  let texto = ler(`falha-${falho[0]}.log`);
+  if (['claude', 'verificar'].includes(falho[0]) && process.env.CLAUDE_EXEC) {
+    let exec = ''; try { exec = readFileSync(process.env.CLAUDE_EXEC, 'utf8'); } catch { /* sem arquivo */ }
+    const r = resultadoDoClaude(exec);
+    if (r) texto += `\n${r.subtype || ''} ${r.is_error ? 'is_error' : ''} ${typeof r.result === 'string' ? r.result : ''}`;
+  }
+  return { passo: falho[1], idPasso: falho[0], ...classificarFalha(falho[1], texto) };
+}
+
+// Usado pelo workflow logo após o Claude: falha o passo se o resultado não for "success".
+function verificarExecucao(arquivo) {
+  let conteudo = ''; try { conteudo = readFileSync(arquivo, 'utf8'); } catch { /* sem arquivo */ }
+  const r = resultadoDoClaude(conteudo);
+  if (!r) { console.log('Claude terminou sem resultado registrado (execution_file ausente ou vazio).'); process.exit(1); }
+  console.log(`resultado: ${r.subtype} · turnos: ${r.num_turns ?? '?'} · erro: ${!!r.is_error}`);
+  if (r.subtype !== 'success' || r.is_error) { console.log(`${r.subtype}: ${typeof r.result === 'string' ? r.result.slice(0, 500) : ''}`); process.exit(1); }
 }
 async function avisarLuciano(n, texto) { await comentar(n, `@${CFG.supervisor} ${texto}`); }
 
@@ -276,21 +333,30 @@ async function entregar(n, sha, prNumero) {
   await definirLabels(n, { status: 'ready-for-review', agente: 'chatgpt' });
 }
 
-async function falhou(n, modo, motivo) {
+// Regra: registra sempre a causa; repete UMA vez só se for temporária; limite de interações,
+// falha permanente ou causa desconhecida bloqueiam na hora, com motivo e link da execução.
+async function falhou(n, modo) {
+  const d = diagnosticoDoAmbiente();
+  const link = process.env.RUN_URL || `${process.env.GITHUB_SERVER_URL}/${REPO}/actions/runs/${process.env.GITHUB_RUN_ID}`;
   const { estado, comentarioId } = await lerEstado(n);
   estado.lock = null; estado.tentativas++;
   estado.revision = Math.max(0, estado.revision - 1);
+  estado.falhas = [...(estado.falhas || []), { em: agora(), tipo: d.tipo, passo: d.passo, motivo: d.motivo, execucao: link }].slice(-20);
+  const repetir = d.tipo === 'temporaria' && estado.tentativas < CFG.max_tentativas_execucao;
+  estado.historico.push({ em: agora(), de: 'orquestrador', tipo: `falha-${d.tipo}`, rev: estado.revision, acao: repetir ? 'repetir' : 'bloquear' });
   await gravarEstado(n, estado, comentarioId);
-  // Devolve a tarefa ao status de onde saiu, para a retentativa poder assumi-la.
-  await definirLabels(n, { status: modo === 'corrigir' ? 'changes-requested' : 'pending', agente: 'claude' });
-  if (estado.tentativas >= CFG.max_tentativas_execucao) {
-    await definirLabels(n, { status: 'blocked' });
-    return avisarLuciano(n, `a execução do Claude falhou ${estado.tentativas} vez(es) (${motivo}). Tarefa bloqueada; use \`/agentes retomar\` depois de verificar.`);
+  const registro = `| Campo | Valor |\n|---|---|\n| Tipo | **${d.tipo}** |\n| Passo | ${d.passo} |\n| Motivo | ${d.motivo} |\n| Erro (trecho) | \`${d.trecho.replace(/`/g, "'")}\` |\n| Execução | ${link} |\n| Tentativa | ${estado.tentativas}/${CFG.max_tentativas_execucao} |`;
+  if (!repetir) {
+    await definirLabels(n, { status: 'blocked', agente: 'claude' });
+    const porque = d.tipo === 'temporaria' ? 'a falha temporária se repetiu após a única nova tentativa permitida' : d.tipo === 'limite' ? 'o limite de interações foi atingido' : d.tipo === 'permanente' ? 'a causa não se resolve repetindo' : 'a causa é desconhecida';
+    return avisarLuciano(n, `**tarefa bloqueada** — ${porque}. Nenhuma nova tentativa automática.\n\n${registro}\n\nDepois de verificar, use \`/agentes retomar\`.`);
   }
-  const espera = CFG.espera_base_segundos * 2 ** (estado.tentativas - 1);
-  await comentar(n, `Execução falhou (${motivo}). Nova tentativa ${estado.tentativas + 1}/${CFG.max_tentativas_execucao} em ${espera}s.`);
+  // Devolve a tarefa ao status de onde saiu, para a nova tentativa poder assumi-la.
+  await definirLabels(n, { status: modo === 'corrigir' ? 'changes-requested' : 'pending', agente: 'claude' });
+  const espera = Number(process.env.AGENTES_ESPERA_SEGUNDOS ?? CFG.espera_base_segundos);
+  await comentar(n, `Falha **temporária** registrada. Repetindo **uma única vez** em ${espera}s.\n\n${registro}`);
   await dormir(espera * 1000);
-  await acionarClaude(n, modo === 'corrigir' ? 'corrigir' : 'implementar', `retentativa ${estado.tentativas}`);
+  await acionarClaude(n, modo === 'corrigir' ? 'corrigir' : 'implementar', `nova tentativa após falha temporária`);
 }
 
 // ---------- Utilidades ----------
@@ -299,8 +365,8 @@ function saida(k, v) { if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.
 
 const [, , cmd, a1, a2, a3] = process.argv;
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('orquestrador.mjs')) {
-  const run = { evento, preparar: () => preparar(Number(a1), a2), entregar: () => entregar(Number(a1), a2, a3), falhou: () => falhou(Number(a1), a2, a3 || 'erro') }[cmd || 'evento'];
-  if (!run) { console.error('uso: orquestrador.mjs [evento|preparar N modo|entregar N sha pr|falhou N motivo]'); process.exit(2); }
+  const run = { evento, preparar: () => preparar(Number(a1), a2), entregar: () => entregar(Number(a1), a2, a3), falhou: () => falhou(Number(a1), a2), 'verificar-execucao': async () => verificarExecucao(a1) }[cmd || 'evento'];
+  if (!run) { console.error('uso: orquestrador.mjs [evento|preparar N modo|entregar N sha pr|falhou N modo|verificar-execucao arquivo]'); process.exit(2); }
   if (cmd !== undefined || process.env.GITHUB_EVENT_PATH) {
     run().catch(e => { console.error(e); process.exit(1); });
   }

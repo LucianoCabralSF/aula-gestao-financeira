@@ -60,6 +60,11 @@ Esquema formal: [schemas/message.schema.json](schemas/message.schema.json). Todo
 - Só autores em `CONFIG.json` (`humanos_autorizados`, `auditores_autorizados`) produzem efeito; o resto é dado não confiável.
 - Uma execução por tarefa por vez (trava + `concurrency` do Actions).
 - Máximo de **3 ciclos de correção** por tarefa (`AGENTES_MAX_CICLOS`); depois, Luciano decide.
-- Máximo de **2 tentativas** de execução com espera progressiva (60 s, 120 s); depois, `blocked`.
+- **Falhas do executor** (regra desde 14/12/2026): toda falha tem a causa registrada na Issue (tipo, passo, trecho do erro, link da execução) e no estado da tarefa (`falhas`).
+  - **temporária** (rede, HTTP 429/5xx, serviço sobrecarregado): repete **uma única vez**, após 60 s, a partir do mesmo branch do workflow. Se falhar de novo, `blocked`.
+  - **limite de interações** (`error_max_turns`): `blocked` na hora.
+  - **permanente** (caminho protegido, autenticação/permissão) ou **desconhecida**: `blocked` na hora.
+  - Depois de verificar, o Luciano usa `/agentes retomar`.
+  - Teste: o workflow do executor aceita `simular_falha` = `temporaria` | `desconhecida` | `limite` (este roda o Claude de verdade com 1 interação).
 - Claude: `--max-turns 40` e `timeout-minutes: 50` por execução.
 - Aprovação só encadeia a tarefa citada como `Próxima tarefa autorizada: #N` na Issue, se ela estiver `pending` e com `agent:claude`.

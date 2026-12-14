@@ -29,7 +29,7 @@ const srv = http.createServer((req, res) => {
     if ((m = p.match(/\/issues\/(\d+)\/labels$/))) { G.issues[+m[1]].labels = d.labels.map(name => ({ name })); return env(200, G.issues[+m[1]].labels); }
     if ((m = p.match(/\/issues\/(\d+)$/))) return env(200, G.issues[+m[1]]);
     if ((m = p.match(/\/pulls\/(\d+)$/))) return env(200, G.pulls[+m[1]]);
-    if (p.endsWith('/dispatches')) { G.dispatches.push(d.inputs); return env(204); }
+    if (p.endsWith('/dispatches')) { G.dispatches.push({ ...d.inputs, ref: d.ref }); return env(204); }
     env(404, { message: 'nao simulado ' + p });
   });
 });
@@ -40,7 +40,7 @@ const tmp = mkdtempSync(join(tmpdir(), 'agentes-'));
 import { spawn } from 'node:child_process';
 function rodarA(args, o = {}) {
   return new Promise(res => {
-    const env = { ...process.env, GITHUB_API_URL: API, GITHUB_TOKEN: 'falso', GITHUB_REPOSITORY: 'x/y', GITHUB_WORKSPACE: RAIZ, AGENTES_ATIVOS: o.ativo ?? 'sim', GITHUB_RUN_ID: '1', GITHUB_SERVER_URL: 'https://github.com', GITHUB_OUTPUT: join(tmp, 'out') };
+    const env = { ...process.env, GITHUB_API_URL: API, GITHUB_TOKEN: 'falso', GITHUB_REPOSITORY: 'x/y', GITHUB_WORKSPACE: RAIZ, AGENTES_ATIVOS: o.ativo ?? 'sim', GITHUB_RUN_ID: '1', GITHUB_SERVER_URL: 'https://github.com', GITHUB_OUTPUT: join(tmp, 'out'), AGENTES_ESPERA_SEGUNDOS: '0', ...(o.env || {}) };
     if (o.evento) { const f = join(tmp, 'ev.json'); writeFileSync(f, JSON.stringify(o.evento)); env.GITHUB_EVENT_PATH = f; env.GITHUB_EVENT_NAME = o.nome; }
     writeFileSync(join(tmp, 'out'), '');
     const p = spawn(process.execPath, [SCRIPT, ...args], { env }); let s = '';
@@ -120,13 +120,49 @@ ok(h('COMMENTED', "Codex Review: Didn't find any major issues.") === 'approval',
 ok(h('COMMENTED', '![P1 Badge] Fix the total') === 'correction_request', 'achado P1 = correção');
 ok(h('APPROVED', '') === 'approval' && h('CHANGES_REQUESTED', '') === 'correction_request', 'estados formais de revisão respeitados');
 
-console.log('8. Falha de execução: retentativa limitada');
-novaIssue(4, ['agent:claude', 'status:pending']);
-await rodarA(['preparar', '4', 'implementar']);
-await rodarA(['preparar', '4', 'implementar']);
-const e4 = estado(4); e4.tentativas = 1; G.comments.find(c => c.issue === 4 && c.body.startsWith('<!-- agentes-estado -->')).body = '<!-- agentes-estado -->\n```json\n' + JSON.stringify(e4) + '\n```';
-r = await rodarA(['falhou', '4', 'implementar', 'teste']);
-ok(labels(4).includes('status:blocked') && G.comments.some(c => c.issue === 4 && /falhou 2 vez/.test(c.body)), '2ª falha bloqueia a tarefa e avisa o Luciano');
+console.log('8. Classificação da causa da falha');
+const { classificarFalha: cf, resultadoDoClaude: rc } = await import('./orquestrador.mjs');
+ok(cf('Commit, push e PR', 'remote: Internal Server Error\ngh: No server is currently available to service your request. (HTTP 503)').tipo === 'temporaria', 'HTTP 503 do GitHub = temporária');
+ok(cf('Claude', 'API Error: 529 {"type":"overloaded_error"}').tipo === 'temporaria', 'Anthropic 529/overloaded = temporária');
+ok(cf('Claude', 'error_max_turns: Reached maximum number of turns (40)').tipo === 'limite', 'error_max_turns = limite de interações');
+ok(cf('Conferir', 'Alteração em caminho protegido: .github/x').tipo === 'permanente', 'caminho protegido = permanente');
+ok(cf('Claude', 'Could not resolve authentication credentials (401)').tipo === 'permanente', 'falha de autenticação = permanente');
+ok(cf('Simulação', 'Erro inesperado XJ-77').tipo === 'desconhecida', 'erro sem padrão = desconhecida');
+ok(cf('Claude', 'saldo final R$ 5.500 e a receber 8.000').tipo === 'desconhecida', 'valores em reais (5.500) não são confundidos com HTTP 500');
+ok(rc('[{"type":"system"},{"type":"result","subtype":"error_max_turns","num_turns":2}]').subtype === 'error_max_turns', 'lê o resultado final do Claude (JSON em lista)');
+ok(rc('{"type":"assistant"}\n{"type":"result","subtype":"success"}').subtype === 'success', 'lê o resultado final do Claude (JSON por linha)');
+
+console.log('9. Cenários de falha no executor');
+const dirF = mkdtempSync(join(tmpdir(), 'falha-'));
+const passos = (id) => JSON.stringify(Object.fromEntries(['prep', 'branch', 'simular', 'claude', 'verificar', 'protegidos', 'pub', 'entregar'].map(k => [k, { outcome: k === id ? 'failure' : (k === 'prep' || k === 'branch' ? 'success' : 'skipped') }])));
+const falhar = async (n, id, texto, extra = {}) => { writeFileSync(join(dirF, 'falha-' + id + '.log'), texto); return rodarA(['falhou', String(n), 'implementar'], { env: { PASSOS_JSON: passos(id), FALHA_DIR: dirF, RUN_URL: 'https://github.com/x/y/actions/runs/' + n + '00', AGENTES_REF: 'manutencao/falhas-workflow', ...extra } }); };
+const ultimoComentario = n => G.comments.filter(c => c.issue === n && !c.body.startsWith('<!-- agentes-estado')).at(-1)?.body || '';
+
+// A) temporária: repete uma vez; na 2ª temporária, bloqueia
+novaIssue(10, ['agent:claude', 'status:pending']); await rodarA(['preparar', '10', 'implementar']);
+let dz = G.dispatches.length;
+await falhar(10, 'simular', 'gh: No server is currently available (HTTP 503) [simulada]');
+ok(G.dispatches.length === dz + 1 && labels(10).includes('status:pending'), 'temporária (1ª vez): registra e repete uma vez');
+ok(/temporária/.test(ultimoComentario(10)) && /runs\/1000/.test(ultimoComentario(10)) && /Simulação de falha/.test(ultimoComentario(10)), 'registro na Issue tem tipo, passo e link da execução');
+ok(estado(10).falhas.length === 1 && estado(10).falhas[0].tipo === 'temporaria', 'causa gravada no estado da tarefa');
+await rodarA(['preparar', '10', 'implementar']);
+dz = G.dispatches.length;
+await falhar(10, 'pub', 'remote: Internal Server Error (HTTP 502)');
+ok(G.dispatches.length === dz && labels(10).includes('status:blocked') && /bloqueada/.test(ultimoComentario(10)) && /se repetiu/.test(ultimoComentario(10)), 'temporária (2ª vez): não repete de novo e bloqueia');
+
+// B) limite de interações: bloqueia na hora
+novaIssue(11, ['agent:claude', 'status:pending']); await rodarA(['preparar', '11', 'implementar']);
+dz = G.dispatches.length;
+await falhar(11, 'verificar', 'resultado: error_max_turns · turnos: 2\nerror_max_turns: ');
+ok(G.dispatches.length === dz && labels(11).includes('status:blocked') && /limite de interações/.test(ultimoComentario(11)) && /runs\/1100/.test(ultimoComentario(11)), 'limite de interações: bloqueia na 1ª vez, com motivo e link');
+
+// C) causa desconhecida: bloqueia na hora
+novaIssue(12, ['agent:claude', 'status:pending']); await rodarA(['preparar', '12', 'implementar']);
+dz = G.dispatches.length;
+await falhar(12, 'simular', 'Erro inesperado XJ-77 [simulada]');
+ok(G.dispatches.length === dz && labels(12).includes('status:blocked') && /causa é desconhecida/.test(ultimoComentario(12)) && /runs\/1200/.test(ultimoComentario(12)), 'causa desconhecida: bloqueia na 1ª vez, com motivo e link');
+ok(G.dispatches.filter(x => x.issue === '10').at(-1)?.ref === 'manutencao/falhas-workflow', 'nova tentativa sai do mesmo ref da execução que falhou');
+rmSync(dirF, { recursive: true, force: true });
 
 rmSync(join(RAIZ, '.agents/runtime'), { recursive: true, force: true });
 srv.close();
