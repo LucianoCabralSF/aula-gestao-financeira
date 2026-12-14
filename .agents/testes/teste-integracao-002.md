@@ -1,8 +1,8 @@
 # Teste de integração 002
 
-**Marcação: revisão 1** (arquivo fictício, só para testar o gatilho do auditor; não faz parte do curso).
+**Marcação: revisão 2** (arquivo fictício, só para testar o gatilho do auditor; não faz parte do curso).
 
-> Atenção: nesta revisão o valor "a receber" está **propositalmente errado**, conforme pedido da tarefa GES2-TESTE-002, para exercitar o ciclo de correção.
+> Correção aplicada: na revisão 1 o valor "a receber" estava propositalmente errado (R$ 7.000,00), conforme pedido da tarefa GES2-TESTE-002. Agora está correto.
 
 Caso: Comércio Nova Olinda (dados do estudo de caso do curso).
 
@@ -10,6 +10,8 @@ Caso: Comércio Nova Olinda (dados do estudo de caso do curso).
 |---|---|
 | Vendas realizadas | R$ 20.000,00 |
 | Vendas recebidas | R$ 12.000,00 |
-| A receber | R$ 7.000,00 |
+| A receber | R$ 8.000,00 |
+
+**Memória de cálculo:** a receber = vendas realizadas − vendas recebidas = 20.000 − 12.000 = **8.000**.
 
 Este arquivo não calcula lucro.
