@@ -1,6 +1,8 @@
 name: agentes · executor Claude
 # Acionado SOMENTE pelo orquestrador (ou manualmente pelo Luciano). Trabalha num branch próprio
 # (agentes/tarefa-N) e abre/atualiza um PR. Nunca faz push no main: o merge é do Luciano.
+# Falhas: a causa é registrada na Issue; repete UMA vez só se for temporária; limite de
+# interações, falha permanente ou causa desconhecida bloqueiam a tarefa com o link da execução.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +16,10 @@ on:
       motivo:
         description: Motivo do acionamento (registro)
         required: false
+      simular_falha:
+        description: "Só para teste: nenhuma | temporaria | desconhecida | limite (roda o Claude com 1 interação)"
+        required: false
+        default: nenhuma
 
 permissions:
   contents: write
@@ -36,41 +42,65 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       AGENTES_ATIVOS: ${{ vars.AGENTES_ATIVOS }}
       AGENTES_MAX_CICLOS: ${{ vars.AGENTES_MAX_CICLOS }}
+      AGENTES_REF: ${{ github.ref_name }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       BRANCH: agentes/tarefa-${{ inputs.issue }}
       ISSUE: ${{ inputs.issue }}
       MODO: ${{ inputs.modo }}
+      SIMULAR: ${{ inputs.simular_falha }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
+      - name: Copiar o orquestrador desta versão (fora do branch da tarefa)
+        run: mkdir -p "$RUNNER_TEMP/orq" && cp .agents/orquestrador/orquestrador.mjs .agents/CONFIG.json "$RUNNER_TEMP/orq/"
+
       - name: Validar entrada
+        id: validar
         run: |
           [[ "$ISSUE" =~ ^[0-9]+$ ]] || { echo "issue inválida"; exit 1; }
           [[ "$MODO" =~ ^(implementar|corrigir)$ ]] || { echo "modo inválido"; exit 1; }
+          [[ "${SIMULAR:-nenhuma}" =~ ^(nenhuma|temporaria|desconhecida|limite)$ ]] || { echo "simular_falha inválido"; exit 1; }
 
       - name: Preparar (interruptor, trava, contexto)
         id: prep
-        run: node .agents/orquestrador/orquestrador.mjs preparar "$ISSUE" "$MODO"
+        shell: bash
+        run: node "$RUNNER_TEMP/orq/orquestrador.mjs" preparar "$ISSUE" "$MODO" 2>&1 | tee "$RUNNER_TEMP/falha-prep.log"
 
       - name: Preparar branch da tarefa
+        id: branch
         if: steps.prep.outputs.prosseguir == 'sim'
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
-            git fetch origin "$BRANCH" && git checkout -B "$BRANCH" "origin/$BRANCH"
+          {
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+              git fetch origin "$BRANCH" && git checkout -B "$BRANCH" "origin/$BRANCH"
+            else
+              git checkout -b "$BRANCH" origin/main
+            fi
+          } 2>&1 | tee "$RUNNER_TEMP/falha-branch.log"
+
+      # Só quem pode acionar o workflow (Luciano ou o próprio orquestrador) consegue simular.
+      - name: Simulação de falha (teste)
+        id: simular
+        if: steps.prep.outputs.prosseguir == 'sim' && (inputs.simular_falha == 'temporaria' || inputs.simular_falha == 'desconhecida')
+        shell: bash
+        run: |
+          if [ "$SIMULAR" = "temporaria" ]; then
+            echo "gh: No server is currently available to service your request. (HTTP 503) [falha simulada para teste]" | tee "$RUNNER_TEMP/falha-simular.log"
           else
-            git checkout -b "$BRANCH"
+            echo "Erro inesperado XJ-77 na etapa de teste [falha simulada para teste]" | tee "$RUNNER_TEMP/falha-simular.log"
           fi
-          # Instruções e orquestrador sempre vêm do main (o branch não pode alterá-los).
-          git checkout origin/main -- .agents/orquestrador .agents/CONFIG.json .agents/SECURITY.md || true
+          exit 1
 
       - name: Claude executa a tarefa
+        id: claude
         if: steps.prep.outputs.prosseguir == 'sim'
         uses: anthropics/claude-code-action@v1
         with:
@@ -86,44 +116,66 @@ jobs:
             4. NÃO faça commit, push, merge, nem altere .github/, .agents/CONFIG.json, .agents/SECURITY.md, .agents/orquestrador/ ou segredos. O workflow faz o commit.
             5. Ao terminar, escreva .agents/runtime/entrega.json com: {"summary": "...", "files_changed": ["..."], "tests": [{"name": "...", "result": "pass|fail|not-run", "details": "..."}], "evidence": ["..."], "limitations": ["..."], "pending_items": ["..."], "requires_human_approval": false}
                Use requires_human_approval=true se a tarefa exigir algo da lista de aprovação humana em SECURITY.md.
-            Não declare nada como testado sem ter testado. Responda em português do Brasil.
+            Todos os horários no fuso de Manaus (UTC−4). Não declare nada como testado sem ter testado. Responda em português do Brasil.
           claude_args: |
-            --max-turns 40
+            --max-turns ${{ inputs.simular_falha == 'limite' && '1' || vars.AGENTES_MAX_TURNS || '40' }}
             --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node:*),Bash(npm test:*),Bash(ls:*),Bash(cat:*),Bash(git status),Bash(git diff:*),Bash(git log:*)"
             --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(gh:*),Bash(curl:*)"
 
-      - name: Conferir caminhos protegidos
+      - name: Verificar resultado do Claude
+        id: verificar
         if: steps.prep.outputs.prosseguir == 'sim'
+        shell: bash
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: node "$RUNNER_TEMP/orq/orquestrador.mjs" verificar-execucao "$EXEC_FILE" 2>&1 | tee "$RUNNER_TEMP/falha-verificar.log"
+
+      - name: Conferir caminhos protegidos
+        id: protegidos
+        if: steps.prep.outputs.prosseguir == 'sim'
+        shell: bash
         run: |
-          git add -A
-          git reset -q -- .agents/runtime || true
-          PROIBIDOS=$(git diff --cached --name-only | grep -E '^(\.github/|\.agents/CONFIG\.json|\.agents/SECURITY\.md|\.agents/orquestrador/|apps-script/appsscript\.json)' || true)
-          if [ -n "$PROIBIDOS" ]; then echo "Alteração em caminho protegido: $PROIBIDOS"; exit 1; fi
+          {
+            git add -A
+            git reset -q -- .agents/runtime || true
+            PROIBIDOS=$(git diff --cached --name-only | grep -E '^(\.github/|\.agents/CONFIG\.json|\.agents/SECURITY\.md|\.agents/orquestrador/|apps-script/appsscript\.json)' || true)
+            if [ -n "$PROIBIDOS" ]; then echo "Alteração em caminho protegido: $PROIBIDOS"; exit 1; fi
+          } 2>&1 | tee "$RUNNER_TEMP/falha-protegidos.log"
 
       - name: Commit, push e PR
         id: pub
         if: steps.prep.outputs.prosseguir == 'sim'
+        shell: bash
         run: |
-          if git diff --cached --quiet; then
-            git commit --allow-empty -q -m "agentes: tarefa #$ISSUE (sem alterações de arquivo)"
-          else
-            git commit -q -m "agentes: tarefa #$ISSUE ($MODO)"
-          fi
-          git push -q origin "$BRANCH"
-          PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
-          if [ -z "$PR" ]; then
-            TITULO=$(gh issue view "$ISSUE" --json title --jq .title)
-            gh pr create --base main --head "$BRANCH" --title "[agentes] #$ISSUE ${TITULO}" \
-              --body "Entrega automática da tarefa #$ISSUE. Refs #$ISSUE. O merge é feito pelo Luciano após a aprovação."
+          {
+            if git diff --cached --quiet; then
+              git commit --allow-empty -q -m "agentes: tarefa #$ISSUE (sem alterações de arquivo)"
+            else
+              git commit -q -m "agentes: tarefa #$ISSUE ($MODO)"
+            fi
+            git push -q origin "$BRANCH"
             PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
-          fi
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "pr=$PR" >> "$GITHUB_OUTPUT"
+            if [ -z "$PR" ]; then
+              TITULO=$(gh issue view "$ISSUE" --json title --jq .title)
+              gh pr create --base main --head "$BRANCH" --title "[agentes] #$ISSUE ${TITULO}" \
+                --body "Entrega automática da tarefa #$ISSUE. Refs #$ISSUE. O merge é feito pelo Luciano após a aprovação."
+              PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+            fi
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo "pr=$PR" >> "$GITHUB_OUTPUT"
+          } 2>&1 | tee "$RUNNER_TEMP/falha-pub.log"
 
       - name: Publicar entrega no protocolo
+        id: entregar
         if: steps.prep.outputs.prosseguir == 'sim'
-        run: node .agents/orquestrador/orquestrador.mjs entregar "$ISSUE" "${{ steps.pub.outputs.sha }}" "${{ steps.pub.outputs.pr }}"
+        shell: bash
+        run: node "$RUNNER_TEMP/orq/orquestrador.mjs" entregar "$ISSUE" "${{ steps.pub.outputs.sha }}" "${{ steps.pub.outputs.pr }}" 2>&1 | tee "$RUNNER_TEMP/falha-entregar.log"
 
-      - name: Tratar falha (retentativa com intervalo progressivo)
-        if: failure() && steps.prep.outputs.prosseguir == 'sim'
-        run: node .agents/orquestrador/orquestrador.mjs falhou "$ISSUE" "$MODO" "execução ${{ github.run_id }}"
+      - name: Tratar falha (registrar causa; repetir 1x só se temporária; senão bloquear)
+        if: failure() && steps.validar.outcome == 'success'
+        shell: bash
+        env:
+          PASSOS_JSON: ${{ toJSON(steps) }}
+          FALHA_DIR: ${{ runner.temp }}
+          CLAUDE_EXEC: ${{ steps.claude.outputs.execution_file }}
+        run: node "$RUNNER_TEMP/orq/orquestrador.mjs" falhou "$ISSUE" "$MODO"
