@@ -30,7 +30,7 @@ button:disabled{opacity:.4;cursor:default}
 .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s}
 .slide.on{opacity:1;visibility:visible}
 .stage{width:1280px;height:720px;flex:none;transform:scale(var(--s));padding:36px 64px;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:24px;line-height:1.35;overflow:hidden}
-.k{font:700 .85em var(--body);color:var(--goldtxt);letter-spacing:.12em;text-transform:uppercase}
+.k{font:700 max(20px,.85em) var(--body);color:var(--goldtxt);letter-spacing:.12em;text-transform:uppercase}
 h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;text-transform:uppercase}
 h1{font-size:2.7em}h2{font-size:1.75em}h3{font-size:1.05em}
 p{margin:0}.lead{font-size:1.05em;color:var(--muted)}
@@ -38,25 +38,25 @@ p{margin:0}.lead{font-size:1.05em;color:var(--muted)}
 .c{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .c.ok{border-top-color:var(--live)}.c.bad{border-top-color:var(--bad)}.c.gold{border-top-color:var(--gold)}
 .c .t{font:600 1em var(--display);color:var(--navy);text-transform:uppercase}
-.c p,.c li{font-size:.9em}.c ul{margin:0;padding-left:1.1em}
-.nota{border-left:5px solid var(--gold);background:var(--goldsoft);padding:8px 14px;border-radius:0 10px 10px 0;font-size:.9em}
+.c p,.c li{font-size:max(20px,.9em)}.c ul{margin:0;padding-left:1.1em}
+.nota{border-left:5px solid var(--gold);background:var(--goldsoft);padding:8px 14px;border-radius:0 10px 10px 0;font-size:max(20px,.9em)}
 .nota.bad{border-left-color:var(--bad);background:var(--badsoft)}.nota.ok{border-left-color:var(--live);background:var(--livesoft)}
-.hip{font:700 .85em var(--mono);color:var(--goldtxt);background:var(--goldsoft);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.hip{font:700 max(20px,.85em) var(--mono);color:var(--goldtxt);background:var(--goldsoft);border-radius:6px;padding:1px 8px;white-space:nowrap}
 table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:.85em}
+th,td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:max(20px,.85em)}
 th{background:var(--cell);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 td.r,th.r{text-align:right;font-family:var(--mono)}td.neg{color:var(--bad);font-weight:700}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.9em}
-input[type=text],input[type=number],input[type=date],select{font:600 .9em var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-height:40px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:max(20px,.9em)}
+input[type=text],input[type=number],input[type=date],select{font:600 20px var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-height:40px}
 input[type=text],input[type=number]{width:7.5em}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--navy)}
 label{cursor:pointer}
-.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:2px solid var(--line);font-weight:500;font-size:.85em;padding:8px 14px;border-radius:12px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:2px solid var(--line);font-weight:500;font-size:max(20px,.85em);padding:8px 14px;border-radius:12px}
 .opt.certa{border-color:var(--live);background:var(--livesoft)}.opt.errada{border-color:var(--bad);background:var(--badsoft)}
-.fb{font-size:.85em;min-height:2.6em}
+.fb{font-size:max(20px,.85em);min-height:2.6em}
 .big{font:600 1.9em/1.2 var(--display);color:var(--navy);text-transform:uppercase}
 .num{font-family:var(--mono);font-weight:700}
-.qr{background:#fff;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:200px;min-width:200px;color:#4A609D;text-align:center;font-size:.85em}
+.qr{background:#fff;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:200px;min-width:200px;color:#4A609D;text-align:center;font-size:max(20px,.85em)}
 .marca{position:absolute;right:-70px;bottom:-90px;width:420px;opacity:.07;pointer-events:none}
 /* Celular: sem escala; o slide rola só na vertical, com fonte legível e uma coluna */
 @media (max-width:700px){
@@ -141,7 +141,7 @@ label{cursor:pointer}
   <div class="row"><label for="fAt"><b>Mercadinho paga no dia</b></label><select id="fAt"><option value="7">7 (normal)</option><option value="14">14</option><option value="20">20</option><option value="26" selected>26 (atrasou)</option></select>
     <label><input type="checkbox" id="fAn"> Antecipar a maquininha para o dia 19 (custo 3% <span class="hip">hipótese</span>)</label>
     <label><input type="checkbox" id="fRn"> Pedir ao Rio Negro para vencer no dia 26</label></div>
-  <table id="fTab" style="font-size:.9em"></table>
+  <table id="fTab"></table>
   <p class="nota" id="fRes"></p></div></section>
 
 <!-- 9 Fluxo mensal -->
@@ -285,7 +285,7 @@ document.querySelectorAll('[data-quiz]').forEach(function(box){var id=box.getAtt
   box2.innerHTML=qs.map(function(q,n){return '<div class="qq" data-n="'+n+'"><h3 style="margin-bottom:6px">'+(n+1)+'. '+q.t+'</h3>'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+'</button>'}).join('')+'<p class="fb" aria-live="polite"></p></div>'}).join('');
   box2.style.cssText='display:flex;flex-direction:column;gap:6px';
   box2.querySelectorAll('.qq').forEach(function(q){var n=+q.dataset.n;function mostra(k){q.querySelectorAll('.opt').forEach(function(b){var kk=+b.dataset.k;b.classList.toggle('certa',kk===qs[n].c);b.classList.toggle('errada',kk===k&&k!==qs[n].c)});
-      q.querySelector('.fb').innerHTML=(k===qs[n].c?'✔ ':'✘ Ainda não. ')+qs[n].e}
+      q.querySelector('.fb').innerHTML=(k===qs[n].c?'✔ Certo. ':'✘ Resposta incorreta. ')+qs[n].e.replace(/^Certo\. /,'')}
     q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=+b.dataset.k;st[id][n]=k;salvar();mostra(k)}});
     if(st[id][n]!==undefined)mostra(st[id][n])})});
 

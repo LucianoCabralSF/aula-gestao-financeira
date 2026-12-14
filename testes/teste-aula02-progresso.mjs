@@ -113,6 +113,7 @@ t('sessão expirada = sem login', /Sem login/.test(r.quem), true);
 t('sessão expirada não grava nada novo', Object.keys(local.d).filter(k => k.startsWith('ges2-a02-')).sort(), ['ges2-a02-progresso-G2-AAAA', 'ges2-a02-progresso-G2-BBBB']);
 r = abre(local, memoria({ 'ges2-gfpn-ses': JSON.stringify({ expira: Date.now() + 1e6, aluno: { id: '../x"<', nome: 'X' } }) }));
 t('id malformado = sem login', /Sem login/.test(r.quem), true);
+t('id malformado não grava nenhuma chave nova', Object.keys(local.d).filter(k => k.startsWith('ges2-a02-')).sort(), ['ges2-a02-progresso-G2-AAAA', 'ges2-a02-progresso-G2-BBBB']);
 
 // Aula 01 mantém o progresso anterior: nenhuma chave "ges2-gfpn-" foi criada, alterada ou apagada
 const depois = Object.fromEntries(Object.entries(local.d).filter(([k]) => k.startsWith('ges2-gfpn-')));
