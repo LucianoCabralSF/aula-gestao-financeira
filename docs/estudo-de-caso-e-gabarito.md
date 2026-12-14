@@ -37,7 +37,7 @@ Entradas 9.000 e 3.000; não mexe: crédito 5.000, venda a prazo 3.000, pedido a
 ## a1contas · Agenda de janeiro (9)
 A pagar: Distribuidora Rio Negro 3.200 (dia 5), aluguel 1.200 (10), energia/água 450 (12), DAS Simples 965 (20, valor **fictício informado pela contabilidade**), Atacado Madeira 2.000 (25). A receber: Mercadinho 3.000 (7), maquininha 5.000 (30).
 Saldos a partir de 5.500: dia 5 → 2.300; dia 7 → 5.300; dia 10 → 4.100; dia 12 → 3.650; dia 20 → 2.685; dia 25 → **685 (menor)**; dia 30 → 5.685. A pagar total 7.815; a receber 8.000.
-Simulação do slide 41: se o Mercadinho atrasar para o dia 26, o caixa fica **−315 no dia 20** (e −2.315 no dia 25).
+Simulação do slide 42: se o Mercadinho atrasar para o dia 26, o caixa fica **−315 no dia 20** (e −2.315 no dia 25).
 
 ## a1comp · Compromisso (não vale nota)
 Até 3 ações, prazo de cada uma e um indicador ("como vou saber que cumpri").

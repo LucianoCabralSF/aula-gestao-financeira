@@ -30,13 +30,14 @@ Antes da aula: abrir o site com `?prof`, entrar com a senha (aba CONFIG da plani
 | 20h15 | Slides 34–36 · Bloco 5 | |
 | | Slide 37 · **a1mov** | Liberar. 15 min. Parcial: acertos por movimentação. |
 | | Slide 38 · correção | Saldo R$ 5.500, revelado no clique. |
-| 21h00 | Slide 39 · Bloco 6 | |
-| | Slide 40 · **a1contas** | Liberar. 15 min. |
-| | Slide 41 · janeiro dia a dia | Marcar "Mercadinho atrasa" e mexer na retirada: mostrar o caixa negativo. |
-| | Slides 42–44 · decisões, dinâmica, frase | |
-| 21h40 | Slide 45 · Bloco 7 | |
-| | Slide 46 · **a1comp** | Liberar. 5 min. |
-| | Slide 47 · **a1aval** | Liberar. 10 min. Parcial: acerto de primeira por questão. |
-| | Slides 48–50 · flashcards, leve para casa, fim | |
+| | Slide 39 · livro-caixa linha por linha | 13 cliques: cada clique lança uma linha e atualiza o saldo até R$ 5.500; no fim, o que fica fora do caixa (a receber e a pagar). Peça à turma o próximo saldo antes de clicar. |
+| 21h00 | Slide 40 · Bloco 6 | |
+| | Slide 41 · **a1contas** | Liberar. 15 min. |
+| | Slide 42 · janeiro dia a dia | Marcar "Mercadinho atrasa" e mexer na retirada: mostrar o caixa negativo. |
+| | Slides 43–45 · decisões, dinâmica, frase | |
+| 21h40 | Slide 46 · Bloco 7 | |
+| | Slide 47 · **a1comp** | Liberar. 5 min. |
+| | Slide 48 · **a1aval** | Liberar. 10 min. Parcial: acerto de primeira por questão. |
+| | Slides 49–51 · flashcards, leve para casa, fim | |
 
 Se um aluno esquecer o código: `painel.html` > "Aluno esqueceu o código?" > digitar o ID > entregar o código novo só para ele.
