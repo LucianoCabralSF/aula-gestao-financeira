@@ -1,0 +1,4 @@
+apps-script/.clasp.json
+testes/banco-local.json
+node_modules/
+*.log

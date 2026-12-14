@@ -1,0 +1,38 @@
+# Roteiro do professor · Aula 01 · segunda, 14/12 · 18h às 22h
+
+Antes da aula: abrir o site com `?prof`, entrar com a senha (aba CONFIG da planilha). Ter à mão o **código da turma** (aba CONFIG, `codigo_turma`) para mostrar no telão. O painel com nomes (`painel.html`) fica numa aba do notebook que **não** vai para o projetor.
+
+| Hora | Slide | O que fazer |
+|---|---|---|
+| 18h00 | Slide 1 · capa | Boas-vindas. |
+| | Slides 2–3 · como funciona e DSDM | Explicar as 5 noites e o método. |
+| | Slide 4 · como entrar | Mostrar o código da turma. Cada aluno cria o acesso no primeiro QR e **anota o ID e o código** (o site pede para redigitar). |
+| | Slide 5 · agenda | |
+| 18h05 | Slide 6 · Bloco 1 | |
+| | Slide 7 · abertura | Perguntar "quanto falta?" antes de clicar. Clique revela R$ 5.950,00. |
+| | Slide 8 · Comércio Nova Olinda | Cada aluno tem a sua cópia. |
+| | Slide 9 · fim de semana da Dona Rita | Perguntar quanto ela tem na terça. Depois mexer nos controles (vendas que entraram na hora e retirada). |
+| | Slide 10 · quatro perguntas | |
+| 18h12 | Slide 11 · **a1diag** | Liberar, mostrar o QR. 8 min. Não vale nota. Parcial: situação da turma. |
+| 18h20 | Slides 12–15 · Bloco 2 (PF × PJ) | |
+| | Slide 16 · **a1class** | Liberar. 8 min. Parcial: acertos por item. |
+| | Slide 17 · casos que confundem | Corrigir com a turma. |
+| | Slide 18 · pró-labore, retirada, distribuição | |
+| | Slide 19 · **a1ret** | Liberar. 10 min. Parcial: faixa de retirada; caixa ≠ lucro. |
+| | Slide 20 · frase | |
+| 19h00 | Slides 21–27 · Bloco 3 | MEI/ME/EPP (slide 23), simulação "Cabe no MEI?" (24), obrigações (25), dinâmica em duplas (26). |
+| 19h40 | Slides 28–32 · Bloco 4 | Conceitos (29), dezembro (30), "quanto lucrou?" (31): resposta "não dá para saber ainda". |
+| 20h00 | Slide 33 · pausa 15 min | |
+| 20h15 | Slides 34–36 · Bloco 5 | |
+| | Slide 37 · **a1mov** | Liberar. 15 min. Parcial: acertos por movimentação. |
+| | Slide 38 · correção | Saldo R$ 5.500, revelado no clique. |
+| 21h00 | Slide 39 · Bloco 6 | |
+| | Slide 40 · **a1contas** | Liberar. 15 min. |
+| | Slide 41 · janeiro dia a dia | Marcar "Mercadinho atrasa" e mexer na retirada: mostrar o caixa negativo. |
+| | Slides 42–44 · decisões, dinâmica, frase | |
+| 21h40 | Slide 45 · Bloco 7 | |
+| | Slide 46 · **a1comp** | Liberar. 5 min. |
+| | Slide 47 · **a1aval** | Liberar. 10 min. Parcial: acerto de primeira por questão. |
+| | Slides 48–50 · flashcards, leve para casa, fim | |
+
+Se um aluno esquecer o código: `painel.html` > "Aluno esqueceu o código?" > digitar o ID > entregar o código novo só para ele.

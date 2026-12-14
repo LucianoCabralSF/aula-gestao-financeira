@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestão Financeira para Pequenos Negócios · GES2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Gestão Financeira para Pequenos Negócios (turma GES2, Instituto Lótus). Slides de 1280x720 que se ajustam à tela
+   (nada rola no projetor). As atividades abrem no celular do aluno pelo QR code (?a=<id>) e gravam no registro dele.
+   Motor copiado do curso Educação Financeira (dez/2026). */
+:root{
+  /* Identidade do Instituto Lótus: Azul Lótus #4A609D, Amarelo Ouro #D4C236, Carvão #333333, Oswald + Montserrat */
+  --bg:#F5F6FA; --dot:#D3D9E8; --card:#FFFFFF; --fg:#333333; --muted:#5E6472; --line:#DCE0EA;
+  --navy:#4A609D; --navydark:#34467A; --onnavy:#FFFFFF; --gold:#D4C236; --goldtxt:#7A6E0B; --goldsoft:#FAF6D9;
+  --live:#2E7D4F; --livesoft:#E3F2E9; --bad:#B4372B; --badsoft:#FCE9E6; --cell:#EEF1F7;
+  --p1:#4A609D; --bubble:#E8ECF6;
+  --display:"Oswald","Arial Narrow",sans-serif; --body:"Montserrat",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#11162A; --dot:#262E4A; --card:#1A2137; --fg:#E6E9F2; --muted:#A3ABC0; --line:#2D3654;
+  --navy:#A9BAEB; --navydark:#C7D3F5; --onnavy:#11162A; --gold:#D4C236; --goldtxt:#E3D45A; --goldsoft:#2C2A14;
+  --live:#5ED39A; --livesoft:#123024; --bad:#F38B7F; --badsoft:#3A1C19; --cell:#222A43;
+  --p1:#A9BAEB; --bubble:#232D4A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:18px/1.55 var(--body);overflow:hidden;display:flex;flex-direction:column;
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* barras de cima e de baixo */
+.bar{flex:none;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar-in{max-width:1400px;margin:0 auto;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:12px}
+.brand{font:700 .8rem var(--mono);color:var(--muted);flex:none}
+.logo-bar{height:34px;width:auto}
+.logo-gate{height:56px;width:auto;align-self:flex-start}
+.bar nav{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.bar nav button{font:500 .78rem var(--mono);color:var(--muted);background:none;padding:3px 8px;border-radius:4px;white-space:nowrap;border:1px solid transparent;cursor:pointer}
+.bar nav button.on{color:var(--navy);border-color:var(--gold);background:var(--goldsoft);font-weight:700}
+.bar nav button.sep{margin-left:8px}
+.me{display:flex;align-items:center;gap:8px;flex:none;font-size:.85rem}
+.me b{color:var(--navy)}
+.me button{font:600 .78rem var(--body);background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.progress{height:4px;background:var(--gold);width:0;transition:width .35s}
+.ctrl{flex:none;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ctrl-in{max-width:1400px;margin:0 auto;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pos{font:700 .85rem var(--mono);color:var(--muted)}
+
+/* palco dos slides: 1280x720, escalado para caber */
+.deck{position:relative;flex:1;overflow:hidden;--s:1}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+.stage{width:1280px;height:720px;flex:none;transform:scale(var(--s));padding:38px 64px;display:flex;flex-direction:column;justify-content:center;font-size:24px;line-height:1.38;overflow:hidden}
+.fit{display:flex;flex-direction:column;gap:.7em;width:100%}
+.k{font:700 .68em var(--body);color:var(--goldtxt);letter-spacing:.12em;text-transform:uppercase}
+.fit>.k:first-child::before,.col>.k:first-child::before{content:'';display:inline-block;width:1.8em;height:.3em;background:var(--gold);border-radius:2px;vertical-align:middle;margin-right:.6em}
+h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;text-wrap:balance;text-transform:uppercase;letter-spacing:.01em}
+.stage h1{font-size:2.7em;font-weight:700}
+.stage h2{font-size:1.75em;font-weight:600}
+.stage h3{font-size:1.05em;font-weight:600}
+.stage p{margin:0;max-width:none}
+.lead{font-size:1.1em;color:var(--muted)}
+.grid{display:grid;gap:.7em}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.c{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:14px;padding:.7em .9em;display:flex;flex-direction:column;gap:.3em;min-width:0}
+.c.ok{border-top-color:var(--live)} .c.bad{border-top-color:var(--bad)} .c.gold{border-top-color:var(--gold)}
+.c .t{font:600 1.05em var(--display);color:var(--navy);line-height:1.15;text-transform:uppercase;letter-spacing:.02em}
+.c p{font-size:.88em}
+.c ul{margin:0;padding-left:1.1em;font-size:.9em} .c li{margin:.15em 0}
+.nota{border-left:5px solid var(--gold);background:var(--goldsoft);padding:.5em .8em;border-radius:0 10px 10px 0;font-size:.9em}
+.nota.bad{border-left-color:var(--bad);background:var(--badsoft)} .nota.ok{border-left-color:var(--live);background:var(--livesoft)}
+.rev{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rev.vis{opacity:1;transform:none}
+.stage{position:relative}
+.marca{position:absolute;right:-70px;bottom:-90px;width:440px;opacity:.07;pointer-events:none}
+.logo-capa{height:96px;width:auto;align-self:flex-start}
+@media (max-width:760px){.rev:not(.vis){display:none}.marca{display:none}}
+.conceito{font-size:.8em!important;background:var(--cell);border-radius:8px;padding:.45em .65em;font-style:italic;line-height:1.35}
+.conceito .k{display:block;font-style:normal;font-size:.8em;margin-bottom:.15em}
+.k.ex{font-size:.55em;margin-top:.15em}
+.musbox{position:fixed;right:14px;bottom:64px;z-index:16;width:320px;max-width:calc(100vw - 28px);display:flex;flex-direction:column;gap:8px}
+.musbox .painel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:.85rem}
+.musbox .painel input{font-size:.85rem;padding:6px 8px;flex:1}
+.musbox .tocador{background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.musbox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.musbox .ctl{display:flex;gap:6px;padding:6px;background:var(--card)}
+.musbox .tocador{position:relative}
+.musbox .restaurar{display:none;position:absolute;top:4px;left:4px;z-index:2;font:700 .7rem var(--body);background:var(--gold);color:#333;border:0;border-radius:999px;padding:3px 10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.musbox.mini{width:200px}
+.musbox.mini .ctl,.musbox.mini .painel{display:none}
+.musbox.mini .restaurar{display:block}
+.musbox.mini .tocador{opacity:.85}
+.musbox.mini .tocador:hover{opacity:1}
+.musbox .recentes{display:flex;flex-direction:column;gap:4px;max-height:150px;overflow-y:auto}
+.musbox .recentes button{display:flex;gap:8px;align-items:center;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:4px;cursor:pointer;color:var(--fg);font:500 .78rem var(--body)}
+.musbox .recentes img{width:56px;height:32px;object-fit:cover;border-radius:4px;flex:none}
+body.modo-atv .musbox,body.modo-atv #btnMus{display:none}
+.icone{background:none;border:1px solid var(--line);border-radius:8px;color:var(--navy);font:700 .8rem var(--body);padding:4px 10px;cursor:pointer;flex:none}
+.icone:hover{border-color:var(--gold)}
+ol.passos{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:.45em}
+ol.passos li{counter-increment:p;position:relative;padding-left:2.2em;min-height:1.6em;font-size:.95em}
+ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:700 .8em/1.9em var(--mono);background:var(--navy);color:var(--onnavy);border-radius:50%;width:1.9em;height:1.9em;text-align:center}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4em;align-items:center}
+.col{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.chip-t{display:inline-block;align-self:flex-start;font:700 .66em var(--body);border-radius:6px;padding:.25em .7em;background:var(--gold);color:#333;letter-spacing:.08em}
+.chip-t.din{background:var(--livesoft);color:var(--live)}
+.qrpanel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.8em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;color:#4A609D;text-align:center;min-height:15em}
+.qrpanel .qrurl{font:500 .55em var(--mono);color:#5B6578;word-break:break-all}
+.qrpanel .blq{font:700 .9em var(--mono);color:#B4372B}
+.qrpanel a{color:#4A609D;font-size:.7em}
+.timer{display:flex;flex-direction:column;align-items:center;gap:.4em}
+.tm{font:700 3.2em var(--mono);color:var(--navy);line-height:1}
+.tm.fim{color:var(--bad)}
+.agenda{display:flex;flex-direction:column;gap:.45em}
+.ag{display:grid;grid-template-columns:5.2em 1fr;gap:.8em;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5em .9em}
+.ag b{font:700 .9em var(--mono);color:var(--goldtxt)} .ag span{font:600 1.05em var(--display);color:var(--navy);text-transform:uppercase} .ag small{display:block;color:var(--muted);font-size:.8em;font-family:var(--body);font-weight:400}
+.bl{display:flex;gap:.8em;align-items:center}
+.bl-n{font:700 .85em var(--mono);color:var(--onnavy);background:var(--navy);border-radius:8px;padding:.2em .7em}
+.bl-h{font:700 .85em var(--mono);color:var(--goldtxt)}
+.flash{display:flex;flex-direction:column;align-items:center;gap:.7em;width:100%}
+.fc-top{display:flex;justify-content:space-between;align-items:center;width:min(100%,960px)}
+.fc-n{font:600 1em var(--display);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.fcard{width:min(100%,960px);min-height:9.5em;background:var(--card);border:2px solid var(--navy);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:1em 1.6em;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.5em;text-align:center;cursor:pointer;transition:border-color .25s}
+.fc-q{font:600 1.55em/1.25 var(--display);color:var(--navy);text-wrap:balance;margin:0}
+.fc-a{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;background:var(--goldsoft);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:.5em .9em;width:100%}
+.fc-a p{margin:.2em 0 0;font-size:1.15em}
+.flash.virada .fc-a{visibility:visible;opacity:1;transform:none}
+.flash.virada .fcard{border-color:var(--gold)}
+.fc-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fc-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.fc-dots i.ja{background:var(--gold)}.fc-dots i.on{background:var(--navy)}
+.big-q{font:600 2.1em/1.2 var(--display);color:var(--navy);text-wrap:balance;text-transform:uppercase}
+.stage table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.stage th,.stage td{padding:.4em .7em;border-bottom:1px solid var(--line);text-align:left;font-size:.85em}
+.stage th{background:var(--cell);font-size:.62em;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.counter{font:700 3.6em var(--mono);color:var(--bad);line-height:1}
+.post{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.post-head{display:flex;align-items:center;gap:.5em;padding:.45em .7em;font-weight:700;font-size:.85em}
+.avatar{width:1.6em;height:1.6em;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--bad))}
+.post-img{height:5.5em;background:repeating-linear-gradient(45deg,var(--cell) 0 12px,var(--line) 12px 24px);display:flex;align-items:center;justify-content:center;font:700 .7em var(--mono);color:var(--muted)}
+.post-txt{padding:.5em .7em;font-size:.82em}
+.tag{display:inline-block;border:2px solid var(--line);border-radius:12px;padding:.5em .8em;background:var(--card);text-align:center}
+.tag b{display:block;font:700 1.4em var(--mono);color:var(--navy)}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}
+.tl .c{border-top-width:7px}
+.dado-n{font:700 2.2em var(--mono);line-height:1}
+
+/* componentes comuns (slides e atividades) */
+.btn{font:700 .95rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--navy);border-radius:8px;padding:8px 14px;cursor:pointer;text-align:left}
+.stage .btn{font-size:.75em}
+.btn:hover{border-color:var(--gold)}
+.btn.on{background:var(--navy);color:var(--onnavy);border-color:var(--navy)}
+.btn.good{background:var(--livesoft);color:var(--live);border-color:var(--live)}
+.btn.danger{background:var(--badsoft);color:var(--bad);border-color:var(--bad)}
+.btn.sm{font-size:.82rem;padding:4px 10px}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage .row{gap:.4em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.note{border-left:4px solid var(--gold);background:var(--goldsoft);padding:12px 14px;border-radius:0 8px 8px 0}
+.warn{border-left:4px solid var(--bad);background:var(--badsoft);padding:12px 14px;border-radius:0 8px 8px 0}
+.yt{width:58%;margin:.6em auto 0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--navy);border-radius:10px}.yt iframe{width:100%;height:100%;border:0;border-radius:10px}
+.okbox{border-left:4px solid var(--live);background:var(--livesoft);padding:12px 14px;border-radius:0 8px 8px 0}
+.stage .note,.stage .warn,.stage .okbox{padding:.45em .7em;font-size:.85em}
+.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.sync{font-size:.8rem;color:var(--muted);min-height:1.2em} .sync.ok{color:var(--live)} .sync.err{color:var(--bad)}
+.score{font:700 1.1rem var(--mono);color:var(--navy)}
+.stage .score{font-size:.95em}
+.hint{font-size:.9rem;color:var(--muted)}
+.stage .hint{font-size:.72em}
+.fake{display:inline-block;font:700 .7rem var(--mono);letter-spacing:.06em;color:var(--gold);border:1px dashed var(--gold);border-radius:4px;padding:1px 6px}
+.toast{min-height:1.5em;font-weight:600}
+.entrega{font:700 .75rem var(--mono);letter-spacing:.06em;color:var(--onnavy);background:var(--navy);border-radius:4px;padding:2px 8px}
+.num{font-family:var(--mono)}
+code{font-family:var(--mono);font-size:.9em;background:var(--cell);padding:1px 6px;border-radius:4px}
+input[type=text],input[type=number],select,textarea{font:600 1rem var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-width:0}
+.stage input[type=text],.stage input[type=number]{font-size:.8em;padding:.3em .5em}
+input.money,input.n{font-family:var(--mono);text-align:right;width:120px}
+.stage input.money{width:5.5em}
+textarea{width:100%;min-height:80px;resize:vertical}
+input.ok{border-color:var(--live);background:var(--livesoft)} input.bad{border-color:var(--bad);background:var(--badsoft)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--live);cursor:pointer;flex:none}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .92rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip.on{background:var(--navy);color:var(--onnavy);border-color:var(--navy)}
+.chip.sug{border-color:var(--gold);border-style:dashed}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:var(--card);color:var(--muted);font:700 .82rem var(--body);padding:6px 12px;cursor:pointer}
+.stage .seg button{font-size:.7em;padding:.35em .8em}
+.seg button.on{background:var(--navy);color:var(--onnavy)}
+.seqcard{display:flex;flex-direction:column;gap:14px}
+.seq-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chan{font:700 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bubble{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:1.05rem}
+.item-big{font:600 1.5rem var(--display);color:var(--navy);text-transform:uppercase}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.flip{perspective:900px;min-height:7.5em;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;min-height:7.5em;transition:transform .5s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:.6em .8em;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);font-size:.8em}
+.front{background:var(--card)} .front b{font:700 1.4em var(--display);color:var(--navy);line-height:1}
+.back{background:var(--navy);color:var(--onnavy);transform:rotateY(180deg)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.atv-in table{border-collapse:collapse;width:100%}
+.atv-in th,.atv-in td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem;vertical-align:middle}
+.atv-in th{background:var(--cell);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.r,th.r{text-align:right;font-family:var(--mono)}
+td input[type=text]{width:100%}
+tr.tot td{font-weight:700;background:var(--cell)}
+input.n{width:90px}
+.so-cel{display:none}
+/* atividades no celular: alvos de toque grandes (mínimo 44 px) e opções empilhadas */
+@media (max-width:640px){
+  .atv-in{gap:14px;font-size:17px}
+  .atv-in .card{padding:16px}
+  .atv-in .btn{min-height:48px;font-size:1rem;padding:10px 16px;text-align:center;justify-content:center}
+  .atv-in .btn.sm{min-height:44px}
+  .atv-in .row>.btn.on,.atv-in .row>.btn:not(.sm){flex:1 1 auto}
+  .atv-in input[type=text],.atv-in input[type=number],.atv-in select,.atv-in textarea{font-size:16px;min-height:48px;padding:10px 12px}
+  .atv-in .row>label{width:100%}
+  .atv-in .row>input.money{flex:1;width:auto}
+  .atv-in .chip{min-height:44px;padding:10px 16px;font-size:.95rem}
+  .atv-in .chips{gap:10px}
+  /* questionário: Nunca / Às vezes / Sempre ocupam a largura toda */
+  .atv-in .qrow{gap:8px;padding:12px 0}
+  .atv-in .qrow .seg{display:flex;width:100%}
+  .atv-in .qrow .seg button{flex:1;min-height:46px;font-size:.95rem}
+  .atv-in .seg{display:flex;width:100%}
+  .atv-in .seg button{flex:1;min-height:46px;font-size:.9rem;padding:8px 6px}
+  /* quiz e perguntas de escolha: uma opção por linha, botão inteiro */
+  .atv-in .q .opts,#fatOpts,#apOpts{flex-direction:column;align-items:stretch}
+  .atv-in .q .opts .btn,#fatOpts .btn,#apOpts .btn{width:100%;text-align:left;justify-content:flex-start}
+  /* cartões em sequência (necessidade x desejo, golpe ou seguro): dois botões grandes */
+  .seqcard .row .btn[data-v]{flex:1 1 40%;min-height:58px;font-size:1.05rem}
+  .seqcard .btn[data-prox],.seqcard .btn[data-rec]{width:100%;min-height:52px}
+  .atv-in .item-big{font-size:1.35rem}
+  .atv-in input[type=checkbox]{width:26px;height:26px}
+  .atv-in .check{padding:6px 0;font-size:1rem}
+  .atv-in input[type=range]{height:36px}
+  .holerite{font-size:.95rem}
+  .holerite table td,.holerite table th{padding:8px}
+  .resumo,.three{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .cartoes{border:0;background:none;overflow:visible}
+  .cartoes table,.cartoes tbody{display:block;width:100%}
+  .cartoes thead{display:none}
+  .cartoes tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:12px;margin-bottom:10px}
+  .cartoes td{display:flex;flex-direction:column;gap:4px;border:0;padding:0;text-align:left!important;min-width:0}
+  .cartoes td[data-l]::before{content:attr(data-l);font:700 .68rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .cartoes td.cheia{grid-column:1/-1}
+  .cartoes td.acao{grid-column:1/-1;align-items:flex-end}
+  .cartoes td.acao .btn.sm{width:auto;min-height:44px;padding:6px 16px}
+  .cartoes td.gasto{font-weight:600;font-size:1.05rem;order:-1}
+  .cartoes select{padding-left:8px;padding-right:4px}
+  .cartoes td.res:empty{display:none}
+  .cartoes input,.cartoes select,.cartoes input.money,.cartoes input.n{width:100%;font-size:16px;padding:10px 12px;min-height:44px;text-align:left}
+  .cartoes .btn.sm{width:100%;min-height:44px;text-align:center}
+  .so-cel{display:inline}
+}
+.bars{display:flex;flex-direction:column;gap:10px}
+.stage .bars{gap:.45em}
+.barline{display:grid;grid-template-columns:minmax(0,2fr) 3fr auto;gap:10px;align-items:center;font-size:.92rem}
+.stage .barline{font-size:.8em;gap:.5em}
+.track{height:14px;background:var(--cell);border-radius:99px;overflow:hidden;position:relative}
+.stage .track{height:.7em}
+.track i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s}
+.track .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--navy)}
+.holerite{border:2px solid var(--navy);border-radius:10px;background:var(--card);font-size:.92rem;overflow:hidden}
+.holerite .hh{background:var(--navy);color:var(--onnavy);padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chart{width:100%;height:160px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.stage .chart{height:7em}
+.bigstat{font:700 2.2rem var(--mono);line-height:1}
+.stage .bigstat{font-size:1.6em}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.q .opts button.right{background:var(--livesoft);border-color:var(--live);color:var(--live)}
+.q .opts button.wrong{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}
+.q .fb{font-weight:600;min-height:1.4em}
+.resumo{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.falta{display:flex;flex-direction:column;gap:6px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+
+/* página da atividade (celular do aluno) */
+.atvwrap{flex:1;overflow-y:auto}
+.atv-in{max-width:860px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px;display:flex;flex-direction:column;gap:16px}
+.atv-in h2{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:600}
+.atv-in h3{font-size:1.15rem}
+.atv-in p{margin:0}
+.addr{font:700 .78rem var(--body);color:var(--goldtxt);letter-spacing:.1em}
+.atv{display:none} .atv.on{display:block}
+
+/* trava, entrada, professor, QR */
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px;overflow-y:auto}
+.gate form{width:100%;max-width:460px}
+.gate input[type=text],.gate input[type=number],.gate input[type=password]{font:600 1.15rem var(--body);padding:12px 14px;border:2px solid var(--line);border-radius:10px;width:100%;background:var(--card);color:var(--fg)}
+.gate input:focus{border-color:var(--gold);outline:none}
+.gate .btn.big{font-size:1.05rem;padding:12px;background:var(--navy);color:var(--onnavy);border-color:var(--navy);text-align:center}
+.gate .err{color:var(--bad);font-weight:600;min-height:1.4em;margin:0}
+.gate h2{font-size:1.7rem;font-weight:600}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:600 .85rem var(--body);cursor:pointer;padding:0;align-self:flex-start}
+.profbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.estado{font:700 .75rem var(--mono);letter-spacing:.05em;border-radius:4px;padding:3px 8px}
+.estado.lib{background:var(--livesoft);color:var(--live)} .estado.blq{background:var(--badsoft);color:var(--bad)}
+.menu{position:relative}
+.menu-pop{position:absolute;bottom:calc(100% + 8px);right:0;width:310px;z-index:15;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.menu-pop label{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:.92rem}
+body.modo-atv #nav,body.modo-atv #prev,body.modo-atv #next,body.modo-atv #deck{display:none}
+body.modo-atv .ctrl-in{justify-content:center}
+.qrbox{position:fixed;inset:0;z-index:30;background:rgba(10,16,30,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.qrin{background:#fff;color:#4A609D;border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:94vw;max-height:96vh;overflow:auto}
+.qrin h2{color:#4A609D;font-size:1.8rem;font-weight:600}
+.qrin .num{font-size:.85rem;word-break:break-all;color:#5B6578}
+.qrin .btn{background:#4A609D;color:#fff;border-color:#4A609D}
+.qrprint{position:fixed;inset:0;z-index:30;background:#fff;color:#4A609D;overflow:auto;padding:24px}
+.qrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.qrcard{border:1px solid #D7DDE8;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;break-inside:avoid}
+.qrcard b{font:700 .8rem var(--mono);color:#7A6E0B}
+.qrcard span{font:600 1rem var(--display);text-transform:uppercase}
+.qrcard small{font:500 .65rem var(--mono);color:#5B6578;word-break:break-all}
+.parcial{position:fixed;inset:0;z-index:28;background:var(--bg);overflow:auto;padding:clamp(16px,3vw,40px)}
+.parcial-in{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.parcial-n{font:700 clamp(1rem,1.6vw,1.4rem) var(--mono);color:var(--navy);background:var(--goldsoft);border-radius:999px;padding:6px 16px}
+.parcial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:clamp(.95rem,1.25vw,1.15rem)}
+.pcard h3{font-size:1.1em}
+.nuvem{display:flex;flex-wrap:wrap;gap:.3em .8em;align-items:center;justify-content:center;min-height:9em;text-align:center}
+.nuvem span{font-family:var(--display);text-transform:uppercase;line-height:1.05;transition:font-size .6s ease,opacity .6s}
+.plinha{display:grid;grid-template-columns:minmax(0,2.2fr) 2fr auto;gap:10px;align-items:center}
+.plinha .track{height:16px}
+.plinha small{grid-column:1/-1;color:var(--muted);margin-top:-6px;font-size:.8em}
+.pgrande{font:700 2.6em var(--mono);color:var(--navy);line-height:1}
+.aguarde{font:600 clamp(1.2rem,2vw,1.8rem) var(--display);color:var(--muted);text-align:center;padding:60px 20px;text-transform:uppercase}
+@media print{body{overflow:visible;display:block;background:#fff}body>*:not(#qrPrint){display:none!important}.qrprint{position:static;padding:0}.noprint{display:none!important}}
+
+/* tela estreita (celular): os slides viram páginas que rolam */
+@media (max-width:760px){
+  .stage{transform:none;width:100%;height:auto;min-height:100%;padding:20px 16px 28px;font-size:17px!important;justify-content:flex-start}
+  .slide{overflow-y:auto;align-items:flex-start}
+  .g2,.g3,.g4,.split,.tl,.rules{grid-template-columns:1fr}
+  .brand{display:none}
+  .two,.three,.resumo{grid-template-columns:1fr}
+  .qrow{grid-template-columns:1fr}
+  .barline{grid-template-columns:1fr;gap:2px}
+}
+/* conceitos clicáveis, documentos e visuais de decisão */
+.conc{font:inherit;color:var(--navy);background:none;border:0;border-bottom:2px dotted var(--gold);padding:0 .1em;cursor:help;font-weight:700}
+.conc:hover,.conc:focus-visible{background:rgba(201,162,39,.18)}
+.concs{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin-top:.7em;font-size:.78em}
+.concs .lbl{color:var(--muted);font-weight:600}
+.concs .conc{border:1px solid var(--line);border-bottom:2px dotted var(--gold);border-radius:999px;padding:.25em .9em;background:var(--card)}
+.cbox{position:fixed;inset:0;z-index:40;background:rgba(10,16,30,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.cin{background:var(--card);color:var(--fg);border-radius:16px;padding:22px 26px;width:min(700px,94vw);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:.7em;font-size:1.12rem;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.cin h2{margin:0}
+.cin .cq{border-left:5px solid var(--gold);padding:.5em .8em;background:rgba(201,162,39,.1);border-radius:6px;margin:0}
+.cin.zin{width:min(1200px,96vw)}
+.zoomfig{position:relative}
+.zoomfig img,.docin img,.dvfig img{width:100%;height:auto;display:block}
+.docfig,.dvfig{margin:0;display:flex;flex-direction:column;gap:.3em}
+.docamp{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;background:none;cursor:zoom-in;overflow:hidden}
+.docin{position:relative;transition:transform .6s ease}
+.realce{position:absolute;border:4px solid var(--gold);border-radius:8px;background:rgba(201,162,39,.14);pointer-events:none}
+.tampa{position:absolute;background:#173647;color:#fff;display:flex;align-items:center;justify-content:center;font:700 1.4em var(--body);border-radius:6px;transition:opacity .4s}
+.tampa.vis{opacity:0}
+.oc .v,.oc.vis .q{display:none}.oc.vis .v{display:inline}
+.txtdoc{font-size:.75em}.txtdoc summary{cursor:pointer;color:var(--navy);font-weight:600}
+.txtdoc table{margin-top:.4em}
+.dvw{grid-template-columns:1.3fr 1fr;align-items:start}
+.dvw .dvfig{order:-1;position:relative}
+.dvfig .dv1{position:absolute;inset:0}
+.dvfig.ini .dv1{opacity:0!important}
+.revela{animation:surge .6s ease}
+@keyframes surge{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.trecho{font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0 .1em;text-align:left;display:inline;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.trecho.ind{background:#ffe08a;color:#3b2a00;outline:2px solid var(--gold);text-decoration:none}
+.trecho.tocado:not(.ind){background:rgba(200,60,60,.16)}
+.cmpbox{display:grid;grid-template-columns:1fr 1fr;gap:.4em .8em;border:3px solid var(--gold);border-radius:12px;padding:.6em .8em;margin:.5em 0;background:rgba(201,162,39,.08)}
+.cmpbox b{font-size:1.15em;display:block}.cmpbox p{grid-column:1/-1;margin:0}
+.card.extra{border-style:dashed}
+#jBars .track{height:22px;overflow:visible}#jBars .mark{top:-6px;bottom:-6px;width:5px;border-radius:3px;background:var(--bad)}
+@media (max-width:760px){.dvw{grid-template-columns:1fr}.cmpbox{grid-template-columns:1fr}}
+/* ---------- GES2: acesso do aluno, atividades de gestão ---------- */
+.gatecard{max-width:480px;width:100%;display:flex;flex-direction:column;gap:10px}
+.gatecard form,#credencial{display:flex;flex-direction:column;gap:10px}
+.gatecard form[hidden],#credencial[hidden]{display:none}
+.gatecard h2{margin:.2em 0 0}
+.abas{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:4px}
+.abas button{flex:1;min-height:44px;border:0;background:none;font:600 1rem Montserrat,sans-serif;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;margin-bottom:-2px}
+.abas button.on{color:var(--navy);border-bottom-color:var(--gold)}
+.cred{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;background:var(--cell);border:2px dashed var(--gold);border-radius:12px;padding:14px}
+.cred span{font-size:.85rem;color:var(--muted)}
+.cred b{font:700 1.7rem 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--navy)}
+.atvtopo{max-width:760px;margin:12px auto 0;padding:10px 14px;border-radius:10px;background:var(--cell);border-left:5px solid var(--live);font-size:.92rem}
+.me small{font-family:'JetBrains Mono',monospace;opacity:.8}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}
+.mvlin{gap:8px}
+.mvtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mvtop b{white-space:nowrap}
+.mvlin .seg button{min-height:44px}
+.mvlin.certo{border-left:5px solid var(--live)}
+.mvlin.errado{border-left:5px solid var(--bad)}
+.mvfb{margin:0;font-size:.9rem}
+.docmini{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:.92rem}
+.docmini .dtipo{font:700 .72rem Montserrat,sans-serif;letter-spacing:.1em;color:var(--goldtxt)}
+.ctdoc .row label{font-weight:600}
+td.neg,.neg{color:var(--bad);font-weight:700}
+.agtab td,.agtab th{padding:.28em .5em}
+.clres{margin:.4em 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.clres .certo b{color:var(--live)}
+.clres .errado b{color:var(--bad)}
+.resumo-dg.bad{border-left:6px solid var(--bad)}
+.resumo-dg.gold{border-left:6px solid var(--gold)}
+.resumo-dg.ok{border-left:6px solid var(--live)}
+.sync.err{color:var(--bad)}
+.sync.ok{color:var(--live)}
+@media (max-width:640px){
+  .mvlin .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ctdoc .row{flex-wrap:wrap}
+  .cred b{font-size:1.4rem}
+}
+.g5c{grid-template-columns:repeat(5,1fr)}
+@media (max-width:760px){.g5c{grid-template-columns:1fr}}
+.agtab td.num{white-space:nowrap}
+/* ---------- fotos editoriais (coluna própria: o texto nunca fica por cima da foto) ---------- */
+body{background-image:none}
+.c{border-top-width:3px}
+.fit.comfoto{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:1.6em;align-items:center}
+.fit.comfoto.foto-esq{grid-template-columns:46% minmax(0,1fr)}
+.foto-esq .foto{order:-1}
+.fitm{display:flex;flex-direction:column;gap:.7em;min-width:0}
+.fitm>.k:first-child::before{content:'';display:inline-block;width:1.8em;height:.3em;background:var(--gold);border-radius:2px;vertical-align:middle;margin-right:.6em}
+.foto{margin:0;width:100%;aspect-ratio:var(--ar,16/9);border-radius:10px;overflow:hidden;background:var(--cell)}
+.foto.pequena{width:min(100%,13.5em);justify-self:center}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+:root[data-theme="dark"] .foto img{filter:brightness(.9)}
+.comfoto .marca{display:none}
+.fit.comfoto.semfoto{display:flex}
+.foto.vazia{display:none}
+@media (max-width:760px){
+  .fit.comfoto{display:flex}
+  .foto.pequena{width:60%;align-self:center}
+}
+@media (max-width:640px){body:not(.modo-atv) #me{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <div class="card gatecard">
+    <img class="logo-gate" src="logo-lotus.png" alt="Instituto Lótus" width="117" height="56">
+    <span class="addr">GESTÃO FINANCEIRA · TURMA GES2</span>
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" id="abaNovo" aria-selected="true" class="on">Primeiro acesso</button>
+      <button type="button" role="tab" id="abaVolta" aria-selected="false">Já tenho meu ID</button>
+    </div>
+    <form id="formNovo" novalidate>
+      <h2>Bem-vindo! Vamos criar o seu acesso.</h2>
+      <label class="lbl" for="gNome">Seu nome completo</label>
+      <input id="gNome" type="text" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome">
+      <label class="lbl" for="gTurma">Código da turma <span class="hint">(está no telão)</span></label>
+      <input id="gTurma" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="Ex.: ABC123">
+      <label class="check"><input type="checkbox" id="gComp1"> <span>Este celular é de outra pessoa ou é compartilhado (não guardar meu acesso)</span></label>
+      <button class="btn big" type="submit">Criar meu acesso</button>
+      <p class="hint">Pedimos só o seu nome, para o registro e o certificado. Nada de CPF, telefone ou endereço.</p>
+      <p class="err" id="gErr1" role="alert"></p>
+    </form>
+    <form id="formVolta" novalidate hidden>
+      <h2>Que bom ver você de novo.</h2>
+      <label class="lbl" for="gId">Seu ID</label>
+      <input id="gId" type="text" autocomplete="username" autocapitalize="characters" maxlength="8" placeholder="Ex.: G2-7KQ4">
+      <label class="lbl" for="gCod">Seu código de acesso</label>
+      <input id="gCod" type="password" autocomplete="current-password" autocapitalize="characters" maxlength="8" placeholder="6 letras ou números">
+      <label class="check"><input type="checkbox" id="gComp2"> <span>Este celular é de outra pessoa ou é compartilhado (não guardar meu acesso)</span></label>
+      <button class="btn big" type="submit">Entrar</button>
+      <p class="hint">Esqueceu o código? Peça ao professor um código novo.</p>
+      <p class="err" id="gErr2" role="alert"></p>
+    </form>
+    <div id="credencial" hidden>
+      <h2>Anote agora no seu caderno</h2>
+      <p>Com estes dois dados você entra nas próximas aulas, em qualquer celular.</p>
+      <div class="cred"><span>Seu ID</span><b id="credId"></b><span>Seu código de acesso</span><b id="credCod"></b></div>
+      <p class="hint">Você também pode tirar um print desta tela. Não mostre o código para ninguém.</p>
+      <label class="lbl" for="credConf">Para confirmar que anotou, digite o seu código</label>
+      <input id="credConf" type="text" autocomplete="off" autocapitalize="characters" maxlength="8">
+      <button class="btn big" type="button" id="credOk">Anotei, continuar</button>
+      <p class="err" id="credErr" role="alert"></p>
+    </div>
+  </div>
+</div>
+
+<div class="gate" id="lock">
+  <div class="card" style="max-width:520px;width:100%">
+    <img class="logo-gate" src="logo-lotus.png" alt="Instituto Lótus" width="117" height="56">
+    <span class="addr">GESTÃO FINANCEIRA · TURMA GES2</span>
+    <h2 id="lockTit">Carregando…</h2>
+    <p id="lockTxt"></p>
+    <div class="row" id="lockAcoes"></div>
+    <form id="profForm" novalidate hidden style="display:flex;flex-direction:column;gap:10px">
+      <label class="lbl" for="profSenha">Senha do professor</label>
+      <input id="profSenha" type="password" autocomplete="current-password">
+      <button class="btn big" type="submit">Entrar como professor</button>
+      <p class="err" id="profErr"></p>
+    </form>
+    <button class="linkbtn" type="button" id="souProf" hidden>Sou o professor</button>
+  </div>
+</div>
+
+<div class="cbox" id="concBox" hidden role="dialog" aria-modal="true" aria-labelledby="concTit"><div class="cin">
+  <span class="k">Conceito</span><h2 id="concTit"></h2><p id="concDef" style="margin:0"></p>
+  <div class="c gold"><span class="k">Exemplo</span><p id="concEx" style="margin:0"></p></div>
+  <p class="cq"><b>Pergunta para a turma:</b> <span id="concQ"></span></p>
+  <div class="row"><button class="btn on" type="button" id="concFechar">Voltar para a aula</button></div>
+</div></div>
+<div class="cbox" id="zoomBox" hidden role="dialog" aria-modal="true" aria-label="Documento ampliado"><div class="cin zin">
+  <div class="zoomfig" id="zoomFig"></div>
+  <div class="row"><button class="btn on" type="button" id="zoomFechar">Voltar</button></div>
+</div></div>
+<div class="qrbox" id="qrBox" hidden>
+  <div class="qrin">
+    <span class="addr" id="qrRot"></span>
+    <h2 id="qrTit"></h2>
+    <div id="qrImg"></div>
+    <p class="num" id="qrUrl"></p>
+    <p>Aponte a câmera do celular para o código e faça a atividade.</p>
+    <button class="btn" type="button" id="qrFechar">Fechar</button>
+  </div>
+</div>
+
+<div class="parcial" id="parcialBox" hidden>
+  <div class="parcial-in">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><span class="addr">PARCIAL AO VIVO · SEM NOMES</span><h2 id="parcialTit" style="font-size:clamp(1.4rem,2.6vw,2.2rem)"></h2></div>
+      <div class="row"><span class="parcial-n" id="parcialN"></span><button class="btn" type="button" id="parcialFechar">Fechar</button></div>
+    </div>
+    <div class="parcial-grid" id="parcialGrid"></div>
+    <p class="hint" id="parcialHora"></p>
+  </div>
+</div>
+
+<div class="qrprint" id="qrPrint" hidden>
+  <div class="row noprint" style="justify-content:space-between;margin-bottom:16px"><h2 style="color:#4A609D">QR codes das atividades</h2><div class="row"><button class="btn on" type="button" id="qrImprimir">Imprimir</button><button class="btn" type="button" id="qrPrintFechar">Fechar</button></div></div>
+  <div class="qrgrid" id="qrGrid"></div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <img class="brand logo-bar" src="logo-lotus.png" alt="Instituto Lótus" width="120" height="58">
+    <nav id="nav" aria-label="Blocos do curso"></nav>
+    <span style="flex:1"></span>
+    <button class="icone" type="button" id="btnMus" title="Caixa de música">♪ Música</button>
+    <button class="icone" type="button" id="btnTema" title="Modo claro ou escuro">Modo escuro</button>
+    <button class="icone" type="button" id="btnTela" title="Tela cheia (tecla F)" hidden>Tela cheia</button>
+    <div class="me" id="me" hidden><span>Olá, <b id="meNome"></b> <small id="meId"></small></span><button type="button" id="meSair">sair</button></div>
+  </div>
+  <div class="progress" id="progress"></div>
+</div>
+
+<main class="deck" id="deck"></main>
+<aside class="musbox" id="musBox" aria-label="Caixa de música">
+  <section class="painel" id="musPainel" hidden>
+    <div class="row" style="justify-content:space-between"><b>♪ Música de fundo</b><button class="icone" type="button" id="musFechar" aria-label="Fechar">✕</button></div>
+    <form class="row" id="musForm"><input id="musLink" type="text" placeholder="Cole o link do YouTube (vídeo ou playlist)" autocomplete="off"><button class="btn sm on" type="submit">Tocar</button></form>
+    <form class="row" id="musBusca"><input id="musTermo" type="text" placeholder="Procurar música ou artista" maxlength="60" autocomplete="off"><button class="btn sm" type="submit">Procurar</button></form>
+    <span class="hint" style="font-size:.75rem">"Procurar" abre o YouTube numa nova aba: copie o link do vídeo e cole acima.</span>
+    <p class="sync" id="musMsg"></p>
+    <div class="recentes" id="musRecentes"></div>
+  </section>
+  <section class="tocador" id="musTocador" hidden>
+    <div id="musPlayer"></div>
+    <button class="restaurar" type="button" id="musAbrir" title="Mostrar a caixa de música">♪ Abrir</button>
+    <div class="ctl"><button class="btn sm" type="button" id="musPausa">Pausar</button><button class="btn sm" type="button" id="musTrocar">Trocar</button><button class="btn sm" type="button" id="musMini" title="Deixar o player pequeno no canto, sem parar a música">Minimizar</button><button class="btn sm danger" type="button" id="musParar">Desligar</button></div>
+  </section>
+</aside>
+
+<!-- ===================== ATIVIDADES (abrem no celular do aluno pelo QR) ===================== -->
+<div class="atvwrap" id="atvWrap" hidden>
+<div class="atvtopo" id="atvTopo" hidden></div>
+
+<section class="atv" id="a1diag"><div class="atv-in">
+  <span class="addr">AULA 1 · ATIVIDADE 1 · DIAGNÓSTICO</span>
+  <h2>Como estão os seus hábitos com o dinheiro do negócio?</h2>
+  <p>Pense no seu negócio. Se ainda não tem um, pense no negócio que você conhece melhor (da família, de um vizinho) ou no seu próprio dinheiro. Não existe resposta certa: vale a sinceridade.</p>
+  <div class="card"><b>1. Qual é a sua situação hoje?</b><div class="chips" id="dgPerfil"></div></div>
+  <div class="card"><b>2. Com que frequência isso acontece?</b><div id="dgQuest"></div></div>
+  <div class="row"><button class="btn on" type="button" id="dgEnviar">Ver meu diagnóstico e enviar</button></div>
+  <p class="toast" id="dgErr" role="alert"></p>
+  <div id="dgRes" aria-live="polite"></div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a1class"><div class="atv-in">
+  <span class="addr">AULA 1 · ATIVIDADE 2 · SEPARAÇÃO</span>
+  <h2>Pessoal ou empresarial?</h2>
+  <p>Dez movimentações do Comércio Nova Olinda. Para cada uma, decida: o gasto é da <b>pessoa</b> (PF) ou da <b>empresa</b> (PJ)? Vale a primeira resposta.</p>
+  <div class="card seqcard" id="clCard" aria-live="polite"></div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a1ret"><div class="atv-in">
+  <span class="addr">AULA 1 · ATIVIDADE 3 · RETIRADA DO DONO</span>
+  <h2>Quanto a Dona Rita pode retirar?</h2>
+  <p>Segunda-feira de manhã. A Dona Rita quer tirar dinheiro do caixa para o material escolar dos filhos. Veja a semana antes de decidir. <span class="fake">DADOS FICTÍCIOS</span></p>
+  <div class="card">
+    <div class="row"><label for="rtValor"><b>Quanto retirar hoje (R$)</b></label><input class="money" id="rtValor" type="text" inputmode="decimal" placeholder="0,00"></div>
+    <div class="row" id="rtAtalhos"></div>
+    <div class="tablewrap"><table><thead><tr><th>Dia</th><th>O que acontece</th><th class="r">Valor</th><th class="r">Caixa no fim do dia</th></tr></thead><tbody id="rtTab"></tbody></table></div>
+    <div id="rtMsg" aria-live="polite"></div>
+  </div>
+  <div class="card q"><b>Os R$ 3.000 que estão no caixa na segunda são lucro?</b><div class="opts" id="rtLucro"></div><div class="fb" id="rtLucroFb"></div></div>
+  <div class="card q"><b>Daqui para frente, qual é o jeito mais seguro de pagar a Dona Rita?</b><div class="opts" id="rtForma"></div><div class="fb" id="rtFormaFb"></div></div>
+  <div class="row"><button class="btn on" type="button" id="rtEnviar">Confirmar minha decisão e enviar</button></div>
+  <p class="toast" id="rtErr" role="alert"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a1mov"><div class="atv-in">
+  <span class="addr">AULA 1 · ATIVIDADE 4 · LIVRO-CAIXA</span>
+  <h2>O livro-caixa de dezembro</h2>
+  <p>Seu Comércio Nova Olinda começou dezembro com <b>R$ 5.000</b> no caixa. Registre cada movimentação e calcule o saldo do fim do mês. <span class="fake">DADOS FICTÍCIOS</span></p>
+  <div class="legenda"><span><b>Entrada</b>: dinheiro que entrou</span><span><b>Saída</b>: a empresa pagou</span><span><b>Retirada</b>: foi para o dono</span><span><b>Não mexe</b>: ainda não entrou nem saiu</span></div>
+  <div id="mvLista"></div>
+  <div class="card">
+    <div class="row"><label for="mvSaldo"><b>Saldo do caixa no fim de dezembro (R$)</b></label><input class="money" id="mvSaldo" type="text" inputmode="decimal" placeholder="0,00"></div>
+    <button class="btn sm" type="button" id="mvDica">Preciso de uma dica</button>
+    <div class="note" id="mvDicas" hidden></div>
+  </div>
+  <div class="row"><button class="btn on" type="button" id="mvEnviar">Conferir e enviar</button><span class="score" id="mvScore"></span></div>
+  <p class="toast" id="mvErr" role="alert"></p>
+  <div id="mvRes" aria-live="polite"></div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a1contas"><div class="atv-in">
+  <span class="addr">AULA 1 · ATIVIDADE 5 · CONTAS A PAGAR E A RECEBER</span>
+  <h2>A agenda de janeiro do Comércio Nova Olinda</h2>
+  <p>Hoje é 31/12 e o caixa tem <b>R$ 5.500</b>. Chegaram sete documentos. Cadastre cada um. <span class="fake">DOCUMENTOS FICTÍCIOS</span></p>
+  <div id="ctDocs"></div>
+  <div class="row"><button class="btn on" type="button" id="ctMontar">Montar a agenda</button></div>
+  <p class="toast" id="ctErr" role="alert"></p>
+  <div id="ctAgenda" hidden>
+    <div class="card">
+      <b>Sua agenda de janeiro, em ordem de data</b>
+      <div class="tablewrap"><table><thead><tr><th>Dia</th><th>Conta</th><th class="r">Entra</th><th class="r">Sai</th><th class="r">Saldo</th></tr></thead><tbody id="ctTab"></tbody></table></div>
+      <p class="hint">Comece com R$ 5.500 e faça a conta linha por linha. O saldo de cada linha aparece depois que você enviar.</p>
+      <div class="row"><label for="ctDia"><b>Dia em que o caixa fica mais baixo</b></label><input class="n" id="ctDia" type="number" inputmode="numeric" min="1" max="31" placeholder="dia"></div>
+      <div class="row"><label for="ctMenor"><b>Saldo nesse dia (R$)</b></label><input class="money" id="ctMenor" type="text" inputmode="decimal" placeholder="0,00"></div>
+    </div>
+    <div class="row"><button class="btn on" type="button" id="ctEnviar">Conferir e enviar</button><span class="score" id="ctScore"></span></div>
+    <div id="ctRes" aria-live="polite"></div>
+  </div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a1comp"><div class="atv-in">
+  <span class="addr">AULA 1 · ATIVIDADE 6 · COMPROMISSO</span>
+  <h2>O meu compromisso de melhoria</h2>
+  <p>Escolha <b>de 1 a 3</b> ações que você vai começar, no seu negócio ou no seu dinheiro. Vamos voltar a elas nas próximas aulas.</p>
+  <div class="card"><b>1. Minhas ações</b><div class="chips" id="cpAcoes"></div><div id="cpPrazos"></div></div>
+  <div class="card"><label for="cpInd"><b>2. Como vou saber que cumpri?</b></label><textarea id="cpInd" maxlength="300" placeholder="Ex.: toda sexta eu confiro se o caixa bate com o caderno."></textarea>
+  <label for="cpFrase"><b>3. Um recado para você mesmo daqui a um mês</b> <span class="hint">(opcional)</span></label><input id="cpFrase" type="text" maxlength="300" placeholder="Ex.: não esqueça de separar a conta."></div>
+  <div class="row"><button class="btn on" type="button" id="cpEnviar">Registrar meu compromisso</button></div>
+  <p class="toast" id="cpErr" role="alert"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a1aval"><div class="atv-in">
+  <span class="addr">AULA 1 · ATIVIDADE 7 · AVALIAÇÃO</span>
+  <h2>O que ficou da Aula 1?</h2>
+  <p>Vale a primeira resposta de cada questão. Errou? Leia a dica e tente de novo para aprender.</p>
+  <div id="avQuiz" style="display:flex;flex-direction:column;gap:12px"></div>
+  <p class="score" id="avScore"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
+</div>
+
+<div class="ctrl">
+  <div class="ctrl-in">
+    <button class="btn" type="button" id="prev">← Anterior</button>
+    <span class="pos" id="pos"></span>
+    <div class="profbar" id="profBar" hidden>
+      <span class="estado" id="pEstado"></span>
+      <button class="btn good" type="button" id="pLiberar">Liberar esta atividade</button>
+      <button class="btn" type="button" id="pQr">QR grande</button>
+      <button class="btn" type="button" id="pParcial" title="Respostas da turma, sem nomes, ao vivo">Ver parcial</button>
+      <span class="pos" id="pPos"></span>
+      <div class="menu"><button class="btn" type="button" id="pMenuBtn" aria-expanded="false">Painel</button>
+        <div class="card menu-pop" id="pMenu" hidden>
+          <b>Painel do professor</b>
+          <span class="hint" id="pResumo"></span>
+          <a class="btn" href="painel.html" target="_blank" rel="noopener">Abrir o painel da turma (nova aba, não projetar)</a>
+          <label><input type="checkbox" id="pVerTudo"> Mostrar os slides depois da próxima atividade (só nesta tela)</label>
+          <label><input type="checkbox" id="pCompleto"> Liberar o site completo para os alunos (fim do curso)</label>
+          <button class="btn" type="button" id="pImprimir">Ver e imprimir todos os QR codes</button>
+          <button class="btn" type="button" id="pSair">Sair do modo professor</button>
+          <span class="sync" id="pSync"></span>
+        </div>
+      </div>
+    </div>
+    <button class="btn on" type="button" id="next">Próximo →</button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
+<script>
+var AULA={
+  chave:'ges2-gfpn',
+  api:'__URL_DO_APPS_SCRIPT__'   // URL /exec do Apps Script (preencher depois do deploy). Em localhost, usa o servidor local de teste.
+};
+
+// ======================================================================
+// ROTEIRO DOS SLIDES: b = bloco (barra de cima), t = modelo do slide
+// atv = atividade no celular (QR) · din = dinâmica em grupo (com cronômetro)
+// ======================================================================
+var DECK=[
+// ---------- abertura do curso ----------
+{b:'Início',t:'capa'},
+{b:'Início',t:'cards',k:'Como funciona o curso',h:'5 noites, um negócio e decisões de verdade',cols:3,c:[
+  ['Atividades no celular','Quando o professor liberar, aponte a câmera para o QR code do telão. Tudo fica guardado no <b>seu</b> registro, com o seu ID.'],
+  ['Comércio Nova Olinda','Cada aluno cuida da sua própria cópia de um comércio fictício. O que você registrar hoje continua nas próximas aulas.','ok'],
+  ['Dados fictícios','Os números do curso são inventados para treinar. Não coloque aqui dados reais do seu negócio nem da sua família.','gold']],
+  nota:'Não é aula de contabilidade avançada. É aprender a <b>enxergar</b> o dinheiro de um negócio e decidir melhor.'},
+{b:'Início',t:'cards',k:'O método das 5 noites',h:'Diagnosticar, Simular, Decidir, Monitorar',cols:4,c:[
+  ['1 · Diagnosticar','Olhar os números como eles são, sem achismo: quanto entrou, quanto saiu, quanto falta receber.'],
+  ['2 · Simular','Testar antes de fazer: “e se eu retirar R$ 1.000?”, “e se o cliente atrasar?”.','gold'],
+  ['3 · Decidir','Escolher com fundamento e saber explicar o porquê.','ok'],
+  ['4 · Monitorar','Conferir depois se deu certo e corrigir o rumo. Toda semana.','bad']],
+  nota:'Em toda aula vamos passar por esses quatro passos.'},
+{b:'Início',t:'html',k:'Seu acesso',h:'Como entrar nas atividades',html:'<div class="grid g3" data-g="q">'+
+  '<div class="c" data-g="q"><b class="t">1 · Primeiro acesso</b><p>Leia o QR, digite o seu <b>nome completo</b> e o <b>código da turma</b> que o professor mostra.</p></div>'+
+  '<div class="c gold" data-g="q"><b class="t">2 · Anote o seu ID e o seu código</b><p>O site cria um <b>ID</b> (ex.: G2-7KQ4) e um <b>código de acesso</b> só seu. Anote no caderno: é com eles que você entra nas próximas aulas.</p></div>'+
+  '<div class="c ok" data-g="q"><b class="t">3 · Celular emprestado?</b><p>Marque “celular de outra pessoa” e toque em <b>Sair</b> no fim. Ninguém vê as suas respostas, e você não vê as dos colegas.</p></div></div>'+
+  '<p class="nota rev">Pedimos só o seu nome. Nada de CPF, telefone ou endereço. Esqueceu o código? O professor gera um novo.</p>'},
+
+// ======================= AULA 01 =======================
+{b:'Aula 1',t:'agenda',k:'Aula 1 · segunda, 14/12 · 18h às 22h',h:'Organização financeira',itens:[
+  ['18h00','Vende muito… e falta dinheiro?','Provocação e diagnóstico'],
+  ['18h20','O dinheiro da casa e o da empresa','Separação, retiradas e pró-labore'],
+  ['19h00','Formalização, patrimônio e obrigações',''],
+  ['19h40','Faturamento, recebimento, lucro e caixa',''],
+  ['20h15','Organização financeira','Livro-caixa e contas a pagar e a receber'],
+  ['21h00','Estudo de caso: Comércio Nova Olinda',''],
+  ['21h40','Avaliação e encerramento','']],
+  nota:'Intervalo de 15 minutos às 20h00.'},
+
+// ----- Bloco 1 · 18h00 -----
+{b:'A1·1',t:'bloco',n:'Bloco 1',hora:'18h00 – 18h20',h:'Vende muito… e falta dinheiro?',p:'A história da Dona Rita, dona do Comércio Nova Olinda.'},
+{b:'A1·1',t:'html',k:'Para começar',h:'A loja vende. Mesmo assim, falta dinheiro.',foto:{n:'08-insuficiencia-caixa',alt:'Comerciante preocupada no balcão, ao lado de um quadro com as contas da semana e o saldo de R$ 480,00 no caixa'},html:'<p class="lead">Uma loja tem estas contas para pagar nos próximos dias, antes de receber qualquer venda:</p><table><tbody><tr><td>Contas a pagar</td><td class="r num">R$ 6.430,00</td></tr><tr><td>Dinheiro no caixa hoje</td><td class="r num">R$ 480,00</td></tr><tr><td><b>Quanto falta?</b></td><td class="r num"><b class="rev palpite" style="color:var(--bad)">R$ 5.950,00</b></td></tr></tbody></table><p class="rev">E ela <b>vende bem</b>. Como isso acontece? É o que vamos descobrir hoje.</p><p class="hint">Exemplo para provocar a conversa. O caso da turma vem a seguir.</p>'},
+{b:'A1·1',t:'html',k:'Estudo de caso · empresa fictícia',h:'Conheça o Comércio Nova Olinda',foto:{n:'07-fachada-recorte',alt:'Fachada do Comércio Nova Olinda, com toldo azul e prateleiras de mercadorias',w:369,h:327,pequena:1},html:'<ul class="passos" style="gap:.5em"><li class="rev">Mercearia e bebidas, numa rua movimentada da cidade.</li><li class="rev">A dona é a <b>Dona Rita</b>. Ela atende, compra, paga e cuida do caixa.</li><li class="rev">Vende à vista, no Pix, no cartão e a prazo para alguns clientes.</li><li class="rev">Até hoje, o dinheiro da casa e o da loja ficam no mesmo bolso.</li></ul><p class="nota rev">Cada aluno recebe <b>a sua cópia</b> do Comércio Nova Olinda. O que você registrar hoje continua nas próximas aulas.</p>'},
+{b:'A1·1',t:'html',k:'A história',h:'O fim de semana foi ótimo. A terça, não.',html:'<p class="lead">Antes de mexer: <b>quanto ela tem na terça?</b> Sexta à noite, a Dona Rita tinha <b>R$ 800</b> no caixa. No sábado e no domingo, a loja vendeu <b>R$ 4.800</b>. No domingo, ela levou <b>R$ 300</b> para casa. Na terça vence o boleto do fornecedor: <b>R$ 2.400</b>.</p>'+
+  '<div class="split" style="grid-template-columns:1fr 1.1fr;align-items:start"><div class="col">'+
+  '<label for="zFdsV"><b>Das vendas, quanto entrou na hora</b> (dinheiro, Pix, débito): <b id="zFdsVTxt" class="num"></b></label><input type="range" id="zFdsV" min="0" max="4800" step="100" value="1300">'+
+  '<label for="zFdsR"><b>Quanto ela levou para casa</b>: <b id="zFdsRTxt" class="num"></b></label><input type="range" id="zFdsR" min="0" max="1000" step="50" value="300">'+
+  '<p class="hint" style="margin:0">O resto das vendas foi no cartão de crédito (cai em 30 dias) ou no fiado.</p></div>'+
+  '<div class="col rev palpite"><div class="bars" id="zFdsBars"></div><p class="nota" id="zFdsMsg" style="margin:0"></p></div></div>',
+  nota:'Ela vendeu bem. Mas <b>vender não é receber</b>: a maior parte das vendas só entra depois.'},
+{b:'A1·1',t:'cards',k:'Quatro perguntas para esta noite',h:'O que a história da Dona Rita nos pergunta',cols:2,c:[
+  ['Se vende tanto, por que falta dinheiro?','Vender não é o mesmo que receber.'],
+  ['Uma empresa pode vender muito e quebrar?','Pode, se o dinheiro entra depois e as contas vencem antes.','bad'],
+  ['Dinheiro no caixa é lucro?','Guarde a sua resposta: vamos voltar a ela às 19h40.','gold'],
+  ['Você sabe quanto realmente ganha?','Quem mistura o dinheiro da casa com o da loja não sabe.','ok']],
+  nota:'Hoje você vai sair sabendo responder às quatro.'},
+{b:'A1·1',t:'atv',id:'a1diag',h:'Como estão os seus hábitos com o dinheiro do negócio?',p:'Responda no celular, com sinceridade. Ninguém vê a sua resposta no telão: só o total da turma.',passos:['Leia o QR, faça o primeiro acesso e <b>anote o seu ID e o seu código</b>.','Diga qual é a sua situação hoje.','Responda as 8 frases: nunca, às vezes ou sempre.'],min:8},
+
+// ----- Bloco 2 · 18h20 -----
+{b:'A1·2',t:'bloco',n:'Bloco 2',hora:'18h20 – 19h00',h:'O dinheiro da casa e o dinheiro da empresa',p:'O mesmo bolso para tudo é o começo da confusão.'},
+{b:'A1·2',t:'duas',k:'Conceito',h:'Pessoa física (PF) e pessoa jurídica (PJ)',
+  a:{h:'Pessoa física (PF)',cls:'',conceito:'É você, a pessoa. Tem CPF, conta própria e despesas de casa.',itens:['Rancho da família','Escola dos filhos','Conta de celular pessoal','Passeio de domingo']},
+  b2:{h:'Pessoa jurídica (PJ)',cls:'gold',conceito:'É a empresa. Tem CNPJ (ou, no informal, tem as contas do negócio) e despesas do negócio.',itens:['Mercadoria para revender','Aluguel do ponto','Frete do barco de Manaus','Imposto da empresa (DAS)']},
+  nota:'A regra de ouro: <b>a empresa paga as contas da empresa; a pessoa paga as contas da pessoa.</b>',conc:['pfpj']},
+{b:'A1·2',t:'cards',k:'Por que separar',h:'O que acontece quando tudo vai para o mesmo bolso',cols:3,c:[
+  ['Você não sabe se o negócio dá resultado','Se a gaveta paga a feira de casa, o caixa “some” e ninguém sabe se a loja está ganhando ou perdendo.','bad'],
+  ['O dinheiro do fornecedor vira gasto de casa','Na terça falta o que foi usado no domingo, como aconteceu com a Dona Rita.','bad'],
+  ['Fica difícil conseguir crédito e organizar impostos','Banco e contador olham os números da empresa. Misturados, eles não contam a história certa.','bad']],
+  nota:'Separar não é ter dois cofres. É <b>saber de quem é cada real</b> e anotar.'},
+{b:'A1·2',t:'lista',k:'Na prática',h:'Quatro passos para separar',foto:{n:'01-separacao-financeira',alt:'Dona Rita separa o dinheiro em dois envelopes: um da casa e outro da loja'},itens:[
+  '<b>Uma conta só da empresa</b> (pode ser conta digital de MEI ou PJ). As vendas entram nela.',
+  '<b>As contas da empresa saem da conta da empresa.</b> Pagou com o seu dinheiro? Anote e acerte depois.',
+  '<b>O dono recebe um valor combinado</b> (pró-labore) em vez de pegar da gaveta quando precisa.',
+  '<b>Guardar os comprovantes</b> de tudo: nota, recibo, print do Pix.']},
+{b:'A1·2',t:'atv',id:'a1class',h:'Pessoal ou empresarial?',p:'Dez movimentações do Comércio Nova Olinda. Cuidado: algumas parecem uma coisa e são outra.',passos:['Leia cada movimentação.','Toque em <b>Pessoal (PF)</b> ou <b>Empresarial (PJ)</b>.','Leia a explicação antes de passar para a próxima.'],min:8},
+{b:'A1·2',t:'html',k:'Depois da atividade',h:'Os três casos que mais confundem',html:'<div class="grid g3">'+
+  '<div class="c"><b class="t">Presente pago com o cartão da empresa</b><p>É <b>pessoal</b>. Quem pagou foi a empresa, mas o gasto é da pessoa: vira <b>retirada do dono</b>.</p></div>'+
+  '<div class="c gold"><b class="t">Sacolas pagas com o Pix pessoal</b><p>É <b>da empresa</b>. O erro foi pagar com a conta errada: anote e devolva o valor para a dona (ou desconte da próxima retirada).</p></div>'+
+  '<div class="c ok"><b class="t">Rancho pago com dinheiro da gaveta</b><p>É <b>pessoal</b>. Não é despesa da loja: é <b>retirada</b>, e precisa ser anotada.</p></div></div>',
+  nota:'O que decide é <b>para quem é o gasto</b>, não de onde saiu o dinheiro.'},
+{b:'A1·2',t:'cards',k:'Conceitos',h:'Três jeitos de o dinheiro ir para o dono',cols:3,c:[
+  ['Pró-labore','A remuneração pelo <b>trabalho</b> do dono. Um valor combinado, planejado, todo mês. Fora do MEI, tem INSS: veja com o contador.','ok'],
+  ['Retirada','Qualquer dinheiro que o dono tira da empresa. Sem regra, vira o “pego quando preciso”. Sempre anotar.','gold'],
+  ['Distribuição de lucros','A parte do <b>lucro já apurado</b> que vai para o dono ou os sócios. Sem saber o lucro, não há o que distribuir.']],
+  nota:'Salário do dono não é “o que sobrou no caixa”. É um valor que <b>cabe</b> no negócio.',conc:['prolabore','distribuicao']},
+{b:'A1·2',t:'atv',id:'a1ret',h:'Quanto a Dona Rita pode retirar?',p:'Ela quer dinheiro para o material escolar dos filhos. Simule antes de decidir.',passos:['Veja o caixa de segunda e as contas da semana.','Escolha um valor de retirada e veja o que acontece dia a dia.','Responda: o caixa é lucro? Qual a melhor forma de pagar a dona?'],min:10},
+{b:'A1·2',t:'frase',h:'O salário do dono não é o que sobra no caixa. É um valor que <u>cabe no negócio</u>.',p:'Fechamento do bloco 2'},
+
+// ----- Bloco 3 · 19h00 -----
+{b:'A1·3',t:'bloco',n:'Bloco 3',hora:'19h00 – 19h40',h:'Formalização, patrimônio e obrigações',p:'O que é da empresa, quanto ela vale e o que ela deve ao governo.',foto:{n:'03-formalizacao-documentos',alt:'Dona Rita lê documentos da loja no balcão, com pastas e calculadora à frente'}},
+{b:'A1·3',t:'duas',k:'Conceito',h:'Capital investido e patrimônio',
+  a:{h:'Capital investido',cls:'',conceito:'O dinheiro que o dono coloca no negócio para ele começar ou crescer.',itens:['Dona Rita usou R$ 15.000 das economias','Comprou prateleiras, freezer e o primeiro estoque','Esse dinheiro agora é do negócio: não é para tirar quando quiser']},
+  b2:{h:'Patrimônio',cls:'gold',conceito:'Tudo o que a empresa tem (bens e direitos) menos tudo o que ela deve (obrigações).',itens:['Bens: dinheiro, estoque, freezer, prateleiras','Direitos: o que os clientes devem (a receber)','Obrigações: fornecedores, aluguel e impostos a pagar']},
+  nota:'<b>Patrimônio líquido = bens + direitos − obrigações.</b> Para calcular, é preciso saber o valor de cada coisa, inclusive do estoque.',conc:['capital','patrimonio']},
+{b:'A1·3',t:'tab',k:'Formalização · regras vigentes em 13/12/2026',h:'MEI, ME e EPP: qual é qual',cab:['Tipo','Faturamento por ano','Como paga imposto'],linhas:[
+  ['<b>MEI</b> (Microempreendedor Individual)','até <b>R$ 81 mil</b>','DAS fixo por mês: R$ 82,05 no comércio, R$ 86,05 em serviços'],
+  ['<b>ME</b> (Microempresa)','até <b>R$ 360 mil</b>','Simples Nacional: DAS que muda conforme o faturamento'],
+  ['<b>EPP</b> (Empresa de Pequeno Porte)','de R$ 360 mil até <b>R$ 4,8 milhões</b>','Simples Nacional (ou outro regime, com o contador)']],
+  nota:'Fontes: Receita Federal, LC 123/2006 e gov.br/memp (consulta em 13/12/2026). Há um projeto no Congresso para aumentar o limite do MEI: <b>ainda não está valendo</b>.',conc:['mei','das']},
+{b:'A1·3',t:'html',k:'Simulação',h:'Cabe no MEI?',html:'<p class="lead">Digite quanto o negócio vende, em média, por mês. Antes de ver: <b>a Dona Rita, que vende uns R$ 20 mil por mês, pode ser MEI?</b></p>'+
+  '<div class="row"><label for="zMeiV"><b>Vendas por mês (R$)</b></label><input class="money" id="zMeiV" type="text" inputmode="decimal" value="20.000"></div>'+
+  '<div class="grid g3 rev palpite"><div class="c"><span class="k">Por ano</span><b class="t num" id="zMeiAno"></b></div><div class="c gold"><span class="k">Enquadramento</span><b class="t" id="zMeiTipo"></b></div><div class="c ok"><span class="k">O que isso quer dizer</span><p id="zMeiTxt" style="margin:0"></p></div></div>',
+  nota:'Faturamento é por <b>ano</b>, mas cresce mês a mês. Quem está perto do limite precisa acompanhar todo mês.'},
+{b:'A1·3',t:'cards',k:'Obrigações básicas',h:'O que o negócio formal precisa cumprir',cols:3,c:[
+  ['DAS todo mês','MEI: valor fixo (R$ 82,05 no comércio em 2026), vence dia 20. ME: valor calculado sobre o faturamento, normalmente pelo contador.'],
+  ['Declaração anual','MEI: a DASN-SIMEI, até 31 de maio, mesmo sem ter vendido nada. ME: declarações do Simples, com o contador.','gold'],
+  ['Registros e comprovantes','Anotar todo mês quanto vendeu e guardar notas e recibos. Nota fiscal: as regras dependem do cliente e da atividade; confira no Portal do Empreendedor.','ok']],
+  nota:'Imposto atrasado vira multa e juros, e pode deixar o CNPJ irregular. <b>Imposto é conta a pagar</b>: entra na agenda.'},
+{b:'A1·3',t:'din',k:'Dinâmica em duplas',h:'MEI, ME ou ainda informal?',p:'Cada dupla analisa os três negócios abaixo e decide o enquadramento. Mostre a conta.',passos:['<b>Costureira:</b> vende uns R$ 4 mil por mês. Trabalha sozinha.','<b>Açaí da praça:</b> vende uns R$ 7 mil por mês. Cabe no MEI?','<b>Comércio Nova Olinda:</b> vende uns R$ 20 mil por mês.','Para cada um: quanto vende por ano? Qual a sua sugestão?'],grupo:'Duplas',min:8},
+{b:'A1·3',t:'frase',h:'Formalizar não é só pagar imposto: é o negócio <u>existir</u> para o banco, para o cliente e para o governo.',p:'Fechamento do bloco 3'},
+
+// ----- Bloco 4 · 19h40 -----
+{b:'A1·4',t:'bloco',n:'Bloco 4',hora:'19h40 – 20h00',h:'Faturamento, recebimento, lucro e caixa',p:'Quatro números que todo mundo confunde.',foto:{n:'05-compras-e-custos',alt:'Dona Rita confere uma nota de compra ao lado de mercadorias recém-chegadas'}},
+{b:'A1·4',t:'cards',k:'Conceitos',h:'Quatro palavras, quatro coisas diferentes',cols:4,c:[
+  ['Faturamento','O valor das vendas <b>realizadas</b> no período, recebidas ou não.'],
+  ['Recebimento','O dinheiro que <b>de fato entrou</b>: dinheiro, Pix, débito, parcelas que caíram.','gold'],
+  ['Caixa','O dinheiro <b>disponível agora</b>, na gaveta e na conta da empresa.','ok'],
+  ['Lucro','O que sobra das vendas do período depois de tirar <b>o custo do que foi vendido</b> e as despesas do período.','bad']],
+  nota:'Faturamento é o que vendeu. Caixa é o que tem. Lucro é o que o negócio <b>ganhou</b>.',conc:['faturamento','caixa','lucro']},
+{b:'A1·4',t:'tab',k:'Estudo de caso · dados fictícios',h:'O Comércio Nova Olinda em dezembro',cab:['O que aconteceu','Valor'],linhas:[
+  ['Dinheiro no caixa no dia 1º (saldo inicial)','R$ 5.000'],
+  ['Vendas realizadas no mês (faturamento)','R$ 20.000'],
+  ['Vendas que já foram recebidas','R$ 12.000'],
+  ['Vendas que ainda vão ser recebidas (a receber)','R$ 8.000'],
+  ['Compras e despesas pagas no mês','R$ 10.000'],
+  ['Retirada da dona','R$ 1.500'],
+  ['Dinheiro no caixa no fim do mês (saldo final)','? <span class="hint">(você calcula às 20h15)</span>']]},
+{b:'A1·4',t:'html',k:'A pergunta de R$ 20 mil',h:'Quanto o Comércio Nova Olinda lucrou em dezembro?',html:'<div class="grid g4" data-g="q">'+
+  '<div class="c" data-g="q"><b class="t num">R$ 20.000</b><p>O que vendeu</p></div>'+
+  '<div class="c" data-g="q"><b class="t num">R$ 12.000</b><p>O que recebeu</p></div>'+
+  '<div class="c" data-g="q"><b class="t num">R$ 10.000</b><p>Vendeu menos o que pagou</p></div>'+
+  '<div class="c" data-g="q"><b class="t num">R$ 8.000</b><p>O que falta receber</p></div></div>'+
+  '<div class="c gold rev"><b class="t">Nenhum desses. Com esses dados, <u>não dá para saber</u>.</b></div>'+
+  '<div class="c ok rev"><b class="t">O que falta para calcular o lucro</b><p style="margin:0">Quanto <b>custou a mercadoria que foi vendida</b> (os R$ 10.000 pagos podem ser de mercadoria que ainda está na prateleira), o estoque do começo e do fim do mês, e as despesas de dezembro que serão pagas só em janeiro.</p></div>',
+  nota:'Dinheiro no caixa <b>não é lucro</b>. Lucro se calcula com as vendas e os custos do mesmo período (vamos fazer isso na Aula 4).',conc:['lucro','competencia']},
+{b:'A1·4',t:'frase',h:'Vender é bom. Receber é melhor. Saber o lucro é <u>decidir com fundamento</u>.',p:'Fechamento do bloco 4'},
+{b:'A1·4',t:'pausa',min:15},
+
+// ----- Bloco 5 · 20h15 -----
+{b:'A1·5',t:'bloco',n:'Bloco 5',hora:'20h15 – 21h00',h:'Organização financeira',p:'O que não está anotado não existe.',foto:{n:'06-conferencia-caixa',alt:'Dona Rita confere os comprovantes do dia e anota no caderno, ao lado do cofre do caixa'}},
+{b:'A1·5',t:'lista',k:'Livro-caixa',h:'O livro-caixa em quatro passos',foto:{n:'04-registro-movimentacoes',alt:'Dona Rita anota no caderno uma movimentação, conferindo o comprovante'},itens:[
+  '<b>Anote no mesmo dia</b> cada entrada e cada saída de dinheiro, com data, descrição e valor.',
+  '<b>Separe entradas e saídas</b>, e marque as retiradas do dono como retiradas (não como despesa da loja).',
+  '<b>O que não mexeu no dinheiro ainda não entra</b>: venda a prazo e compra a prazo vão para a agenda de contas.',
+  '<b>Confira</b>: o saldo anotado tem de bater com o dinheiro da gaveta e da conta.'],conc:['livrocaixa']},
+{b:'A1·5',t:'duas',k:'Conceito',h:'Contas a receber e contas a pagar',
+  a:{h:'Contas a receber',cls:'ok',conceito:'O que os clientes ainda vão pagar para a empresa. É um direito, mas ainda não é dinheiro.',itens:['Venda a prazo (fiado, boleto)','Vendas no crédito que caem depois','Anote: cliente, valor, dia e situação']},
+  b2:{h:'Contas a pagar',cls:'bad',conceito:'O que a empresa ainda vai pagar. É uma obrigação, mesmo que o dinheiro ainda esteja no caixa.',itens:['Boleto de fornecedor','Aluguel, energia, internet','Impostos (DAS)']},
+  nota:'Com as duas listas organizadas por <b>data</b>, você enxerga a terça-feira antes de ela chegar.',conc:['contas']},
+{b:'A1·5',t:'atv',id:'a1mov',h:'O livro-caixa de dezembro',p:'Registre as 12 movimentações do mês no <b>seu</b> Comércio Nova Olinda e calcule o saldo final.',passos:['Para cada movimentação: <b>entrada</b>, <b>saída da empresa</b>, <b>retirada do dono</b> ou <b>ainda não mexe no caixa</b>.','Calcule o saldo do fim do mês.','Toque em <b>Conferir e enviar</b> e leia as explicações.'],min:15},
+{b:'A1·5',t:'html',k:'Correção',h:'O saldo final de dezembro',html:'<div class="grid g4" data-g="q">'+
+  '<div class="c" data-g="q"><span class="k">Saldo inicial</span><b class="t num">R$ 5.000</b></div>'+
+  '<div class="c ok" data-g="q"><span class="k">+ Entradas</span><b class="t num">R$ 12.000</b><p>só o que foi recebido</p></div>'+
+  '<div class="c bad" data-g="q"><span class="k">− Saídas da empresa</span><b class="t num">R$ 10.000</b><p>mercadoria e despesas pagas</p></div>'+
+  '<div class="c gold" data-g="q"><span class="k">− Retirada</span><b class="t num">R$ 1.500</b><p>a dona levou para casa</p></div></div>'+
+  '<div class="c rev" style="text-align:center"><span class="k">Saldo final</span><b class="t num" style="font-size:2.2em">R$ 5.500</b></div>'+
+  '<div class="c gold rev"><p style="margin:0">Ficaram <b>fora do caixa</b>: R$ 8.000 a receber (R$ 5.000 do crédito e R$ 3.000 do Mercadinho) e R$ 3.200 a pagar (o pedido de bebidas).</p></div>',
+  nota:'O caixa subiu R$ 500 no mês. Isso <b>não</b> quer dizer que a loja lucrou R$ 500.'},
+
+// ----- Bloco 6 · 21h00 -----
+{b:'A1·6',t:'bloco',n:'Bloco 6',hora:'21h00 – 21h40',h:'Estudo de caso: a agenda de janeiro',p:'R$ 5.500 no caixa parece muito. Será?',foto:{n:'02-contas-futuras',alt:'Dona Rita anota os vencimentos no caderno, com um calendário de mesa marcado ao lado'}},
+{b:'A1·6',t:'atv',id:'a1contas',h:'Monte a agenda de contas do Comércio Nova Olinda',p:'Sete documentos chegaram. Cadastre cada um como conta a pagar ou a receber, com valor e vencimento.',passos:['Para cada documento: <b>pagar</b> ou <b>receber</b>, o <b>valor</b> e o <b>dia</b> de janeiro.','O site organiza a agenda por data.','Calcule: em que dia o caixa fica mais baixo, e com quanto?'],min:15},
+{b:'A1·6',t:'html',k:'Simulação · estudo de caso',h:'Janeiro, dia a dia',html:'<div class="split" style="grid-template-columns:1.25fr 1fr;align-items:start"><div class="tablewrap"><table class="agtab"><thead><tr><th>Dia</th><th>O quê</th><th class="r">Valor</th><th class="r">Saldo</th></tr></thead><tbody id="zAgTab"></tbody></table></div>'+
+  '<div class="col"><label class="check"><input type="checkbox" id="zAgAtraso"> <span>E se o <b>Mercadinho atrasar</b> e pagar só no dia 26?</span></label>'+
+  '<label for="zAgRet"><b>Retirada extra da dona hoje</b>: <b id="zAgRetTxt" class="num"></b></label><input type="range" id="zAgRet" min="0" max="2000" step="50" value="0">'+
+  '<div class="c rev palpite" data-g="ag" id="zAgRes"></div></div></div>',
+  nota:'Antes de marcar o atraso: <b>em que dia vocês acham que vai faltar dinheiro?</b>'},
+{b:'A1·6',t:'cards',k:'O método aplicado',h:'O que a Dona Rita pode fazer',cols:4,c:[
+  ['Diagnosticar','O caixa tem R$ 5.500, mas no dia 25 sobram só R$ 685. O dinheiro já tem dono.'],
+  ['Simular','Se o Mercadinho atrasar, falta dinheiro já no dia 20, para o imposto.','gold'],
+  ['Decidir','Cobrar o Mercadinho antes do vencimento? Negociar o prazo do fornecedor? Adiar a retirada?','ok'],
+  ['Monitorar','Conferir a agenda toda semana e atualizar quando algo muda.','bad']]},
+{b:'A1·6',t:'din',k:'Dinâmica em duplas ou trios',h:'No lugar da Dona Rita, o que você faria?',p:'O Mercadinho avisou que vai atrasar. Escolham <b>uma</b> decisão e defendam em 1 minuto.',passos:['<b>A:</b> pedir ao fornecedor do dia 25 para pagar no dia 30.','<b>B:</b> oferecer desconto para o Mercadinho pagar em dia.','<b>C:</b> cortar a retirada da dona deste mês.','Digam também: <b>o que vocês monitorariam</b> na semana seguinte?'],grupo:'Duplas ou trios',min:10},
+{b:'A1·6',t:'frase',h:'Dinheiro no caixa tem dono: <u>as contas que vão vencer</u>.',p:'Fechamento do bloco 6'},
+
+// ----- Bloco 7 · 21h40 -----
+{b:'A1·7',t:'bloco',n:'Bloco 7',hora:'21h40 – 22h00',h:'Avaliação e encerramento',p:'O que muda na sua vida a partir de amanhã?'},
+{b:'A1·7',t:'atv',id:'a1comp',h:'O meu compromisso de melhoria',p:'Escolha até 3 ações para começar e diga como vai saber que cumpriu. Vamos conferir nas próximas aulas.',passos:['Escolha de 1 a 3 ações.','Para cada uma, o prazo.','Escreva como você vai saber que cumpriu.'],min:5},
+{b:'A1·7',t:'atv',id:'a1aval',h:'Avaliação da Aula 1',p:'Oito questões. Algumas pedem conta. Se errar, leia a dica e tente de novo: vale a nota da primeira tentativa.',passos:['Responda as 8 questões.','Leia a explicação de cada uma.','Faça a questão parecida no final.'],min:10},
+{b:'A1·7',t:'flash',k:'Flashcards · Aula 1',h:'Revisão rápida',c:[
+  ['O que é <b>faturamento</b>?','O valor das vendas realizadas no período, recebidas ou não.'],
+  ['O que é <b>recebimento</b>?','O dinheiro que de fato entrou: dinheiro, Pix, débito, parcelas que caíram.'],
+  ['Dinheiro no caixa é <b>lucro</b>?','Não. Caixa é o que está disponível agora. Lucro é vendas menos o custo do que foi vendido e as despesas do período.'],
+  ['O que é <b>pró-labore</b>?','A remuneração pelo trabalho do dono: um valor combinado e planejado.'],
+  ['O que é <b>distribuição de lucros</b>?','A parte do lucro já apurado que vai para o dono ou os sócios.'],
+  ['O dono pagou o rancho com dinheiro da gaveta. Como anotar?','Como retirada do dono. Não é despesa da loja.'],
+  ['Qual é o limite do <b>MEI</b> em 2026?','R$ 81 mil por ano. Há projeto para aumentar, mas ainda não está valendo.'],
+  ['Quanto é o <b>DAS do MEI</b> de comércio em 2026?','R$ 82,05 por mês: R$ 81,05 de INSS (5% do salário mínimo) + R$ 1,00 de ICMS.'],
+  ['Venda a prazo entra no caixa quando?','Quando o cliente paga. Até lá, é conta a receber.'],
+  ['Compra a prazo sai do caixa quando?','No dia do pagamento. Até lá, é conta a pagar.'],
+  ['O que é <b>capital investido</b>?','O dinheiro que o dono coloca para o negócio começar ou crescer.'],
+  ['Como se calcula o <b>patrimônio líquido</b>?','Bens + direitos − obrigações.'],
+  ['O que quer dizer <b>DSDM</b>?','Diagnosticar, Simular, Decidir e Monitorar.']]},
+{b:'A1·7',t:'cards',k:'Leve para casa',h:'Até amanhã',cols:3,c:[
+  ['Faça uma coisa só','Escolha uma das ações do seu compromisso e comece amanhã.'],
+  ['Guarde o seu acesso','O seu ID e o seu código abrem as atividades das próximas aulas.','gold'],
+  ['Amanhã: fluxo de caixa','O Comércio Nova Olinda continua. Vamos projetar o caixa dia a dia e entender o capital de giro.','ok']]},
+{b:'A1·7',t:'fim',h:'O que não está anotado não existe.',p:'Obrigado pela noite. Até amanhã, às 18h.'}
+];
+
+(function(){
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ler(k,p){try{var v=localStorage.getItem(AULA.chave+'-'+k);return v===null?p:JSON.parse(v)}catch(e){return p}}
+function gravar(k,v){try{localStorage.setItem(AULA.chave+'-'+k,JSON.stringify(v))}catch(e){}}
+function brl(n){return (n<0?'− ':'')+'R$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function brl0(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR')}
+function num(s){s=String(s||'').replace(/[^\d.,-]/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');else if((s.match(/\./g)||[]).length>1||/\.\d{3}$/.test(s))s=s.replace(/\./g,'');var n=parseFloat(s);return isNaN(n)?0:n}
+function perto(a,b){return Math.abs(a-b)<0.01}
+function mmss(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+// ---------- estado, sessão do aluno e gravação segura ----------
+// O site NUNCA diz ao servidor "sou o aluno X": manda o token da sessão, e o servidor descobre quem é.
+var modo='',P=new URLSearchParams(location.search),ATV=(P.get('a')||'').toLowerCase().replace(/[^a-z0-9]/g,''),DEMO=P.has('demo');
+var BASE=location.origin+location.pathname;
+// teste local: o servidor local de teste responde em /api (não toca na planilha real)
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))AULA.api=location.origin+'/api';
+var SES=null;            // {token, expira, aluno:{id,nome,negocio}, comp}
+var VERS={};             // versão de cada atividade que este aparelho conhece (controle de concorrência)
+function lerSes(){try{var v=sessionStorage.getItem(AULA.chave+'-ses')||localStorage.getItem(AULA.chave+'-ses');var s=v&&JSON.parse(v);return s&&s.token&&s.expira>Date.now()?s:null}catch(e){return null}}
+function gravarSes(s){SES=s;try{sessionStorage.removeItem(AULA.chave+'-ses');localStorage.removeItem(AULA.chave+'-ses');if(s)(s.comp?sessionStorage:localStorage).setItem(AULA.chave+'-ses',JSON.stringify(s))}catch(e){}}
+function chaveAluno(k){return SES&&SES.aluno?k+'-'+SES.aluno.id:k+'-demo'}
+function uuid(){if(crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);return [].map.call(b,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function api(d){return fetch(AULA.api,{method:'POST',body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+SES=lerSes();
+
+// rascunho: fica no aparelho na hora e vai ao servidor a cada pausa (para continuar em outro celular)
+var rascTimer={};
+function rascunho(id,dados){
+  if(DEMO||modo!=='atividade')return;
+  gravar(chaveAluno('r-'+id),{em:Date.now(),d:dados});
+  var el=$(id)&&$(id).querySelector('[data-sync]');if(el&&!el.dataset.fixo){el.className='sync';el.textContent='Rascunho guardado neste aparelho.'}
+  clearTimeout(rascTimer[id]);
+  rascTimer[id]=setTimeout(function(){if(!SES)return;api({acao:'rascunho',token:SES.token,atv:id,dados:dados}).then(function(j){
+    if(j.ok&&el&&!el.dataset.fixo)el.textContent='Rascunho guardado (também no servidor).';if(j.semSessao)pedirLogin()}).catch(function(){})},5000);
+}
+function limparRascunho(id){try{localStorage.removeItem(AULA.chave+'-'+chaveAluno('r-'+id))}catch(e){};clearTimeout(rascTimer[id])}
+
+// fila de envios: cada envio tem um id único. Se a internet cair, fica guardado e é reenviado sozinho;
+// o servidor reconhece o id e não grava duas vezes.
+var FILA_CB={},filaRodando=false,filaEspera=0,filaTimer=null;
+function fila(){return ler(chaveAluno('fila'),[])}
+function gravarFila(f){gravar(chaveAluno('fila'),f)}
+function enviarAtv(id,dados,el,cb){
+  if(DEMO||modo==='prof'){if(el){el.className='sync';el.textContent='(Demonstração: nada é gravado.)'}if(cb)cb(null);return}
+  if(!SES){pedirLogin();return}
+  var req=uuid(),f=fila().filter(function(x){return x.atv!==id});
+  f.push({req:req,atv:id,dados:dados,base:VERS[id]||0,aluno:SES.aluno.id});gravarFila(f);
+  FILA_CB[req]={el:el,cb:cb};
+  if(el){el.className='sync';el.dataset.fixo=1;el.textContent='Enviando…'}
+  filaEspera=0;rodarFila();
+}
+function avisoAtv(id,txt,cls){var s=$(id),el=s&&s.querySelector('[data-sync]');if(el){el.className='sync '+(cls||'');el.dataset.fixo=1;el.innerHTML=txt}}
+function rodarFila(){
+  if(filaRodando||!SES)return;var f=fila().filter(function(x){return x.aluno===SES.aluno.id});if(!f.length)return;
+  filaRodando=true;var it=f[0];
+  api({acao:'enviar',token:SES.token,atv:it.atv,base:it.base,req:it.req,dados:it.dados}).then(function(j){
+    filaRodando=false;var c=FILA_CB[it.req]||{};delete FILA_CB[it.req];
+    if(j.semSessao){pedirLogin();return}
+    gravarFila(fila().filter(function(x){return x.req!==it.req}));
+    if(j.ok){VERS[it.atv]=j.versao;limparRascunho(it.atv);
+      avisoAtv(it.atv,'Enviado e salvo no seu registro'+(j.duplicado?'':' (versão '+j.versao+')')+'.','ok');
+      if(c.cb)c.cb(j);mostrarEnviada(it.atv,j)}
+    else if(j.conflito){VERS[it.atv]=j.versao;
+      avisoAtv(it.atv,esc(j.erro)+' <button type="button" class="btn sm" data-reenviar="'+it.atv+'">Enviar esta versão mesmo assim</button>','err');
+      PEND[it.atv]=it.dados}
+    else avisoAtv(it.atv,esc(j.erro||'Não consegui salvar.'),'err');
+    filaEspera=0;rodarFila();
+  }).catch(function(){
+    filaRodando=false;filaEspera=Math.min(30000,(filaEspera||2500)*2);
+    avisoAtv(it.atv,'Sem conexão agora. Sua resposta está <b>guardada neste aparelho</b> e será enviada sozinha quando a internet voltar.','err');
+    clearTimeout(filaTimer);filaTimer=setTimeout(rodarFila,filaEspera);
+  });
+}
+var PEND={};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-reenviar]');if(!b)return;var id=b.dataset.reenviar;if(PEND[id]){var d=PEND[id];delete PEND[id];enviarAtv(id,d,$(id).querySelector('[data-sync]'),ATVS[id]&&ATVS[id].aoEnviar)}});
+addEventListener('online',function(){filaEspera=0;rodarFila()});
+function mostrarEnviada(id,j){var t=$('atvTopo');if(!t||modo!=='atividade')return;var def=ATVS[id];
+  t.hidden=false;t.innerHTML='<b>Enviada</b> · versão '+(VERS[id]||j.versao)+(def&&def.nota!==false&&j.nota!=null?' · '+j.nota+' de '+j.total:'')+' · Pode corrigir e reenviar: a versão anterior fica guardada.'}
+
+// atividades registram aqui: montar (uma vez), carregar(dados) e aoEnviar(resposta do servidor)
+var ATVS={};
+function registrar(id,def){ATVS[id]=def}
+function prepararAtv(id){
+  var def=ATVS[id];if(!def)return;if(!def._ok){def.montar();def._ok=1}
+  if(DEMO||!SES)return;
+  var local=ler(chaveAluno('r-'+id),null);
+  var pend=fila().filter(function(x){return x.atv===id&&x.aluno===SES.aluno.id})[0];
+  api({acao:'estado',token:SES.token,atv:id}).then(function(j){
+    if(j.semSessao){pedirLogin();return}
+    if(!j.ok)return;
+    VERS[id]=j.versao;
+    if(pend){pend.base=j.versao;gravarFila(fila().map(function(x){return x.req===pend.req?pend:x}));def.carregar(pend.dados,'fila');avisoAtv(id,'Você tinha um envio pendente: enviando agora…');rodarFila();return}
+    if(local&&local.d){def.carregar(local.d,'rascunho');avisoAtv(id,'Continuando de onde você parou (rascunho deste aparelho).')}
+    else if(j.rascunho){def.carregar(j.rascunho,'rascunho');avisoAtv(id,'Continuando de onde você parou (rascunho salvo no servidor).')}
+    else if(j.ultimo){def.carregar(j.ultimo.dados,'enviada');mostrarEnviada(id,{versao:j.versao,nota:j.ultimo.nota,total:j.ultimo.total})}
+  }).catch(function(){if(local&&local.d){def.carregar(local.d,'rascunho');avisoAtv(id,'Sem conexão: mostrando o rascunho deste aparelho.','err')}});
+}
+
+// ---------- entrada do aluno: primeiro acesso, volta com ID + código, sair ----------
+var depoisLogin=null;
+function pedirLogin(){gravarSes(null);$('gate').hidden=false;mostrarAluno();aba(fila().length?'volta':'novo')}
+function aba(q){var novo=q==='novo';$('abaNovo').classList.toggle('on',novo);$('abaVolta').classList.toggle('on',!novo);$('abaNovo').setAttribute('aria-selected',novo);$('abaVolta').setAttribute('aria-selected',!novo);
+  $('formNovo').hidden=!novo;$('formVolta').hidden=novo;$('credencial').hidden=true;(novo?$('gNome'):$('gId')).focus()}
+$('abaNovo').addEventListener('click',function(){aba('novo')});
+$('abaVolta').addEventListener('click',function(){aba('volta')});
+var cadReq=null;
+$('formNovo').addEventListener('submit',function(e){e.preventDefault();
+  var nome=$('gNome').value.replace(/\s+/g,' ').trim(),t=$('gTurma').value.trim(),er=$('gErr1');
+  if(nome.length<5||nome.indexOf(' ')<0){er.textContent='Digite o seu nome completo (nome e sobrenome).';return}
+  if(!/^[A-Za-zÀ-ÿ' .-]+$/.test(nome)){er.textContent='Use só letras no nome.';return}
+  if(t.length<3){er.textContent='Digite o código da turma que está no telão.';return}
+  var b=this.querySelector('button');b.disabled=true;er.textContent='Criando o seu acesso…';
+  cadReq=cadReq||uuid();
+  api({acao:'cadastrar',nome:nome,codigoTurma:t,req:cadReq}).then(function(j){b.disabled=false;
+    if(!j.ok){er.textContent=j.erro||'Não consegui criar o acesso.';if(/turma/i.test(j.erro||''))cadReq=null;return}
+    cadReq=null;er.textContent='';
+    gravarSes({token:j.token,expira:j.expira,aluno:j.aluno,comp:$('gComp1').checked});
+    $('formNovo').hidden=true;$('credencial').hidden=false;$('credId').textContent=j.aluno.id;$('credCod').textContent=j.codigo;$('credConf').value='';$('credConf').focus();
+    $('credencial').dataset.c=j.codigo;
+  }).catch(function(){b.disabled=false;er.textContent='Sem internet. Confira a conexão e toque de novo: o seu cadastro não será duplicado.'})});
+$('credOk').addEventListener('click',function(){var c=$('credencial').dataset.c||'';
+  if($('credConf').value.toUpperCase().replace(/[\s-]/g,'')!==c){$('credErr').textContent='O código não confere. Olhe de novo e digite as 6 letras/números.';return}
+  $('credErr').textContent='';$('credencial').dataset.c='';$('credCod').textContent='';$('gate').hidden=true;logado()});
+$('formVolta').addEventListener('submit',function(e){e.preventDefault();
+  var id=$('gId').value.trim(),c=$('gCod').value.trim(),er=$('gErr2');
+  if(id.length<6||c.length<6){er.textContent='Digite o seu ID (ex.: G2-7KQ4) e o código de 6 letras/números.';return}
+  var b=this.querySelector('button');b.disabled=true;er.textContent='Conferindo…';
+  api({acao:'entrar',alunoId:id,codigo:c}).then(function(j){b.disabled=false;
+    if(!j.ok){er.textContent=j.erro||'Não consegui entrar.';return}
+    er.textContent='';$('gCod').value='';gravarSes({token:j.token,expira:j.expira,aluno:j.aluno,comp:$('gComp2').checked});$('gate').hidden=true;logado();
+  }).catch(function(){b.disabled=false;er.textContent='Sem internet. Confira a conexão e tente de novo.'})});
+function logado(){mostrarAluno();if(modo==='atividade'&&ATV){prepararAtv(ATV);rodarFila()}if(depoisLogin){var f=depoisLogin;depoisLogin=null;f()}}
+$('meSair').addEventListener('click',function(){
+  if(modo==='prof')return;
+  var pend=SES&&fila().filter(function(x){return x.aluno===SES.aluno.id}).length;
+  if(pend&&!confirm('Ainda há '+pend+' envio(s) esperando a internet. Se sair agora, eles ficam guardados só neste aparelho. Sair mesmo assim?'))return;
+  var t=SES&&SES.token;if(t)api({acao:'sair',token:t}).catch(function(){});
+  // apaga do aparelho o que é do aluno (rascunhos ficam só se houver envio pendente)
+  try{Object.keys(localStorage).forEach(function(k){if(SES&&k.indexOf(AULA.chave+'-r-')===0&&k.slice(-SES.aluno.id.length)===SES.aluno.id)localStorage.removeItem(k)})}catch(e){}
+  gravarSes(null);location.reload()});
+
+// definições usadas pelo painel parcial do professor
+var SEQ={},QDEF={};
+
+// ---------- montar os slides a partir do roteiro ----------
+function cab(s){return (s.k?'<span class="k">'+s.k+'</span>':'')+(s.h?'<h2>'+s.h+'</h2>':'')}
+function nota(s){return s.nota?'<p class="nota fecho rev">'+s.nota+'</p>':''}
+function botoesTimer(){return '<button class="btn on" type="button" data-tm="go">Iniciar</button><button class="btn" type="button" data-tm="reset">Zerar</button><button class="btn mus" type="button" data-tm="mus" title="Música de fundo enquanto o cronômetro roda">♪ Música</button>'}
+function timer(min,grande){return '<div class="timer" data-s="'+min*60+'"><span class="tm"'+(grande?' style="font-size:5em"':'')+'>'+mmss(min*60)+'</span><div class="row">'+botoesTimer()+'</div></div>'}
+function timerLinha(min){return '<div class="timer" data-s="'+min*60+'" style="flex-direction:row;gap:.6em;align-self:flex-start"><span class="tm" style="font-size:1.6em">'+mmss(min*60)+'</span>'+botoesTimer()+'</div>'}
+function ul(l){return '<ul>'+l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+// ---------- conceitos clicáveis (o professor abre quando surge a dúvida) ----------
+var GLOS={
+  'pfpj':{t:'PF e PJ',h:'Pessoa física e pessoa jurídica',d:'Pessoa física é a pessoa (CPF). Pessoa jurídica é a empresa (CNPJ). Cada uma tem o seu dinheiro, as suas contas e as suas obrigações.',ex:'O rancho da família é da Dona Rita (PF). O aluguel do ponto é do Comércio Nova Olinda (PJ).',q:'Quem trabalha sem CNPJ também precisa separar? Por quê?'},
+  'prolabore':{t:'pró-labore',h:'Pró-labore',d:'A remuneração pelo trabalho do dono ou do sócio que trabalha na empresa. Um valor combinado, pago todo mês, que precisa caber no caixa do negócio. Fora do MEI, há contribuição ao INSS: confira com o contador.',ex:'A Dona Rita combina receber R$ 1.500 por mês, todo dia 5, em vez de tirar da gaveta quando precisa.',q:'Como saber se R$ 1.500 cabe no negócio dela?'},
+  'distribuicao':{t:'distribuição de lucros',h:'Distribuição de lucros',d:'A entrega ao dono (ou aos sócios) de parte do lucro que a empresa já apurou. Só existe depois de calcular o lucro do período. As regras de imposto mudam com o tempo: confira com o contador.',ex:'Se em dezembro a loja apurar lucro, parte dele pode ir para a dona, além do pró-labore.',q:'Por que não dá para distribuir lucro olhando só o caixa?'},
+  'capital':{t:'capital investido',h:'Capital investido',d:'O dinheiro (ou os bens) que o dono coloca na empresa para ela começar ou crescer. Passa a ser do negócio.',ex:'Os R$ 15.000 de economias que a Dona Rita usou em prateleiras, freezer e no primeiro estoque.',q:'Se a Dona Rita precisar desse dinheiro de volta, de onde ele sairia?'},
+  'patrimonio':{t:'patrimônio',h:'Patrimônio',d:'O conjunto de bens, direitos e obrigações da empresa. Patrimônio líquido = bens + direitos − obrigações.',ex:'Bens: dinheiro, estoque, freezer. Direitos: o que o Mercadinho deve. Obrigações: o boleto do fornecedor.',q:'Por que o estoque precisa ser contado para saber o patrimônio?'},
+  'mei':{t:'MEI',h:'Microempreendedor Individual (MEI)',d:'Formalização simples para quem fatura até R$ 81 mil por ano (regra vigente em 13/12/2026) e trabalha por conta própria, sem sócio. Paga um valor fixo por mês (DAS).',ex:'Uma costureira que vende R$ 4 mil por mês fatura R$ 48 mil por ano: cabe no MEI.',q:'O que acontece com quem passa do limite?'},
+  'das':{t:'DAS',h:'DAS (Documento de Arrecadação do Simples Nacional)',d:'A guia de pagamento dos impostos do Simples Nacional. No MEI, o valor é fixo: em 2026, R$ 81,05 de INSS + R$ 1 de ICMS (comércio) e/ou R$ 5 de ISS (serviços). Vence no dia 20.',ex:'MEI de comércio paga R$ 82,05 por mês em 2026. Uma ME paga um valor calculado sobre o faturamento.',q:'Por que o DAS do MEI mudou de 2025 para 2026?'},
+  'faturamento':{t:'faturamento',h:'Faturamento',d:'O valor total das vendas realizadas num período, tenham sido recebidas ou não.',ex:'Em dezembro, o Comércio Nova Olinda faturou R$ 20.000, mas recebeu só R$ 12.000.',q:'Uma venda no crédito em 10 vezes entra inteira no faturamento do mês?'},
+  'caixa':{t:'caixa',h:'Caixa',d:'O dinheiro disponível agora: na gaveta, na conta da empresa e nas maquininhas já liberadas.',ex:'O caixa sobe quando o cliente paga, não quando a venda é feita.',q:'Ter muito dinheiro no caixa hoje garante que não vai faltar na semana que vem?'},
+  'lucro':{t:'lucro',h:'Lucro',d:'O que sobra das vendas de um período depois de tirar o custo das mercadorias vendidas e as despesas desse mesmo período.',ex:'Para saber o lucro de dezembro, é preciso saber quanto custou a mercadoria vendida em dezembro, não só quanto foi pago.',q:'Que dado falta no caso do Comércio Nova Olinda para calcular o lucro?'},
+  'competencia':{t:'mês da despesa',h:'Mês em que a despesa acontece',d:'Para o lucro, cada venda e cada despesa conta no mês em que aconteceu, não no mês em que o dinheiro entrou ou saiu. Na Aula 2 isso se chama regime de competência.',ex:'A energia de dezembro, paga em janeiro, é despesa de dezembro.',q:'O aluguel de dezembro pago adiantado em novembro é despesa de qual mês?'},
+  'livrocaixa':{t:'livro-caixa',h:'Livro-caixa',d:'O registro, em ordem de data, de todo dinheiro que entra e sai, com o saldo depois de cada movimento.',ex:'01/12 saldo R$ 5.000 → 02/12 vendas em dinheiro + R$ 450 → saldo R$ 5.450.',q:'Por que anotar no mesmo dia, e não no fim da semana?'},
+  'contas':{t:'contas a pagar e a receber',h:'Contas a pagar e a receber',d:'Duas listas com quem deve, quanto, e até quando. Organizadas por data, mostram com antecedência quando vai faltar ou sobrar dinheiro.',ex:'Receber R$ 3.000 do Mercadinho no dia 7; pagar R$ 3.200 à distribuidora no dia 5.',q:'O que fazer quando uma conta a pagar vence antes de um recebimento importante?'}
+};
+var DES={};
+
+// ---------- fotos dos slides (assets/aula-01/, só WebP). Carregam só no slide atual e no próximo.
+// Se a foto não existir ou não carregar, o slide volta a ser só texto, sem quebrar nada.
+var FOTO_DIR='assets/aula-01/';
+function fotoHtml(f){var w=f.w||1672,h=f.h||941;return '<figure class="foto'+(f.pequena?' pequena':'')+'" style="--ar:'+w+'/'+h+'"><img data-src="'+FOTO_DIR+f.n+'.webp" alt="'+esc(f.alt)+'" decoding="async" width="'+w+'" height="'+h+'"></figure>'}
+function fotoFalhou(img){var fig=img.closest('.foto'),fit=fig.closest('.fit');fig.classList.add('vazia');fit.classList.add('semfoto');delete fit.parentNode.dataset.ok}
+function fotos(sl){if(!sl)return;sl.querySelectorAll('.foto img[data-src]:not([src])').forEach(function(img){img.onerror=function(){fotoFalhou(img)};img.src=img.dataset.src})}
+
+function concRow(l){return '<div class="concs"><span class="lbl">Aprofundar:</span>'+l.map(function(k){return '<button type="button" class="conc" data-conc="'+k+'">'+GLOS[k].t+'</button>'}).join('')+'</div>'}
+function pos(r){return 'left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%'}
+var MODELO={
+  doc:function(s){
+    var fig='<figure class="docfig"><button type="button" class="docamp" data-zoom aria-label="Ampliar o documento"><div class="docin"><img src="'+s.img+'" alt="'+s.alt+'" width="1080" height="660">'+
+      s.passos.map(function(p){return '<span class="realce rev" data-g="'+p.g+'"'+(p.z?' data-z="'+p.z.join(',')+'"':'')+' style="'+pos(p.r)+'"></span>'+(p.tampa?'<span class="tampa" data-g="'+p.g+'" style="'+pos(p.tampa)+'">?</span>':'')}).join('')+
+      '</div></button><figcaption class="hint">Documento fictício · toque para ampliar</figcaption></figure>';
+    var tab='<details class="txtdoc"><summary>Ler o documento em texto</summary><table><thead><tr>'+s.tab[0].map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+
+      s.tab.slice(1).map(function(l){return '<tr>'+l.map(function(x,i){return '<td'+(i===l.length-1?' class="num"':'')+'>'+(typeof x==='object'?'<span class="oc" data-g="'+x.g+'"><span class="q">?</span><span class="v">'+x.v+'</span></span>':x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></details>';
+    return cab(s)+'<div class="split" style="grid-template-columns:1.35fr 1fr;align-items:start"><div>'+fig+'</div><div class="col"><p class="lead">'+s.q+'</p>'+
+      s.passos.map(function(p){return '<div class="c rev'+(p.cls?' '+p.cls:'')+'" data-g="'+p.g+'"><p style="margin:0">'+p.p+'</p></div>'}).join('')+tab+'</div></div>'+nota(s)},
+  dv:function(s){var col='<div class="col"><p class="lead">'+s.q0+'</p><div class="c rev"><span class="k">Pausa</span><p style="margin:0">'+(s.pausa||'Ouça <b>duas justificativas</b> antes de seguir.')+'</p></div>'+
+      (s.img1?'<div class="c gold rev" data-g="dv"><span class="k">Revelação</span><p style="margin:0">'+s.q1+'</p></div>':'')+
+      (s.fecho?'<div class="c ok rev"><span class="k">Depois de ouvir a turma</span><p style="margin:0">'+s.fecho+'</p></div>':'')+
+      (s.img1?'<button type="button" class="btn rev" data-g="dv" data-dvini style="align-self:flex-start">Ver a situação inicial</button>':'')+'</div>';
+    return cab(s)+'<div class="split dvw">'+col+'<figure class="dvfig"><img class="dv0" src="'+s.img0+'" alt="'+s.alt0+'" width="1120" height="650">'+(s.img1?'<img class="dv1 rev" data-g="dv" src="'+s.img1+'" alt="'+s.alt1+'" width="1120" height="650">':'')+'<figcaption class="hint">Exemplo fictício</figcaption></figure></div>'+nota(s)},
+  desafio:function(s){var d=DES[s.id];return '<span class="k">Desafio de decisão · Encontro '+d.n+'</span><h2>'+d.q+'</h2><div class="grid g2">'+
+    '<div class="c"><span class="k">1 · No celular</span><p style="margin:0">Cada um escolhe e marca o motivo. Ainda não há certo ou errado.</p></div>'+
+    '<div class="c rev"><span class="k">2 · Pausa</span><p style="margin:0">Ouça <b>duas justificativas</b>. '+d.abre+'</p></div>'+
+    '<div class="c gold rev"><span class="k">3 · Nova condição</span><p style="margin:0;font-size:1.15em"><b>'+d.rev+'</b></p><p class="hint" style="margin:0">No celular: toque em <b>Ver a nova condição</b>.</p></div>'+
+    '<div class="c ok rev"><span class="k">4 · Mantém ou muda?</span><p style="margin:0">'+d.fecho+'</p><p style="margin:0"><b>Complete:</b> “Eu mudaria de ideia se…”</p></div></div>'+concRow(d.conc)},
+  capa:function(){return '<img class="logo-capa" src="logo-lotus.png" alt="Instituto Lótus" width="200" height="96"><span class="k">Gestão Financeira para Pequenos Negócios · Turma GES2 · 14 a 18/12</span><h1>Vender muito não basta. É preciso saber para onde vai o dinheiro.</h1><p class="lead">Em cinco noites você vai organizar, projetar, precificar, medir e planejar as finanças de um negócio, decidindo com números.</p><div class="grid g5c"><div class="c"><span class="k">Seg · 14/12</span><b class="t">Organização financeira</b></div><div class="c gold"><span class="k">Ter · 15/12</span><b class="t">Fluxo de caixa</b></div><div class="c ok"><span class="k">Qua · 16/12</span><b class="t">Custos e preços</b></div><div class="c"><span class="k">Qui · 17/12</span><b class="t">Saúde financeira</b></div><div class="c gold"><span class="k">Sex · 18/12</span><b class="t">Planejamento</b></div></div><p class="hint">Instituto Lótus · Nova Olinda do Norte · 18h às 22h</p>'},
+  bloco:function(s){return '<img class="marca" src="simbolo-lotus.png" alt=""><div class="bl"><span class="bl-n">'+s.n.toUpperCase()+'</span><span class="bl-h">'+s.hora+'</span></div><h1>'+s.h+'</h1><p class="lead" style="font-size:1.4em">'+s.p+'</p>'},
+  cards:function(s){return cab(s)+(s.p?'<p class="lead">'+s.p+'</p>':'')+'<div class="grid g'+s.cols+'">'+s.c.map(function(c){return '<div class="c rev '+(c[2]||'')+'"><b class="t">'+c[0]+'</b><p>'+c[1]+'</p></div>'}).join('')+'</div>'+nota(s)},
+  duas:function(s){return cab(s)+'<div class="grid g2">'+[s.a,s.b2].map(function(x){return '<div class="c rev '+x.cls+'"><b class="t">'+x.h+'</b>'+(x.conceito?'<p class="conceito"><span class="k">Conceito</span>'+x.conceito+'</p><span class="k ex">Exemplos</span>':'')+ul(x.itens)+'</div>'}).join('')+'</div>'+nota(s)},
+  lista:function(s){return cab(s)+'<ol class="passos" style="font-size:1.1em;gap:.7em">'+s.itens.map(function(x){return '<li class="rev">'+x+'</li>'}).join('')+'</ol>'+nota(s)},
+  frase:function(s){return '<img class="marca" src="simbolo-lotus.png" alt=""><p class="big-q">'+s.h+'</p>'+(s.p?'<p class="lead rev">'+s.p+'</p>':'')},
+  fim:function(s){return '<img class="logo-capa" src="logo-lotus.png" alt="Instituto Lótus" width="200" height="96"><p class="big-q">'+s.h+'</p><p class="lead">'+s.p+'</p><p class="nota rev" style="font-size:1.1em">Juntos, construímos histórias e transformações reais.</p><p class="hint">Instituto Lótus · Rua Santa Tereza, 65 · (92) 99245-6010 · @institutolotus_non</p>'},
+  agenda:function(s){return cab(s)+'<div class="agenda">'+s.itens.map(function(x){return '<div class="ag rev"><b>'+x[0]+'</b><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></div>'}).join('')+'</div>'+nota(s)},
+  tab:function(s){return cab(s)+'<table><thead><tr>'+s.cab.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+s.linhas.map(function(l){return '<tr class="rev">'+l.map(function(x,i){return '<td'+(i?' class="num"':'')+'>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'+nota(s)},
+  barras:function(s){return cab(s)+'<div class="bars">'+s.itens.map(function(x){var w=Math.min(100,x[1]/s.max*100);return '<div class="barline rev"><span>'+x[0]+'</span><div class="track"><i style="width:'+w+'%;background:var(--'+(x[2]||'navy')+')"></i></div><b class="num">'+brl0(x[1])+'</b></div>'}).join('')+'</div>'+nota(s)},
+  atv:function(s){return '<div class="split"><div class="col"><span class="chip-t">ATIVIDADE NO CELULAR · '+s.min+' MIN</span><h2>'+s.h+'</h2><p class="lead">'+s.p+'</p><ol class="passos">'+s.passos.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+timerLinha(s.min)+'</div><div class="qrpanel" data-qr="'+s.id+'"></div></div>'},
+  din:function(s){return '<div class="split"><div class="col"><span class="chip-t din">'+s.k.toUpperCase()+'</span><h2>'+s.h+'</h2><p class="lead">'+s.p+'</p><ol class="passos">'+s.passos.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="c ok" style="align-items:center;text-align:center;gap:.8em;padding:1.2em"><span class="k">'+s.grupo+' · '+s.min+' min</span>'+timer(s.min)+'</div></div>'},
+  pausa:function(s){return '<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6em"><span class="k">Pausa</span><h1>Hora de respirar</h1><p class="lead">Água, banheiro, alongamento. Voltamos em '+s.min+' minutos.</p>'+timer(s.min,true)+'</div>'},
+  html:function(s){return cab(s)+s.html},
+  flash:function(s){return cab(s)+'<div class="flash"><div class="fc-top"><span class="chip-t din">DINÂMICA RÁPIDA · TURMA TODA</span><b class="fc-n"></b></div><div class="fcard" role="button" tabindex="0" title="Clique para virar a carta"><span class="k">Pergunta</span><p class="fc-q"></p><div class="fc-a"><span class="k">Resposta</span><p></p></div></div><div class="fc-dots">'+s.c.map(function(){return '<i></i>'}).join('')+'</div><p class="hint">A turma responde em voz alta. <b>Próximo</b> vira a carta; de novo, passa para a seguinte.</p></div>'}
+};
+var FC={};
+var deckEl=$('deck');
+deckEl.innerHTML=DECK.map(function(s,i){
+  var id=s.t==='atv'?'c-'+s.id:'s'+i;if(s.t==='flash')FC[id]=s.c;
+  return '<section class="slide" id="'+id+'" data-b="'+s.b+'"'+(s.t==='atv'?' data-atv="'+s.id+'"':'')+'><div class="stage"><div class="fit'+(s.foto?' comfoto'+(s.foto.lado==='esq'?' foto-esq':''):'')+'">'+(s.foto?'<div class="fitm">':'')+MODELO[s.t](s)+(s.conc?concRow(s.conc):'')+(s.foto?'</div>'+fotoHtml(s.foto):'')+'</div></div></section>';
+}).join('');
+var todos=[].slice.call(deckEl.querySelectorAll('.slide')),slides=[],atual=0,nav=$('nav');
+todos.forEach(function(sl,i){if(DECK[i].t!=='html')return;
+  sl.querySelectorAll('.tl>.c,.grid>.c').forEach(function(c){if(!c.querySelector('input,button,select,svg,.timer,[id]'))c.classList.add('rev')})});
+
+// escala do palco e ajuste de letra para nada transbordar
+function escala(){var s=Math.min(deckEl.clientWidth/1280,deckEl.clientHeight/720);deckEl.style.setProperty('--s',s>0?s:1)}
+addEventListener('resize',escala);
+function caber(sl){
+  if(innerWidth<=760)return;
+  var st=sl.querySelector('.stage'),f=sl.querySelector('.fit');if(!st||st.dataset.ok)return;
+  var fs=24;st.style.fontSize=fs+'px';
+  while(f.scrollHeight>st.clientHeight-76&&fs>14){fs--;st.style.fontSize=fs+'px'}
+  st.dataset.ok=1;
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){todos.forEach(function(s){delete s.querySelector('.stage').dataset.ok});if(slides[atual])caber(slides[atual])});
+
+// ---------- navegação ----------
+var CFG={liberadas:[],completo:false},senhaProf=ler('senhaProf',''),verTudo=false;
+function liberada(id){return CFG.liberadas.indexOf(id)>=0}
+function montarDeck(lista,idAtual){
+  todos.forEach(function(s){s.hidden=lista.indexOf(s)<0});
+  slides=lista;nav.innerHTML='';
+  var ult='';
+  lista.forEach(function(s,i){var b=s.dataset.b;if(b===ult)return;ult=b;
+    var bt=document.createElement('button');bt.type='button';bt.textContent=b;bt.dataset.b=b;
+    if(/^(Enc|Início)/.test(b)&&i>0)bt.className='sep';
+    bt.addEventListener('click',function(){ir(i)});nav.appendChild(bt)});
+  var k=lista.findIndex(function(s){return s.id===idAtual});ir(k>=0?k:0);
+}
+var aoEntrar={};
+// cartões, itens e a tarjeta de fechamento começam escondidos e aparecem um a um no clique em "Próximo"
+function ir(i,voltando){
+  if(!slides.length)return;
+  i=Math.max(0,Math.min(slides.length-1,i));atual=i;var s=slides[i];fotos(s);fotos(slides[i+1]);
+  s.querySelectorAll('.rev,[data-g]').forEach(function(n){n.classList.toggle('vis',!!voltando)});s.querySelectorAll('.docin').forEach(function(d){d.style.transform=''});s.querySelectorAll('.dvfig').forEach(function(f){f.classList.remove('ini')});s.querySelectorAll('[data-dvini]').forEach(function(b){b.textContent='Ver a situação inicial'});
+  if(FC[s.id])fcMostrar(s,voltando?FC[s.id].length-1:0,voltando?1:0);
+  escala();caber(s);
+  todos.forEach(function(x){x.classList.toggle('on',x===s);x.setAttribute('aria-hidden',x!==s)});
+  nav.querySelectorAll('button').forEach(function(b){var on=b.dataset.b===s.dataset.b;b.classList.toggle('on',on);if(on)nav.scrollLeft=b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2});
+  $('progress').style.width=((i+1)/slides.length*100)+'%';
+  $('pos').textContent=(i+1)+' / '+slides.length;$('pPos').textContent=(i+1)+'/'+slides.length;
+  $('prev').disabled=i===0;$('next').disabled=i===slides.length-1;
+  s.querySelectorAll('[data-count]').forEach(contar);
+  if(s.dataset.atv)painelQr(s);
+  if(modo==='prof')atualizarProf();
+  try{history.replaceState(null,'',location.search+'#'+s.id)}catch(e){}
+}
+function irPara(id){if(modo==='atividade'){location.href=BASE+'?a='+id+(DEMO?'&demo=1':'');return}var k=slides.findIndex(function(s){return s.id===id||s.dataset.atv===id});if(k>=0)ir(k)}
+function fcMostrar(sl,i,r){var el=sl.querySelector('.flash'),c=FC[sl.id];if(!el||!c)return;
+  el.dataset.i=i;el.dataset.r=r;el.classList.toggle('virada',!!r);
+  el.querySelector('.fc-q').innerHTML=c[i][0];el.querySelector('.fc-a p').innerHTML=c[i][1];
+  el.querySelector('.fc-n').textContent='Carta '+(i+1)+' de '+c.length;
+  el.querySelectorAll('.fc-dots i').forEach(function(d,k){d.className=k<i||(k===i&&r)?'ja':k===i?'on':''})}
+function fcPasso(sl,dir){var el=sl&&sl.querySelector('.flash'),c=el&&FC[sl.id];if(!c)return false;
+  var i=+el.dataset.i,r=+el.dataset.r;
+  if(dir>0){if(!r)r=1;else if(i<c.length-1){i++;r=0}else return false}
+  else{if(r)r=0;else if(i>0){i--;r=1}else return false}
+  fcMostrar(sl,i,r);return true}
+deckEl.addEventListener('click',function(e){var c=e.target.closest('.fcard');if(!c)return;var sl=c.closest('.slide'),el=sl.querySelector('.flash');fcMostrar(sl,+el.dataset.i,+el.dataset.r?0:1)});
+deckEl.addEventListener('keydown',function(e){if((e.key==='Enter')&&e.target.classList.contains('fcard')){e.preventDefault();e.target.click()}});
+function avancar(){if(fcPasso(slides[atual],1))return;var s=slides[atual],n=s&&s.querySelector('.rev:not(.vis)');if(n){n.classList.add('vis');if(n.dataset.g)revelarGrupo(s,n.dataset.g);if(innerWidth<=760)n.scrollIntoView({block:'nearest',behavior:'smooth'});return}ir(atual+1)}
+// um avanço revela juntas as peças que o professor explica juntas (destaque no documento + explicação)
+function revelarGrupo(s,g){s.querySelectorAll('[data-g="'+g+'"]').forEach(function(x){x.classList.add('vis')});var z=s.querySelector('[data-g="'+g+'"][data-z]');if(z){var v=z.dataset.z.split(','),d=z.closest('.docin');d.style.transformOrigin=v[0]+'% '+v[1]+'%';d.style.transform='scale('+v[2]+')'}}
+function voltar(){if(fcPasso(slides[atual],-1))return;ir(atual-1,true)}
+$('prev').addEventListener('click',voltar);
+$('next').addEventListener('click',avancar);
+addEventListener('keydown',function(e){
+  if(!$('concBox').hidden||!$('zoomBox').hidden){if(e.key==='Escape')fecharCaixa();return}
+  if(e.key==='Escape'){$('qrBox').hidden=true;$('pMenu').hidden=true;fecharParcial();return}
+  if(modo==='atividade'||!$('gate').hidden||!$('lock').hidden||!$('qrBox').hidden||!$('qrPrint').hidden||!$('parcialBox').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!/BUTTON/.test(document.activeElement.tagName))){e.preventDefault();avancar()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();voltar()}
+});
+var toque=null;
+deckEl.addEventListener('touchstart',function(e){toque={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+deckEl.addEventListener('touchend',function(e){if(!toque)return;var dx=e.changedTouches[0].clientX-toque.x,dy=e.changedTouches[0].clientY-toque.y;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&!e.target.closest('input,textarea,select,.seg')){if(dx<0)avancar();else voltar()}toque=null});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ir]');if(b)irPara(b.dataset.ir)});
+function mostrarPalpite(e){var sl=e.target.closest&&e.target.closest('.slide');if(!sl)return;if(e.type==='click'&&!e.target.closest('.seg button,.btn'))return;sl.querySelectorAll('.palpite').forEach(function(x){x.classList.add('vis')})}
+document.addEventListener('input',mostrarPalpite);document.addEventListener('click',mostrarPalpite);
+// caixa de conceito e ampliação: não mudam o slide, a etapa nem as respostas; ao fechar, o foco volta para quem abriu
+var abriuCaixa=null;
+function abrirCaixa(id,quem){abriuCaixa=quem;$(id).hidden=false;$(id==='concBox'?'concFechar':'zoomFechar').focus()}
+function fecharCaixa(){$('concBox').hidden=true;$('zoomBox').hidden=true;if(abriuCaixa&&abriuCaixa.focus)abriuCaixa.focus();abriuCaixa=null}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-conc]');
+  if(c){var g=GLOS[c.dataset.conc];if(!g)return;$('concTit').textContent=g.h;$('concDef').textContent=g.d;$('concEx').textContent=g.ex;$('concQ').textContent=g.q;abrirCaixa('concBox',c);return}
+  var z=e.target.closest('[data-zoom]');
+  if(z){$('zoomFig').innerHTML=z.querySelector('.docin').innerHTML;abrirCaixa('zoomBox',z);return}
+  var v=e.target.closest('[data-dvini]');
+  if(v){var f=v.closest('.dvw').querySelector('.dvfig'),ini=f.classList.toggle('ini');v.textContent=ini?'Ver a revelação':'Ver a situação inicial';return}
+  if(e.target.id==='concBox'||e.target.id==='zoomBox'||e.target.id==='concFechar'||e.target.id==='zoomFechar')fecharCaixa();
+});
+
+
+// contador animado
+function contar(el){var alvo=+el.dataset.count,v=0,passo=Math.max(1,Math.round(alvo/60));clearInterval(el._t);
+  el._t=setInterval(function(){v=Math.min(alvo,v+passo);el.textContent='R$ '+v.toLocaleString('pt-BR');if(v>=alvo)clearInterval(el._t)},16)}
+
+// ---------- caixa de música (mesmo esquema do curso de digitação do Portal Lótus V2) ----------
+// Player embutido direto (youtube-nocookie, VISÍVEL, como pede o YouTube), criado no clique;
+// pausar e continuar por postMessage. O cronômetro liga e pausa a música sozinho.
+// youtube.com (e não youtube-nocookie): assim o navegador logado numa conta Premium toca sem anúncios.
+var ORIGEM_YT='https://www.youtube.com';
+var MUS={on:ler('musOn',true),atual:null,tocando:false,recentes:ler('musRecentes',[])};
+function ytIds(u){u=String(u||'').trim();var v=(u.match(/[?&]v=([\w-]{11})/)||u.match(/youtu\.be\/([\w-]{11})/)||u.match(/(?:embed|live|shorts)\/([\w-]{11})/)||(/^[\w-]{11}$/.test(u)?[0,u]:[]))[1],l=(u.match(/[?&]list=([\w-]{10,})/)||[])[1];return {v:v,l:l}}
+function srcPlayer(m){var p=new URLSearchParams({autoplay:'1',loop:'1',rel:'0',playsinline:'1',enablejsapi:'1',origin:location.origin});
+  if(m.l){p.set('list',m.l);return ORIGEM_YT+'/embed/'+(m.v||'videoseries')+'?'+p}
+  p.set('playlist',m.v);return ORIGEM_YT+'/embed/'+m.v+'?'+p}
+function comandoYT(f){var fr=$('musPlayer').querySelector('iframe');if(fr&&fr.contentWindow)fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),ORIGEM_YT)}
+function desenharRecentes(){
+  $('musRecentes').innerHTML=MUS.recentes.length?'<span class="lbl" style="font-size:.7rem">Usadas recentemente</span>'+MUS.recentes.map(function(r,i){return '<button type="button" data-rec="'+i+'">'+(r.v?'<img src="https://i.ytimg.com/vi/'+esc(r.v)+'/mqdefault.jpg" alt="">':'<span class="chip-t">PLAYLIST</span>')+'<span>'+esc(r.t||'Música '+(i+1))+'</span></button>'}).join(''):''}
+function lembrar(m){
+  MUS.recentes=MUS.recentes.filter(function(r){return !(r.v===m.v&&r.l===m.l)});MUS.recentes.unshift(m);MUS.recentes=MUS.recentes.slice(0,6);gravar('musRecentes',MUS.recentes);desenharRecentes();
+  if(!m.t&&m.v)fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+m.v)).then(function(r){return r.json()}).then(function(j){m.t=j.title;gravar('musRecentes',MUS.recentes);desenharRecentes()}).catch(function(){})}
+function escolherMusica(m){
+  m={v:m.v,l:m.l,t:m.t};MUS.atual=m;
+  $('musPlayer').innerHTML='<iframe src="'+esc(srcPlayer(m))+'" title="Música de fundo" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  $('musTocador').hidden=false;$('musPainel').hidden=true;MUS.tocando=true;$('musPausa').textContent='Pausar';lembrar(m);$('musMsg').textContent='';
+}
+function tocar(){if(!MUS.on)return;
+  if(!MUS.atual){if(MUS.recentes.length){escolherMusica(MUS.recentes[0]);return}$('musPainel').hidden=false;$('musMsg').className='sync';$('musMsg').textContent='Escolha uma música para tocar durante o cronômetro.';return}
+  if(!$('musPlayer').querySelector('iframe'))escolherMusica(MUS.atual);else{comandoYT('playVideo');MUS.tocando=true;$('musPausa').textContent='Pausar'}$('musTocador').hidden=false}
+function parar(){if(MUS.atual&&MUS.tocando){comandoYT('pauseVideo');MUS.tocando=false;$('musPausa').textContent='Continuar'}}
+// minimizar: o player fica pequeno no canto, sem botões, e a música continua tocando
+function minimizar(sim){$('musBox').classList.toggle('mini',sim);if(sim)$('musPainel').hidden=true}
+$('musMini').addEventListener('click',function(){minimizar(true)});
+$('musAbrir').addEventListener('click',function(){minimizar(false)});
+$('btnMus').addEventListener('click',function(){if($('musBox').classList.contains('mini')){minimizar(false);return}var p=$('musPainel');p.hidden=!p.hidden;if(!p.hidden)$('musLink').focus()});
+$('musFechar').addEventListener('click',function(){$('musPainel').hidden=true});
+$('musForm').addEventListener('submit',function(e){e.preventDefault();var m=ytIds($('musLink').value);
+  if(!m.v&&!m.l){$('musMsg').className='sync err';$('musMsg').textContent='Não reconheci esse link. Copie o endereço do vídeo ou da playlist no YouTube.';return}
+  $('musLink').value='';escolherMusica(m)});
+$('musBusca').addEventListener('submit',function(e){e.preventDefault();var t=$('musTermo').value.trim();if(t.length<2)return;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(t),'_blank','noopener')});
+$('musRecentes').addEventListener('click',function(e){var b=e.target.closest('[data-rec]');if(b)escolherMusica(MUS.recentes[+b.dataset.rec])});
+$('musPausa').addEventListener('click',function(){if(MUS.tocando){comandoYT('pauseVideo');MUS.tocando=false;this.textContent='Continuar'}else{comandoYT('playVideo');MUS.tocando=true;this.textContent='Pausar'}});
+$('musTrocar').addEventListener('click',function(){$('musPainel').hidden=false;$('musLink').focus()});
+$('musParar').addEventListener('click',function(){$('musPlayer').innerHTML='';$('musTocador').hidden=true;MUS.tocando=false;minimizar(false)});
+desenharRecentes();
+function marcarMus(){document.querySelectorAll('[data-tm="mus"]').forEach(function(b){b.classList.toggle('good',MUS.on);b.textContent=MUS.on?'♪ Música ligada':'♪ Música desligada'})}
+function algumRodando(){return [].some.call(document.querySelectorAll('.timer'),function(t){return !!t._i})}
+
+// cronômetros das atividades, dinâmicas e pausas
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-tm]');if(!b)return;
+  if(b.dataset.tm==='mus'){MUS.on=!MUS.on;gravar('musOn',MUS.on);marcarMus();if(!MUS.on)parar();else if(algumRodando())tocar();return}
+  var t=b.closest('.timer'),tm=t.querySelector('.tm'),go=t.querySelector('[data-tm="go"]');
+  if(t._resta===undefined)t._resta=+t.dataset.s;
+  if(b.dataset.tm==='reset'){clearInterval(t._i);t._i=null;t._resta=+t.dataset.s;tm.textContent=mmss(t._resta);tm.classList.remove('fim');go.textContent='Iniciar';if(!algumRodando())parar();return}
+  if(t._i){clearInterval(t._i);t._i=null;go.textContent='Continuar';if(!algumRodando())parar();return}
+  if(t._resta<=0)return;
+  go.textContent='Pausar';tocar();
+  t._i=setInterval(function(){t._resta--;tm.textContent=mmss(Math.max(0,t._resta));
+    if(t._resta<=0){clearInterval(t._i);t._i=null;tm.textContent='Tempo!';tm.classList.add('fim');go.textContent='Iniciar';if(!algumRodando())parar()}},1000);
+});
+marcarMus();
+
+// ---------- componentes reutilizados ----------
+function flips(el,itens){
+  el.innerHTML=itens.map(function(r){return '<button class="flip" type="button"><div class="in"><div class="face front"><b>'+esc(r.s)+'</b><span>'+esc(r.p)+'</span></div><div class="face back"><span>'+esc(r.r)+'</span></div></div></button>'}).join('');
+  el.addEventListener('click',function(e){var f=e.target.closest('.flip');if(f)f.classList.toggle('open')});
+}
+function barras(el,linhas,max){
+  el.innerHTML=linhas.map(function(l){var w=max>0?Math.min(100,Math.max(0,l.v/max*100)):0;
+    return '<div class="barline"><span>'+esc(l.n)+'</span><div class="track"><i style="width:'+w+'%;background:'+(l.c||'var(--navy)')+'"></i>'+
+    (l.meta!==undefined&&max>0?'<span class="mark" style="left:'+Math.min(100,l.meta/max*100)+'%"></span>':'')+'</div><b class="num" style="text-align:right">'+esc(l.t||brl(l.v))+'</b></div>'}).join('');
+}
+function dicas(btnId,boxId,lista){var n=0;$(btnId).addEventListener('click',function(){if(n>=lista.length)return;n++;var b=$(boxId);b.hidden=false;
+  b.innerHTML=lista.slice(0,n).map(function(t,k){return '<p><b>Dica '+(k+1)+':</b> '+t+'</p>'}).join('');if(n>=lista.length)this.disabled=true})}
+// =============== ATIVIDADE A1·1 DIAGNÓSTICO ===============
+var DG_PERFIS=[['quero','Ainda não tenho negócio'],['familia','Ajudo no negócio da família'],['informal','Tenho negócio sem CNPJ'],['mei','Sou MEI'],['me','Tenho ME ou outra empresa']];
+var DG=[
+  {t:'Anoto todas as vendas e recebimentos do dia.',inv:0,d:'Anote no mesmo dia, num caderno ou no celular. O que não está anotado não existe.'},
+  {t:'Anoto todos os gastos e pagamentos.',inv:0,d:'Guarde o comprovante e anote: data, o quê e quanto.'},
+  {t:'Uso o mesmo dinheiro para a casa e para o negócio.',inv:1,d:'Separe: o negócio paga as contas do negócio; você recebe um valor combinado (pró-labore).'},
+  {t:'Sei quanto tenho a receber de clientes (fiado, cartão, a prazo).',inv:0,d:'Faça a lista de contas a receber: quem, quanto e até quando.'},
+  {t:'Sei quais contas vencem nos próximos 15 dias.',inv:0,d:'Monte a agenda de contas a pagar por data.'},
+  {t:'Pego dinheiro do caixa sem anotar.',inv:1,d:'Toda retirada é anotada como retirada do dono, mesmo as pequenas.'},
+  {t:'Confiro se o dinheiro do caixa bate com o que anotei.',inv:0,d:'Uma vez por semana, compare o caderno com a gaveta e a conta.'},
+  {t:'Sei quanto o dono retira do negócio por mês.',inv:0,d:'Some as retiradas do mês. Depois, combine um valor fixo.'}];
+var dg={perfil:'',r:{}};
+function dgPontos(){var p=0;for(var i=0;i<8;i++){var v=dg.r['q'+i];if(v!==undefined)p+=DG[i].inv?2-v:v}return p}
+function dgDesenhar(){
+  $('dgPerfil').innerHTML=DG_PERFIS.map(function(p){return '<button type="button" class="chip'+(dg.perfil===p[0]?' on':'')+'" data-pf="'+p[0]+'" aria-pressed="'+(dg.perfil===p[0])+'">'+esc(p[1])+'</button>'}).join('');
+  $('dgQuest').innerHTML=DG.map(function(p,i){return '<div class="qrow"><span>'+(i+1)+'. '+esc(p.t)+'</span><div class="seg" role="group" aria-label="Frase '+(i+1)+'">'+['Nunca','Às vezes','Sempre'].map(function(t,k){return '<button type="button" data-q="'+i+'" data-r="'+k+'" aria-pressed="'+(dg.r['q'+i]===k)+'"'+(dg.r['q'+i]===k?' class="on"':'')+'>'+t+'</button>'}).join('')+'</div></div>'}).join('')}
+registrar('a1diag',{nota:false,
+  montar:function(){dgDesenhar();
+    $('dgPerfil').addEventListener('click',function(e){var b=e.target.closest('[data-pf]');if(!b)return;dg.perfil=b.dataset.pf;dgDesenhar();rascunho('a1diag',dg)});
+    $('dgQuest').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;dg.r['q'+b.dataset.q]=+b.dataset.r;dgDesenhar();rascunho('a1diag',dg)});
+    $('dgEnviar').addEventListener('click',function(){
+      if(!dg.perfil){$('dgErr').textContent='Escolha a sua situação (pergunta 1).';return}
+      var falta=DG.filter(function(p,i){return dg.r['q'+i]===undefined}).length;
+      if(falta){$('dgErr').textContent='Ainda falta'+(falta>1?'m ':' ')+falta+' frase'+(falta>1?'s':'')+'.';return}
+      $('dgErr').textContent='';var p=dgPontos(),fx=p<=6?['Alerta','bad','O dinheiro do negócio está correndo risco. A boa notícia: dá para mudar com hábitos simples, e é isso que vamos fazer.']:p<=11?['Atenção','gold','Você já faz parte do caminho. Alguns hábitos ainda deixam o dinheiro “sumir”.']:['Bom caminho','ok','Você já tem bons hábitos. O curso vai ajudar a transformar isso em números para decidir.'];
+      var at=DG.filter(function(q,i){var v=dg.r['q'+i];return (q.inv?2-v:v)===0}).slice(0,3);
+      $('dgRes').innerHTML='<div class="card resumo-dg '+fx[1]+'"><span class="k">Seu diagnóstico</span><b class="t">'+fx[0]+' · '+p+' de 16 pontos</b><p>'+fx[2]+'</p>'+(at.length?'<b>Comece por aqui:</b><ul>'+at.map(function(q){return '<li>'+esc(q.d)+'</li>'}).join('')+'</ul>':'')+'<p class="hint">Este diagnóstico não vale nota. Na última aula, você vai refazer e comparar.</p></div>';
+      enviarAtv('a1diag',{perfil:dg.perfil,r:dg.r},$('a1diag').querySelector('[data-sync]'));
+    })},
+  carregar:function(d){if(!d)return;dg={perfil:d.perfil||'',r:d.r||{}};dgDesenhar()}});
+
+// =============== ATIVIDADE A1·2 PESSOAL OU EMPRESARIAL ===============
+var CL=[
+  ['Compra de 30 fardos de refrigerante para revender','pj','É mercadoria da loja: despesa da empresa.'],
+  ['Mensalidade da escola do filho da dona','pf','É uma despesa da família, por mais importante que seja.'],
+  ['Aluguel do ponto da loja','pj','Sem o ponto, a loja não funciona: é da empresa.'],
+  ['Rancho do mês da família, pago com dinheiro tirado da gaveta do caixa','pf','O dinheiro saiu da loja, mas o gasto é da casa. No livro-caixa, entra como <b>retirada da dona</b>.'],
+  ['DAS (imposto mensal) da empresa','pj','Imposto do CNPJ é obrigação da empresa.'],
+  ['Presente de aniversário da sobrinha, pago com o cartão da empresa','pf','Quem pagou foi a empresa, mas o gasto é pessoal. Vira <b>retirada</b> (e o certo era não usar o cartão da loja).'],
+  ['Sacolas e embalagens da loja, pagas com o Pix pessoal da dona','pj','O gasto é da empresa, mesmo pago pela conta errada. Anote e acerte com a dona depois.'],
+  ['Conta do celular pessoal da dona','pf','Uso pessoal: despesa da pessoa.'],
+  ['Frete do barco para trazer mercadoria de Manaus','pj','Faz parte do custo de trazer mercadoria: é da empresa.'],
+  ['Gasolina da moto no passeio de domingo da família','pf','Passeio é da família. Se a moto fosse usada para entregas, aí seria da empresa.']];
+var cl={r:{},i:0};
+function clDesenhar(){
+  var card=$('clCard'),n=Object.keys(cl.r).length;
+  if(n>=CL.length){var c=CL.filter(function(x,i){return cl.r['i'+i]===x[1]}).length;
+    card.innerHTML='<h3>Você acertou '+c+' de '+CL.length+' de primeira</h3><p>'+(c===10?'Excelente: você separa bem o que é da casa e o que é da loja.':c>=7?'Bom! Reveja as que errou: são as que mais confundem na vida real.':'Reveja as explicações: a regra é olhar <b>para quem é o gasto</b>, não de onde saiu o dinheiro.')+'</p>'+
+      '<ol class="clres">'+CL.map(function(x,i){var ok=cl.r['i'+i]===x[1];return '<li class="'+(ok?'certo':'errado')+'"><b>'+(ok?'✓':'✗')+' '+esc(x[0])+'</b> · '+(x[1]==='pf'?'Pessoal':'Empresarial')+'</li>'}).join('')+'</ol>';
+    return}
+  var i=cl.i,it=CL[i],resp=cl.r['i'+i];
+  card.innerHTML='<div class="seq-meta"><span class="chan">Comércio Nova Olinda</span><span class="hint">'+(i+1)+' de '+CL.length+'</span></div><div class="item-big">'+esc(it[0])+'</div>'+
+    '<div class="row"><button class="btn" type="button" data-v="pf"'+(resp?' disabled':'')+'>Pessoal (PF)</button><button class="btn" type="button" data-v="pj"'+(resp?' disabled':'')+'>Empresarial (PJ)</button></div><p class="toast"></p>';
+  if(resp)clFeedback(card,i,resp);
+}
+function clFeedback(card,i,v){var it=CL[i],ok=v===it[1],fb=card.querySelector('.toast');
+  card.querySelectorAll('button[data-v]').forEach(function(x){x.disabled=true;if(x.dataset.v===v)x.classList.add(ok?'good':'danger')});
+  fb.style.color=ok?'var(--live)':'var(--bad)';fb.innerHTML=(ok?'<b>Certo!</b> ':'<b>Não.</b> ')+it[2];
+  var n=document.createElement('button');n.className='btn on';n.type='button';n.dataset.prox='1';n.textContent=i+1<CL.length?'Próxima':'Ver resultado';card.appendChild(n)}
+registrar('a1class',{
+  montar:function(){clDesenhar();
+    $('clCard').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.prox){var n=Object.keys(cl.r).length;cl.i=Math.min(cl.i+1,CL.length-1);
+        if(n>=CL.length){clDesenhar();enviarAtv('a1class',{r:cl.r},$('a1class').querySelector('[data-sync]'));return}
+        clDesenhar();rascunho('a1class',cl);return}
+      if(b.dataset.refazer){cl={r:{},i:0};clDesenhar();return}
+      var v=b.dataset.v;if(!v||cl.r['i'+cl.i])return;cl.r['i'+cl.i]=v;clFeedback($('clCard'),cl.i,v);rascunho('a1class',cl)})},
+  carregar:function(d,orig){if(!d||!d.r)return;cl={r:d.r,i:Math.min(Object.keys(d.r).length,CL.length-1)};if(orig!=='enviada'&&Object.keys(d.r).length<CL.length)cl.i=Object.keys(d.r).length;clDesenhar();
+    if(orig==='enviada'){var c=$('clCard'),b=document.createElement('button');b.className='btn';b.type='button';b.dataset.refazer='1';b.textContent='Refazer (a versão enviada fica guardada)';c.appendChild(b)}}});
+
+// =============== ATIVIDADE A1·3 RETIRADA ===============
+var RT_SEMANA=[['Segunda','Caixa da manhã',0],['Terça','Boleto do fornecedor',-2400],['Quinta','Maquininha deposita vendas antigas',1800],['Sexta','Aluguel do depósito',-800]],RT_CAIXA=3000;
+var rt={v:'',lucro:'',forma:''};
+var RT_LUCRO=[['sim','Sim: é o que a loja ganhou','Não. Esse dinheiro é o caixa de hoje, e na terça R$ 2.400 já têm dono: o fornecedor.'],['metade','Uma parte é lucro, a outra é do fornecedor','Não dá para saber. Lucro depende das vendas e dos custos do período, não do dinheiro da gaveta.'],['nao','Não: é o dinheiro de hoje, e parte já tem destino','Isso. Caixa é o dinheiro disponível agora. Lucro é outra conta.']];
+var RT_FORMA=[['cheio','Retirar quando o caixa estiver cheio','O caixa cheio de hoje pode ser o boleto de amanhã, como na terça desta semana.'],['gaveta','Pegar da gaveta quando precisar e anotar depois','Retirada sem regra é o que deixa o caixa “sumir”. Anotar depois costuma virar esquecer.'],['prolabore','Combinar um pró-labore fixo que caiba no caixa, e pegar só isso','Isso. Um valor combinado, numa data em que o caixa aguenta, deixa a casa e a loja organizadas.']];
+function rtCalc(ret){var s=RT_CAIXA-ret,lin=[],menor=s,dm='Segunda';RT_SEMANA.forEach(function(d,i){if(i)s+=d[2];lin.push([d[0],d[1],i?d[2]:RT_CAIXA,s]);if(s<menor){menor=s;dm=d[0]}});return {lin:lin,menor:menor,dia:dm}}
+function rtDesenhar(){var ret=num(rt.v),c=rtCalc(ret);
+  $('rtTab').innerHTML='<tr><td>Segunda</td><td>Retirada da dona</td><td class="r num">'+(ret?'− '+brl(ret).replace('R$ ','R$ '):'—')+'</td><td class="r num"></td></tr>'+
+    c.lin.map(function(l,i){return '<tr><td>'+l[0]+'</td><td>'+esc(l[1])+'</td><td class="r num">'+(i?(l[2]>0?'+ ':'− ')+brl(Math.abs(l[2])):brl(l[2]))+'</td><td class="r num'+(l[3]<0?' neg':'')+'">'+brl(l[3])+'</td></tr>'}).join('');
+  var m=$('rtMsg');if(rt.v===''){m.innerHTML='';return}
+  if(ret>RT_CAIXA){m.innerHTML='<p class="warn">O caixa só tem '+brl(RT_CAIXA)+'.</p>';return}
+  m.innerHTML=c.menor<0?'<p class="warn"><b>Falta '+brl(-c.menor)+' na '+c.dia.toLowerCase()+'.</b> O boleto do fornecedor não seria pago: viriam multa, juros e a confiança do fornecedor em risco.</p>':
+    c.menor<200?'<p class="note"><b>Cabe, mas sem folga:</b> na terça o caixa fica em '+brl(c.menor)+'. Qualquer imprevisto vira falta de dinheiro.</p>':
+    '<p class="okbox"><b>Cabe.</b> O dia mais apertado é '+c.dia.toLowerCase()+', com '+brl(c.menor)+'. Lembre: isso é o que o caixa aguenta <b>esta semana</b>, não o lucro.</p>'}
+function rtOpcoes(id,lista,campo){$(id).innerHTML=lista.map(function(o){return '<button type="button" class="btn'+(rt[campo]===o[0]?(o[0]===(campo==='lucro'?'nao':'prolabore')?' right':' wrong'):'')+'" data-o="'+o[0]+'">'+esc(o[1])+'</button>'}).join('');
+  var e=lista.filter(function(o){return o[0]===rt[campo]})[0],fb=$(id+'Fb');fb.textContent=e?e[2]:'';fb.style.color=e&&e[0]===(campo==='lucro'?'nao':'prolabore')?'var(--live)':'var(--bad)'}
+registrar('a1ret',{
+  montar:function(){
+    $('rtAtalhos').innerHTML=[0,300,600,1000,2000].map(function(v){return '<button class="btn sm" type="button" data-rv="'+v+'">'+brl0(v)+'</button>'}).join('');
+    $('rtAtalhos').addEventListener('click',function(e){var b=e.target.closest('[data-rv]');if(!b)return;rt.v=b.dataset.rv;$('rtValor').value=brl(+rt.v).replace('R$ ','');rtDesenhar();rascunho('a1ret',rt)});
+    $('rtValor').addEventListener('input',function(){rt.v=this.value;rtDesenhar();rascunho('a1ret',rt)});
+    $('rtLucro').addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(!b)return;rt.lucro=b.dataset.o;rtOpcoes('rtLucro',RT_LUCRO,'lucro');rascunho('a1ret',rt)});
+    $('rtForma').addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(!b)return;rt.forma=b.dataset.o;rtOpcoes('rtForma',RT_FORMA,'forma');rascunho('a1ret',rt)});
+    $('rtEnviar').addEventListener('click',function(){var ret=Math.round(num(rt.v)*100)/100;
+      if(rt.v===''||ret<0||ret>RT_CAIXA){$('rtErr').textContent='Digite um valor de retirada entre R$ 0 e R$ 3.000.';return}
+      if(!rt.lucro||!rt.forma){$('rtErr').textContent='Responda as duas perguntas.';return}
+      $('rtErr').textContent='';enviarAtv('a1ret',{retirada:ret,forma:rt.forma,lucro:rt.lucro},$('a1ret').querySelector('[data-sync]'))});
+    rtOpcoes('rtLucro',RT_LUCRO,'lucro');rtOpcoes('rtForma',RT_FORMA,'forma');rtDesenhar()},
+  carregar:function(d){if(!d)return;rt={v:d.retirada!==undefined?String(d.retirada):(d.v||''),lucro:d.lucro||'',forma:d.forma||''};$('rtValor').value=rt.v===''?'':brl(num(rt.v)).replace('R$ ','');rtOpcoes('rtLucro',RT_LUCRO,'lucro');rtOpcoes('rtForma',RT_FORMA,'forma');rtDesenhar()}});
+
+// =============== ATIVIDADE A1·4 LIVRO-CAIXA ===============
+var MV=[
+  ['Vendas à vista em dinheiro e Pix',9000,'e','Dinheiro que entrou de verdade: entrada.'],
+  ['Vendas no cartão de débito (já caíram na conta)',3000,'e','Débito cai rápido: já é entrada.'],
+  ['Vendas no cartão de crédito parcelado (o dinheiro cai em 30/01)',5000,'n','A venda aconteceu (é faturamento), mas o dinheiro só entra em janeiro: é conta a receber.'],
+  ['Venda a prazo para o Mercadinho São José (vence 07/01)',3000,'n','Ainda não foi paga: é conta a receber, não entra no caixa agora.'],
+  ['Compra de mercadorias, paga aos fornecedores',7000,'s','Pagou: saída da empresa.'],
+  ['Aluguel do ponto',1200,'s','Despesa da loja, paga: saída.'],
+  ['Frete do barco Manaus–Nova Olinda',900,'s','Custo de trazer mercadoria, pago: saída.'],
+  ['Energia e água da loja',450,'s','Conta da loja, paga: saída.'],
+  ['Internet e mensalidade da maquininha',300,'s','Despesa da loja, paga: saída.'],
+  ['Sacolas e embalagens',150,'s','Despesa da loja, paga: saída.'],
+  ['Dinheiro que a dona levou para as despesas de casa',1500,'r','Saiu do caixa, mas não é despesa da loja: é retirada do dono.'],
+  ['Pedido de bebidas recebido, para pagar em 05/01',3200,'n','A mercadoria chegou, mas o pagamento é em janeiro: é conta a pagar.']];
+var MV_OP=[['e','Entrada'],['s','Saída'],['r','Retirada'],['n','Não mexe']];
+var mv={t:{},saldo:''};
+function mvDesenhar(fb){
+  $('mvLista').innerHTML=MV.map(function(m,i){var v=mv.t['i'+i],ok=fb&&v===m[2];
+    return '<div class="card mvlin'+(fb?(ok?' certo':' errado'):'')+'"><div class="mvtop"><span>'+(i+1)+'. '+esc(m[0])+'</span><b class="num">'+brl(m[1])+'</b></div>'+
+    '<div class="seg" role="group" aria-label="Movimentação '+(i+1)+'">'+MV_OP.map(function(o){return '<button type="button" data-m="'+i+'" data-t="'+o[0]+'" aria-pressed="'+(v===o[0])+'"'+(v===o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'+
+    (fb?'<p class="mvfb">'+(ok?'✓ ':'✗ Resposta: <b>'+MV_OP.filter(function(o){return o[0]===m[2]})[0][1]+'</b>. ')+esc(m[3])+'</p>':'')+'</div>'}).join('')}
+registrar('a1mov',{
+  montar:function(){mvDesenhar();
+    $('mvLista').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;mv.t['i'+b.dataset.m]=b.dataset.t;mvDesenhar();rascunho('a1mov',mv)});
+    $('mvSaldo').addEventListener('input',function(){mv.saldo=this.value;rascunho('a1mov',mv)});
+    dicas('mvDica','mvDicas',['O saldo final é: saldo inicial + entradas − saídas − retiradas.','“Não mexe” fica fora da conta: nem soma, nem diminui.','Some só as entradas que você marcou. Depois, some saídas e retiradas.']);
+    $('mvEnviar').addEventListener('click',function(){
+      var falta=MV.filter(function(m,i){return !mv.t['i'+i]}).length;
+      if(falta){$('mvErr').textContent='Falta registrar '+falta+' movimentaç'+(falta>1?'ões':'ão')+'.';return}
+      if(String(mv.saldo).trim()===''){$('mvErr').textContent='Digite o saldo do fim de dezembro.';return}
+      $('mvErr').textContent='';var s=Math.round(num(mv.saldo)*100)/100,ac=MV.filter(function(m,i){return mv.t['i'+i]===m[2]}).length,sok=perto(s,5500);
+      var ent=0,sai=0,ret=0;MV.forEach(function(m,i){var v=mv.t['i'+i];if(v==='e')ent+=m[1];else if(v==='s')sai+=m[1];else if(v==='r')ret+=m[1]});
+      var conta=5000+ent-sai-ret;
+      mvDesenhar(true);$('mvScore').textContent=(ac+(sok?1:0))+' de 13';
+      $('mvRes').innerHTML='<div class="card"><b>O saldo</b><p>Pelas suas marcações: R$ 5.000 + '+brl(ent)+' − '+brl(sai)+' − '+brl(ret)+' = <b>'+brl(conta)+'</b>.</p>'+
+        (sok?'<p class="okbox">Saldo certo: <b>R$ 5.500</b>.</p>':'<p class="warn">Você digitou '+brl(s)+'. '+(perto(conta,5500)?'Suas marcações estão certas: refaça a conta.':'Corrija as marcações com ✗ e refaça a conta.')+'</p>')+
+        '<p class="hint">Pode corrigir e enviar de novo: a versão anterior fica guardada.</p></div>';
+      enviarAtv('a1mov',{t:mv.t,saldo:s},$('a1mov').querySelector('[data-sync]'))})},
+  carregar:function(d){if(!d)return;mv={t:d.t||{},saldo:d.saldo===undefined?'':String(d.saldo)};$('mvSaldo').value=mv.saldo===''?'':brl(num(mv.saldo)).replace('R$ ','');mvDesenhar()}});
+
+// =============== ATIVIDADE A1·5 CONTAS A PAGAR E A RECEBER ===============
+var CT=[
+  ['BOLETO','Distribuidora Rio Negro Bebidas','Referente ao pedido de bebidas de dezembro','05/01/2027',3200,'p'],
+  ['RECIBO DE ALUGUEL','Aluguel do ponto · janeiro','Proprietário: Sr. Raimundo','10/01/2027',1200,'p'],
+  ['CONTA DE ENERGIA E ÁGUA','Loja · consumo de dezembro','Leitura: 28/12','12/01/2027',450,'p'],
+  ['DAS · SIMPLES NACIONAL','Valor informado pela contabilidade (fictício)','Competência: dezembro','20/01/2027',965,'p'],
+  ['NOTA DE COMPRA','Atacado Madeira · mercearia','Pagamento a prazo','25/01/2027',2000,'p'],
+  ['NOTA DE VENDA A PRAZO','Cliente: Mercadinho São José','Venda de dezembro','07/01/2027',3000,'r'],
+  ['EXTRATO DA MAQUININHA','Vendas no crédito parcelado','Crédito previsto na conta','30/01/2027',5000,'r']];
+var ct={c:CT.map(function(){return {tipo:'',valor:'',dia:''}}),diaMenor:'',menor:''};
+function ctDocs(){$('ctDocs').innerHTML=CT.map(function(d,i){var x=ct.c[i];return '<div class="card ctdoc"><div class="docmini"><span class="dtipo">'+d[0]+'</span><b>'+esc(d[1])+'</b><span>'+esc(d[2])+'</span><span>Vencimento: <b>'+d[3]+'</b> · Valor: <b>'+brl(d[4])+'</b></span></div>'+
+  '<div class="seg" role="group" aria-label="Documento '+(i+1)+'"><button type="button" data-d="'+i+'" data-tp="p" aria-pressed="'+(x.tipo==='p')+'"'+(x.tipo==='p'?' class="on"':'')+'>A pagar</button><button type="button" data-d="'+i+'" data-tp="r" aria-pressed="'+(x.tipo==='r')+'"'+(x.tipo==='r'?' class="on"':'')+'>A receber</button></div>'+
+  '<div class="row"><label for="ctV'+i+'">Valor (R$)</label><input class="money" id="ctV'+i+'" data-d="'+i+'" data-k="valor" type="text" inputmode="decimal" value="'+esc(x.valor)+'"><label for="ctD'+i+'">Dia</label><input class="n" id="ctD'+i+'" data-d="'+i+'" data-k="dia" type="number" inputmode="numeric" min="1" max="31" value="'+esc(x.dia)+'"></div></div>'}).join('')}
+function ctLinhas(){return ct.c.map(function(x,i){return {i:i,tp:x.tipo,v:Math.round(num(x.valor)*100)/100,dia:parseInt(x.dia,10)}}).sort(function(a,b){return a.dia-b.dia||(a.tp==='r'?-1:1)})}
+function ctAgenda(mostrarSaldo){var s=5500;
+  $('ctTab').innerHTML='<tr><td>31/12</td><td>Saldo de hoje</td><td></td><td></td><td class="r num">'+brl(5500)+'</td></tr>'+ctLinhas().map(function(l){s+=l.tp==='r'?l.v:-l.v;
+    return '<tr><td>'+String(l.dia).padStart(2,'0')+'/01</td><td>'+esc(CT[l.i][1])+'</td><td class="r num">'+(l.tp==='r'?brl(l.v):'')+'</td><td class="r num">'+(l.tp==='p'?brl(l.v):'')+'</td><td class="r num'+(mostrarSaldo&&s<0?' neg':'')+'">'+(mostrarSaldo?brl(s):'<span class="tampa vis" style="position:static;padding:0 .6em">?</span>')+'</td></tr>'}).join('')}
+function ctCompleto(){return ct.c.every(function(x){var d=parseInt(x.dia,10);return (x.tipo==='p'||x.tipo==='r')&&num(x.valor)>0&&d>=1&&d<=31})}
+registrar('a1contas',{
+  montar:function(){ctDocs();
+    $('ctDocs').addEventListener('click',function(e){var b=e.target.closest('[data-tp]');if(!b)return;ct.c[+b.dataset.d].tipo=b.dataset.tp;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});rascunho('a1contas',ct)});
+    $('ctDocs').addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;ct.c[+e.target.dataset.d][k]=e.target.value;rascunho('a1contas',ct)});
+    $('ctMontar').addEventListener('click',function(){if(!ctCompleto()){$('ctErr').textContent='Complete os 7 documentos: a pagar ou a receber, valor e dia (1 a 31).';return}
+      $('ctErr').textContent='';$('ctAgenda').hidden=false;ctAgenda(false);$('ctDia').focus()});
+    $('ctDia').addEventListener('input',function(){ct.diaMenor=this.value;rascunho('a1contas',ct)});
+    $('ctMenor').addEventListener('input',function(){ct.menor=this.value;rascunho('a1contas',ct)});
+    $('ctEnviar').addEventListener('click',function(){
+      if(!ctCompleto()){$('ctErr').textContent='Complete os 7 documentos.';return}
+      var dm=parseInt(ct.diaMenor,10),vm=Math.round(num(ct.menor)*100)/100;
+      if(!(dm>=1&&dm<=31)||String(ct.menor).trim()===''){$('ctErr').textContent='Diga o dia e o saldo mais baixo.';return}
+      $('ctErr').textContent='';ctAgenda(true);
+      var ac=0,erros=[];CT.forEach(function(d,i){var x=ct.c[i],ok=x.tipo===d[5]&&perto(num(x.valor),d[4])&&parseInt(x.dia,10)===+d[3].slice(0,2);if(ok)ac++;else erros.push('<li><b>'+esc(d[1])+'</b>: '+(d[5]==='p'?'a pagar':'a receber')+', '+brl(d[4])+', dia '+d[3].slice(0,2)+'.</li>')});
+      var okD=dm===25,okV=perto(vm,685);ac+=(okD?1:0)+(okV?1:0);$('ctScore').textContent=ac+' de 9';
+      $('ctRes').innerHTML='<div class="card">'+(erros.length?'<p class="warn">Confira estes documentos:</p><ul>'+erros.join('')+'</ul>':'<p class="okbox">Os 7 documentos estão certos.</p>')+
+        (okD&&okV?'<p class="okbox">Isso: o caixa fica mais baixo no <b>dia 25</b>, com <b>R$ 685</b>. Os R$ 5.500 de hoje já têm destino.</p>':'<p class="warn">O dia mais apertado é o <b>dia 25</b>: depois de pagar o Atacado Madeira, sobram <b>R$ 685</b>. Siga a coluna “Saldo” linha por linha.</p>')+
+        '<p class="hint">A receber: R$ 8.000. A pagar: R$ 7.815. Pode corrigir e enviar de novo.</p></div>';
+      enviarAtv('a1contas',{c:ct.c.map(function(x){return {tipo:x.tipo,valor:Math.round(num(x.valor)*100)/100,dia:parseInt(x.dia,10)}}),diaMenor:dm,menor:vm},$('a1contas').querySelector('[data-sync]'))})},
+  carregar:function(d){if(!d||!d.c)return;ct={c:CT.map(function(x,i){var y=d.c[i]||{};return {tipo:y.tipo||'',valor:y.valor===undefined||y.valor===''?'':String(y.valor),dia:y.dia===undefined?'':String(y.dia)}}),diaMenor:d.diaMenor===undefined?'':String(d.diaMenor),menor:d.menor===undefined?'':String(d.menor)};
+    ctDocs();$('ctDia').value=ct.diaMenor;$('ctMenor').value=ct.menor;if(ctCompleto()){$('ctAgenda').hidden=false;ctAgenda(false)}}});
+
+// =============== ATIVIDADE A1·6 COMPROMISSO ===============
+var CP=[['conta','Usar uma conta só para o negócio'],['prolabore','Definir um pró-labore fixo'],['anotar','Anotar entradas e saídas no mesmo dia'],['agenda','Montar a agenda de contas a pagar e a receber'],['conferir','Conferir o caixa toda semana'],['comprovantes','Guardar todos os comprovantes'],['formalizar','Ver se o meu negócio cabe no MEI (ou formalizar)'],['cobrar','Organizar a cobrança de quem me deve']];
+var CP_PRAZO=[['semana','Esta semana'],['15dias','Em 15 dias'],['curso','Até o fim do curso (18/12)'],['30dias','Em 30 dias']];
+var cp={acoes:[],indicador:'',frase:''};
+function cpDesenhar(){
+  $('cpAcoes').innerHTML=CP.map(function(a){var on=cp.acoes.some(function(x){return x.k===a[0]});return '<button type="button" class="chip'+(on?' on':'')+'" data-a="'+a[0]+'" aria-pressed="'+on+'">'+esc(a[1])+'</button>'}).join('');
+  $('cpPrazos').innerHTML=cp.acoes.map(function(x,i){var n=CP.filter(function(a){return a[0]===x.k})[0][1];return '<div class="row"><label for="cpP'+i+'"><b>'+esc(n)+'</b>: prazo</label><select id="cpP'+i+'" data-pi="'+i+'"><option value="">escolha</option>'+CP_PRAZO.map(function(p){return '<option value="'+p[0]+'"'+(x.prazo===p[0]?' selected':'')+'>'+p[1]+'</option>'}).join('')+'</select></div>'}).join('')}
+registrar('a1comp',{nota:false,
+  montar:function(){cpDesenhar();
+    $('cpAcoes').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var k=b.dataset.a,i=cp.acoes.findIndex(function(x){return x.k===k});
+      if(i>=0)cp.acoes.splice(i,1);else{if(cp.acoes.length>=3){$('cpErr').textContent='No máximo 3 ações. Desmarque uma para trocar.';return}cp.acoes.push({k:k,prazo:''})}
+      $('cpErr').textContent='';cpDesenhar();rascunho('a1comp',cp)});
+    $('cpPrazos').addEventListener('change',function(e){var i=e.target.dataset.pi;if(i===undefined)return;cp.acoes[+i].prazo=e.target.value;rascunho('a1comp',cp)});
+    $('cpInd').addEventListener('input',function(){cp.indicador=this.value;rascunho('a1comp',cp)});
+    $('cpFrase').addEventListener('input',function(){cp.frase=this.value;rascunho('a1comp',cp)});
+    $('cpEnviar').addEventListener('click',function(){
+      if(!cp.acoes.length){$('cpErr').textContent='Escolha pelo menos uma ação.';return}
+      if(cp.acoes.some(function(x){return !x.prazo})){$('cpErr').textContent='Escolha o prazo de cada ação.';return}
+      if(cp.indicador.trim().length<8){$('cpErr').textContent='Escreva como você vai saber que cumpriu (uma frase).';return}
+      $('cpErr').textContent='';enviarAtv('a1comp',{acoes:cp.acoes,indicador:cp.indicador.trim(),frase:cp.frase.trim()},$('a1comp').querySelector('[data-sync]'),function(j){if(j)$('cpErr').innerHTML='<span style="color:var(--live)">Compromisso registrado. Vamos lembrar dele na próxima aula.</span>'})})},
+  carregar:function(d){if(!d)return;cp={acoes:(d.acoes||[]).slice(0,3),indicador:d.indicador||'',frase:d.frase||''};$('cpInd').value=cp.indicador;$('cpFrase').value=cp.frase;cpDesenhar()}});
+
+// =============== ATIVIDADE A1·7 AVALIAÇÃO ===============
+var AV=[
+  {t:'Uma loja vendeu R$ 30 mil no mês, recebeu R$ 18 mil e tem R$ 7 mil no caixa. Qual foi o lucro?',o:['R$ 30 mil','R$ 18 mil','R$ 7 mil','Não dá para saber com esses dados'],c:3,e:'Isso. Lucro = vendas − custo do que foi vendido − despesas do período. Nenhum desses números é o custo da mercadoria vendida.',w:'Algum desses números diz quanto custou a mercadoria que foi vendida?'},
+  {t:'Faturamento é…',o:['O valor das vendas realizadas, recebidas ou não','O dinheiro que entrou no caixa','O que sobra depois de pagar as contas'],c:0,e:'Isso. O dinheiro que entrou é o recebimento; o que sobra de resultado é o lucro.',w:'Pense na venda no crédito que cai em 30 dias: ela já é faturamento?'},
+  {t:'A dona pegou R$ 300 da gaveta da loja para pagar a conta de luz de casa. Como anotar no livro-caixa?',o:['Saída como retirada da dona','Saída como despesa de energia da loja','Não precisa anotar: ela devolve depois'],c:0,e:'Isso. O gasto é da casa: é retirada. Se for anotado como despesa da loja, a loja parece gastar mais do que gasta.',w:'De quem é a conta de luz: da casa ou da loja?'},
+  {t:'Um açaí vende cerca de R$ 9 mil por mês, todo mês. Pode ser MEI?',o:['Não: são uns R$ 108 mil por ano, acima do limite de R$ 81 mil','Sim: o limite do MEI é de R$ 81 mil por mês','Sim, desde que pague o DAS em dia'],c:0,e:'Isso. 9 mil × 12 = 108 mil por ano. O limite do MEI é anual: R$ 81 mil.',w:'Multiplique por 12 e compare com o limite, que é por ano.'},
+  {t:'Pró-labore é…',o:['A remuneração combinada pelo trabalho do dono, que cabe no negócio','Tudo o que sobra no caixa no fim do mês','A parte do lucro dividida entre os sócios'],c:0,e:'Isso. A parte do lucro dividida entre os sócios é a distribuição de lucros.',w:'Uma das opções é distribuição de lucros. Qual é o pagamento pelo trabalho?'},
+  {t:'Venda a prazo de R$ 3.000, para o cliente pagar no dia 7. Quando ela entra no caixa?',o:['No dia da venda','No dia em que o cliente pagar','Nunca: ela só aparece no lucro'],c:1,e:'Isso. Até o dia 7, é conta a receber.',w:'O dinheiro já está na gaveta no dia da venda?'},
+  {t:'Caixa de hoje: R$ 2.000. Dia 3: paga R$ 1.500. Dia 4: recebe R$ 800. Dia 6: paga R$ 1.000. Qual é o menor saldo?',o:['R$ 300, no dia 6','R$ 500, no dia 3','− R$ 500, no dia 6','R$ 1.300, no dia 4'],c:0,e:'Isso. 2.000 − 1.500 = 500; + 800 = 1.300; − 1.000 = 300.',w:'Faça a conta na ordem dos dias, sem esquecer a entrada do dia 4.'},
+  {t:'O DAS do MEI de comércio passou de R$ 76,90 em 2025 para R$ 82,05 em 2026. Por quê?',o:['Porque acompanha o salário mínimo (o INSS do MEI é 5% do mínimo)','Porque o faturamento das lojas aumentou','Porque cada loja escolhe o valor todo ano'],c:0,e:'Isso. O mínimo foi de R$ 1.518 para R$ 1.621; 5% dá R$ 81,05, mais R$ 1 de ICMS.',w:'O DAS do MEI é fixo e não depende do quanto a loja vendeu. Do que ele depende?'}];
+var AVB=[
+  {t:'Uma padaria vendeu R$ 12 mil e pagou R$ 9 mil em contas no mês. Lucrou R$ 3 mil?',o:['Sim','Não dá para saber: falta o custo do que foi vendido e as despesas do mês'],c:1,e:'Isso. O que foi pago pode ser estoque que ainda não foi vendido.'},
+  {t:'Uma venda de R$ 600 no crédito em 3 vezes entra no faturamento do mês como…',o:['R$ 600','R$ 200'],c:0,e:'Isso. A venda inteira aconteceu neste mês; o recebimento é que vem em parcelas.'},
+  {t:'O dono pagou com o cartão da loja um tênis para ele. No livro-caixa, isso é…',o:['Retirada do dono','Despesa da loja'],c:0,e:'Isso. O gasto é pessoal.'},
+  {t:'Uma costureira vende R$ 6 mil por mês. Por ano, são…',o:['R$ 72 mil: cabe no MEI','R$ 60 mil: cabe no MEI','R$ 72 mil: não cabe no MEI'],c:0,e:'Isso. 6 × 12 = 72 mil, abaixo de R$ 81 mil.'},
+  {t:'A loja apurou lucro e parte dele foi para a dona. Isso é…',o:['Pró-labore','Distribuição de lucros'],c:1,e:'Isso. Pró-labore é pelo trabalho; distribuição é parte do lucro.'},
+  {t:'Comprou mercadoria para pagar em 30 dias. Sai do caixa…',o:['Hoje','No dia do pagamento'],c:1,e:'Isso. Até lá, é conta a pagar.'},
+  {t:'Caixa R$ 1.000. Dia 2 paga R$ 700. Dia 5 recebe R$ 400. Dia 8 paga R$ 600. Menor saldo?',o:['R$ 100, no dia 8','R$ 300, no dia 2','− R$ 300, no dia 8'],c:0,e:'Isso. 1.000 − 700 = 300; + 400 = 700; − 600 = 100.'},
+  {t:'Um MEI de serviços paga, em 2026, um DAS de…',o:['R$ 86,05 (R$ 81,05 de INSS + R$ 5 de ISS)','R$ 82,05','5% do que vendeu no mês'],c:0,e:'Isso. Serviços pagam ISS (R$ 5) em vez de ICMS (R$ 1).'}];
+var av={r:{},corr:{}};
+function avMontar(){var box=$('avQuiz');box.innerHTML='';
+  AV.forEach(function(q,qi){var d=document.createElement('div');d.className='card q';
+    d.innerHTML='<b>'+(qi+1)+'. '+esc(q.t)+'</b><div class="opts">'+q.o.map(function(op,k){return '<button type="button" class="btn" data-q="'+qi+'" data-k="'+k+'">'+esc(op)+'</button>'}).join('')+'</div><div class="fb" aria-live="polite"></div>';box.appendChild(d)});
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;avClique(+b.dataset.q,+b.dataset.k,true)})}
+function avClique(qi,k,usuario){var q=AV[qi],d=$('avQuiz').children[qi],ok=k===q.c,b=d.querySelector('[data-k="'+k+'"]'),fb=d.querySelector('.fb');
+  d.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('right','wrong')});b.classList.add(ok?'right':'wrong');
+  fb.style.color=ok?'var(--live)':'var(--bad)';fb.textContent=ok?q.e:q.w;
+  if(av.r['q'+qi]===undefined){av.r['q'+qi]=k;if(usuario)rascunho('a1aval',av)}else if(ok)av.corr[qi]=1;
+  avPlacar(usuario)}
+function avPlacar(usuario){var n=Object.keys(av.r).length;if(n<AV.length)return;
+  var c=AV.filter(function(q,i){return av.r['q'+i]===q.c}).length;$('avScore').innerHTML='<b>'+c+' de '+AV.length+' de primeira.</b> '+(c===AV.length?'Todas certas!':'Releia a explicação das que errou.');
+  if(usuario&&!av.enviado){av.enviado=true;enviarAtv('a1aval',{r:av.r},$('a1aval').querySelector('[data-sync]'));avExtra()}}
+function avExtra(){if($('avExtra'))return;var erradas=AV.map(function(q,i){return i}).filter(function(i){return av.r['q'+i]!==AV[i].c}),fila=erradas.length?erradas:[6],fi=0;
+  var ex=document.createElement('div');ex.className='card q extra';ex.id='avExtra';$('avScore').after(ex);
+  function mostrar(){var b=AVB[fila[fi]];ex.innerHTML='<span class="k">Questão parecida · não vale nota</span><b>'+esc(b.t)+'</b><div class="opts">'+b.o.map(function(o,k){return '<button type="button" class="btn" data-xb="'+k+'">'+esc(o)+'</button>'}).join('')+'</div><div class="fb"></div>'}
+  ex.addEventListener('click',function(e){var bt=e.target.closest('[data-xb],[data-xn]');if(!bt)return;if(bt.dataset.xn){fi++;mostrar();return}
+    var b=AVB[fila[fi]],ok=+bt.dataset.xb===b.c;ex.querySelectorAll('[data-xb]').forEach(function(x){x.classList.remove('right','wrong')});bt.classList.add(ok?'right':'wrong');
+    var fb=ex.querySelector('.fb');fb.style.color=ok?'var(--live)':'var(--bad)';fb.textContent=ok?b.e:'Ainda não. Releia a explicação da questão '+(fila[fi]+1)+'.';
+    if(ok&&fi+1<fila.length&&!ex.querySelector('[data-xn]')){var n=document.createElement('button');n.type='button';n.className='btn on';n.dataset.xn='1';n.textContent='Outra questão parecida';ex.appendChild(n)}});
+  mostrar()}
+registrar('a1aval',{
+  montar:avMontar,
+  carregar:function(d,orig){if(!d||!d.r)return;av={r:{},corr:{},enviado:orig==='enviada'||orig==='fila'};Object.keys(d.r).forEach(function(k){avClique(+k.slice(1),d.r[k],false)});
+    if(Object.keys(av.r).length>=AV.length&&!av.enviado){av.enviado=true;enviarAtv('a1aval',{r:av.r},$('a1aval').querySelector('[data-sync]'));avExtra()}}});
+
+// =============== SIMULAÇÕES DOS SLIDES ===============
+// Fim de semana da Dona Rita: vender muito e faltar dinheiro na terça
+function zFds(){var v=+$('zFdsV').value,r=+$('zFdsR').value,tem=800+v-r,falta=2400-tem;
+  $('zFdsVTxt').textContent=brl0(v)+' de R$ 4.800';$('zFdsRTxt').textContent=brl0(r);
+  barras($('zFdsBars'),[{n:'Vendeu no fim de semana',v:4800,c:'var(--muted)'},{n:'Tem na terça',v:Math.max(0,tem),c:falta>0?'var(--bad)':'var(--live)'},{n:'Boleto de terça',v:2400,c:'var(--gold)'}],4800);
+  $('zFdsMsg').innerHTML=falta>0?'Faltam <b>'+brl0(falta)+'</b> para o boleto. Ela vendeu '+brl0(4800)+', mas '+brl0(4800-v)+' só entram depois.':'Dá para pagar o boleto e sobram <b>'+brl0(-falta)+'</b>.'}
+// Cabe no MEI? (limites vigentes em 13/12/2026: LC 123/2006 e gov.br/memp)
+function zMei(){var m=num($('zMeiV').value),a=m*12,t,x;
+  $('zMeiAno').textContent=brl0(a);
+  if(m<=0){t='—';x='Digite as vendas de um mês.'}
+  else if(a<=81000){t='Cabe no MEI';x='Até R$ 81 mil por ano. Paga o DAS fixo (comércio: R$ 82,05 por mês em 2026).'}
+  else if(a<=360000){t='Microempresa (ME)';x='Passou do limite do MEI: precisa virar ME. A data da mudança depende de quanto passou: confirme com o contador. No Simples Nacional, o DAS da ME é calculado sobre o faturamento.'}
+  else if(a<=4800000){t='Empresa de Pequeno Porte (EPP)';x='Entre R$ 360 mil e R$ 4,8 milhões por ano.'}
+  else{t='Acima do Simples Nacional';x='Mais de R$ 4,8 milhões por ano: outras regras de imposto.'}
+  $('zMeiTipo').textContent=t;$('zMeiTxt').textContent=x}
+// Janeiro dia a dia (estudo de caso): atraso do Mercadinho e retirada extra
+var ZAG=[[5,'Boleto · Distribuidora Rio Negro',-3200],[7,'Mercadinho São José paga',3000],[10,'Aluguel do ponto',-1200],[12,'Energia e água',-450],[20,'DAS do Simples (fictício)',-965],[25,'Atacado Madeira',-2000],[30,'Maquininha · crédito',5000]];
+function zAg(){var at=$('zAgAtraso').checked,ret=+$('zAgRet').value,s=5500-ret,menor=s,dm='hoje',falta=null;
+  $('zAgRetTxt').textContent=brl0(ret);
+  var ev=ZAG.map(function(e){return [at&&/Mercadinho/.test(e[1])?26:e[0],e[1]+(at&&/Mercadinho/.test(e[1])?' (atrasou)':''),e[2]]}).sort(function(a,b){return a[0]-b[0]||b[2]-a[2]});
+  var h='<tr><td>31/12</td><td>Saldo de hoje'+(ret?' − retirada':'')+'</td><td class="r num">'+(ret?'− '+brl0(ret):'')+'</td><td class="r num">'+brl0(s)+'</td></tr>';
+  ev.forEach(function(e){s+=e[2];if(s<menor){menor=s;dm='dia '+e[0]}if(s<0&&falta===null)falta=e[0];
+    h+='<tr><td>'+String(e[0]).padStart(2,'0')+'/01</td><td>'+esc(e[1])+'</td><td class="r num">'+(e[2]>0?'+ ':'− ')+brl0(Math.abs(e[2]))+'</td><td class="r num'+(s<0?' neg':'')+'"><span class="rev palpite" data-g="ag">'+brl0(s)+'</span></td></tr>'});
+  $('zAgTab').innerHTML=h;
+  $('zAgRes').innerHTML=falta!==null?'<b style="color:var(--bad)">Falta dinheiro no dia '+falta+'.</b><br>Menor saldo: '+brl0(menor)+' ('+dm+').':'<b style="color:var(--live)">Não falta dinheiro.</b><br>Menor saldo: '+brl0(menor)+' ('+dm+').'}
+['zFdsV','zFdsR'].forEach(function(i){$(i).addEventListener('input',zFds)});zFds();
+$('zMeiV').addEventListener('input',zMei);zMei();
+$('zAgAtraso').addEventListener('change',zAg);$('zAgRet').addEventListener('input',zAg);zAg();
+
+var tema=ler('tema','claro');
+function aplicarTema(){document.documentElement.dataset.theme=tema==='escuro'?'dark':'light';$('btnTema').textContent=tema==='escuro'?'Modo claro':'Modo escuro'}
+$('btnTema').addEventListener('click',function(){tema=tema==='escuro'?'claro':'escuro';gravar('tema',tema);aplicarTema()});
+aplicarTema();
+// tela cheia: esconde a barra de endereços. O navegador só deixa entrar depois de um clique ou tecla,
+// então o site entra sozinho no primeiro clique da apresentação (e o botão liga/desliga quando quiser)
+var telaAuto=true,podeTela=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+function emTela(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function telaCheia(on){var d=document.documentElement;try{
+  if(on&&!emTela()){var r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(r&&r.catch)r.catch(function(){})}
+  else if(!on&&emTela())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+function botaoTela(){$('btnTela').hidden=!podeTela||modo==='atividade'||modo==='bloqueado'||!modo;$('btnTela').textContent=emTela()?'Sair da tela cheia':'Tela cheia'}
+document.addEventListener('fullscreenchange',botaoTela);document.addEventListener('webkitfullscreenchange',botaoTela);
+$('btnTela').addEventListener('click',function(){telaAuto=false;telaCheia(!emTela())});
+function telaNoPrimeiroClique(e){
+  if(!telaAuto||!podeTela||(modo!=='prof'&&modo!=='aluno')||innerWidth<=760)return;
+  if(e.type==='keydown'&&(e.key==='Escape'||e.key==='f'||e.key==='F'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))return;
+  if(e.target&&e.target.closest&&e.target.closest('#btnTela'))return;
+  telaAuto=false;telaCheia(true)}
+addEventListener('pointerdown',telaNoPrimeiroClique,true);addEventListener('keydown',telaNoPrimeiroClique,true);
+addEventListener('keydown',function(e){if((e.key==='f'||e.key==='F')&&podeTela&&(modo==='prof'||modo==='aluno')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){telaAuto=false;telaCheia(!emTela())}});
+// ---------- aluno na barra de cima ----------
+function mostrarAluno(){
+  botaoTela();
+  var deAluno=modo==='aluno'||modo==='atividade';
+  $('me').hidden=!((deAluno&&SES&&!DEMO)||modo==='prof');
+  $('meNome').textContent=modo==='prof'?'Professor':(SES?SES.aluno.nome.split(' ')[0]:'');
+  $('meId').textContent=modo==='prof'||!SES?'':'· '+SES.aluno.id;
+  $('meSair').hidden=modo==='prof';
+}
+
+// =============== MODOS: TRAVA, PROFESSOR, ATIVIDADE PELO QR ===============
+function trava(tit,txt,acoes,mostrarProf){
+  $('lock').hidden=false;$('lockTit').textContent=tit;$('lockTxt').innerHTML=txt||'';
+  $('lockAcoes').innerHTML='';(acoes||[]).forEach(function(a){var b=document.createElement('button');b.type='button';b.className='btn on';b.textContent=a[0];b.onclick=a[1];$('lockAcoes').appendChild(b)});
+  $('souProf').hidden=!mostrarProf||!$('profForm').hidden;
+}
+function recarregar(){location.reload()}
+function hashId(){return location.hash.replace('#','')}
+function urlAtv(id){return BASE+'?a='+id}
+function capaAtv(id){return $('c-'+id)}
+function tituloAtv(id){var c=capaAtv(id),h=c&&c.querySelector('h2');return h?h.textContent:id}
+
+// painel do QR dentro do slide de atividade
+function painelQr(s){
+  var p=s.querySelector('[data-qr]'),id=s.dataset.atv;if(!p)return;
+  if(modo==='prof'){
+    if(liberada(id)){p.innerHTML='<div class="qrslot"></div><span class="qrurl">'+esc(urlAtv(id))+'</span><a href="'+esc(urlAtv(id))+'&demo=1" target="_blank" rel="noopener">Abrir para demonstrar (não grava)</a>';desenharQr(p.querySelector('.qrslot'),urlAtv(id),280)}
+    else p.innerHTML='<span class="blq">BLOQUEADA</span><p style="font-size:.8em">Os alunos ainda não conseguem abrir.<br>Clique em <b>Liberar esta atividade</b>, lá embaixo, para mostrar o QR code.</p>';
+  }else{
+    p.innerHTML='<p style="font-size:.85em">Faça esta atividade no celular ou aqui mesmo.</p><a class="btn on" href="'+esc(urlAtv(id))+'" style="color:#fff;font-size:.8em">Fazer esta atividade</a>';
+  }
+}
+var CFG={liberadas:[],completo:false},profTok=ler('profTok',null),verTudo=false;
+if(profTok&&!(profTok.expira>Date.now()))profTok=null;
+function liberada(id){return CFG.liberadas.indexOf(id)>=0}
+function entrarProf(){
+  modo='prof';$('lock').hidden=true;$('profBar').hidden=false;$('pos').hidden=true;
+  $('pCompleto').checked=CFG.completo;$('pVerTudo').checked=verTudo;
+  deckProf(hashId());mostrarAluno();
+}
+// professor vê os slides até a próxima atividade ainda bloqueada (ou tudo, se marcar no painel)
+function deckProf(idAtual){
+  var lista=[],parou=false;
+  todos.forEach(function(s){if(parou&&!verTudo)return;lista.push(s);if(s.dataset.atv&&!liberada(s.dataset.atv))parou=true});
+  montarDeck(lista,idAtual||(slides[atual]&&slides[atual].id));
+  var total=todos.filter(function(s){return s.dataset.atv}).length;
+  $('pResumo').textContent=CFG.liberadas.length+' de '+total+' atividades liberadas. Site completo para os alunos: '+(CFG.completo?'SIM':'NÃO')+'.';
+}
+function atualizarProf(){
+  var s=slides[atual],id=s&&s.dataset.atv,lib=id&&liberada(id);
+  $('pEstado').hidden=$('pLiberar').hidden=$('pQr').hidden=!id;
+  $('pParcial').hidden=!id||!PAINEL[id]||!lib;
+  if(!id)return;
+  $('pEstado').className='estado '+(lib?'lib':'blq');$('pEstado').textContent=lib?'LIBERADA':'BLOQUEADA';
+  $('pLiberar').textContent=lib?'Bloquear':'Liberar esta atividade';$('pLiberar').className='btn '+(lib?'':'good');
+  $('pQr').disabled=!lib;
+}
+function sairProf(msg){profTok=null;try{localStorage.removeItem(AULA.chave+'-profTok')}catch(e){}if(msg)alert(msg);location.href=BASE+'?prof'}
+function salvarCfg(nova){
+  $('pSync').className='sync';$('pSync').textContent='Salvando…';
+  return api({acao:'prof_config',token:profTok&&profTok.token,liberadas:nova.liberadas,completo:nova.completo}).then(function(j){
+    if(j.semSessao){sairProf('A sessão do professor terminou. Entre de novo.');return false}
+    if(!j.ok){$('pSync').className='sync err';$('pSync').textContent=j.erro||'Não consegui salvar.';return false}
+    CFG={liberadas:j.liberadas,completo:j.completo};$('pSync').className='sync ok';$('pSync').textContent='Salvo.';$('pCompleto').checked=CFG.completo;return true;
+  }).catch(function(){$('pSync').className='sync err';$('pSync').textContent='Sem internet. Tente de novo.';return false});
+}
+$('pLiberar').addEventListener('click',function(){
+  var s=slides[atual],b=this,id=s&&s.dataset.atv;if(!id)return;
+  var lib=liberada(id),lista=lib?CFG.liberadas.filter(function(x){return x!==id}):CFG.liberadas.concat([id]);
+  b.disabled=true;b.textContent='Salvando…';
+  salvarCfg({liberadas:lista,completo:CFG.completo}).then(function(ok){b.disabled=false;deckProf(s.id);if(!ok)alert('Não consegui salvar. Confira a internet e tente de novo.')});
+});
+$('pQr').addEventListener('click',function(){var s=slides[atual];if(s&&s.dataset.atv)mostrarQr(s.dataset.atv)});
+$('pMenuBtn').addEventListener('click',function(){var m=$('pMenu');m.hidden=!m.hidden;this.setAttribute('aria-expanded',!m.hidden)});
+$('pVerTudo').addEventListener('change',function(){verTudo=this.checked;deckProf()});
+$('pCompleto').addEventListener('change',function(){var c=this.checked;
+  if(c&&!confirm('Liberar o site completo para os alunos? Todos poderão ver todos os slides e atividades pelo link.')){this.checked=false;return}
+  salvarCfg({liberadas:CFG.liberadas,completo:c}).then(function(){deckProf()})});
+$('pSair').addEventListener('click',function(){if(profTok)api({acao:'prof_sair',token:profTok.token}).catch(function(){});profTok=null;try{localStorage.removeItem(AULA.chave+'-profTok')}catch(e){}location.href=BASE});
+
+// ---------- painel parcial (respostas da turma, sem nomes) ----------
+function pctTxt(a,b){return b?Math.round(a/b*100)+'%':'—'}
+function maisComum(c,exceto){var best=null,bv=0;Object.keys(c||{}).forEach(function(k){if(k!==exceto&&c[k]>bv){bv=c[k];best=k}});return best}
+var NOMES_MV={e:'Entrada',s:'Saída',r:'Retirada',n:'Não mexe'};
+var PAINEL={
+  a1diag:function(){return [{t:'Situação da turma',tipo:'barras',k:'perfil',nomes:{quero:'Ainda não tem negócio',familia:'Negócio da família',informal:'Negócio sem CNPJ',mei:'MEI',me:'ME ou outra'}},
+    {t:'Quantos responderam “sempre”',tipo:'pct',alvo:'Sempre',itens:DG.map(function(p,i){return ['q'+i,p.t]})}]},
+  a1class:function(){return [{t:'Pessoal ou empresarial: acertos por movimentação',tipo:'acerto',nomes:{pf:'Pessoal',pj:'Empresarial'},itens:CL.map(function(x,i){return ['i'+i,x[0],x[1]]})}]},
+  a1ret:function(){var nl={},nf={};RT_LUCRO.forEach(function(o){nl[o[0]]=o[1]});RT_FORMA.forEach(function(o){nf[o[0]]=o[1]});
+    return [{t:'Quanto a turma retiraria',tipo:'barras',k:'faixa',nomes:{zero:'Nada',ate300:'Até R$ 300',ate600:'R$ 301 a R$ 600',ate1000:'R$ 601 a R$ 1.000 (falta na terça)',mais1000:'Mais de R$ 1.000 (falta na terça)'}},
+      {t:'O caixa é lucro?',tipo:'barras',k:'lucro',nomes:nl,certo:'nao'},{t:'Como pagar a dona',tipo:'barras',k:'forma',nomes:nf,certo:'prolabore'}]},
+  a1mov:function(){return [{t:'Livro-caixa: acertos por movimentação',tipo:'acerto',nomes:NOMES_MV,itens:MV.map(function(m,i){return ['i'+i,m[0],m[2]]}).concat([['saldo','Saldo final (certo: R$ 5.500)','5500']])}]},
+  a1contas:function(){return [{t:'Agenda: documentos cadastrados certo',tipo:'acerto',nomes:{certo:'Certo',errado:'Errado'},itens:CT.map(function(d,i){return ['d'+i,d[1],'certo']}).concat([['diaMenor','Dia mais apertado (certo: 25)','25'],['menor','Menor saldo (certo: R$ 685)','685']])}]},
+  a1comp:function(){var nm={};CP.forEach(function(a){nm[a[0]]=a[1]});return [{t:'Compromissos da turma',tipo:'barras',k:'acoes',nomes:nm}]},
+  a1aval:function(){return [{t:'Acertos de primeira, por questão',tipo:'acerto',itens:AV.map(function(q,i){var nm={};q.o.forEach(function(op,k){nm[String(k)]=op});return ['q'+i,(i+1)+'. '+q.t,String(q.c),nm]})}]}
+};
+var CORES_NUVEM=['var(--navy)','var(--goldtxt)','var(--live)','var(--navy)','var(--muted)'];
+function desenharCard(cfg,dados){
+  var largo=(cfg.tipo==='pct'||cfg.tipo==='acerto')&&cfg.itens.length>3;
+  var h='<div class="pcard"'+(largo?' style="grid-column:1/-1"':'')+'><h3>'+esc(cfg.t)+'</h3>';
+  if(cfg.tipo==='barras'){var e=dados[cfg.k]||{total:0,c:{}},ks2=Object.keys(e.c).sort(function(a,b){return e.c[b]-e.c[a]});
+    h+=ks2.map(function(k){var w=e.total?e.c[k]/e.total*100:0,cor=cfg.certo===undefined?'var(--navy)':k===cfg.certo?'var(--live)':'var(--bad)';return '<div class="plinha"><span>'+(cfg.certo===k?'✓ ':'')+esc((cfg.nomes&&cfg.nomes[k])||k)+'</span><div class="track"><i style="width:'+w+'%;background:'+cor+'"></i></div><b class="num">'+pctTxt(e.c[k],e.total)+'</b></div>'}).join('')||'<span class="hint">Sem respostas ainda.</span>'}
+  else if(cfg.tipo==='pct'){h+=cfg.itens.map(function(it){var e=dados[it[0]]||{total:0,c:{}},v=e.c[cfg.alvo]||0,w=e.total?v/e.total*100:0;return '<div class="plinha"><span>'+esc(it[1])+'</span><div class="track"><i style="width:'+w+'%;background:var(--gold)"></i></div><b class="num">'+pctTxt(v,e.total)+'</b></div>'}).join('')}
+  else if(cfg.tipo==='acerto'){h+=cfg.itens.map(function(it){var e=dados[it[0]]||{total:0,c:{}},ok=e.c[it[2]]||0,w=e.total?ok/e.total*100:0,err=maisComum(e.c,it[2]),nomes=it[3]||cfg.nomes||{};
+      return '<div class="plinha"><span>'+esc(it[1])+'</span><div class="track"><i style="width:'+w+'%;background:'+(w>=70?'var(--live)':w>=40?'var(--gold)':'var(--bad)')+'"></i></div><b class="num">'+pctTxt(ok,e.total)+'</b>'+(err&&e.c[err]?'<small>Resposta errada mais comum: '+esc(nomes[err]||err)+' ('+e.c[err]+')</small>':'')+'</div>'}).join('')}
+  return h+'</div>'}
+var parcialAtv=null,parcialTimer=null;
+function atualizarParcial(){
+  var id=parcialAtv;if(!id)return;
+  api({acao:'prof_parcial',token:profTok&&profTok.token,atv:id}).then(function(j){
+    if(parcialAtv!==id)return;
+    if(!j.ok){$('parcialGrid').innerHTML='<p class="aguarde">'+esc(j.erro||'Não consegui carregar.')+'</p>';return}
+    $('parcialN').textContent=j.n+(j.n===1?' resposta':' respostas');
+    if(j.poucos){$('parcialGrid').innerHTML='<p class="aguarde" style="grid-column:1/-1">Aguardando respostas… a parcial aparece a partir de '+j.min+' alunos, para ninguém ser identificado.</p>'}
+    else $('parcialGrid').innerHTML=PAINEL[id]().map(function(c){return desenharCard(c,j.k||{})}).join('');
+    $('parcialHora').textContent='Atualiza sozinha a cada 5 segundos · última: '+new Date().toLocaleTimeString('pt-BR');
+  }).catch(function(){$('parcialHora').textContent='Sem conexão agora. Tentando de novo…'});
+}
+function abrirParcial(id){parcialAtv=id;$('parcialTit').textContent=tituloAtv(id);$('parcialN').textContent='';$('parcialGrid').innerHTML='<p class="aguarde" style="grid-column:1/-1">Carregando…</p>';$('parcialBox').hidden=false;
+  atualizarParcial();clearInterval(parcialTimer);parcialTimer=setInterval(atualizarParcial,5000)}
+function fecharParcial(){parcialAtv=null;clearInterval(parcialTimer);$('parcialBox').hidden=true}
+$('pParcial').addEventListener('click',function(){var s=slides[atual];if(s&&s.dataset.atv&&PAINEL[s.dataset.atv])abrirParcial(s.dataset.atv)});
+$('parcialFechar').addEventListener('click',fecharParcial);
+function desenharQr(el,texto,tam){el.innerHTML='';if(typeof QRCode==='undefined'){el.textContent='(Não consegui gerar o QR code: confira a internet.)';return}
+  new QRCode(el,{text:texto,width:tam,height:tam,colorDark:'#2F3F70',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+function mostrarQr(id){var c=capaAtv(id);$('qrRot').textContent=(c?c.dataset.b:'').toUpperCase();$('qrTit').textContent=tituloAtv(id);$('qrUrl').textContent=urlAtv(id);
+  $('qrBox').hidden=false;desenharQr($('qrImg'),urlAtv(id),Math.max(200,Math.min(innerHeight-260,innerWidth-80,560)));$('qrFechar').focus()}
+$('qrFechar').addEventListener('click',function(){$('qrBox').hidden=true});
+$('qrBox').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+$('pImprimir').addEventListener('click',function(){$('pMenu').hidden=true;$('qrPrint').hidden=false;
+  var ids=todos.filter(function(s){return s.dataset.atv}).map(function(s){return s.dataset.atv});
+  $('qrGrid').innerHTML=ids.map(function(id,i){return '<div class="qrcard"><b>'+esc(capaAtv(id).dataset.b)+'</b><div id="qrc'+i+'"></div><span>'+esc(tituloAtv(id))+'</span><small>'+esc(urlAtv(id))+'</small></div>'}).join('');
+  ids.forEach(function(id,i){desenharQr($('qrc'+i),urlAtv(id),170)})});
+$('qrImprimir').addEventListener('click',function(){print()});
+$('qrPrintFechar').addEventListener('click',function(){$('qrPrint').hidden=true});
+
+function pedirSenha(){$('profForm').hidden=false;$('souProf').hidden=true;$('profSenha').focus()}
+$('souProf').addEventListener('click',pedirSenha);
+$('profForm').addEventListener('submit',function(e){e.preventDefault();var s=$('profSenha').value.trim();if(!s)return;
+  var b=this.querySelector('button');b.disabled=true;$('profErr').textContent='Conferindo…';
+  api({acao:'prof_entrar',senha:s}).then(function(j){b.disabled=false;
+    if(!j.ok){$('profErr').textContent=j.erro||'Senha incorreta.';return}
+    $('profSenha').value='';profTok={token:j.token,expira:j.expira};gravar('profTok',profTok);CFG={liberadas:j.liberadas,completo:j.completo};$('profErr').textContent='';
+    if(ATV){location.href=BASE+'#c-'+ATV;return}entrarProf()})
+  .catch(function(){b.disabled=false;$('profErr').textContent='Sem internet. Tente de novo.'})});
+
+function abrirAtividade(id){
+  modo='atividade';document.body.classList.add('modo-atv');$('lock').hidden=true;$('atvWrap').hidden=false;
+  document.querySelectorAll('.atv').forEach(function(a){a.classList.toggle('on',a.id===id)});
+  $('pos').textContent=DEMO?'Demonstração: nada é gravado.':'Terminou? Olhe para o telão.';
+  mostrarAluno();
+  if(DEMO){prepararAtv(id);return}
+  if(!SES){var d=ATVS[id];if(d&&!d._ok){d.montar();d._ok=1}pedirLogin();return}
+  // confere a sessão no servidor antes de carregar os dados do aluno
+  api({acao:'eu',token:SES.token}).then(function(j){if(j.semSessao){pedirLogin();return}if(j.ok){SES.aluno=j.aluno;gravarSes(SES);mostrarAluno()}prepararAtv(id);rodarFila()})
+    .catch(function(){prepararAtv(id)});
+}
+function iniciar(){
+  trava('Carregando…','');
+  fetch(AULA.api).then(function(r){return r.json()}).then(function(c){
+    CFG={liberadas:c.liberadas||[],completo:!!c.completo};
+    if(ATV){
+      if(!$(ATV)||!$(ATV).classList.contains('atv')){trava('Atividade não encontrada','Confira o QR code e tente de novo.',[],true);return}
+      if(!DEMO&&!CFG.completo&&!liberada(ATV)){trava('Esta atividade ainda não foi liberada','Espere o professor liberar e toque em <b>Tentar de novo</b>.',[['Tentar de novo',recarregar]],true);return}
+      abrirAtividade(ATV);return;
+    }
+    if(profTok){
+      return api({acao:'prof_parcial',token:profTok.token,atv:'a1diag'}).then(function(j){
+        if(j.ok)entrarProf();
+        else{profTok=null;try{localStorage.removeItem(AULA.chave+'-profTok')}catch(e){}trava('Modo professor','A sessão terminou. Entre de novo.',[],true);pedirSenha()}});
+    }
+    if(CFG.completo){modo='aluno';$('lock').hidden=true;montarDeck(todos,hashId());mostrarAluno();return}
+    modo='bloqueado';
+    trava('O curso está acontecendo','As atividades abrem pelos <b>QR codes</b> que o professor mostra no telão.',[],true);
+    if(P.has('prof'))pedirSenha();
+  }).catch(function(){
+    // sem conexão: quem tem atividade aberta continua no rascunho; o envio espera a internet
+    if(ATV&&$(ATV)&&SES){abrirAtividade(ATV);avisoAtv(ATV,'Sem conexão agora. Você pode responder: tudo fica guardado neste aparelho e é enviado quando a internet voltar.','err');return}
+    trava('Não consegui carregar','Confira a internet e tente de novo.',[['Tentar de novo',recarregar]],true)});
+}
+escala();iniciar();
+setInterval(function(){if(modo==='atividade')rodarFila()},20000);
+
+})();
+</script>
+</body>
+</html>

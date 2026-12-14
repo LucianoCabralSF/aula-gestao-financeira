@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do professor · GES2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Painel mínimo do professor (Aula 01). Mostra nomes: NÃO projetar no telão. */
+:root{--navy:#4A609D;--gold:#D4C236;--fg:#333;--muted:#5E6472;--line:#DCE0EA;--bg:#F5F6FA;--card:#fff;--ok:#2E7D4F;--bad:#B4372B;--cell:#EEF1F7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Montserrat,system-ui,sans-serif}
+header{background:var(--card);border-bottom:3px solid var(--gold);padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:36px}
+h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;color:var(--navy);text-transform:uppercase;margin:0}
+h1{font-size:1.3rem} h2{font-size:1.05rem;margin:18px 0 8px}
+main{max-width:1200px;margin:0 auto;padding:16px 20px 40px}
+.aviso{background:#FCE9E6;border-left:4px solid var(--bad);padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:12px}
+.btn{font:600 .9rem Montserrat,sans-serif;border:1px solid var(--navy);background:var(--card);color:var(--navy);border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn.on{background:var(--navy);color:#fff}
+input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:.9rem;vertical-align:top}
+th{background:var(--cell);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td.c{text-align:center;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.nao{color:#999}.mono{font-family:Consolas,monospace}
+.tabwrap{overflow-x:auto}
+.res{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.res b{display:block;font:600 1.4rem Oswald,sans-serif;color:var(--navy)}
+#msg{min-height:1.4em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><img src="logo-lotus.png" alt="Instituto Lótus"><h1>Painel do professor · Turma GES2</h1><span style="flex:1"></span>
+  <button class="btn" type="button" id="atualizar" hidden>Atualizar</button><button class="btn" type="button" id="sair" hidden>Sair</button></header>
+<main>
+  <p class="aviso"><b>Não projete esta tela:</b> ela mostra o nome dos alunos. No telão, use a parcial (sem nomes), dentro dos slides.</p>
+  <form id="login" hidden><p>Senha do professor (fica na aba CONFIG da planilha):</p><input id="senha" type="password" autocomplete="current-password"> <button class="btn on">Entrar</button></form>
+  <p id="msg" aria-live="polite"></p>
+  <section id="conteudo" hidden>
+    <div class="res" id="resumo"></div>
+    <h2>Quem entrou e o que concluiu na Aula 01</h2>
+    <div class="tabwrap"><table><thead id="cab"></thead><tbody id="corpo"></tbody></table></div>
+    <h2>Questões com mais erros (respostas atuais)</h2>
+    <div class="tabwrap"><table><thead><tr><th>Atividade</th><th>Questão</th><th>Erraram</th></tr></thead><tbody id="erros"></tbody></table></div>
+    <h2>Aluno esqueceu o código?</h2>
+    <p>Digite o ID do aluno (ex.: G2-7KQ4). O código antigo para de valer e as sessões abertas dele são encerradas. Entregue o novo código só para ele.</p>
+    <form id="novo"><input id="novoId" placeholder="G2-XXXX" maxlength="8" autocapitalize="characters"> <button class="btn">Gerar código novo</button> <span id="novoRes" class="mono"></span></form>
+  </section>
+</main>
+<script>
+(function(){
+var AULA={chave:'ges2-gfpn',api:'__URL_DO_APPS_SCRIPT__'};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))AULA.api=location.origin+'/api';
+var NOMES={a1diag:'Diagnóstico',a1class:'PF ou PJ',a1ret:'Retirada',a1mov:'Livro-caixa',a1contas:'Agenda de contas',a1comp:'Compromisso',a1aval:'Avaliação'};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function api(d){return fetch(AULA.api,{method:'POST',body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+var tok=null;try{tok=JSON.parse(localStorage.getItem(AULA.chave+'-profTok'))}catch(e){}
+if(tok&&!(tok.expira>Date.now()))tok=null;
+function pedirSenha(m){tok=null;localStorage.removeItem(AULA.chave+'-profTok');$('login').hidden=false;$('conteudo').hidden=true;$('atualizar').hidden=$('sair').hidden=true;$('msg').textContent=m||'';$('senha').focus()}
+$('login').addEventListener('submit',function(e){e.preventDefault();$('msg').textContent='Conferindo…';
+  api({acao:'prof_entrar',senha:$('senha').value}).then(function(j){if(!j.ok){$('msg').textContent=j.erro||'Senha incorreta.';return}
+    $('senha').value='';tok={token:j.token,expira:j.expira};localStorage.setItem(AULA.chave+'-profTok',JSON.stringify(tok));$('login').hidden=true;carregar()})
+  .catch(function(){$('msg').textContent='Sem internet. Tente de novo.'})});
+function carregar(){$('msg').textContent='Carregando…';
+  api({acao:'prof_painel',token:tok.token}).then(function(j){
+    if(j.semSessao||!j.ok){pedirSenha(j.erro||'Entre de novo.');return}
+    $('conteudo').hidden=false;$('atualizar').hidden=$('sair').hidden=false;$('msg').textContent='Atualizado às '+esc(j.geradoEm)+'.';
+    var atv=j.atividades.filter(function(a){return String(a.aula)==='1'});
+    $('cab').innerHTML='<tr><th>Aluno</th><th>ID</th><th>Último acesso</th>'+atv.map(function(a){return '<th>'+esc(NOMES[a.id]||a.id)+'</th>'}).join('')+'</tr>';
+    var conc={};atv.forEach(function(a){conc[a.id]=0});
+    $('corpo').innerHTML=j.alunos.map(function(al){return '<tr><td>'+esc(al.nome)+(al.situacao&&al.situacao!=='ativo'?' <small>('+esc(al.situacao)+')</small>':'')+'</td><td class="mono">'+esc(al.id)+'</td><td>'+esc(al.ultimo||al.criado)+'</td>'+
+      atv.map(function(a){var p=al.p[a.id];if(!p||!p.v)return '<td class="c nao">'+(p&&p.s==='rascunho'?'rascunho':'—')+'</td>';conc[a.id]++;
+        return '<td class="c ok">'+(p.n!=null&&a.total>1?p.n+'/'+a.total+(p.n1!=null&&p.n1!==p.n?' <small>(1ª: '+p.n1+')</small>':''):'feito')+(p.v>1?' <small>v'+p.v+'</small>':'')+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="10">Nenhum aluno entrou ainda.</td></tr>';
+    $('resumo').innerHTML='<div><b>'+j.alunos.length+'</b>alunos cadastrados</div>'+atv.map(function(a){return '<div><b>'+conc[a.id]+'</b>'+esc(NOMES[a.id]||a.id)+'</div>'}).join('');
+    var ER=Object.keys(j.erros||{}).map(function(k){var p=k.split('|'),e=j.erros[k];return {a:p[0],q:+p[1]+1,e:e.e,n:e.n}}).filter(function(x){return x.e>0}).sort(function(a,b){return b.e/b.n-a.e/a.n}).slice(0,10);
+    $('erros').innerHTML=ER.map(function(x){return '<tr><td>'+esc(NOMES[x.a]||x.a)+'</td><td>'+x.q+'</td><td>'+x.e+' de '+x.n+'</td></tr>'}).join('')||'<tr><td colspan="3">Sem erros registrados ainda.</td></tr>';
+  }).catch(function(){$('msg').textContent='Sem internet agora. Clique em Atualizar.'})}
+$('atualizar').addEventListener('click',carregar);
+$('sair').addEventListener('click',function(){if(tok)api({acao:'prof_sair',token:tok.token}).catch(function(){});pedirSenha('Você saiu.')});
+$('novo').addEventListener('submit',function(e){e.preventDefault();var id=$('novoId').value.trim().toUpperCase();if(!/^G2-[A-Z0-9]{4}$/.test(id)){$('novoRes').textContent='ID no formato G2-XXXX.';return}
+  if(!confirm('Gerar um código novo para '+id+'? O código antigo deixa de valer.'))return;
+  api({acao:'prof_novo_codigo',token:tok.token,alunoId:id}).then(function(j){if(j.semSessao){pedirSenha('Entre de novo.');return}$('novoRes').textContent=j.ok?'Novo código de '+id+': '+j.codigo:(j.erro||'Não consegui.')})
+  .catch(function(){$('novoRes').textContent='Sem internet.'})});
+if(tok)carregar();else pedirSenha();
+})();
+</script>
+</body>
+</html>
