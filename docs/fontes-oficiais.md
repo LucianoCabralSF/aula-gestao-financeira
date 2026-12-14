@@ -26,6 +26,10 @@ Conferência feita em **14/12/2026, por volta das 15h04 (horário de Manaus, UTC
 | DAS do MEI 2026 (R$ 82,05 / R$ 86,05) | slides 23 e 25, glossário "DAS", avaliação | Fontes 3 e 4 |
 | DASN-SIMEI até 31 de maio | slide 25 | Fonte 5 |
 
+## Conferência pedida pela auditoria da Aula 02 (revisão 4)
+- Em **14/12/2026 (Manaus)** o texto da LC 238 em https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm foi lido na conferência da fonte 2 (tabela acima: art. 2º = limite de 2027; art. 3º = condição da lei orçamentária; art. 10 = datas dos efeitos; ano-base de 2026 preservado em R$ 81 mil).
+- Na execução automática da revisão 4, a nova consulta ao Planalto **não pôde ser feita** (a ferramenta de acesso à internet foi negada). Portanto **esta revisão não registra uma conferência nova**; vale a conferência da fonte 2. Se o supervisor quiser uma segunda leitura independente, deve abrir o link acima e conferir os arts. 2º, 3º e 10.
+
 ## Pendente de conferência pelo Luciano
 - **Condição orçamentária da LC 238 (art. 3º):** não verifiquei se a lei orçamentária de 2027 já considerou a renúncia. Por isso o site diz só "prevê ... desde que o orçamento preveja", sem afirmar que R$ 110 mil valerá em 2027.
 - **Leitura do art. 2º com o art. 10 da LC 238** (R$ 110 mil "para o ano-calendário de 2027"): o site não explica a qual ano-base isso se aplica. Se for falar disso em aula, confira com o contador.
