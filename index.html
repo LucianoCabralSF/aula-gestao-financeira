@@ -115,7 +115,8 @@ ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:
 .timer{display:flex;flex-direction:column;align-items:center;gap:.4em}
 .tm{font:700 3.2em var(--mono);color:var(--navy);line-height:1}
 .tm.fim{color:var(--bad)}
-.agenda{display:flex;flex-direction:column;gap:.45em}
+.agenda{display:flex;flex-direction:column;gap:.3em}
+.agenda .ag{padding:.3em .9em}
 .ag{display:grid;grid-template-columns:5.2em 1fr;gap:.8em;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5em .9em}
 .ag b{font:700 .9em var(--mono);color:var(--goldtxt)} .ag span{font:600 1.05em var(--display);color:var(--navy);text-transform:uppercase} .ag small{display:block;color:var(--muted);font-size:.8em;font-family:var(--body);font-weight:400}
 .bl{display:flex;gap:.8em;align-items:center}
@@ -1127,7 +1128,7 @@ var MODELO={
   atv:function(s){return '<div class="split"><div class="col"><span class="chip-t">ATIVIDADE NO CELULAR · '+s.min+' MIN</span><h2>'+s.h+'</h2><p class="lead">'+s.p+'</p><ol class="passos">'+s.passos.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+timerLinha(s.min)+'</div><div class="qrpanel" data-qr="'+s.id+'"></div></div>'},
   din:function(s){return '<div class="split"><div class="col"><span class="chip-t din">'+s.k.toUpperCase()+'</span><h2>'+s.h+'</h2><p class="lead">'+s.p+'</p><ol class="passos">'+s.passos.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="c ok" style="align-items:center;text-align:center;gap:.8em;padding:1.2em"><span class="k">'+s.grupo+' · '+s.min+' min</span>'+timer(s.min)+'</div></div>'},
   pausa:function(s){return '<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6em"><span class="k">Pausa</span><h1>Hora de respirar</h1><p class="lead">Água, banheiro, alongamento. Voltamos em '+s.min+' minutos.</p>'+timer(s.min,true)+'</div>'},
-  html:function(s){return cab(s)+s.html},
+  html:function(s){return cab(s)+s.html+nota(s)},
   flash:function(s){return cab(s)+'<div class="flash"><div class="fc-top"><span class="chip-t din">DINÂMICA RÁPIDA · TURMA TODA</span><b class="fc-n"></b></div><div class="fcard" role="button" tabindex="0" title="Clique para virar a carta"><span class="k">Pergunta</span><p class="fc-q"></p><div class="fc-a"><span class="k">Resposta</span><p></p></div></div><div class="fc-dots">'+s.c.map(function(){return '<i></i>'}).join('')+'</div><p class="hint">A turma responde em voz alta. <b>Próximo</b> vira a carta; de novo, passa para a seguinte.</p></div>'}
 };
 var FC={};
@@ -1143,11 +1144,20 @@ todos.forEach(function(sl,i){if(DECK[i].t!=='html')return;
 // escala do palco e ajuste de letra para nada transbordar
 function escala(){var s=Math.min(deckEl.clientWidth/1280,deckEl.clientHeight/720);deckEl.style.setProperty('--s',s>0?s:1)}
 addEventListener('resize',escala);
+// piso de legibilidade no telão: nenhum texto do palco (1280x720) abaixo de 20 px
+var PISO=20;
+function piso(st){
+  st.querySelectorAll('[data-piso]').forEach(function(e){e.style.removeProperty('font-size');delete e.dataset.piso});
+  st.querySelectorAll('*').forEach(function(e){
+    var txt=/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e.tagName);
+    for(var i=0;!txt&&i<e.childNodes.length;i++){var n=e.childNodes[i];if(n.nodeType===3&&n.textContent.trim())txt=true}
+    if(txt&&parseFloat(getComputedStyle(e).fontSize)<PISO){e.style.setProperty('font-size',PISO+'px','important');e.dataset.piso=1}});
+}
 function caber(sl){
   if(innerWidth<=760)return;
   var st=sl.querySelector('.stage'),f=sl.querySelector('.fit');if(!st||st.dataset.ok)return;
-  var fs=24;st.style.fontSize=fs+'px';
-  while(f.scrollHeight>st.clientHeight-76&&fs>14){fs--;st.style.fontSize=fs+'px'}
+  var fs=24;st.style.fontSize=fs+'px';piso(st);
+  while(f.scrollHeight>st.clientHeight-76&&fs>PISO){fs--;st.style.fontSize=fs+'px';piso(st)}
   st.dataset.ok=1;
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){todos.forEach(function(s){delete s.querySelector('.stage').dataset.ok});if(slides[atual])caber(slides[atual])});
