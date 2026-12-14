@@ -72,7 +72,7 @@ const html = readFileSync(new URL('../aula-02.html', import.meta.url), 'utf8');
 t('tem 16:9 1280x720', /1280px/.test(html) && /720px/.test(html), true);
 t('tem tema escuro', /data-theme="dark"/.test(html), true);
 // o bloco @media (max-width:700px) é o layout de celular (18px legível, sem escala); o projetor usa o restante
-const htmlProjetor = html.replace(/@media \(max-width:700px\)\{[\s\S]*?\n\}\n/, '');
+const htmlProjetor = html.replace(/@media \(max-width:700px\)\{[\s\S]*?\r?\n\}\r?\n/, '');
 t('layout de celular existe (sem escala)', /@media \(max-width:700px\)[\s\S]*transform:none/.test(html), true);
 t('sem fonte menor que 20px (px literais, projetor)', [...htmlProjetor.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter(x => +x[1] < 20).length, 0);
 t('imagens com alt', [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length, 0);
