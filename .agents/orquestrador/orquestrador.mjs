@@ -32,6 +32,8 @@ async function gh(metodo, caminho, corpo) {
   }
 }
 const dormir = ms => new Promise(r => setTimeout(r, ms));
+// Horário de Manaus (America/Manaus, UTC−4, sem horário de verão), em ISO-8601 com -04:00.
+export const agora = () => new Date(Date.now() - 4 * 3600e3).toISOString().replace('Z', '-04:00');
 const issueApi = n => `/repos/${REPO}/issues/${n}`;
 const comentar = (n, corpo) => gh('POST', `${issueApi(n)}/comments`, { body: corpo });
 async function todosComentarios(n) {
@@ -52,7 +54,7 @@ async function lerEstado(n) {
 async function gravarEstado(n, estado, comentarioId) {
   estado.processados = estado.processados.slice(-100);
   estado.historico = (estado.historico || []).slice(-50);
-  estado.atualizado_em = new Date().toISOString();
+  estado.atualizado_em = agora();
   const corpo = `${MARCA_ESTADO}\n<details><summary>Estado interno da tarefa (gerado pelo orquestrador; não editar)</summary>\n\n\`\`\`json\n${JSON.stringify(estado, null, 2)}\n\`\`\`\n</details>`;
   if (comentarioId) await gh('PATCH', `/repos/${REPO}/issues/comments/${comentarioId}`, { body: corpo });
   else await comentar(n, corpo);
@@ -90,7 +92,7 @@ export function validarMensagem(m) {
 }
 function blocoMensagem(m) { return `${MARCA_MSG}\n\`\`\`json\n${JSON.stringify(m, null, 2)}\n\`\`\``; }
 function novaMensagem(estado, campos) {
-  return { protocol_version: '1.0', message_id: `${estado.task_id}-${String(Date.now()).slice(-8)}-${campos.type}`, project: CFG.project, task_id: estado.task_id, revision: estado.revision, created_at: new Date().toISOString(), requires_human_approval: false, ...campos };
+  return { protocol_version: '1.0', message_id: `${estado.task_id}-${String(Date.now()).slice(-8)}-${campos.type}`, project: CFG.project, task_id: estado.task_id, revision: estado.revision, created_at: agora(), requires_human_approval: false, ...campos };
 }
 
 // Interpreta a revisão do Codex quando ela não traz o bloco JSON do protocolo (heurística documentada em DECISIONS.md).
@@ -131,7 +133,7 @@ async function processarVeredito(n, msg, autor, viaHeuristica) {
   const st = statusAtual(issue);
   if (!['ready-for-review', 'human-approval'].includes(st)) { estado.processados.push(msg.message_id); await gravarEstado(n, estado, comentarioId); return log(`tarefa #${n} está em "${st}", veredito ignorado`); }
   estado.processados.push(msg.message_id);
-  estado.historico.push({ em: new Date().toISOString(), de: autor, tipo: msg.type, rev: estado.revision, heuristica: !!viaHeuristica });
+  estado.historico.push({ em: agora(), de: autor, tipo: msg.type, rev: estado.revision, heuristica: !!viaHeuristica });
   const nota = viaHeuristica ? '\n\n_Veredito inferido do texto da revisão (sem bloco do protocolo). Ver DECISIONS.md._' : '';
 
   if (msg.requires_human_approval || msg.type === 'human_approval_request') {
@@ -238,8 +240,8 @@ async function preparar(n, modo) {
   if (estado.lock && Date.now() - Date.parse(estado.lock.desde) < CFG.claude_timeout_minutos * 60000 + 600000) { saida('prosseguir', 'nao'); return log('tarefa travada por outra execução'); }
   estado.task_id ||= `${CFG.task_prefix}-T${n}`;
   estado.revision++;
-  estado.lock = { run_id: process.env.GITHUB_RUN_ID, desde: new Date().toISOString() };
-  estado.historico.push({ em: new Date().toISOString(), de: 'claude', tipo: modo, rev: estado.revision });
+  estado.lock = { run_id: process.env.GITHUB_RUN_ID, desde: agora() };
+  estado.historico.push({ em: agora(), de: 'claude', tipo: modo, rev: estado.revision });
   await gravarEstado(n, estado, comentarioId);
   await definirLabels(n, { status: 'in-progress', agente: 'claude' });
   await comentar(n, blocoMensagem(novaMensagem(estado, { sender: 'claude', recipient: 'chatgpt', type: 'ack', status: 'in-progress', summary: `Claude assumiu a tarefa (${modo}, revisão ${estado.revision}). Execução: ${process.env.GITHUB_SERVER_URL}/${REPO}/actions/runs/${process.env.GITHUB_RUN_ID}` })));

@@ -26,10 +26,10 @@
   "findings": [{"area": "financeira|pedagogica|visual|tecnica|seguranca|conceitual", "severity": "critical|high|normal|low", "description": "...", "location": "arquivo:linha ou slide"}],
   "files_changed": [], "tests": [], "evidence": [], "limitations": [], "pending_items": [],
   "requires_human_approval": false,
-  "created_at": "ISO-8601"
+  "created_at": "ISO-8601 no horário de Manaus, ex. 2026-12-14T12:12:17-04:00"
 }
 ```
-Esquema formal: [schemas/message.schema.json](schemas/message.schema.json). `message_id` deve ser **único**: mensagem repetida é ignorada (idempotência).
+Esquema formal: [schemas/message.schema.json](schemas/message.schema.json). Todos os horários do sistema seguem o **horário de Manaus (America/Manaus, UTC−4)**. `message_id` deve ser **único**: mensagem repetida é ignorada (idempotência).
 
 | type | Quem envia | Efeito |
 |---|---|---|
