@@ -22,3 +22,23 @@ Painel = lista de Issues filtrada por labels (links no MANUAL-LUCIANO.md). GitHu
 
 ## D7 — Reutilização
 Tudo que é genérico está em `.agents/` + dois workflows. Para outro repositório: copiar, ajustar `CONFIG.json`, criar labels e segredo (ver INSTALACAO.md). Extrair para um repositório central de workflows reutilizáveis quando houver o 2º projeto.
+
+## D8 — Resultado do teste de ponta a ponta (14/12/2026, horário de Manaus)
+Tarefa de teste #4 (GES2-TESTE-002), PR #5. Sem intervenção humana entre as etapas:
+| Horário | Evento | Evidência |
+|---|---|---|
+| 12:11:02 | Issue criada (pending) | Issue #4 |
+| 12:11:27 | Claude acionado pelo orquestrador | Actions run 49331460865 |
+| 12:12:17 | Robô publica `review_request` (rev. 1, erro proposital) | PR #5, comentário 7705570719, `github-actions[bot]` |
+| 12:12:22 | ChatGPT Work (tarefa "Auditor GES2") acionado pelo evento do PR | histórico da tarefa no ChatGPT |
+| 12:15:49 | ChatGPT publica `correction_request` | comentário 7705696676, `performed_via_github_app = chatgpt-codex-connector` |
+| 12:16:12 | Claude reacionado (ciclo 1/3) e corrige | Actions run 49332500607 |
+| 12:17:01 | Robô publica `review_request` (rev. 2) | comentário 7705741202 |
+| 12:18:49 | ChatGPT publica `approval` | comentário 7705804507, via `chatgpt-codex-connector` |
+| 12:19:07 | Orquestrador registra `status:approved`; sem próxima tarefa → inativo | Issue #4 |
+
+Conclusões:
+- O ChatGPT Work (gatilho nativo, assinatura Plus/Pro) **dispara com PR aberto por robô** e **escreve no GitHub** pelo app *ChatGPT Codex Connector*, **em nome da conta do Luciano** (o autor exibido é `LucianoCabralSF`). O orquestrador aceitou porque o Luciano é autor autorizado.
+- A revisão automática do Codex **não reagiu** a nenhum dos PRs (#2, #3, #5) nos testes de hoje. Fica como reserva, sem dependência.
+- O PR #2 (tarefa #1) não recebeu parecer: o `review_request` saiu 3 s após a abertura e a tarefa do Work ainda não estava configurada como na versão final. A tarefa #4 substitui esse teste.
+- Pendente de melhoria: distinguir no orquestrador a mensagem do ChatGPT (via `chatgpt-codex-connector`) de um comentário digitado pelo próprio Luciano, usando o campo `performed_via_github_app`.
