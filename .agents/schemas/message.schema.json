@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LucianoCabralSF/aula-gestao-financeira/.agents/schemas/message.schema.json",
+  "title": "Mensagem entre agentes (protocolo 1.0)",
+  "type": "object",
+  "required": ["protocol_version", "message_id", "type", "sender"],
+  "properties": {
+    "protocol_version": { "const": "1.0" },
+    "message_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{3,80}$" },
+    "project": { "type": "string" },
+    "task_id": { "type": "string" },
+    "sender": { "enum": ["chatgpt", "claude", "luciano", "orquestrador"] },
+    "recipient": { "enum": ["chatgpt", "claude", "luciano"] },
+    "type": { "enum": ["task_request", "ack", "delivery", "review_request", "audit", "approval", "correction_request", "clarification_request", "clarification", "block", "cancel", "human_approval_request", "human_approval"] },
+    "status": { "enum": ["pending", "in-progress", "ready-for-review", "changes-requested", "approved", "blocked", "human-approval", "cancelled"] },
+    "priority": { "enum": ["critical", "high", "normal", "low"] },
+    "revision": { "type": "integer", "minimum": 0 },
+    "commit": { "type": "string" },
+    "pull_request": { "type": ["integer", "null"] },
+    "summary": { "type": "string", "maxLength": 4000 },
+    "feedback": { "type": "string", "maxLength": 8000 },
+    "findings": { "type": "array", "items": { "type": "object", "properties": { "area": { "type": "string" }, "severity": { "enum": ["critical", "high", "normal", "low"] }, "description": { "type": "string" }, "location": { "type": "string" } } } },
+    "files_changed": { "type": "array", "items": { "type": "string" } },
+    "tests": { "type": "array" },
+    "evidence": { "type": "array" },
+    "limitations": { "type": "array" },
+    "pending_items": { "type": "array" },
+    "requires_human_approval": { "type": "boolean" },
+    "created_at": { "type": "string" }
+  }
+}

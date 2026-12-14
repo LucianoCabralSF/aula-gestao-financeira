@@ -1,0 +1,44 @@
+name: Tarefa para os agentes
+description: Cria uma tarefa para o Claude executar e o ChatGPT auditar (somente o Luciano dispara a automação).
+title: "[GES2] "
+labels: ["agent:claude", "status:pending", "priority:normal"]
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: task_id
+      description: Identificador único (ex. GES2-A02-FLUXO)
+      placeholder: GES2-A02-FLUXO
+    validations:
+      required: true
+  - type: dropdown
+    id: solicitante
+    attributes:
+      label: Agente solicitante
+      options: [chatgpt, luciano]
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: Objetivo, requisitos e contexto.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceitação
+      description: Uma linha por critério, verificável.
+    validations:
+      required: true
+  - type: input
+    id: dependencias
+    attributes:
+      label: Dependências
+      placeholder: "#12, #13 (ou 'nenhuma')"
+  - type: input
+    id: proxima
+    attributes:
+      label: Próxima tarefa autorizada
+      description: "Escreva 'Próxima tarefa autorizada: #N' para encadear automaticamente após a aprovação; deixe vazio para parar."

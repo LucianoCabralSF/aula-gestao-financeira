@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LucianoCabralSF/aula-gestao-financeira/.agents/schemas/task.schema.json",
+  "title": "Tarefa entre agentes (Issue do GitHub)",
+  "description": "Campos da tarefa. Na Issue, ficam no formulário .github/ISSUE_TEMPLATE/tarefa-agentes.yml; o estado dinâmico fica no comentário <!-- agentes-estado -->.",
+  "type": "object",
+  "required": ["task_id", "project", "title", "description", "assignee", "requester", "priority", "status", "acceptance_criteria"],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)+$" },
+    "project": { "type": "string" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "assignee": { "enum": ["claude", "chatgpt", "luciano"] },
+    "requester": { "enum": ["claude", "chatgpt", "luciano"] },
+    "priority": { "enum": ["critical", "high", "normal", "low"] },
+    "status": { "enum": ["pending", "in-progress", "ready-for-review", "changes-requested", "approved", "blocked", "human-approval", "cancelled"] },
+    "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+    "dependencies": { "type": "array", "items": { "type": "string" } },
+    "next_authorized_task": { "type": ["integer", "null"] },
+    "evidence": { "type": "array" },
+    "history": { "type": "array", "description": "Comentários da Issue (automático)" },
+    "commit": { "type": ["string", "null"] },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}

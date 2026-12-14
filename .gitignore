@@ -2,3 +2,6 @@ apps-script/.clasp.json
 testes/banco-local.json
 node_modules/
 *.log
+
+# Arquivos temporarios dos agentes (nunca versionar)
+.agents/runtime/

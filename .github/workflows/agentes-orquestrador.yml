@@ -1,0 +1,42 @@
+name: agentes · orquestrador
+# Recebe eventos de Issues e Pull Requests e decide quem age em seguida (ver .agents/PROTOCOL.md).
+# Não executa código do PR; só lê .agents/ do branch main.
+on:
+  issues:
+    types: [opened, labeled]
+  issue_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: agentes-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  orquestrar:
+    # Ignora o próprio robô (anti-loop) e repositórios copiados (forks).
+    if: github.actor != 'github-actions[bot]' && github.repository == 'LucianoCabralSF/aula-gestao-financeira'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: .agents
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Orquestrar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AGENTES_ATIVOS: ${{ vars.AGENTES_ATIVOS }}
+          AGENTES_MAX_CICLOS: ${{ vars.AGENTES_MAX_CICLOS }}
+        run: node .agents/orquestrador/orquestrador.mjs evento

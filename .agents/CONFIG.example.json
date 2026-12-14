@@ -1,0 +1,15 @@
+{
+  "protocol_version": "1.0",
+  "project": "NOME-DO-REPOSITORIO",
+  "task_prefix": "PROJ",
+  "supervisor": "LucianoCabralSF",
+  "humanos_autorizados": ["LucianoCabralSF"],
+  "auditores_autorizados": ["chatgpt-codex-connector[bot]"],
+  "max_ciclos_correcao": 3,
+  "max_tentativas_execucao": 2,
+  "espera_base_segundos": 60,
+  "claude_max_turns": 40,
+  "claude_timeout_minutos": 45,
+  "branch_prefixo": "agentes/tarefa-",
+  "caminhos_protegidos": [".github/", ".agents/CONFIG.json", ".agents/SECURITY.md"]
+}
