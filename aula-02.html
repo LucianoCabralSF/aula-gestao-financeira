@@ -47,7 +47,7 @@ th,td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:left;font-
 th{background:var(--cell);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 td.r,th.r{text-align:right;font-family:var(--mono)}td.neg{color:var(--bad);font-weight:700}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.9em}
-input[type=text],input[type=number],select{font:600 .9em var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-height:40px}
+input[type=text],input[type=number],input[type=date],select{font:600 .9em var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-height:40px}
 input[type=text],input[type=number]{width:7.5em}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--navy)}
 label{cursor:pointer}
@@ -58,11 +58,21 @@ label{cursor:pointer}
 .num{font-family:var(--mono);font-weight:700}
 .qr{background:#fff;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:200px;min-width:200px;color:#4A609D;text-align:center;font-size:.85em}
 .marca{position:absolute;right:-70px;bottom:-90px;width:420px;opacity:.07;pointer-events:none}
+/* Celular: sem escala; o slide rola só na vertical, com fonte legível e uma coluna */
+@media (max-width:700px){
+  .bar{flex-wrap:wrap;padding:6px 10px}.bar .tit{white-space:normal}
+  .slide{align-items:flex-start;overflow-y:auto;overflow-x:hidden}
+  .stage{width:100%;height:auto;min-height:100%;transform:none;margin:0!important;padding:16px 14px;font-size:18px;justify-content:flex-start}
+  h1{font-size:2em}.g2,.g3{grid-template-columns:1fr}
+  table{font-size:.8em}th,td{padding:5px 6px;overflow-wrap:anywhere}
+  input[type=text],input[type=number],input[type=date],select{max-width:100%}
+  .marca{display:none}.qr{min-width:0;max-width:100%}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="bar"><img src="logo-lotus.png" alt="Instituto Lótus"><span class="tit">Aula 02 · Fluxo de caixa · GES2</span>
+<header class="bar"><img src="logo-lotus.png" alt="Instituto Lótus"><span class="tit">Aula 02 · Fluxo de caixa · GES2</span><span class="tit" id="quem" style="flex:none;max-width:40%"></span><a class="btn sec" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Aula 01</a>
   <button class="sec" id="tema" aria-label="Alternar tema claro e escuro">Tema</button></header>
 <div class="progress" id="prog"></div>
 <main class="deck" id="deck">
@@ -116,11 +126,11 @@ label{cursor:pointer}
 <section class="slide"><div class="stage"><span class="k">Simular · Pix, débito e crédito</span><h2>Quanto cai e quando cai</h2>
   <div class="row"><label for="cV"><b>Venda (R$)</b></label><input id="cV" type="number" min="0" step="10" value="1000">
     <label for="cT"><b>Forma</b></label><select id="cT"><option value="Pix">Pix</option><option value="Debito">Débito</option><option value="Credito" selected>Crédito à vista</option></select>
-    <label for="cD"><b>Dia da venda em janeiro</b></label><input id="cD" type="number" min="1" max="31" value="10"></div>
+    <label for="cD"><b>Data da venda</b></label><input id="cD" type="date" min="2026-12-01" max="2028-12-31" value="2027-01-10"></div>
   <div class="grid g3">
     <div class="c bad"><span class="t">Taxa</span><p class="num" id="cTaxa"></p></div>
     <div class="c ok"><span class="t">Líquido</span><p class="num" id="cLiq"></p></div>
-    <div class="c gold"><span class="t">Cai na conta em</span><p class="num" id="cDia"></p></div></div>
+    <div class="c gold"><span class="t">Cai na conta em</span><p class="num" id="cDia" aria-live="polite"></p></div></div>
   <p class="nota">Hipóteses de ensino: Pix 0% no mesmo dia; débito 1,5% em 1 dia; crédito 3,5% em 30 dias. <span class="hip">hipótese</span> Taxa pode ser diferente no seu contrato.</p></div></section>
 
 <!-- 7 Atividade 1 -->
@@ -200,13 +210,20 @@ label{cursor:pointer}
 var $=function(i){return document.getElementById(i)};
 var brl=function(v){return (v<0?'− ':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
 var dt=function(d){return d<=31?String(d).padStart(2,'0')+'/01':String(d-31).padStart(2,'0')+'/02'};
-// Progresso só neste aparelho (localStorage). Gravação no Apps Script/planilha NÃO está ligada nesta entrega.
-var KEY='ges2-a02-progresso',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+// Progresso só neste aparelho (localStorage), separado por aluno. Gravação no Apps Script/planilha NÃO está ligada nesta entrega.
+// A identidade vem da sessão da Aula 01 (somente leitura de id e nome; o token nunca é usado aqui).
+// A chave da Aula 02 é própria ("ges2-a02-...") e nunca toca nos dados da Aula 01 ("ges2-gfpn-...").
+function alunoAtual(){try{var v=sessionStorage.getItem('ges2-gfpn-ses')||localStorage.getItem('ges2-gfpn-ses'),s=v&&JSON.parse(v);
+  if(s&&s.aluno&&/^[A-Za-z0-9_-]{1,40}$/.test(String(s.aluno.id))&&(!s.expira||s.expira>Date.now()))return {id:String(s.aluno.id),nome:String(s.aluno.nome||s.aluno.id)}}catch(e){}return null}
+var ALUNO=alunoAtual(),KEY='ges2-a02-progresso-'+(ALUNO?ALUNO.id:'anonimo'),st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+$('quem').textContent=ALUNO?'Aluno: '+ALUNO.nome+' ('+ALUNO.id+')':'Sem login da Aula 01: progresso anônimo';
 function salvar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 // ---- navegação, escala e tema
 var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,deck=$('deck');
-function ajusta(){var s=Math.min(deck.clientWidth/1280,deck.clientHeight/720);deck.style.setProperty('--s',s);
+function ajusta(){if(window.innerWidth<=700){deck.style.setProperty('--s',1);slides.forEach(function(sl){sl.firstElementChild.style.margin=''});return}
+  var s=Math.min(deck.clientWidth/1280,deck.clientHeight/720);deck.style.setProperty('--s',s);
   slides.forEach(function(sl){var g=sl.firstElementChild;g.style.marginLeft=g.style.marginRight='-'+(1280*(1-s)/2)+'px';g.style.marginTop=g.style.marginBottom='-'+(720*(1-s)/2)+'px'})}
 function ir(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
   $('pos').textContent=(i+1)+' / '+slides.length;$('prog').style.width=((i+1)/slides.length*100)+'%';$('ant').disabled=i===0;$('prox').disabled=i===slides.length-1;
@@ -218,8 +235,10 @@ var tema=st.tema||'light';function aplicaTema(){document.documentElement.setAttr
 $('tema').onclick=function(){tema=tema==='dark'?'light':'dark';st.tema=tema;salvar();aplicaTema()};aplicaTema();
 
 // ---- simulador de cartão
-function cartao(){var r=A2.liquidacao(+$('cV').value||0,$('cT').value,+$('cD').value||1);
-  $('cTaxa').textContent=brl(-r.taxa)+' ('+r.taxaPct+'%)';$('cLiq').textContent=brl(r.liquido);$('cDia').textContent=dt(r.diaRecebimento)}
+function cartao(){var d=$('cD').value;
+  if(!A2.eData(d)){$('cTaxa').textContent=$('cLiq').textContent='—';$('cDia').textContent='Informe uma data válida';return}
+  var r=A2.liquidacao(+$('cV').value||0,$('cT').value,d);
+  $('cTaxa').textContent=brl(-r.taxa)+' ('+r.taxaPct+'%)';$('cLiq').textContent=brl(r.liquido);$('cDia').textContent=A2.formatarData(r.dataRecebimento)}
 ['cV','cT','cD'].forEach(function(x){$(x).addEventListener('input',cartao)});cartao();
 
 // ---- fluxo diário

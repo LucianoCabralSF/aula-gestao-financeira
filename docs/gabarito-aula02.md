@@ -11,6 +11,7 @@ Dia 05 → 2.300; 10 → 1.100; 12 → 650; **20 → −315 (primeira falta)**; 
 ## 3. Taxa de cartão
 - Crédito R$ 1.000 em 10/01: taxa 1.000 × 3,5% = R$ 35; líquido R$ 965; cai em 10/01 + 30 dias = 09/02.
 - Débito R$ 200 em 10/01: taxa R$ 3; líquido R$ 197; cai em 11/01.
+- Fim de mês: crédito R$ 500 vendido em 31/01/2027 (prazo 30 dias corridos, calendário real) cai em **02/03/2027** (fevereiro tem 28 dias). Em 31/01/2028 (ano bissexto, fevereiro com 29 dias) cai em **01/03/2028**. O simulador usa datas reais, então basta digitar a data da venda.
 - Pix R$ 100: líquido R$ 100 (hipótese de taxa zero).
 
 ## 4. Decisões no cenário de atraso

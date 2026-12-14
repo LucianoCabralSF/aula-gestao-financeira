@@ -22,12 +22,29 @@ const fa = A.fluxo(A.SALDO_31_12, atraso);
 t('primeira falta atraso', fa.primeiraFalta, { dia: 20, saldo: -315 });
 t('saldo dia 25 atraso', fa.linhas.find(l => l.dia === 25).saldo, -2315);
 
-// 3 taxa de cartão e data de liquidação
-t('crédito 1000 dia 10', A.liquidacao(1000, 'Credito', 10), { bruto: 1000, taxa: 35, liquido: 965, diaRecebimento: 40, taxaPct: 3.5, prazo: 30 });
-t('débito 200 dia 10', A.liquidacao(200, 'Debito', 10).liquido, 197);
-t('débito cai dia 11', A.liquidacao(200, 'Debito', 10).diaRecebimento, 11);
-t('pix 100', A.liquidacao(100, 'Pix', 10).liquido, 100);
-t('taxa informada', A.liquidacao(1000, 'Credito', 10, 5).liquido, 950);
+// 3 taxa de cartão e data de liquidação (datas reais)
+t('crédito 1000 em 10/01', A.liquidacao(1000, 'Credito', '2027-01-10'), { bruto: 1000, taxa: 35, liquido: 965, dataVenda: '2027-01-10', dataRecebimento: '2027-02-09', taxaPct: 3.5, prazo: 30 });
+t('débito 200 líquido', A.liquidacao(200, 'Debito', '2027-01-10').liquido, 197);
+t('débito cai no dia seguinte', A.liquidacao(200, 'Debito', '2027-01-10').dataRecebimento, '2027-01-11');
+t('pix 100', A.liquidacao(100, 'Pix', '2027-01-10').liquido, 100);
+t('pix cai no mesmo dia', A.liquidacao(100, 'Pix', '2027-01-10').dataRecebimento, '2027-01-10');
+t('taxa informada', A.liquidacao(1000, 'Credito', '2027-01-10', 5).liquido, 950);
+// fim de mês e ano bissexto
+t('31/01 + 30 dias (ano comum) = março', A.somarDias('2027-01-31', 30), '2027-03-02');
+t('31/01 + 30 dias (bissexto 2028) = 01/03', A.somarDias('2028-01-31', 30), '2028-03-01');
+t('crédito em 31/01/2027 cai em março', A.liquidacao(500, 'Credito', '2027-01-31').dataRecebimento, '2027-03-02');
+t('crédito em 31/01/2028 cai em 01/03', A.liquidacao(500, 'Credito', '2028-01-31').dataRecebimento, '2028-03-01');
+t('28/02/2027 + 1 = 01/03', A.somarDias('2027-02-28', 1), '2027-03-01');
+t('28/02/2028 + 1 = 29/02 (bissexto)', A.somarDias('2028-02-28', 1), '2028-02-29');
+t('29/02/2028 + 1 = 01/03', A.somarDias('2028-02-29', 1), '2028-03-01');
+t('virada de ano 31/12 + 1', A.somarDias('2026-12-31', 1), '2027-01-01');
+t('30/12/2026 + 30 = 29/01/2027', A.somarDias('2026-12-30', 30), '2027-01-29');
+t('29/02/2027 é inválida', A.eData('2027-02-29'), false);
+t('29/02/2028 é válida', A.eData('2028-02-29'), true);
+t('31/04 é inválida', A.eData('2027-04-31'), false);
+t('formato br', A.formatarData('2027-03-02'), '02/03/2027');
+let erro = false; try { A.somarDias('2027-02-30', 1); } catch (e) { erro = true; }
+t('somarDias recusa data inexistente', erro, true);
 
 // 4 decisões: antecipar recebível e renegociar prazo
 t('antecipar 5000', A.antecipar(5000), { custo: 150, liquido: 4850 });
@@ -54,7 +71,10 @@ t('mensal', m.map(x => x.saldo), [5685, 7185, 9385]);
 const html = readFileSync(new URL('../aula-02.html', import.meta.url), 'utf8');
 t('tem 16:9 1280x720', /1280px/.test(html) && /720px/.test(html), true);
 t('tem tema escuro', /data-theme="dark"/.test(html), true);
-t('sem fonte menor que 20px (px literais)', [...html.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter(x => +x[1] < 20).length, 0);
+// o bloco @media (max-width:700px) é o layout de celular (18px legível, sem escala); o projetor usa o restante
+const htmlProjetor = html.replace(/@media \(max-width:700px\)\{[\s\S]*?\n\}\n/, '');
+t('layout de celular existe (sem escala)', /@media \(max-width:700px\)[\s\S]*transform:none/.test(html), true);
+t('sem fonte menor que 20px (px literais, projetor)', [...htmlProjetor.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter(x => +x[1] < 20).length, 0);
 t('imagens com alt', [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length, 0);
 t('sem lucro calculado do caso', /lucro d[oe] (Comércio )?Nova Olinda é/i.test(html), false);
 

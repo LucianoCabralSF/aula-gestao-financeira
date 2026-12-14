@@ -43,13 +43,28 @@
              primeiraFalta: falta ? { dia: falta.dia, saldo: R(falta.saldo) } : null };
   }
 
-  // Venda no cartão/Pix: quanto cai e quando (dia do mês de venda + prazo corrido)
-  function liquidacao(valor, tipo, diaVenda, taxaPct, prazoDias) {
+  // Datas reais (calendário gregoriano, com ano bissexto). Formato ISO "AAAA-MM-DD".
+  function eData(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
+    if (!m) return false;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+  }
+  function somarDias(iso, dias) {
+    if (!eData(iso)) throw new Error('data inválida: ' + iso);
+    var m = iso.split('-'), d = new Date(Date.UTC(+m[0], +m[1] - 1, +m[2] + Math.round(dias)));
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+  }
+  function formatarData(iso) { var m = iso.split('-'); return m[2] + '/' + m[1] + '/' + m[0]; }
+
+  // Venda no cartão/Pix: quanto cai e quando (data da venda + prazo em dias corridos, no calendário real)
+  function liquidacao(valor, tipo, dataVendaISO, taxaPct, prazoDias) {
     var t = HIP['taxa' + tipo], p = HIP['prazo' + tipo];
     if (taxaPct !== undefined && taxaPct !== null) t = taxaPct;
     if (prazoDias !== undefined && prazoDias !== null) p = prazoDias;
     var taxa = Math.round(C(valor) * t / 100);
-    return { bruto: valor, taxa: R(taxa), liquido: R(C(valor) - taxa), diaRecebimento: diaVenda + p, taxaPct: t, prazo: p };
+    return { bruto: valor, taxa: R(taxa), liquido: R(C(valor) - taxa), dataVenda: dataVendaISO,
+             dataRecebimento: somarDias(dataVendaISO, p), taxaPct: t, prazo: p };
   }
 
   // Antecipação de recebível: recebe antes, mas paga custo
@@ -77,6 +92,7 @@
   }
 
   var API = { C: C, R: R, HIP: HIP, SALDO_31_12: SALDO_31_12, AGENDA_JAN: AGENDA_JAN,
+              eData: eData, somarDias: somarDias, formatarData: formatarData,
               fluxo: fluxo, liquidacao: liquidacao, antecipar: antecipar, ciclo: ciclo, ncg: ncg, mensal: mensal };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.A2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
