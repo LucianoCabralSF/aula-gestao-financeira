@@ -28,8 +28,15 @@ button:disabled{opacity:.4;cursor:default}
 .pos{font:700 20px var(--mono);color:var(--muted)}
 .progress{height:4px;background:var(--gold);width:0;transition:width .3s}
 .deck{position:relative;flex:1;overflow:hidden;--s:1}
-.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s}
-.slide.on{opacity:1;visibility:visible}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+/* revelação por clique (igual à Aula 01): cada .rev aparece num clique em Próximo, na ordem do documento */
+.rev{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rev.vis{opacity:1;transform:none}
+.rev:not(.vis){pointer-events:none}
+/* tabela montada linha a linha: cada linha entra com um flash dourado (como o livro-caixa da Aula 01) */
+.lc tr.vis td{animation:lcLinha 1.6s ease}
+@keyframes lcLinha{0%{background:var(--goldsoft)}60%{background:var(--goldsoft)}100%{background:transparent}}
 .stage{--min:calc(20px / var(--s));width:var(--w,1280px);height:720px;flex:none;transform:scale(var(--s));padding:36px 64px;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:max(24px,var(--min));line-height:1.35;overflow:hidden}
 .k{font:700 max(var(--min),.85em) var(--body);color:var(--goldtxt);letter-spacing:.12em;text-transform:uppercase}
 h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;text-transform:uppercase}
@@ -69,8 +76,9 @@ label{cursor:pointer}
   table{font-size:1em}th,td{padding:5px 6px;overflow-wrap:anywhere}
   input[type=text],input[type=number],input[type=date],select{max-width:100%}
   .marca{display:none}.qr{min-width:0;max-width:100%}
+  .rev:not(.vis){display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -89,40 +97,41 @@ label{cursor:pointer}
 <!-- 2 DSDM -->
 <section class="slide"><div class="stage"><span class="k">Roteiro de hoje · metodologia DSDM</span><h2>Diagnosticar, Simular, Decidir, Monitorar</h2>
   <div class="grid g2">
-    <div class="c"><span class="t">1 Diagnosticar</span><p>Caixa × competência. Venda, vencimento e recebimento: três datas diferentes.</p></div>
-    <div class="c gold"><span class="t">2 Simular</span><p>Fluxo diário e mensal. Pix, débito e crédito com taxa. Atraso de cliente.</p></div>
-    <div class="c ok"><span class="t">3 Decidir</span><p>Capital de giro, ciclo financeiro e NCG. Escolher uma ação para cobrir a falta de caixa.</p></div>
-    <div class="c bad"><span class="t">4 Monitorar</span><p>Escolher um indicador para acompanhar toda semana.</p></div></div></div></section>
+    <div class="c rev"><span class="t">1 Diagnosticar</span><p>Caixa × competência. Venda, vencimento e recebimento: três datas diferentes.</p></div>
+    <div class="c gold rev"><span class="t">2 Simular</span><p>Fluxo diário e mensal. Pix, débito e crédito com taxa. Atraso de cliente.</p></div>
+    <div class="c ok rev"><span class="t">3 Decidir</span><p>Capital de giro, ciclo financeiro e NCG. Escolher uma ação para cobrir a falta de caixa.</p></div>
+    <div class="c bad rev"><span class="t">4 Monitorar</span><p>Escolher um indicador para acompanhar toda semana.</p></div></div></div></section>
 
 <!-- 3 DIAGNOSTICAR: caso -->
 <section class="slide"><div class="stage"><span class="k">Diagnosticar · onde paramos na Aula 01</span><h2>Comércio Nova Olinda, fim de dezembro</h2>
   <div class="grid g3">
-    <div class="c ok"><span class="t">Caixa em 31/12</span><p class="num">R$ 5.500</p><p>5.000 + 12.000 − 10.000 − 1.500</p></div>
-    <div class="c gold"><span class="t">A receber</span><p class="num">R$ 8.000</p><p>Mercadinho 3.000 em 07/01 e maquininha 5.000 em 30/01</p></div>
-    <div class="c bad"><span class="t">Vendas do mês</span><p class="num">R$ 20.000</p><p>Vendeu 20.000, mas só 12.000 entraram.</p></div></div>
-  <p class="nota">Pergunta: se o caixa é R$ 5.500 e ainda há R$ 8.000 a receber, <b>o dinheiro vai dar em janeiro?</b> O lucro continua sem poder ser calculado: faltam os custos das mercadorias vendidas.</p></div></section>
+    <div class="c ok rev"><span class="t">Caixa em 31/12</span><p class="num">R$ 5.500</p><p>5.000 + 12.000 − 10.000 − 1.500</p></div>
+    <div class="c gold rev"><span class="t">A receber</span><p class="num">R$ 8.000</p><p>Mercadinho 3.000 em 07/01 e maquininha 5.000 em 30/01</p></div>
+    <div class="c bad rev"><span class="t">Vendas do mês</span><p class="num">R$ 20.000</p><p>Vendeu 20.000, mas só 12.000 entraram.</p></div></div>
+  <p class="nota rev">Pergunta para a turma: se o caixa é R$ 5.500 e ainda há R$ 8.000 a receber, <b>o dinheiro vai dar em janeiro?</b></p>
+  <p class="nota ok rev">Resposta: depende das <b>datas</b> em que o dinheiro entra e sai, não só do total. É o que vamos ver no fluxo de caixa de janeiro. O lucro continua sem poder ser calculado: faltam os custos das mercadorias vendidas.</p></div></section>
 
 <!-- 4 Caixa x competência -->
 <section class="slide"><div class="stage"><span class="k">Conceito</span><h2>Caixa × competência</h2>
   <div class="grid g2">
-    <div class="c"><span class="t">Competência</span><p>Registra quando a venda ou a despesa <b>aconteceu</b>, mesmo sem pagamento.</p><p><i>Venda a prazo em dezembro conta como venda de dezembro.</i></p></div>
-    <div class="c gold"><span class="t">Caixa</span><p>Registra quando o dinheiro <b>entra ou sai</b> de verdade.</p><p><i>A mesma venda entra no caixa só quando o cliente paga.</i></p></div></div>
-  <table><tr><th>Exemplo do caso</th><th>Competência</th><th>Caixa</th></tr>
-    <tr><td>Venda de R$ 3.000 ao Mercadinho em dezembro</td><td>Dezembro</td><td>07/01</td></tr>
-    <tr><td>Boleto de R$ 3.200 da Distribuidora (compra de dezembro)</td><td>Dezembro</td><td>05/01</td></tr></table>
-  <p class="nota">O fluxo de caixa mostra o dinheiro por <b>data de movimento</b>. Ele não diz se houve lucro.</p></div></section>
+    <div class="c rev"><span class="t">Competência</span><p>Registra quando a venda ou a despesa <b>aconteceu</b>, mesmo sem pagamento.</p><p><i>Venda a prazo em dezembro conta como venda de dezembro.</i></p></div>
+    <div class="c gold rev"><span class="t">Caixa</span><p>Registra quando o dinheiro <b>entra ou sai</b> de verdade.</p><p><i>A mesma venda entra no caixa só quando o cliente paga.</i></p></div></div>
+  <table class="lc"><tr><th>Exemplo do caso</th><th>Competência</th><th>Caixa</th></tr>
+    <tr class="rev"><td>Venda de R$ 3.000 ao Mercadinho em dezembro</td><td>Dezembro</td><td>07/01</td></tr>
+    <tr class="rev"><td>Boleto de R$ 3.200 da Distribuidora (compra de dezembro)</td><td>Dezembro</td><td>05/01</td></tr></table>
+  <p class="nota rev">O fluxo de caixa mostra o dinheiro por <b>data de movimento</b>. Ele não diz se houve lucro.</p></div></section>
 
 <!-- 5 três datas -->
 <section class="slide"><div class="stage"><span class="k">Diagnosticar · cartão de crédito</span><h2>Três datas: venda, vencimento, recebimento</h2>
   <div class="grid g3">
-    <div class="c"><span class="t">Data da venda</span><p>Dia em que o cliente passou o cartão: <b>10/01</b>.</p></div>
-    <div class="c gold"><span class="t">Vencimento</span><p>Dia em que a operadora deve pagar: <b>30 dias depois, 09/02</b>. <span class="hip">hipótese</span></p></div>
-    <div class="c ok"><span class="t">Recebimento</span><p>Dia em que o dinheiro cai na conta: <b>09/02</b>, se não atrasar nem antecipar.</p></div></div>
-  <table><tr><th>Venda de R$ 1.000 no crédito</th><th class="r">Valor</th></tr>
-    <tr><td>Valor da venda</td><td class="r">R$ 1.000,00</td></tr>
-    <tr><td>Taxa da maquininha 3,5% <span class="hip">hipótese</span></td><td class="r">− R$ 35,00</td></tr>
-    <tr><td><b>Líquido a receber em 09/02</b></td><td class="r"><b>R$ 965,00</b></td></tr></table>
-  <p class="nota">As taxas e prazos reais variam por operadora e contrato. Confira o seu contrato.</p></div></section>
+    <div class="c rev"><span class="t">Data da venda</span><p>Dia em que o cliente passou o cartão: <b>10/01</b>.</p></div>
+    <div class="c gold rev"><span class="t">Vencimento</span><p>Dia em que a operadora deve pagar: <b>30 dias depois, 09/02</b>. <span class="hip">hipótese</span></p></div>
+    <div class="c ok rev"><span class="t">Recebimento</span><p>Dia em que o dinheiro cai na conta: <b>09/02</b>, se não atrasar nem antecipar.</p></div></div>
+  <table class="lc"><tr><th>Venda de R$ 1.000 no crédito</th><th class="r">Valor</th></tr>
+    <tr class="rev"><td>Valor da venda</td><td class="r">R$ 1.000,00</td></tr>
+    <tr class="rev"><td>Taxa da maquininha 3,5% <span class="hip">hipótese</span></td><td class="r">− R$ 35,00</td></tr>
+    <tr class="rev"><td><b>Líquido a receber em 09/02</b></td><td class="r"><b>R$ 965,00</b></td></tr></table>
+  <p class="nota rev">As taxas e prazos reais variam por operadora e contrato. Confira o seu contrato.</p></div></section>
 
 <!-- 6 Simulador cartão -->
 <section class="slide"><div class="stage"><span class="k">Simular · Pix, débito e crédito</span><h2>Quanto cai e quando cai</h2>
@@ -130,9 +139,9 @@ label{cursor:pointer}
     <label for="cT"><b>Forma</b></label><select id="cT"><option value="Pix">Pix</option><option value="Debito">Débito</option><option value="Credito" selected>Crédito à vista</option></select>
     <label for="cD"><b>Data da venda</b></label><input id="cD" type="date" min="2026-12-01" max="2028-12-31" value="2027-01-10"></div>
   <div class="grid g3">
-    <div class="c bad"><span class="t">Taxa</span><p class="num" id="cTaxa"></p></div>
-    <div class="c ok"><span class="t">Líquido</span><p class="num" id="cLiq"></p></div>
-    <div class="c gold"><span class="t">Cai na conta em</span><p class="num" id="cDia" aria-live="polite"></p></div></div>
+    <div class="c bad rev"><span class="t">Taxa</span><p class="num" id="cTaxa"></p></div>
+    <div class="c ok rev"><span class="t">Líquido</span><p class="num" id="cLiq"></p></div>
+    <div class="c gold rev"><span class="t">Cai na conta em</span><p class="num" id="cDia" aria-live="polite"></p></div></div>
   <p class="nota">Hipóteses de ensino: Pix 0% no mesmo dia; débito 1,5% em 1 dia; crédito 3,5% em 30 dias. <span class="hip">hipótese</span> Taxa pode ser diferente no seu contrato.</p></div></section>
 
 <!-- 7 Atividade 1 -->
@@ -144,16 +153,16 @@ label{cursor:pointer}
     <label><input type="checkbox" id="fAn"> Antecipar a maquininha para o dia 19 (custo 3% <span class="hip">hipótese</span>)</label>
     <label><input type="checkbox" id="fRn"> Pedir ao Rio Negro para vencer no dia 26</label></div>
   <table id="fTab"></table>
-  <p class="nota" id="fRes"></p></div></section>
+  <p class="nota rev" id="fRes"></p></div></section>
 
 <!-- 9 Fluxo mensal -->
 <section class="slide"><div class="stage"><span class="k">Simular · fluxo mensal</span><h2>Projeção de três meses</h2>
   <table id="mTab"></table>
-  <p class="nota">Janeiro vem da agenda real do caso. Fevereiro e março são <span class="hip">hipótese</span> para ensinar a projetar: entradas esperadas e saídas previstas.</p>
-  <p class="nota bad">Saldo de caixa <b>não é lucro</b>. Uma entrada de caixa pode ser dinheiro de venda antiga, de empréstimo ou do dono.</p></div></section>
+  <p class="nota rev">Janeiro vem da agenda real do caso. Fevereiro e março são <span class="hip">hipótese</span> para ensinar a projetar: entradas esperadas e saídas previstas.</p>
+  <p class="nota bad rev">Saldo de caixa <b>não é lucro</b>. Uma entrada de caixa pode ser dinheiro de venda antiga, de empréstimo ou do dono.</p></div></section>
 
 <!-- 10 intervalo -->
-<section class="slide"><div class="stage" style="align-items:center;text-align:center"><span class="k">20h00</span><h1>Intervalo</h1><p class="lead">Volte com uma pergunta: quantos dias o meu dinheiro fica preso entre pagar e receber?</p></div></section>
+<section class="slide"><div class="stage" style="align-items:center;text-align:center"><span class="k">20h00</span><h1>Intervalo</h1><p class="lead rev">Volte com uma pergunta: quantos dias o meu dinheiro fica preso entre pagar e receber?</p></div></section>
 
 <!-- 11 ciclo e NCG -->
 <section class="slide"><div class="stage"><span class="k">Simular · capital de giro, ciclo financeiro e NCG</span><h2>Quantos dias o dinheiro fica preso?</h2>
@@ -162,10 +171,10 @@ label{cursor:pointer}
     <label for="pmp"><b>Pagar (dias)</b></label><input id="pmp" type="number" min="0" value="15">
     <label for="des"><b>Gasto por dia (R$)</b></label><input id="des" type="number" min="0" value="250"> <span class="hip">hipótese</span></div>
   <div class="grid g3">
-    <div class="c"><span class="t">Ciclo operacional</span><p class="num" id="cOp"></p><p>estoque + receber</p></div>
-    <div class="c gold"><span class="t">Ciclo financeiro</span><p class="num" id="cFin"></p><p>operacional − prazo para pagar</p></div>
-    <div class="c bad"><span class="t">NCG</span><p class="num" id="cNcg"></p><p>gasto por dia × ciclo financeiro</p></div></div>
-  <p class="nota" id="cMsg"></p></div></section>
+    <div class="c rev"><span class="t">Ciclo operacional</span><p class="num" id="cOp"></p><p>estoque + receber</p></div>
+    <div class="c gold rev"><span class="t">Ciclo financeiro</span><p class="num" id="cFin"></p><p>operacional − prazo para pagar</p></div>
+    <div class="c bad rev"><span class="t">NCG</span><p class="num" id="cNcg"></p><p>gasto por dia × ciclo financeiro</p></div></div>
+  <p class="nota rev" id="cMsg"></p></div></section>
 
 <!-- 12 Atividade 2 -->
 <section class="slide"><div class="stage" data-quiz="q2"><span class="k">Atividade 2 · ciclo financeiro e NCG</span><div class="quiz"></div></div></section>
@@ -175,23 +184,23 @@ label{cursor:pointer}
   <p class="lead">Cenário: o Mercadinho paga só no dia 26 e o caixa fica <b>− R$ 315 no dia 20</b>. Escolha uma ação e um indicador.</p>
   <div class="grid g2">
     <div class="col"><h3>Ação</h3>
-      <button class="opt" data-g="acao" data-v="ant">Antecipar a maquininha (custo R$ 150, hipótese)</button>
-      <button class="opt" data-g="acao" data-v="nego">Pedir ao Rio Negro para vencer no dia 26 (sem custo, depende do fornecedor)</button>
-      <button class="opt" data-g="acao" data-v="nada">Esperar e ver o que acontece</button></div>
+      <button class="opt rev" data-g="acao" data-v="ant">Antecipar a maquininha (custo R$ 150, hipótese)</button>
+      <button class="opt rev" data-g="acao" data-v="nego">Pedir ao Rio Negro para vencer no dia 26 (sem custo, depende do fornecedor)</button>
+      <button class="opt rev" data-g="acao" data-v="nada">Esperar e ver o que acontece</button></div>
     <div class="col"><h3>Indicador de acompanhamento</h3>
-      <button class="opt" data-g="ind" data-v="menor">Menor saldo previsto dos próximos 15 dias</button>
-      <button class="opt" data-g="ind" data-v="vendas">Total vendido no mês</button>
-      <button class="opt" data-g="ind" data-v="atraso">Dias de atraso dos clientes que compram a prazo</button></div></div>
+      <button class="opt rev" data-g="ind" data-v="menor">Menor saldo previsto dos próximos 15 dias</button>
+      <button class="opt rev" data-g="ind" data-v="vendas">Total vendido no mês</button>
+      <button class="opt rev" data-g="ind" data-v="atraso">Dias de atraso dos clientes que compram a prazo</button></div></div>
   <p class="fb" id="dFb">Escolha uma ação e um indicador.</p></div></section>
 
 <!-- 14 Monitorar -->
 <section class="slide"><div class="stage"><span class="k">Monitorar</span><h2>Três indicadores para a semana</h2>
   <div class="grid g3">
-    <div class="c ok"><span class="t">Menor saldo previsto</span><p>Olhe os próximos 15 dias. Se ficar abaixo de zero, aja antes.</p></div>
-    <div class="c gold"><span class="t">Atraso de recebimento</span><p>Quantos dias, em média, os clientes demoram além do combinado.</p></div>
-    <div class="c"><span class="t">Taxas pagas</span><p>Quanto a maquininha e as antecipações custaram no mês.</p></div></div>
-  <p class="nota ok">Rotina: toda segunda, atualize o fluxo, compare previsto × realizado e registre a decisão.</p>
-  <p class="nota">Lembrete: o lucro do Comércio Nova Olinda <b>ainda não pode ser calculado</b>. Ele volta na Aula 03 (custos) e na Aula 04 (DRE).</p></div></section>
+    <div class="c ok rev"><span class="t">Menor saldo previsto</span><p>Olhe os próximos 15 dias. Se ficar abaixo de zero, aja antes.</p></div>
+    <div class="c gold rev"><span class="t">Atraso de recebimento</span><p>Quantos dias, em média, os clientes demoram além do combinado.</p></div>
+    <div class="c rev"><span class="t">Taxas pagas</span><p>Quanto a maquininha e as antecipações custaram no mês.</p></div></div>
+  <p class="nota ok rev">Rotina: toda segunda, atualize o fluxo, compare previsto × realizado e registre a decisão.</p>
+  <p class="nota rev">Lembrete: o lucro do Comércio Nova Olinda <b>ainda não pode ser calculado</b>. Ele volta na Aula 03 (custos) e na Aula 04 (DRE).</p></div></section>
 
 <!-- 15 Atividade 4 avaliação -->
 <section class="slide"><div class="stage" data-quiz="q3"><span class="k">Atividade 4 · avaliação final</span><div class="quiz"></div></div></section>
@@ -199,7 +208,7 @@ label{cursor:pointer}
 <!-- 16 Encerramento / QR -->
 <section class="slide"><div class="stage"><span class="k">Encerramento · feedback</span><h2>Leve o fluxo de caixa para o seu negócio</h2>
   <div class="grid g2" style="align-items:center">
-    <div class="col"><p>1. Registre venda, vencimento e recebimento.</p><p>2. Projete as próximas semanas.</p><p>3. Decida antes de faltar.</p><p>4. Acompanhe um indicador.</p>
+    <div class="col"><p class="rev">1. Registre venda, vencimento e recebimento.</p><p class="rev">2. Projete as próximas semanas.</p><p class="rev">3. Decida antes de faltar.</p><p class="rev">4. Acompanhe um indicador.</p>
       <p class="nota" id="resumoProg"></p></div>
     <div class="qr" id="qr">Abra esta aula no celular: use o endereço da página.</div></div></div></section>
 </main>
@@ -230,11 +239,22 @@ var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,deck=$('deck')
 function ajusta(){if(window.innerWidth<=700){deck.style.setProperty('--s',1);slides.forEach(function(sl){sl.firstElementChild.style.margin=''});return}
   var s=Math.min(deck.clientWidth/1280,deck.clientHeight/720),w=deck.clientWidth/s;deck.style.setProperty('--s',s);deck.style.setProperty('--w',w+'px');
   slides.forEach(function(sl){var g=sl.firstElementChild;g.style.marginLeft=g.style.marginRight='-'+(w*(1-s)/2)+'px';g.style.marginTop=g.style.marginBottom='-'+(720*(1-s)/2)+'px'})}
-function ir(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
-  $('pos').textContent=(i+1)+' / '+slides.length;$('prog').style.width=((i+1)/slides.length*100)+'%';$('ant').disabled=i===0;$('prox').disabled=i===slides.length-1;
+// Como na Aula 01: ao entrar num slide indo para a frente, os .rev começam escondidos e aparecem um a cada "Próximo";
+// só depois de revelar tudo o "Próximo" passa de slide. "Anterior" volta ao slide anterior já todo revelado.
+function ir(n,voltando){i=Math.max(0,Math.min(slides.length-1,n));slides[i].querySelectorAll('.rev').forEach(function(r){r.classList.toggle('vis',!!voltando)});
+  slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});
+  $('pos').textContent=(i+1)+' / '+slides.length;$('prog').style.width=((i+1)/slides.length*100)+'%';botoes();
   st.slide=i;salvar();if(i===slides.length-1)resumo()}
-$('ant').onclick=function(){ir(i-1)};$('prox').onclick=function(){ir(i+1)};
-document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key===' ')ir(i+1);if(e.key==='ArrowLeft')ir(i-1)});
+// no último slide o Próximo só desliga quando não há mais nada para revelar
+function botoes(){$('ant').disabled=i===0;$('prox').disabled=i===slides.length-1&&!slides[i].querySelector('.rev:not(.vis)')}
+function avancar(){var n=slides[i].querySelector('.rev:not(.vis)');
+  if(n){n.classList.add('vis');if(window.innerWidth<=700&&n.scrollIntoView)n.scrollIntoView({block:'nearest',behavior:'smooth'});botoes();return}
+  if(i<slides.length-1)ir(i+1)}
+function voltar(){if(i>0)ir(i-1,true)}
+$('ant').onclick=voltar;$('prox').onclick=avancar;
+document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!/BUTTON/.test(e.target.tagName))){e.preventDefault();avancar()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();voltar()}});
 window.addEventListener('resize',ajusta);
 var tema=st.tema||'light';function aplicaTema(){document.documentElement.setAttribute('data-theme',tema)}
 $('tema').onclick=function(){tema=tema==='dark'?'light':'dark';st.tema=tema;salvar();aplicaTema()};aplicaTema();
@@ -254,7 +274,7 @@ function fluxoDia(){var ev=A2.AGENDA_JAN.map(function(e){return {dia:e.dia,nome:
   var f=A2.fluxo(A2.SALDO_31_12,ev);
   $('fTab').innerHTML='<tr><th>Dia</th><th>Movimento</th><th class="r">Valor</th><th class="r">Saldo</th></tr><tr><td>31/12</td><td>Saldo inicial</td><td class="r"></td><td class="r">'+brl(A2.SALDO_31_12)+'</td></tr>'+
     f.linhas.map(function(l){return '<tr><td>'+dt(l.dia)+'</td><td>'+l.nome+'</td><td class="r">'+brl(l.valor)+'</td><td class="r'+(l.saldo<0?' neg':'')+'">'+brl(l.saldo)+'</td></tr>'}).join('');
-  $('fRes').className='nota '+(f.primeiraFalta?'bad':'ok');
+  $('fRes').classList.remove('bad','ok');$('fRes').classList.add(f.primeiraFalta?'bad':'ok');
   $('fRes').innerHTML=f.primeiraFalta?'<b>Falta de caixa de '+brl(-f.primeiraFalta.saldo)+' em '+dt(f.primeiraFalta.dia)+'.</b> Menor saldo: '+brl(f.menorSaldo)+'.':'<b>Não falta caixa.</b> Menor saldo: '+brl(f.menorSaldo)+' em '+dt(f.diaMenor)+'.'}
 ['fAt','fAn','fRn'].forEach(function(x){$(x).addEventListener('input',fluxoDia)});fluxoDia();
 
@@ -265,7 +285,7 @@ function fluxoDia(){var ev=A2.AGENDA_JAN.map(function(e){return {dia:e.dia,nome:
 // ---- ciclo e NCG
 function giro(){var a=+$('pme').value||0,b=+$('pmr').value||0,c=+$('pmp').value||0,d=+$('des').value||0,k=A2.ciclo(a,b,c),n=A2.ncg(d,k.financeiro);
   $('cOp').textContent=k.operacional+' dias';$('cFin').textContent=k.financeiro+' dias';$('cNcg').textContent=brl(n);
-  var dif=n-5500;$('cMsg').className='nota '+(dif>0?'bad':'ok');
+  var dif=n-5500;$('cMsg').classList.remove('bad','ok');$('cMsg').classList.add(dif>0?'bad':'ok');
   $('cMsg').innerHTML=dif>0?'O negócio precisa de '+brl(n)+' para financiar o ciclo e tem '+brl(5500)+' em caixa: <b>faltam '+brl(dif)+'</b> de capital de giro (hipótese). Receber mais rápido ou pagar mais tarde reduz a NCG.':'O caixa de '+brl(5500)+' cobre a NCG de '+brl(n)+'. Sobram '+brl(-dif)+' (hipótese).'}
 ['pme','pmr','pmp','des'].forEach(function(x){$(x).addEventListener('input',giro)});giro();
 
