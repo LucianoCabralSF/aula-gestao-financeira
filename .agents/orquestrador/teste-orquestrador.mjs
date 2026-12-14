@@ -125,7 +125,7 @@ novaIssue(4, ['agent:claude', 'status:pending']);
 await rodarA(['preparar', '4', 'implementar']);
 await rodarA(['preparar', '4', 'implementar']);
 const e4 = estado(4); e4.tentativas = 1; G.comments.find(c => c.issue === 4 && c.body.startsWith('<!-- agentes-estado -->')).body = '<!-- agentes-estado -->\n```json\n' + JSON.stringify(e4) + '\n```';
-r = await rodarA(['falhou', '4', 'teste']);
+r = await rodarA(['falhou', '4', 'implementar', 'teste']);
 ok(labels(4).includes('status:blocked') && G.comments.some(c => c.issue === 4 && /falhou 2 vez/.test(c.body)), '2ª falha bloqueia a tarefa e avisa o Luciano');
 
 rmSync(join(RAIZ, '.agents/runtime'), { recursive: true, force: true });

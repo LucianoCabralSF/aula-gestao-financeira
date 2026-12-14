@@ -76,6 +76,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Só o próprio robô do Actions (acionado pelo orquestrador) pode iniciar o Claude aqui.
+          allowed_bots: github-actions
           prompt: |
             Você é o agente executor (Claude) do Instituto Lótus, rodando sem supervisão no GitHub Actions.
             1. Leia, nesta ordem: .agents/README.md, .agents/ROLES.md, .agents/SECURITY.md, .agents/PROJECT_CONTEXT.md, .agents/ACCEPTANCE_CRITERIA.md, .agents/PROTOCOL.md.
@@ -124,4 +126,4 @@ jobs:
 
       - name: Tratar falha (retentativa com intervalo progressivo)
         if: failure() && steps.prep.outputs.prosseguir == 'sim'
-        run: node .agents/orquestrador/orquestrador.mjs falhou "$ISSUE" "execução ${{ github.run_id }}"
+        run: node .agents/orquestrador/orquestrador.mjs falhou "$ISSUE" "$MODO" "execução ${{ github.run_id }}"

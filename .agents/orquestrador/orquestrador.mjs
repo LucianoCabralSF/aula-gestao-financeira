@@ -274,11 +274,13 @@ async function entregar(n, sha, prNumero) {
   await definirLabels(n, { status: 'ready-for-review', agente: 'chatgpt' });
 }
 
-async function falhou(n, motivo) {
+async function falhou(n, modo, motivo) {
   const { estado, comentarioId } = await lerEstado(n);
   estado.lock = null; estado.tentativas++;
   estado.revision = Math.max(0, estado.revision - 1);
   await gravarEstado(n, estado, comentarioId);
+  // Devolve a tarefa ao status de onde saiu, para a retentativa poder assumi-la.
+  await definirLabels(n, { status: modo === 'corrigir' ? 'changes-requested' : 'pending', agente: 'claude' });
   if (estado.tentativas >= CFG.max_tentativas_execucao) {
     await definirLabels(n, { status: 'blocked' });
     return avisarLuciano(n, `a execução do Claude falhou ${estado.tentativas} vez(es) (${motivo}). Tarefa bloqueada; use \`/agentes retomar\` depois de verificar.`);
@@ -286,8 +288,7 @@ async function falhou(n, motivo) {
   const espera = CFG.espera_base_segundos * 2 ** (estado.tentativas - 1);
   await comentar(n, `Execução falhou (${motivo}). Nova tentativa ${estado.tentativas + 1}/${CFG.max_tentativas_execucao} em ${espera}s.`);
   await dormir(espera * 1000);
-  const issue = await gh('GET', issueApi(n));
-  await acionarClaude(n, statusAtual(issue) === 'changes-requested' ? 'corrigir' : 'implementar', `retentativa ${estado.tentativas}`);
+  await acionarClaude(n, modo === 'corrigir' ? 'corrigir' : 'implementar', `retentativa ${estado.tentativas}`);
 }
 
 // ---------- Utilidades ----------
@@ -296,7 +297,7 @@ function saida(k, v) { if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.
 
 const [, , cmd, a1, a2, a3] = process.argv;
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('orquestrador.mjs')) {
-  const run = { evento, preparar: () => preparar(Number(a1), a2), entregar: () => entregar(Number(a1), a2, a3), falhou: () => falhou(Number(a1), a2 || 'erro') }[cmd || 'evento'];
+  const run = { evento, preparar: () => preparar(Number(a1), a2), entregar: () => entregar(Number(a1), a2, a3), falhou: () => falhou(Number(a1), a2, a3 || 'erro') }[cmd || 'evento'];
   if (!run) { console.error('uso: orquestrador.mjs [evento|preparar N modo|entregar N sha pr|falhou N motivo]'); process.exit(2); }
   if (cmd !== undefined || process.env.GITHUB_EVENT_PATH) {
     run().catch(e => { console.error(e); process.exit(1); });
