@@ -20,7 +20,11 @@ Antes da aula: abrir o site com `?prof`, entrar com a senha (aba CONFIG da plani
 | | Slide 18 · pró-labore, retirada, distribuição | |
 | | Slide 19 · **a1ret** | Liberar. 10 min. Parcial: faixa de retirada; caixa ≠ lucro. |
 | | Slide 20 · frase | |
-| 19h00 | Slides 21–27 · Bloco 3 | MEI/ME/EPP (slide 23), simulação "Cabe no MEI?" (24), obrigações (25), dinâmica em duplas (26). |
+| 19h00 | Slides 21–27 · Bloco 3 | |
+| | Slide 22 · capital investido e patrimônio | Perguntar "quanto a loja vale para o dono?" antes de clicar. 1º clique: ativos e passivos. 2º: patrimônio líquido (15.000 − 6.000 = R$ 9.000). 3º: caixa (R$ 2.000) × capital investido (R$ 10.000) × patrimônio líquido (R$ 9.000). Valores fictícios, fora do caso. |
+| | Slide 23 · MEI, ME e EPP | Em 2026 o MEI vai até R$ 81 mil. R$ 360 mil ainda é ME; EPP começa acima disso. ME e EPP são **porte**; Simples Nacional é **regime de imposto**. Valores futuros da LC 238/2026 só como "previsto, com condição no orçamento". |
+| | Slide 24 · "Cabe no MEI?" | É **triagem** (vendas do mês × 12). Testar 20.000 (Dona Rita: porte de ME), 7.000 (R$ 84 mil: passou, até 20%) e 4.000 (R$ 48 mil: pode caber). |
+| | Slides 25–26 · obrigações e dinâmica em duplas | Respostas da dinâmica em `estudo-de-caso-e-gabarito.md`. |
 | 19h40 | Slides 28–32 · Bloco 4 | Conceitos (29), dezembro (30), "quanto lucrou?" (31): resposta "não dá para saber ainda". |
 | 20h00 | Slide 33 · pausa 15 min | |
 | 20h15 | Slides 34–36 · Bloco 5 | |
