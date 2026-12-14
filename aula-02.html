@@ -54,6 +54,7 @@ label{cursor:pointer}
 .opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:2px solid var(--line);font-weight:500;font-size:max(var(--min),.85em);padding:8px 14px;border-radius:12px}
 .opt.certa{border-color:var(--live);background:var(--livesoft)}.opt.errada{border-color:var(--bad);background:var(--badsoft)}
 .fb{font-size:max(var(--min),.85em);min-height:2.6em}
+.qq{display:flex;flex-direction:column;gap:8px}.qq[hidden]{display:none}
 .big{font:600 1.9em/1.2 var(--display);color:var(--navy);text-transform:uppercase}
 .num{font-family:var(--mono);font-weight:700}
 .qr{background:#fff;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:200px;min-width:200px;color:#4A609D;text-align:center;font-size:max(var(--min),.85em)}
@@ -283,7 +284,12 @@ q3:[
  {t:'O saldo de caixa projetado de março foi alto. Isso prova que há lucro?',o:['Não: caixa e lucro são coisas diferentes','Sim','Só se for maior que janeiro'],c:0,e:'Certo. Para o lucro é preciso conhecer receitas, custos e despesas do período. Os dados do caso ainda não bastam.'}]};
 document.querySelectorAll('[data-quiz]').forEach(function(box){var id=box.getAttribute('data-quiz'),qs=Q[id],box2=box.querySelector('.quiz');st[id]=st[id]||{};
   box2.innerHTML=qs.map(function(q,n){return '<div class="qq" data-n="'+n+'"><h3 style="margin-bottom:6px">'+(n+1)+'. '+q.t+'</h3>'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+'</button>'}).join('')+'<p class="fb" aria-live="polite"></p></div>'}).join('');
-  box2.style.cssText='display:flex;flex-direction:column;gap:6px';
+  box2.style.cssText='display:flex;flex-direction:column;gap:10px';
+  // uma questão por vez (cabe em 648 px); todas acessíveis pelas abas
+  var nav=document.createElement('div');nav.className='row';nav.setAttribute('role','group');nav.setAttribute('aria-label','Questões');
+  function vai(n){box2.querySelectorAll('.qq').forEach(function(q){q.hidden=(+q.dataset.n!==n)});nav.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.n===n?'true':'false');x.className=(+x.dataset.n===n?'':'sec')})}
+  qs.forEach(function(q,n){var x=document.createElement('button');x.type='button';x.dataset.n=n;x.textContent='Questão '+(n+1);x.onclick=function(){vai(n)};nav.appendChild(x)});
+  box2.insertBefore(nav,box2.firstChild);vai(0);
   box2.querySelectorAll('.qq').forEach(function(q){var n=+q.dataset.n;function mostra(k){q.querySelectorAll('.opt').forEach(function(b){var kk=+b.dataset.k;b.classList.toggle('certa',kk===qs[n].c);b.classList.toggle('errada',kk===k&&k!==qs[n].c)});
       q.querySelector('.fb').innerHTML=(k===qs[n].c?'✔ Certo. ':'✘ Resposta incorreta. ')+qs[n].e.replace(/^Certo\. /,'')}
     q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=+b.dataset.k;st[id][n]=k;salvar();mostra(k)}});
