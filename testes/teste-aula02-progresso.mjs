@@ -94,17 +94,25 @@ t('A volta ao slide 8 (índice 7) sem tocar em B', [JSON.parse(local.d['ges2-a02
 abre(local, memoria({ 'ges2-gfpn-ses': sessao('G2-BBBB', 'Aluno Fictício B') }));
 t('B continua no slide 3 (índice 2); respostas de A não vazam', [JSON.parse(local.d['ges2-a02-progresso-G2-BBBB']).slide, JSON.parse(local.d['ges2-a02-progresso-G2-BBBB']).q1], [2, undefined]);
 
-// sem sessão: progresso anônimo, separado
+// sem sessão: nada é gravado; a chave anônima compartilhada de versões anteriores é removida
+local.d['ges2-a02-progresso-anonimo'] = JSON.stringify({ q1: { 0: 1 } });
+const snapA = local.d['ges2-a02-progresso-G2-AAAA'];
 r = abre(local, memoria());
-t('anônimo identificado', /anônimo/.test(r.quem), true);
-t('anônimo tem chave própria', 'ges2-a02-progresso-anonimo' in local.d, true);
-t('anônimo não lê o de A', 'q1' in JSON.parse(local.d['ges2-a02-progresso-anonimo']), false);
+t('sem sessão: avisa que não salva', /não é salvo/.test(r.quem), true);
+t('sem sessão: chave anônima legada removida', 'ges2-a02-progresso-anonimo' in local.d, false);
+// dois usuários sem sessão no mesmo perfil: nada compartilhado
+const antesAnon = JSON.stringify(local.d);
+abre(local, memoria());
+abre(local, memoria());
+t('dois usuários sem sessão: nenhuma chave nova/alterada', JSON.stringify(local.d), antesAnon);
+t('sem sessão não toca no progresso de A', local.d['ges2-a02-progresso-G2-AAAA'], snapA);
 
 // sessão expirada ou id malformado é tratada como anônimo
 r = abre(local, memoria({ 'ges2-gfpn-ses': JSON.stringify({ expira: 1, aluno: { id: 'G2-AAAA', nome: 'X' } }) }));
-t('sessão expirada = anônimo', /anônimo/.test(r.quem), true);
+t('sessão expirada = sem login', /Sem login/.test(r.quem), true);
+t('sessão expirada não grava nada novo', Object.keys(local.d).filter(k => k.startsWith('ges2-a02-')).sort(), ['ges2-a02-progresso-G2-AAAA', 'ges2-a02-progresso-G2-BBBB']);
 r = abre(local, memoria({ 'ges2-gfpn-ses': JSON.stringify({ expira: Date.now() + 1e6, aluno: { id: '../x"<', nome: 'X' } }) }));
-t('id malformado = anônimo', /anônimo/.test(r.quem), true);
+t('id malformado = sem login', /Sem login/.test(r.quem), true);
 
 // Aula 01 mantém o progresso anterior: nenhuma chave "ges2-gfpn-" foi criada, alterada ou apagada
 const depois = Object.fromEntries(Object.entries(local.d).filter(([k]) => k.startsWith('ges2-gfpn-')));

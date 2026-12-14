@@ -215,10 +215,13 @@ var dt=function(d){return d<=31?String(d).padStart(2,'0')+'/01':String(d-31).pad
 // A chave da Aula 02 é própria ("ges2-a02-...") e nunca toca nos dados da Aula 01 ("ges2-gfpn-...").
 function alunoAtual(){try{var v=sessionStorage.getItem('ges2-gfpn-ses')||localStorage.getItem('ges2-gfpn-ses'),s=v&&JSON.parse(v);
   if(s&&s.aluno&&/^[A-Za-z0-9_-]{1,40}$/.test(String(s.aluno.id))&&(!s.expira||s.expira>Date.now()))return {id:String(s.aluno.id),nome:String(s.aluno.nome||s.aluno.id)}}catch(e){}return null}
-var ALUNO=alunoAtual(),KEY='ges2-a02-progresso-'+(ALUNO?ALUNO.id:'anonimo'),st={};
-try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
-$('quem').textContent=ALUNO?'Aluno: '+ALUNO.nome+' ('+ALUNO.id+')':'Sem login da Aula 01: progresso anônimo';
-function salvar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var ALUNO=alunoAtual(),KEY=ALUNO?'ges2-a02-progresso-'+ALUNO.id:null,st={};
+// Sem sessão válida da Aula 01 nada é gravado no aparelho (só memória da aba); remove a chave anônima compartilhada de versões anteriores.
+try{localStorage.removeItem('ges2-a02-progresso-anonimo')}catch(e){}
+if(KEY){try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}}
+$('quem').textContent=ALUNO?'Aluno: '+ALUNO.nome+' ('+ALUNO.id+')':'Sem login da Aula 01: o progresso fica só nesta aba e não é salvo. Entre pela Aula 01 para salvar.';
+// Antes de gravar, confere de novo a sessão: se expirou ou mudou de aluno, não grava.
+function salvar(){if(!KEY)return;var a=alunoAtual();if(!a||a.id!==ALUNO.id)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 // ---- navegação, escala e tema
 var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,deck=$('deck');
@@ -295,7 +298,7 @@ document.querySelectorAll('#decide .opt').forEach(function(b){b.onclick=function
 
 // ---- resumo e QR
 function resumo(){var tot=0,ac=0;Object.keys(Q).forEach(function(id){Q[id].forEach(function(q,n){tot++;if(st[id]&&st[id][n]===q.c)ac++})});
-  $('resumoProg').textContent='Seu resultado nas atividades: '+ac+' de '+tot+' certas. Progresso salvo só neste aparelho.';
+  $('resumoProg').textContent='Seu resultado nas atividades: '+ac+' de '+tot+' certas. '+(KEY?'Progresso salvo só neste aparelho, na conta do aluno.':'Sem login: não foi salvo.');
   var u=location.href.split('#')[0],q=$('qr');if(typeof QRCode!=='undefined'&&!q.dataset.ok&&/^https?:/.test(u)){q.innerHTML='';new QRCode(q,{text:u,width:200,height:200,colorDark:'#2F3F70',colorLight:'#ffffff'});q.dataset.ok=1}}
 
 ajusta();ir(Math.min(st.slide||0,slides.length-1));
