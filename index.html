@@ -81,6 +81,7 @@ h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;t
 .conceito{font-size:.8em!important;background:var(--cell);border-radius:8px;padding:.45em .65em;font-style:italic;line-height:1.35}
 .conceito .k{display:block;font-style:normal;font-size:.8em;margin-bottom:.15em}
 .k.ex{font-size:.55em;margin-top:.15em}
+.patr .c{gap:.15em;padding:.5em .8em}.patr .sub{font-size:.84em;color:var(--muted);margin:0}.patr ul{list-style:none;padding:0}.patr li{display:flex;justify-content:space-between;gap:.5em}.patr .tot{border-top:1px solid var(--line);padding-top:.2em;display:flex;justify-content:space-between;gap:.5em;font-size:.92em}.patr.cmp .c>b.num{font:700 1.3em var(--display);color:var(--navy)}
 .musbox{position:fixed;right:14px;bottom:64px;z-index:16;width:320px;max-width:calc(100vw - 28px);display:flex;flex-direction:column;gap:8px}
 .musbox .painel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:.85rem}
 .musbox .painel input{font-size:.85rem;padding:6px 8px;flex:1}
@@ -114,7 +115,8 @@ ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:
 .timer{display:flex;flex-direction:column;align-items:center;gap:.4em}
 .tm{font:700 3.2em var(--mono);color:var(--navy);line-height:1}
 .tm.fim{color:var(--bad)}
-.agenda{display:flex;flex-direction:column;gap:.45em}
+.agenda{display:flex;flex-direction:column;gap:.3em}
+.agenda .ag{padding:.3em .9em}
 .ag{display:grid;grid-template-columns:5.2em 1fr;gap:.8em;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5em .9em}
 .ag b{font:700 .9em var(--mono);color:var(--goldtxt)} .ag span{font:600 1.05em var(--display);color:var(--navy);text-transform:uppercase} .ag small{display:block;color:var(--muted);font-size:.8em;font-family:var(--body);font-weight:400}
 .bl{display:flex;gap:.8em;align-items:center}
@@ -801,19 +803,23 @@ var DECK=[
 
 // ----- Bloco 3 · 19h00 -----
 {b:'A1·3',t:'bloco',n:'Bloco 3',hora:'19h00 – 19h40',h:'Formalização, patrimônio e obrigações',p:'O que é da empresa, quanto ela vale e o que ela deve ao governo.',foto:{n:'03-formalizacao-documentos',alt:'Dona Rita lê documentos da loja no balcão, com pastas e calculadora à frente'}},
-{b:'A1·3',t:'duas',k:'Conceito',h:'Capital investido e patrimônio',
-  a:{h:'Capital investido',cls:'',conceito:'O dinheiro que o dono coloca no negócio para ele começar ou crescer.',itens:['Dona Rita usou R$ 15.000 das economias','Comprou prateleiras, freezer e o primeiro estoque','Esse dinheiro agora é do negócio: não é para tirar quando quiser']},
-  b2:{h:'Patrimônio',cls:'gold',conceito:'Patrimônio é o conjunto de bens, direitos e obrigações. O patrimônio líquido é a diferença entre o que a empresa tem (ativos) e o que ela deve (obrigações).',itens:['Bens: dinheiro, estoque, freezer, prateleiras','Direitos: o que os clientes devem (a receber)','Obrigações: fornecedores, aluguel e impostos a pagar']},
-  nota:'<b>Patrimônio líquido = ativos (bens + direitos) − obrigações.</b> Para calcular, é preciso saber o valor de cada coisa, inclusive do estoque.',conc:['capital','patrimonio']},
-{b:'A1·3',t:'tab',k:'Formalização · regras vigentes em 13/12/2026',h:'MEI, ME e EPP: qual é qual',cab:['Tipo','Faturamento por ano','Como paga imposto'],linhas:[
-  ['<b>MEI</b> (Microempreendedor Individual)','até <b>R$ 81 mil</b>','DAS fixo por mês: R$ 82,05 no comércio, R$ 86,05 em serviços'],
-  ['<b>ME</b> (Microempresa)','até <b>R$ 360 mil</b> (inclusive)','Porte, não é imposto. Pode optar pelo Simples Nacional: DAS que muda conforme o faturamento'],
-  ['<b>EPP</b> (Empresa de Pequeno Porte)','<b>acima de R$ 360 mil</b> até <b>R$ 4,8 milhões</b>','Porte, não é imposto. Simples Nacional ou outro regime, com o contador']],
-  nota:'Fontes: Receita Federal, LC 123/2006 e gov.br/memp (consulta em 13/12/2026). Para 2026, o limite do MEI é <b>R$ 81 mil</b> (LC 238/2026, arts. 2º, 3º e 10). Efeitos de anos futuros: confira a lei e a condição orçamentária. Porte (ME/EPP) é diferente de regime tributário.',conc:['mei','das']},
+{b:'A1·3',t:'html',k:'Conceito · exemplo com valores fictícios',h:'Capital investido e patrimônio',html:'<p class="lead">Uma pequena loja, hoje. Antes de ver: <b>quanto a loja vale para o dono?</b></p>'+
+  '<div class="grid g3 patr">'+
+  '<div class="c ok" data-g="q"><b class="t">Ativos: bens e direitos</b><ul><li>Dinheiro no caixa <b class="num">R$ 2.000</b></li><li>Estoque <b class="num">R$ 6.000</b></li><li>Freezer e prateleiras <b class="num">R$ 4.000</b></li><li>A receber de clientes <b class="num">R$ 3.000</b></li></ul><p class="tot">Total <b class="num">R$ 15.000</b></p></div>'+
+  '<div class="c bad" data-g="q"><b class="t">Passivos: obrigações</b><ul><li>Fornecedor a pagar <b class="num">R$ 5.000</b></li><li>Imposto a pagar <b class="num">R$ 1.000</b></li></ul><p class="tot">Total <b class="num">R$ 6.000</b></p></div>'+
+  '<div class="c gold rev"><b class="t">Patrimônio líquido</b><p class="sub">ativos − passivos</p><p class="tot">15.000 − 6.000 = <b class="num">R$ 9.000</b></p><p>É o que é do dono depois de descontar tudo o que a loja deve.</p></div></div>'+
+  '<div class="grid g3 patr cmp"><div class="c" data-g="cmp"><span class="k">Saldo em caixa</span><b class="num">R$ 2.000</b><p>só o dinheiro disponível agora</p></div><div class="c" data-g="cmp"><span class="k">Capital investido</span><b class="num">R$ 10.000</b><p>o que o dono colocou no começo</p></div><div class="c gold" data-g="cmp"><span class="k">Patrimônio líquido</span><b class="num">R$ 9.000</b><p>ativos − passivos, hoje</p></div></div>'+
+  '<p class="nota fecho rev">Três números diferentes. O patrimônio líquido muda com lucros, prejuízos e retiradas.</p>',
+  conc:['capital','patrimonio']},
+{b:'A1·3',t:'tab',k:'Formalização · regras de 2026 (conferidas em 14/12/2026)',h:'MEI, ME e EPP: qual é qual',cab:['Tipo','Faturamento por ano','O que isso define'],linhas:[
+  ['<b>MEI</b> (Microempreendedor Individual)','até <b>R$ 81 mil</b>','Jeito simples de pagar imposto: DAS fixo por mês (R$ 82,05 no comércio, R$ 86,05 em serviços). Em 2026, até 1 empregado.'],
+  ['<b>ME</b> (Microempresa)','até <b>R$ 360 mil</b>, inclusive','<b>Porte</b> da empresa. O imposto depende do regime: Simples Nacional (DAS que muda com o faturamento) ou outro.'],
+  ['<b>EPP</b> (Empresa de Pequeno Porte)','<b>acima de</b> R$ 360 mil até <b>R$ 4,8 milhões</b>','Também é <b>porte</b>. O regime (Simples Nacional ou outro) se escolhe com o contador.']],
+  nota:'<b>Em 2026, o MEI vai até R$ 81 mil.</b> A LC 238/2026 prevê R$ 110 mil em 2027 e R$ 140 mil a partir de 2028, desde que o orçamento federal de cada ano preveja essa perda de arrecadação. Fontes: LC 123/2006, LC 238/2026 e Receita Federal.',conc:['mei','das']},
 {b:'A1·3',t:'html',k:'Simulação',h:'Cabe no MEI?',html:'<p class="lead">Digite quanto o negócio vende, em média, por mês. Antes de ver: <b>a Dona Rita, que vende uns R$ 20 mil por mês, pode ser MEI?</b></p>'+
   '<div class="row"><label for="zMeiV"><b>Vendas por mês (R$)</b></label><input class="money" id="zMeiV" type="text" inputmode="decimal" value="20.000"></div>'+
-  '<div class="grid g3 rev palpite"><div class="c"><span class="k">Por ano</span><b class="t num" id="zMeiAno"></b></div><div class="c gold"><span class="k">Enquadramento</span><b class="t" id="zMeiTipo"></b></div><div class="c ok"><span class="k">O que isso quer dizer</span><p id="zMeiTxt" style="margin:0"></p></div></div>',
-  nota:'Faturamento é por <b>ano</b>, mas cresce mês a mês. Quem está perto do limite precisa acompanhar todo mês.'},
+  '<div class="grid g3 rev palpite"><div class="c"><span class="k">Por ano (× 12 meses)</span><b class="t num" id="zMeiAno"></b></div><div class="c gold"><span class="k">Triagem pelo faturamento</span><b class="t" id="zMeiTipo"></b></div><div class="c ok"><span class="k">O que isso quer dizer</span><p id="zMeiTxt" style="margin:0"></p></div></div>',
+  nota:'É só uma <b>triagem</b>: supõe 12 meses iguais no mesmo ano. O enquadramento de verdade depende do faturamento real do ano, da atividade e de outras regras: confira com o contador.'},
 {b:'A1·3',t:'cards',k:'Obrigações básicas',h:'O que o negócio formal precisa cumprir',cols:3,c:[
   ['DAS todo mês','MEI: valor fixo (R$ 82,05 no comércio em 2026), vence dia 20. ME: valor calculado sobre o faturamento, normalmente pelo contador.'],
   ['Declaração anual','MEI: a DASN-SIMEI, até 31 de maio, mesmo sem ter vendido nada. ME: declarações do Simples, com o contador.','gold'],
@@ -897,12 +903,12 @@ var DECK=[
   ['O que é <b>pró-labore</b>?','A remuneração pelo trabalho do dono: um valor combinado e planejado.'],
   ['O que é <b>distribuição de lucros</b>?','A parte do lucro já apurado que vai para o dono ou os sócios.'],
   ['O dono pagou o rancho com dinheiro da gaveta. Como anotar?','Como retirada do dono. Não é despesa da loja.'],
-  ['Qual é o limite do <b>MEI</b> em 2026?','R$ 81 mil por ano em 2026 (LC 238/2026). Efeitos futuros dependem do que a lei prevê e de condição orçamentária: confira a fonte oficial.'],
+  ['Qual é o limite do <b>MEI</b> em 2026?','R$ 81 mil por ano. A LC 238/2026 prevê valores maiores a partir de 2027, com condição no orçamento federal.'],
   ['Quanto é o <b>DAS do MEI</b> de comércio em 2026?','R$ 82,05 por mês: R$ 81,05 de INSS (5% do salário mínimo) + R$ 1,00 de ICMS.'],
   ['Venda a prazo entra no caixa quando?','Quando o cliente paga. Até lá, é conta a receber.'],
   ['Compra a prazo sai do caixa quando?','No dia do pagamento. Até lá, é conta a pagar.'],
   ['O que é <b>capital investido</b>?','O dinheiro que o dono coloca para o negócio começar ou crescer.'],
-  ['Como se calcula o <b>patrimônio líquido</b>?','Ativos (bens + direitos) menos as obrigações.'],
+  ['Como se calcula o <b>patrimônio líquido</b>?','Ativos (bens + direitos) − passivos (obrigações). Não é o saldo do caixa nem o capital investido.'],
   ['O que quer dizer <b>DSDM</b>?','Diagnosticar, Simular, Decidir e Monitorar.']]},
 {b:'A1·7',t:'cards',k:'Leve para casa',h:'Até amanhã',cols:3,c:[
   ['Faça uma coisa só','Escolha uma das ações do seu compromisso e comece amanhã.'],
@@ -1069,8 +1075,8 @@ var GLOS={
   'prolabore':{t:'pró-labore',h:'Pró-labore',d:'A remuneração pelo trabalho do dono ou do sócio que trabalha na empresa. Um valor combinado, pago todo mês, que precisa caber no caixa do negócio. Fora do MEI, há contribuição ao INSS: confira com o contador.',ex:'A Dona Rita combina receber R$ 1.500 por mês, todo dia 5, em vez de tirar da gaveta quando precisa.',q:'Como saber se R$ 1.500 cabe no negócio dela?'},
   'distribuicao':{t:'distribuição de lucros',h:'Distribuição de lucros',d:'A entrega ao dono (ou aos sócios) de parte do lucro que a empresa já apurou. Só existe depois de calcular o lucro do período. As regras de imposto mudam com o tempo: confira com o contador.',ex:'Se em dezembro a loja apurar lucro, parte dele pode ir para a dona, além do pró-labore.',q:'Por que não dá para distribuir lucro olhando só o caixa?'},
   'capital':{t:'capital investido',h:'Capital investido',d:'O dinheiro (ou os bens) que o dono coloca na empresa para ela começar ou crescer. Passa a ser do negócio.',ex:'Os R$ 15.000 de economias que a Dona Rita usou em prateleiras, freezer e no primeiro estoque.',q:'Se a Dona Rita precisar desse dinheiro de volta, de onde ele sairia?'},
-  'patrimonio':{t:'patrimônio',h:'Patrimônio',d:'O conjunto de bens, direitos e obrigações da empresa. O patrimônio líquido é a diferença entre os ativos (bens + direitos) e as obrigações.',ex:'Bens: dinheiro, estoque, freezer. Direitos: o que o Mercadinho deve. Obrigações: o boleto do fornecedor.',q:'Por que o estoque precisa ser contado para saber o patrimônio?'},
-  'mei':{t:'MEI',h:'Microempreendedor Individual (MEI)',d:'Formalização simples para quem fatura até R$ 81 mil por ano (regra vigente em 13/12/2026) e trabalha por conta própria, sem sócio. Paga um valor fixo por mês (DAS).',ex:'Uma costureira que vende R$ 4 mil por mês fatura R$ 48 mil por ano: cabe no MEI.',q:'O que acontece com quem passa do limite?'},
+  'patrimonio':{t:'patrimônio',h:'Patrimônio',d:'O conjunto de bens, direitos e obrigações da empresa. Ativos são os bens e direitos; passivos são as obrigações. Patrimônio líquido = ativos − passivos. Não é o mesmo que o saldo em caixa nem que o capital investido.',ex:'Valores fictícios: ativos de R$ 15.000 (caixa 2.000, estoque 6.000, freezer e prateleiras 4.000, a receber 3.000) menos passivos de R$ 6.000 (fornecedor 5.000, imposto 1.000) = patrimônio líquido de R$ 9.000. O caixa é só R$ 2.000.',q:'Por que o estoque precisa ser contado para saber o patrimônio?'},
+  'mei':{t:'MEI',h:'Microempreendedor Individual (MEI)',d:'Formalização simples para quem fatura até R$ 81 mil por ano (regra de 2026) e trabalha por conta própria, sem sócio, com até 1 empregado. Paga um valor fixo por mês (DAS). A LC 238/2026 prevê limites maiores a partir de 2027, com condição no orçamento federal.',ex:'Uma costureira que vende R$ 4 mil por mês fatura R$ 48 mil por ano: pelo faturamento, pode ser MEI.',q:'O que acontece com quem passa do limite?'},
   'das':{t:'DAS',h:'DAS (Documento de Arrecadação do Simples Nacional)',d:'A guia de pagamento dos impostos do Simples Nacional. No MEI, o valor é fixo: em 2026, R$ 81,05 de INSS + R$ 1 de ICMS (comércio) e/ou R$ 5 de ISS (serviços). Vence no dia 20.',ex:'MEI de comércio paga R$ 82,05 por mês em 2026. Uma ME paga um valor calculado sobre o faturamento.',q:'Por que o DAS do MEI mudou de 2025 para 2026?'},
   'faturamento':{t:'faturamento',h:'Faturamento',d:'O valor total das vendas realizadas num período, tenham sido recebidas ou não.',ex:'Em dezembro, o Comércio Nova Olinda faturou R$ 20.000, mas recebeu só R$ 12.000.',q:'Uma venda no crédito em 10 vezes entra inteira no faturamento do mês?'},
   'caixa':{t:'caixa',h:'Caixa',d:'O dinheiro disponível agora: na gaveta, na conta da empresa e nas maquininhas já liberadas.',ex:'O caixa sobe quando o cliente paga, não quando a venda é feita.',q:'Ter muito dinheiro no caixa hoje garante que não vai faltar na semana que vem?'},
@@ -1111,7 +1117,7 @@ var MODELO={
     '<div class="c ok rev"><span class="k">4 · Mantém ou muda?</span><p style="margin:0">'+d.fecho+'</p><p style="margin:0"><b>Complete:</b> “Eu mudaria de ideia se…”</p></div></div>'+concRow(d.conc)},
   capa:function(){return '<img class="logo-capa" src="logo-lotus.png" alt="Instituto Lótus" width="200" height="96"><span class="k">Gestão Financeira para Pequenos Negócios · Turma GES2 · 14 a 18/12</span><h1>Vender muito não basta. É preciso saber para onde vai o dinheiro.</h1><p class="lead">Em cinco noites você vai organizar, projetar, precificar, medir e planejar as finanças de um negócio, decidindo com números.</p><div class="grid g5c"><div class="c"><span class="k">Seg · 14/12</span><b class="t">Organização financeira</b></div><div class="c gold"><span class="k">Ter · 15/12</span><b class="t">Fluxo de caixa</b></div><div class="c ok"><span class="k">Qua · 16/12</span><b class="t">Custos e preços</b></div><div class="c"><span class="k">Qui · 17/12</span><b class="t">Saúde financeira</b></div><div class="c gold"><span class="k">Sex · 18/12</span><b class="t">Planejamento</b></div></div><p class="hint">Instituto Lótus · Nova Olinda do Norte · 18h às 22h</p>'},
   bloco:function(s){return '<img class="marca" src="simbolo-lotus.png" alt=""><div class="bl"><span class="bl-n">'+s.n.toUpperCase()+'</span><span class="bl-h">'+s.hora+'</span></div><h1>'+s.h+'</h1><p class="lead" style="font-size:1.4em">'+s.p+'</p>'},
-  cards:function(s){return cab(s)+(s.p?'<p class="lead">'+s.p+'</p>':'')+'<div class="grid g'+s.cols+'">'+s.c.map(function(c){return '<div class="c rev '+(c[2]||'')+'"><b class="t">'+c[0]+'</b><p>'+c[1]+'</p></div>'}).join('')+'</div>'+nota(s)},
+  cards:function(s){return cab(s)+(s.p?'<p class="lead">'+s.p+'</p>':'')+'<div class="grid g'+s.cols+'">'+s.c.map(function(c){return '<div class="c rev '+(c[2]||'')+'"><b class="t">'+c[0]+'</b><p'+(/\?\s*$/.test(c[0])?' class="rev"':'')+'>'+c[1]+'</p></div>'}).join('')+'</div>'+nota(s)},
   duas:function(s){return cab(s)+'<div class="grid g2">'+[s.a,s.b2].map(function(x){return '<div class="c rev '+x.cls+'"><b class="t">'+x.h+'</b>'+(x.conceito?'<p class="conceito"><span class="k">Conceito</span>'+x.conceito+'</p><span class="k ex">Exemplos</span>':'')+ul(x.itens)+'</div>'}).join('')+'</div>'+nota(s)},
   lista:function(s){return cab(s)+'<ol class="passos" style="font-size:1.1em;gap:.7em">'+s.itens.map(function(x){return '<li class="rev">'+x+'</li>'}).join('')+'</ol>'+nota(s)},
   frase:function(s){return '<img class="marca" src="simbolo-lotus.png" alt=""><p class="big-q">'+s.h+'</p>'+(s.p?'<p class="lead rev">'+s.p+'</p>':'')},
@@ -1122,7 +1128,7 @@ var MODELO={
   atv:function(s){return '<div class="split"><div class="col"><span class="chip-t">ATIVIDADE NO CELULAR · '+s.min+' MIN</span><h2>'+s.h+'</h2><p class="lead">'+s.p+'</p><ol class="passos">'+s.passos.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+timerLinha(s.min)+'</div><div class="qrpanel" data-qr="'+s.id+'"></div></div>'},
   din:function(s){return '<div class="split"><div class="col"><span class="chip-t din">'+s.k.toUpperCase()+'</span><h2>'+s.h+'</h2><p class="lead">'+s.p+'</p><ol class="passos">'+s.passos.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div class="c ok" style="align-items:center;text-align:center;gap:.8em;padding:1.2em"><span class="k">'+s.grupo+' · '+s.min+' min</span>'+timer(s.min)+'</div></div>'},
   pausa:function(s){return '<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6em"><span class="k">Pausa</span><h1>Hora de respirar</h1><p class="lead">Água, banheiro, alongamento. Voltamos em '+s.min+' minutos.</p>'+timer(s.min,true)+'</div>'},
-  html:function(s){return cab(s)+s.html},
+  html:function(s){return cab(s)+s.html+nota(s)},
   flash:function(s){return cab(s)+'<div class="flash"><div class="fc-top"><span class="chip-t din">DINÂMICA RÁPIDA · TURMA TODA</span><b class="fc-n"></b></div><div class="fcard" role="button" tabindex="0" title="Clique para virar a carta"><span class="k">Pergunta</span><p class="fc-q"></p><div class="fc-a"><span class="k">Resposta</span><p></p></div></div><div class="fc-dots">'+s.c.map(function(){return '<i></i>'}).join('')+'</div><p class="hint">A turma responde em voz alta. <b>Próximo</b> vira a carta; de novo, passa para a seguinte.</p></div>'}
 };
 var FC={};
@@ -1138,11 +1144,20 @@ todos.forEach(function(sl,i){if(DECK[i].t!=='html')return;
 // escala do palco e ajuste de letra para nada transbordar
 function escala(){var s=Math.min(deckEl.clientWidth/1280,deckEl.clientHeight/720);deckEl.style.setProperty('--s',s>0?s:1)}
 addEventListener('resize',escala);
+// piso de legibilidade no telão: nenhum texto do palco (1280x720) abaixo de 20 px
+var PISO=20;
+function piso(st){
+  st.querySelectorAll('[data-piso]').forEach(function(e){e.style.removeProperty('font-size');delete e.dataset.piso});
+  st.querySelectorAll('*').forEach(function(e){
+    var txt=/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e.tagName);
+    for(var i=0;!txt&&i<e.childNodes.length;i++){var n=e.childNodes[i];if(n.nodeType===3&&n.textContent.trim())txt=true}
+    if(txt&&parseFloat(getComputedStyle(e).fontSize)<PISO){e.style.setProperty('font-size',PISO+'px','important');e.dataset.piso=1}});
+}
 function caber(sl){
   if(innerWidth<=760)return;
   var st=sl.querySelector('.stage'),f=sl.querySelector('.fit');if(!st||st.dataset.ok)return;
-  var fs=24;st.style.fontSize=fs+'px';
-  while(f.scrollHeight>st.clientHeight-76&&fs>14){fs--;st.style.fontSize=fs+'px'}
+  var fs=24;st.style.fontSize=fs+'px';piso(st);
+  while(f.scrollHeight>st.clientHeight-76&&fs>PISO){fs--;st.style.fontSize=fs+'px';piso(st)}
   st.dataset.ok=1;
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){todos.forEach(function(s){delete s.querySelector('.stage').dataset.ok});if(slides[atual])caber(slides[atual])});
@@ -1507,7 +1522,7 @@ var AV=[
   {t:'Uma loja vendeu R$ 30 mil no mês, recebeu R$ 18 mil e tem R$ 7 mil no caixa. Qual foi o lucro?',o:['R$ 30 mil','R$ 18 mil','R$ 7 mil','Não dá para saber com esses dados'],c:3,e:'Isso. Lucro = vendas − custo do que foi vendido − despesas do período. Nenhum desses números é o custo da mercadoria vendida.',w:'Algum desses números diz quanto custou a mercadoria que foi vendida?'},
   {t:'Faturamento é…',o:['O valor das vendas realizadas, recebidas ou não','O dinheiro que entrou no caixa','O que sobra depois de pagar as contas'],c:0,e:'Isso. O dinheiro que entrou é o recebimento; o que sobra de resultado é o lucro.',w:'Pense na venda no crédito que cai em 30 dias: ela já é faturamento?'},
   {t:'A dona pegou R$ 300 da gaveta da loja para pagar a conta de luz de casa. Como anotar no livro-caixa?',o:['Saída como retirada da dona','Saída como despesa de energia da loja','Não precisa anotar: ela devolve depois'],c:0,e:'Isso. O gasto é da casa: é retirada. Se for anotado como despesa da loja, a loja parece gastar mais do que gasta.',w:'De quem é a conta de luz: da casa ou da loja?'},
-  {t:'Um açaí vende cerca de R$ 9 mil por mês, todo mês. Pode ser MEI?',o:['Não: são uns R$ 108 mil por ano, acima do limite de R$ 81 mil','Sim: o limite do MEI é de R$ 81 mil por mês','Sim, desde que pague o DAS em dia'],c:0,e:'Isso. 9 mil × 12 = 108 mil por ano. O limite do MEI é anual: R$ 81 mil.',w:'Multiplique por 12 e compare com o limite, que é por ano.'},
+  {t:'Um açaí vende cerca de R$ 9 mil por mês, todo mês. Pode ser MEI?',o:['Não: são uns R$ 108 mil por ano, acima do limite de R$ 81 mil','Sim: o limite do MEI é de R$ 81 mil por mês','Sim, desde que pague o DAS em dia'],c:0,e:'Isso. 9 mil × 12 = 108 mil por ano, acima de R$ 81 mil (e mais de 20% acima, que seria R$ 97.200). O limite do MEI é anual.',w:'Multiplique por 12 e compare com o limite, que é por ano.'},
   {t:'Pró-labore é…',o:['A remuneração combinada pelo trabalho do dono, que cabe no negócio','Tudo o que sobra no caixa no fim do mês','A parte do lucro dividida entre os sócios'],c:0,e:'Isso. A parte do lucro dividida entre os sócios é a distribuição de lucros.',w:'Uma das opções é distribuição de lucros. Qual é o pagamento pelo trabalho?'},
   {t:'Venda a prazo de R$ 3.000, para o cliente pagar no dia 7. Quando ela entra no caixa?',o:['No dia da venda','No dia em que o cliente pagar','Nunca: ela só aparece no lucro'],c:1,e:'Isso. Até o dia 7, é conta a receber.',w:'O dinheiro já está na gaveta no dia da venda?'},
   {t:'Caixa de hoje: R$ 2.000. Dia 3: paga R$ 1.500. Dia 4: recebe R$ 800. Dia 6: paga R$ 1.000. Qual é o menor saldo?',o:['R$ 300, no dia 6','R$ 500, no dia 3','− R$ 500, no dia 6','R$ 1.300, no dia 4'],c:0,e:'Isso. 2.000 − 1.500 = 500; + 800 = 1.300; − 1.000 = 300.',w:'Faça a conta na ordem dos dias, sem esquecer a entrada do dia 4.'},
@@ -1516,7 +1531,7 @@ var AVB=[
   {t:'Uma padaria vendeu R$ 12 mil e pagou R$ 9 mil em contas no mês. Lucrou R$ 3 mil?',o:['Sim','Não dá para saber: falta o custo do que foi vendido e as despesas do mês'],c:1,e:'Isso. O que foi pago pode ser estoque que ainda não foi vendido.'},
   {t:'Uma venda de R$ 600 no crédito em 3 vezes entra no faturamento do mês como…',o:['R$ 600','R$ 200'],c:0,e:'Isso. A venda inteira aconteceu neste mês; o recebimento é que vem em parcelas.'},
   {t:'O dono pagou com o cartão da loja um tênis para ele. No livro-caixa, isso é…',o:['Retirada do dono','Despesa da loja'],c:0,e:'Isso. O gasto é pessoal.'},
-  {t:'Uma costureira vende R$ 6 mil por mês. Por ano, são…',o:['R$ 72 mil: cabe no MEI','R$ 60 mil: cabe no MEI','R$ 72 mil: não cabe no MEI'],c:0,e:'Isso. 6 × 12 = 72 mil, abaixo de R$ 81 mil.'},
+  {t:'Uma costureira vende R$ 6 mil por mês. Por ano, são…',o:['R$ 72 mil: dentro do limite do MEI','R$ 60 mil: dentro do limite do MEI','R$ 72 mil: acima do limite do MEI'],c:0,e:'Isso. 6 × 12 = 72 mil, abaixo de R$ 81 mil.'},
   {t:'A loja apurou lucro e parte dele foi para a dona. Isso é…',o:['Pró-labore','Distribuição de lucros'],c:1,e:'Isso. Pró-labore é pelo trabalho; distribuição é parte do lucro.'},
   {t:'Comprou mercadoria para pagar em 30 dias. Sai do caixa…',o:['Hoje','No dia do pagamento'],c:1,e:'Isso. Até lá, é conta a pagar.'},
   {t:'Caixa R$ 1.000. Dia 2 paga R$ 700. Dia 5 recebe R$ 400. Dia 8 paga R$ 600. Menor saldo?',o:['R$ 100, no dia 8','R$ 300, no dia 2','− R$ 300, no dia 8'],c:0,e:'Isso. 1.000 − 700 = 300; + 400 = 700; − 600 = 100.'},
@@ -1553,14 +1568,15 @@ function zFds(){var v=+$('zFdsV').value,r=+$('zFdsR').value,tem=800+v-r,falta=24
   $('zFdsVTxt').textContent=brl0(v)+' de R$ 4.800';$('zFdsRTxt').textContent=brl0(r);
   barras($('zFdsBars'),[{n:'Vendeu no fim de semana',v:4800,c:'var(--muted)'},{n:'Tem na terça',v:Math.max(0,tem),c:falta>0?'var(--bad)':'var(--live)'},{n:'Boleto de terça',v:2400,c:'var(--gold)'}],4800);
   $('zFdsMsg').innerHTML=falta>0?'Faltam <b>'+brl0(falta)+'</b> para o boleto. Ela vendeu '+brl0(4800)+', mas '+brl0(4800-v)+' só entram depois.':'Dá para pagar o boleto e sobram <b>'+brl0(-falta)+'</b>.'}
-// Cabe no MEI? (limites vigentes em 13/12/2026: LC 123/2006 e gov.br/memp)
+// Cabe no MEI? Triagem pelo faturamento (regras de 2026: LC 123/2006, art. 3º e art. 18-A, §§ 1º e 7º; conferidas em 14/12/2026)
 function zMei(){var m=num($('zMeiV').value),a=m*12,t,x;
   $('zMeiAno').textContent=brl0(a);
   if(m<=0){t='—';x='Digite as vendas de um mês.'}
-  else if(a<=81000){t='Pode caber no MEI (triagem)';x='Hipótese: vendas × 12 meses, até R$ 81 mil em 2026; confirme o ano-base e os demais requisitos no Portal do Empreendedor. Paga o DAS fixo (comércio: R$ 82,05 por mês em 2026).'}
-  else if(a<=360000){t='Porte ME (triagem)';x='Passou do limite do MEI: precisa virar ME. A data da mudança depende de quanto passou: confirme com o contador. No Simples Nacional, o DAS da ME é calculado sobre o faturamento.'}
-  else if(a<=4800000){t='Empresa de Pequeno Porte (EPP)';x='Porte EPP: acima de R$ 360 mil até R$ 4,8 milhões por ano. Faturamento é só critério de triagem (confira o ano-base); o regime de imposto é outra decisão, com o contador.'}
-  else{t='Acima do Simples Nacional';x='Mais de R$ 4,8 milhões por ano: outras regras de imposto.'}
+  else if(a<=81000){t='Pode caber no MEI';x='Até R$ 81 mil no ano (regra de 2026). O valor não impede o MEI, mas ainda há outras regras: atividade permitida, sem sócio, até 1 empregado.'}
+  else if(a<=97200){t='Passou do limite do MEI';x='Passou de R$ 81 mil, até 20% acima (R$ 97.200): se fosse MEI, sairia em 1º de janeiro do ano seguinte e pagaria a diferença do imposto. Pelo faturamento, o porte seria ME.'}
+  else if(a<=360000){t='Porte de ME';x='Mais de 20% acima do limite do MEI: se fosse MEI, a saída valeria desde 1º de janeiro do mesmo ano. ME vai até R$ 360 mil. O regime de imposto se decide com o contador.'}
+  else if(a<=4800000){t='Porte de EPP';x='Acima de R$ 360 mil até R$ 4,8 milhões no ano. Porte não é imposto: o regime (Simples Nacional ou outro) se decide com o contador.'}
+  else{t='Acima do limite de EPP';x='Mais de R$ 4,8 milhões no ano: passa dos limites de ME, EPP e do Simples Nacional. Outras regras, com o contador.'}
   $('zMeiTipo').textContent=t;$('zMeiTxt').textContent=x}
 // Janeiro dia a dia (estudo de caso): atraso do Mercadinho e retirada extra
 var ZAG=[[5,'Boleto · Distribuidora Rio Negro',-3200],[7,'Mercadinho São José paga',3000],[10,'Aluguel do ponto',-1200],[12,'Energia e água',-450],[20,'DAS do Simples (fictício)',-965],[25,'Atacado Madeira',-2000],[30,'Maquininha · crédito',5000]];

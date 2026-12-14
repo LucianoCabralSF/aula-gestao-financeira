@@ -18,5 +18,5 @@ Abas já criadas na planilha: FLUXO_CAIXA, CAPITAL_GIRO, CUSTOS, PRECIFICACAO, D
 
 ## Pendências de decisão
 - Tamanho real da turma (as dinâmicas estão como "duplas ou trios").
-- Regra de empregado do MEI: a página oficial consultada não deixou claro; confirmar antes de citar número em aula.
-- Regra dos 20% acima do limite do MEI (R$ 97.200): não consegui conferir no texto da lei; o slide fala só "veja com o contador".
+- Regra de empregado do MEI: conferida em 14/12/2026 no texto da LC 123 (art. 18-C): **1 empregado em 2026**. A LC 238/2026 muda para até 2 a partir de 1º/01/2027 (o site não ensina a de 2027). Ver `fontes-oficiais.md`.
+- Regra dos 20% acima do limite do MEI (R$ 97.200): conferida em 14/12/2026 na LC 123, art. 18-A, § 7º, III, e § 10. Entrou no simulador do slide 24. Pendente só a condição orçamentária da LC 238 (ver `fontes-oficiais.md`).
