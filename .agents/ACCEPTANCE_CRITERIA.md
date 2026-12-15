@@ -17,5 +17,13 @@ Toda entrega precisa atender, além dos critérios específicos da Issue:
 ## Visual e experiência
 - Slides 1280×720 sem rolagem; menor fonte ≥ 20 px no projetor; celular sem rolagem lateral; temas claro/escuro; identidade Lótus; imagens sem distorção e com `alt`.
 
+## Versão liberada aos alunos (depois da aula)
+- Vale para toda aula liberada aos alunos com o site completo (CONFIG `completo` = SIM):
+  - cada slide abre completo, sem revelar por clique e sem transição;
+  - saem os slides de atividade com QR code, o slide "Como entrar nas atividades" e as dinâmicas em dupla/trio;
+  - os flashcards de revisão ficam.
+- O modo professor não muda, e `?prof` continua pedindo a senha.
+- Modelo: Aula 01 (`index.html`, PRs #20 e #21).
+
 ## Entrega
 - Resumo, arquivos alterados, commit, testes, evidências, limitações e pendências preenchidos em `entrega.json`.
