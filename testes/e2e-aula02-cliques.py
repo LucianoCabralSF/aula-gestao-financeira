@@ -129,6 +129,7 @@ with sync_playwright() as p:
     revela(); a = pos(); pg.click('#ant'); pg.wait_for_timeout(300); m = pg.evaluate(MEDE)
     ok(m['revs'] == m['vis'], f'Anterior volta com tudo revelado ({m["id"]})')
     pg.click('#prox'); pg.wait_for_timeout(100); ok(pos() == a, 'Próximo no slide já revelado passa direto')
+    revela()
     pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(150); m = pg.evaluate(MEDE)
     ok(m['vis'] == 0 and m['revs'] > 0, f'seta direita passa de slide e o novo entra escondido ({m["id"]})')
     pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(100); ok(pg.evaluate(MEDE)['vis'] == 1, 'seta direita revela 1')

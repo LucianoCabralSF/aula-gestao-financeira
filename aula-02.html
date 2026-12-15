@@ -135,7 +135,8 @@ ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:
 .sem.verde{background:var(--livesoft);color:var(--live)}.sem.verm{background:var(--badsoft);color:var(--bad)}
 td.abaixo{color:var(--bad);font-weight:700;background:var(--badsoft)}
 tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
-.cmp td,.cmp th{padding:3px 10px;line-height:1.2}
+.cmp td,.cmp th{padding:2px 10px;line-height:1.15}
+.stage:has(.cmp){padding-top:16px;padding-bottom:16px;gap:10px}
 /* flashcards (iguais aos da Aula 01) */
 .flash{display:flex;flex-direction:column;align-items:center;gap:.6em;width:100%}
 .fc-top{display:flex;justify-content:space-between;align-items:center;width:min(100%,1000px)}
@@ -319,7 +320,7 @@ body.estudo .fc-a{transition:none}
 
 <!-- 20 Janeiro normal, linha a linha -->
 <section class="slide" id="s-jan"><div class="stage"><span class="k">Simular · janeiro sem surpresas</span><h2>O fluxo de janeiro, linha a linha</h2>
-  <div class="split top"><table class="lc cmp" id="jTab"></table>
+  <div class="split top" style="grid-template-columns:1.6fr 1fr"><table class="lc cmp" id="jTab"></table>
     <div class="col"><p class="nota">Antes de ver: <b>qual é o menor saldo de janeiro, e em que dia?</b></p>
       <p class="nota ok rev" id="jRes"></p>
       <p class="nota rev">Repare: o caixa nunca fica negativo, mas no dia 25 sobram só <b>R$ 685</b>. Qualquer imprevisto derruba.</p></div></div></div></section>
@@ -334,7 +335,7 @@ body.estudo .fc-a{transition:none}
 
 <!-- 22 A virada: a oferta de 02/01 -->
 <section class="slide" id="s-virada"><div class="stage"><span class="k">Simular · lembra a oferta de 02/01?</span><h2>Comprar o lote de R$ 2.500</h2>
-  <div class="split top"><table class="lc cmp" id="vTab"></table>
+  <div class="split top" style="grid-template-columns:1.6fr 1fr"><table class="lc cmp" id="vTab"></table>
     <div class="col"><p class="nota">Com o lote pago em 02/01, o resto de janeiro fica igual. Acompanhe o saldo.</p>
       <p class="nota bad rev" id="vRes"></p>
       <p class="nota ok rev">Resposta da votação: <b>B</b>. Os R$ 5.500 já tinham dono: as contas de janeiro. Olhe o <b>menor saldo daqui para a frente</b>, não o saldo de hoje.</p></div></div></div></section>
@@ -438,7 +439,7 @@ body.estudo .fc-a{transition:none}
 
 <!-- 37 A previsão até 20/02 -->
 <section class="slide" id="s-previsao"><div class="stage"><span class="k">Decidir · a régua do Seu Ednaldo</span><h2>A previsão de 10 a 20/02</h2>
-  <div class="split top"><table class="lc cmp" id="pTab"></table>
+  <div class="split top" style="grid-template-columns:1.6fr 1fr"><table class="lc cmp" id="pTab"></table>
     <div class="col"><div class="c bad"><span class="t">A regra dele</span><p>Manter no mínimo <b>R$ 1.000</b> em caixa, todos os dias.</p></div>
       <p class="nota">Previsões, taxa e DAS são <span class="hip">hipótese</span>. Cada entrada foi lançada no último dia do seu período.</p>
       <p class="nota ok rev" id="pRes"></p></div></div></div></section>

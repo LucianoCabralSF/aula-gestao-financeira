@@ -148,11 +148,11 @@ with sync_playwright() as p:
         ok(not set(ids) & set(SOPROF_IDS), f'estudo {w}x{h}: sem QR de acesso e sem dinâmicas ({set(ids) & set(SOPROF_IDS)})')
         ok({'s-ed1', 's-ed2', 's-cor1', 's-cor2', 's-dil1', 's-dil4', 's-flash', 's-casa'} <= set(ids), f'estudo {w}x{h}: enunciado, correção, dilemas, flashcards e desafio ficam')
         ok(pg.is_hidden('#qr') and not pg.evaluate("() => !!document.querySelector('#qr img, #qr canvas')"), f'estudo {w}x{h}: QR do encerramento escondido e não desenhado')
-        ok('Seu resultado nas atividades' in txt(pg, '#resumoProg') and pg.is_visible('#resumoProg'), f'estudo {w}x{h}: resumo do aluno visível')
         ok(pg.evaluate("() => document.querySelectorAll('[data-quiz]').length") == NQUIZ == 4 and pg.evaluate("() => !!document.getElementById('decide') && !!document.getElementById('cV') && !!document.getElementById('fTab') && !!document.getElementById('pme')"),
            f'estudo {w}x{h}: quizzes (3), decisão e simuladores ficam')
         pg.click('#ant'); pg.wait_for_timeout(40); m = pg.evaluate(MEDE)
         ok(m['revs'] == m['vis'] and pos(pg) == f'{TOTAL_ESTUDO-1} / {TOTAL_ESTUDO}', f'estudo {w}x{h}: Anterior também abre completo')
+        ok('Seu resultado nas atividades' in txt(pg, '#resumoProg') and pg.is_visible('#resumoProg'), f'estudo {w}x{h}: resumo do aluno visível no encerramento')
         c.close()
 
     # simuladores funcionam na versão de estudo
@@ -231,7 +231,7 @@ with sync_playwright() as p:
     abre(pg, U, 200)
     ok(pg.evaluate("() => document.querySelector('.slide.on').id") == 's-f3', f'estudo: salvo no intervalo (só do professor) abre no slide anterior ({pos(pg)})')
     MODO['v'] = 'real'; abre(pg, U, 200)
-    ok(pos(pg) == f'{IDX["s-intervalo"]+1} / {TOTAL_AULA}', f'aula: volta ao intervalo salvo ({pos(pg)})')
+    ok(pos(pg) == f'{IDX["s-f3"]+1} / {TOTAL_AULA}', f'aula: volta ao slide salvo pela versão de estudo ({pos(pg)})')
     chaves = pg.evaluate("() => Object.keys(localStorage)")
     ok(chaves == ['ges2-a02-progresso-teste01'], f'progresso: só a chave do aluno na Aula 02 ({chaves})')
     c.close(); b.close()
