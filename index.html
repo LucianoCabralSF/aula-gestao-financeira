@@ -53,6 +53,7 @@ body{background:var(--bg);color:var(--fg);font:18px/1.55 var(--body);overflow:hi
 .deck{position:relative;flex:1;overflow:hidden;--s:1}
 .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+.modo-aluno .slide,.modo-aluno .slide.on,.modo-aluno .rev{transition:none}
 .stage{width:1280px;height:720px;flex:none;transform:scale(var(--s));padding:38px 64px;display:flex;flex-direction:column;justify-content:center;font-size:24px;line-height:1.38;overflow:hidden}
 .fit{display:flex;flex-direction:column;gap:.7em;width:100%}
 .k{font:700 .68em var(--body);color:var(--goldtxt);letter-spacing:.12em;text-transform:uppercase}
@@ -737,7 +738,7 @@ var DECK=[
   ['3 · Decidir','Escolher com fundamento e saber explicar o porquê.','ok'],
   ['4 · Monitorar','Conferir depois se deu certo e corrigir o rumo. Toda semana.','bad']],
   nota:'Em toda aula vamos passar por esses quatro passos.'},
-{b:'Início',t:'html',k:'Seu acesso',h:'Como entrar nas atividades',html:'<div class="grid g3" data-g="q">'+
+{b:'Início',t:'html',k:'Seu acesso',soProf:1,h:'Como entrar nas atividades',html:'<div class="grid g3" data-g="q">'+
   '<div class="c" data-g="q"><b class="t">1 · Primeiro acesso</b><p>Leia o QR, digite o seu <b>nome completo</b> e o <b>código da turma</b> que o professor mostra.</p></div>'+
   '<div class="c gold" data-g="q"><b class="t">2 · Anote o seu ID e o seu código</b><p>O site cria um <b>ID</b> (ex.: G2-7KQ4) e um <b>código de acesso</b> só seu. Anote no caderno: é com eles que você entra nas próximas aulas.</p></div>'+
   '<div class="c ok" data-g="q"><b class="t">3 · Celular emprestado?</b><p>Marque “celular de outra pessoa” e toque em <b>Sair</b> no fim. Ninguém vê as suas respostas, e você não vê as dos colegas.</p></div></div>'+
@@ -1138,7 +1139,7 @@ var FC={};
 var deckEl=$('deck');
 deckEl.innerHTML=DECK.map(function(s,i){
   var id=s.t==='atv'?'c-'+s.id:'s'+i;if(s.t==='flash')FC[id]=s.c;
-  return '<section class="slide" id="'+id+'" data-b="'+s.b+'"'+(s.t==='atv'?' data-atv="'+s.id+'"':'')+'><div class="stage"><div class="fit'+(s.foto?' comfoto'+(s.foto.lado==='esq'?' foto-esq':''):'')+'">'+(s.foto?'<div class="fitm">':'')+MODELO[s.t](s)+(s.conc?concRow(s.conc):'')+(s.foto?'</div>'+fotoHtml(s.foto):'')+'</div></div></section>';
+  return '<section class="slide" id="'+id+'" data-b="'+s.b+'"'+(s.t==='atv'?' data-atv="'+s.id+'"':'')+(s.soProf?' data-soprof="1"':'')+'><div class="stage"><div class="fit'+(s.foto?' comfoto'+(s.foto.lado==='esq'?' foto-esq':''):'')+'">'+(s.foto?'<div class="fitm">':'')+MODELO[s.t](s)+(s.conc?concRow(s.conc):'')+(s.foto?'</div>'+fotoHtml(s.foto):'')+'</div></div></section>';
 }).join('');
 var todos=[].slice.call(deckEl.querySelectorAll('.slide')),slides=[],atual=0,nav=$('nav');
 todos.forEach(function(sl,i){if(DECK[i].t!=='html')return;
@@ -1183,7 +1184,7 @@ var aoEntrar={};
 function ir(i,voltando){
   if(!slides.length)return;
   i=Math.max(0,Math.min(slides.length-1,i));atual=i;var s=slides[i];fotos(s);fotos(slides[i+1]);
-  s.querySelectorAll('.rev,[data-g]').forEach(function(n){n.classList.toggle('vis',!!voltando)});s.querySelectorAll('.docin').forEach(function(d){d.style.transform=''});s.querySelectorAll('.dvfig').forEach(function(f){f.classList.remove('ini')});s.querySelectorAll('[data-dvini]').forEach(function(b){b.textContent='Ver a situação inicial'});
+  var tudo=!!voltando||modo==='aluno';s.querySelectorAll('.rev,[data-g]').forEach(function(n){n.classList.toggle('vis',tudo)});s.querySelectorAll('.docin').forEach(function(d){d.style.transform=''});s.querySelectorAll('.dvfig').forEach(function(f){f.classList.remove('ini')});s.querySelectorAll('[data-dvini]').forEach(function(b){b.textContent='Ver a situação inicial'});
   if(FC[s.id])fcMostrar(s,voltando?FC[s.id].length-1:0,voltando?1:0);
   escala();caber(s);
   todos.forEach(function(x){x.classList.toggle('on',x===s);x.setAttribute('aria-hidden',x!==s)});
@@ -1789,7 +1790,8 @@ function iniciar(){
         if(j.ok)entrarProf();
         else{profTok=null;try{localStorage.removeItem(AULA.chave+'-profTok')}catch(e){}trava('Modo professor','A sessão terminou. Entre de novo.',[],true);pedirSenha()}});
     }
-    if(CFG.completo){modo='aluno';$('lock').hidden=true;montarDeck(todos,hashId());mostrarAluno();return}
+    // site liberado aos alunos (fim do curso): sem os slides que levam aos QR codes e sem revelar por clique
+    if(CFG.completo&&!P.has('prof')){modo='aluno';document.body.classList.add('modo-aluno');$('lock').hidden=true;montarDeck(todos.filter(function(s){return !s.dataset.atv&&!s.dataset.soprof}),hashId());mostrarAluno();return}
     modo='bloqueado';
     trava('O curso está acontecendo','As atividades abrem pelos <b>QR codes</b> que o professor mostra no telão.',[],true);
     if(P.has('prof'))pedirSenha();
