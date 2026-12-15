@@ -1190,7 +1190,7 @@ function ir(i,voltando){
   nav.querySelectorAll('button').forEach(function(b){var on=b.dataset.b===s.dataset.b;b.classList.toggle('on',on);if(on)nav.scrollLeft=b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2});
   $('progress').style.width=((i+1)/slides.length*100)+'%';
   $('pos').textContent=(i+1)+' / '+slides.length;$('pPos').textContent=(i+1)+'/'+slides.length;
-  $('prev').disabled=i===0;$('next').disabled=i===slides.length-1;
+  $('prev').disabled=i===0;travarProximo();
   s.querySelectorAll('[data-count]').forEach(contar);
   if(s.dataset.atv)painelQr(s);
   if(modo==='prof')atualizarProf();
@@ -1209,7 +1209,9 @@ function fcPasso(sl,dir){var el=sl&&sl.querySelector('.flash'),c=el&&FC[sl.id];i
   fcMostrar(sl,i,r);return true}
 deckEl.addEventListener('click',function(e){var c=e.target.closest('.fcard');if(!c)return;var sl=c.closest('.slide'),el=sl.querySelector('.flash');fcMostrar(sl,+el.dataset.i,+el.dataset.r?0:1)});
 deckEl.addEventListener('keydown',function(e){if((e.key==='Enter')&&e.target.classList.contains('fcard')){e.preventDefault();e.target.click()}});
-function avancar(){if(fcPasso(slides[atual],1))return;var s=slides[atual],n=s&&s.querySelector('.rev:not(.vis)');if(n){n.classList.add('vis');if(n.dataset.g)revelarGrupo(s,n.dataset.g);if(innerWidth<=760)n.scrollIntoView({block:'nearest',behavior:'smooth'});return}ir(atual+1)}
+function avancar(){if(fcPasso(slides[atual],1))return;var s=slides[atual],n=s&&s.querySelector('.rev:not(.vis)');if(n){n.classList.add('vis');if(n.dataset.g)revelarGrupo(s,n.dataset.g);if(innerWidth<=760)n.scrollIntoView({block:'nearest',behavior:'smooth'});travarProximo();return}ir(atual+1)}
+// no último slide, o Próximo só trava depois de revelar tudo o que falta
+function travarProximo(){var s=slides[atual];$('next').disabled=atual===slides.length-1&&!(s&&s.querySelector('.rev:not(.vis)'))}
 // um avanço revela juntas as peças que o professor explica juntas (destaque no documento + explicação)
 function revelarGrupo(s,g){s.querySelectorAll('[data-g="'+g+'"]').forEach(function(x){x.classList.add('vis')});var z=s.querySelector('[data-g="'+g+'"][data-z]');if(z){var v=z.dataset.z.split(','),d=z.closest('.docin');d.style.transformOrigin=v[0]+'% '+v[1]+'%';d.style.transform='scale('+v[2]+')'}}
 function voltar(){if(fcPasso(slides[atual],-1))return;ir(atual-1,true)}
