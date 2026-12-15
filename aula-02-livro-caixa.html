@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GES2 · Aula 02 · Livro caixa da Oficina Duas Rodas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{--az:#4A609D;--dou:#D4C236;--cr:#FAF7EE;--vd:#2E7D4F;--vm:#B4372B;--tx:#2b2f3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow-x:hidden}
+body{font-family:Montserrat,sans-serif;color:var(--tx);background:var(--cr);overflow:hidden}
+.slide{position:absolute;inset:0;padding:4.5vh 5vw 11vh;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s,transform .5s,visibility .5s;overflow:auto}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.tag{font-family:Oswald;text-transform:uppercase;letter-spacing:.08em;color:var(--dou);font-size:clamp(14px,1.6vw,22px);font-weight:600}
+h1{font-family:Oswald;text-transform:uppercase;color:var(--az);font-size:clamp(30px,4.6vw,66px);line-height:1.05;margin:.6vh 0 2vh}
+h2{font-family:Oswald;color:var(--az);font-size:clamp(22px,2.6vw,38px);margin:1vh 0}
+p,li{font-size:clamp(17px,1.75vw,27px);line-height:1.4}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.rev.vis{opacity:1;transform:none}
+.dias{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.6vw}
+.dia{background:#fff;border-left:6px solid var(--az);border-radius:10px;padding:1.4vh 1.2vw;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.dia b.d{font-family:Oswald;color:var(--az);font-size:1.15em;margin-right:.4em}
+.capa{justify-content:center;background:linear-gradient(135deg,#4A609D 0%,#2f3f6e 100%);color:#fff}
+.capa h1{color:#fff;font-size:clamp(38px,6vw,86px)}
+.capa p{color:#e9ecf6}
+.capa .box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:2vh 2vw;margin-top:3vh;max-width:70vw}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:clamp(15px,1.55vw,23px)}
+th{background:var(--az);color:#fff;text-align:left;padding:.9vh 1vw;font-weight:600}
+td{border-bottom:1px solid #dde1ea;padding:.7vh 1vw}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.min td{background:#fdeeee;font-weight:700}
+tr.tot td{background:#eef1f8;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:1vh}
+.card{background:#fff;border-top:6px solid var(--az);border-radius:12px;padding:2vh 1.4vw;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.card.d{border-top-color:var(--dou)}.card.v{border-top-color:var(--vm)}.card.g{border-top-color:var(--vd)}
+.card b{display:block;font-family:Oswald;color:var(--az);font-size:clamp(22px,2.4vw,36px)}
+.alerta{background:#FCE9E6;border-left:6px solid var(--vm);padding:1.4vh 1.4vw;border-radius:8px;margin-top:1.6vh}
+.ok{background:#e3f2e9;border-left:6px solid var(--vd);padding:1.4vh 1.4vw;border-radius:8px;margin-top:1.6vh}
+.dica{background:#fffbe3;border-left:6px solid var(--dou);padding:1.4vh 1.4vw;border-radius:8px;margin-top:1.6vh}
+.hip{display:inline-block;font-size:.65em;font-weight:700;color:#7a6c00;background:#fbf6d2;border-radius:6px;padding:0 .5em;vertical-align:.15em}
+.voto{display:flex;gap:1.2vw;margin-top:1.6vh;flex-wrap:wrap}
+.voto span{background:#fff;border:2px solid var(--az);border-radius:40px;padding:1vh 1.6vw;font-weight:700;color:var(--az);font-size:clamp(16px,1.6vw,24px)}
+.nav{position:fixed;left:0;right:0;bottom:0;height:8vh;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 2vw;background:rgba(255,255,255,.92);border-top:1px solid #dde1ea;z-index:5}
+.nav button{font:600 clamp(14px,1.3vw,18px) Montserrat;background:var(--az);color:#fff;border:0;border-radius:8px;padding:1vh 1.6vw;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav .n{font-family:Oswald;color:var(--az);font-size:clamp(14px,1.3vw,20px)}
+.bar{position:fixed;left:0;top:0;height:5px;background:var(--dou);transition:width .4s;z-index:6}
+@media (max-width:760px){
+ body{overflow-y:auto}.slide{padding:3vh 5vw 12vh}
+ .dias,.cards{grid-template-columns:1fr}
+ table{font-size:14px}td,th{padding:6px 6px}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+
+<section class="slide capa">
+ <div class="tag">GES2 · Aula 02 · Atividade em duplas</div>
+ <h1>O livro caixa da<br>Oficina Duas Rodas</h1>
+ <p>Seu Ednaldo conserta motos em Nova Olinda. Vocês vão montar o caixa dele de <b>01 a 10/02</b> e depois decidir o que ele faz com o dinheiro.</p>
+ <div class="box rev"><p><b>1.</b> Peguem a folha <b>Livro caixa</b> (uma por dupla).<br><b>2.</b> Leiam o relato na tela e lancem cada movimento: <b>Entrada</b>, <b>Saída</b> e o <b>Saldo</b> linha por linha.<br><b>3.</b> Só entra o que mexe no dinheiro <b>neste período</b>. O resto vai no quadro "ficou de fora".<br><b>Tempo:</b> 25 minutos.</p></div>
+</section>
+
+<section class="slide">
+ <div class="tag">Enunciado · parte 1</div>
+ <h1>Saldo em 01/02: R$ 2.300</h1>
+ <div class="dias">
+  <div class="dia rev"><b class="d">01/02</b>Recebeu <b>R$ 1.450</b> de serviços à vista (Pix e dinheiro). Comprou peças à vista na Moto Peças: <b>R$ 980</b>.</div>
+  <div class="dia rev"><b class="d">02/02</b>Pagou o aluguel da oficina, <b>R$ 1.100</b>. Consertou as 3 motos da Pousada Rio Abacaxis: <b>R$ 750</b>, que a pousada paga em 20/02.</div>
+  <div class="dia rev"><b class="d">03/02</b>Fez <b>R$ 1.300</b> em serviços: R$ 700 no Pix e R$ 600 no cartão de crédito (cai em 30 dias). Tirou <b>R$ 500</b> do caixa para a casa.</div>
+  <div class="dia rev"><b class="d">04/02</b>Pagou a energia, <b>R$ 390</b>. Comprou um compressor de <b>R$ 1.800</b> em 6x no cartão de crédito da oficina (1ª fatura em 10/03).</div>
+  <div class="dia rev"><b class="d">05/02</b>Recebeu <b>R$ 1.650</b> de serviços à vista. Pagou o ajudante da semana: <b>R$ 450</b>.</div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="tag">Enunciado · parte 2</div>
+ <h1>Continuem lançando</h1>
+ <div class="dias">
+  <div class="dia rev"><b class="d">06/02</b>Recebeu <b>R$ 900</b> de serviços à vista. Dona Ana pagou <b>R$ 200</b> de um conserto fiado de janeiro.</div>
+  <div class="dia rev"><b class="d">08/02</b>Pagou o boleto da Moto Peças de uma compra de janeiro: <b>R$ 2.400</b>.</div>
+  <div class="dia rev"><b class="d">09/02</b>Recebeu <b>R$ 1.100</b> de serviços à vista.</div>
+  <div class="dia rev"><b class="d">10/02</b>Pagou o ajudante da semana: <b>R$ 450</b>.</div>
+ </div>
+ <div class="dica rev"><p><b>Perguntas para a dupla:</b> qual foi o saldo final? Em que dia o caixa ficou mais baixo? O que não entrou no livro caixa, e por quê?</p></div>
+</section>
+
+<section class="slide">
+ <div class="tag">Correção</div>
+ <h1>O livro caixa, linha por linha</h1>
+ <table>
+  <tr><th>Dia</th><th>Histórico</th><th class="r">Entrada</th><th class="r">Saída</th><th class="r">Saldo</th></tr>
+  <tr><td>01</td><td>Saldo inicial</td><td></td><td></td><td class="r">2.300</td></tr>
+  <tr class="rev"><td>01</td><td>Serviços à vista</td><td class="r">1.450</td><td></td><td class="r">3.750</td></tr>
+  <tr class="rev"><td>01</td><td>Peças à vista (Moto Peças)</td><td></td><td class="r">980</td><td class="r">2.770</td></tr>
+  <tr class="rev"><td>02</td><td>Aluguel</td><td></td><td class="r">1.100</td><td class="r">1.670</td></tr>
+  <tr class="rev"><td>03</td><td>Serviços no Pix</td><td class="r">700</td><td></td><td class="r">2.370</td></tr>
+  <tr class="rev"><td>03</td><td>Retirada para casa</td><td></td><td class="r">500</td><td class="r">1.870</td></tr>
+  <tr class="rev"><td>04</td><td>Energia</td><td></td><td class="r">390</td><td class="r">1.480</td></tr>
+  <tr class="rev"><td>05</td><td>Serviços à vista</td><td class="r">1.650</td><td></td><td class="r">3.130</td></tr>
+  <tr class="rev"><td>05</td><td>Ajudante</td><td></td><td class="r">450</td><td class="r">2.680</td></tr>
+  <tr class="rev"><td>06</td><td>Serviços à vista</td><td class="r">900</td><td></td><td class="r">3.580</td></tr>
+  <tr class="rev"><td>06</td><td>Dona Ana (fiado de janeiro)</td><td class="r">200</td><td></td><td class="r">3.780</td></tr>
+  <tr class="rev min"><td>08</td><td>Boleto Moto Peças (janeiro) · menor saldo</td><td></td><td class="r">2.400</td><td class="r">1.380</td></tr>
+  <tr class="rev"><td>09</td><td>Serviços à vista</td><td class="r">1.100</td><td></td><td class="r">2.480</td></tr>
+  <tr class="rev"><td>10</td><td>Ajudante</td><td></td><td class="r">450</td><td class="r">2.030</td></tr>
+  <tr class="rev tot"><td></td><td>Totais · 2.300 + 6.000 − 6.270</td><td class="r">6.000</td><td class="r">6.270</td><td class="r">2.030</td></tr>
+ </table>
+</section>
+
+<section class="slide">
+ <div class="tag">Correção</div>
+ <h1>O que ficou de fora do caixa</h1>
+ <div class="cards">
+  <div class="card d rev"><b>R$ 750</b>Pousada: serviço feito em 02/02, mas o dinheiro só entra em <b>20/02</b>.</div>
+  <div class="card d rev"><b>R$ 600</b>Cartão de crédito: a venda é de 03/02, o dinheiro cai em <b>30 dias</b>.</div>
+  <div class="card d rev"><b>R$ 1.800</b>Compressor em 6x: só pesa no caixa quando a fatura vence, em <b>10/03</b>.</div>
+ </div>
+ <div class="alerta rev"><p><b>E os R$ 200 da Dona Ana?</b> Entram, sim: o serviço foi em janeiro, mas o dinheiro entrou agora. Livro caixa olha a <b>data do dinheiro</b>, não a data da venda.</p></div>
+ <div class="ok rev"><p>Ele "faturou" R$ 7.150 em serviços no período, mas o caixa terminou só R$ 270 abaixo de onde começou. <b>Vender não é o mesmo que ter dinheiro.</b></p></div>
+</section>
+
+<section class="slide">
+ <div class="tag">Agora, decidir</div>
+ <h1>O que vem até 20/02</h1>
+ <p>Regra do Ednaldo: <b>nunca menos de R$ 1.000 em caixa</b>, em nenhum dia. <span class="hip">previsão · hipótese</span></p>
+ <table style="margin-top:1.4vh">
+  <tr><th>Quando</th><th>O que está previsto</th><th class="r">Entra</th><th class="r">Sai</th></tr>
+  <tr class="rev"><td>até 13/02</td><td>Serviços à vista</td><td class="r">900</td><td></td></tr>
+  <tr class="rev"><td>15 a 17/02</td><td>Serviços à vista</td><td class="r">1.000</td><td></td></tr>
+  <tr class="rev"><td>17/02</td><td>Ajudante</td><td></td><td class="r">450</td></tr>
+  <tr class="rev"><td>18/02</td><td>Boleto Moto Peças</td><td></td><td class="r">1.200</td></tr>
+  <tr class="rev"><td>18 a 20/02</td><td>Serviços à vista</td><td class="r">600</td><td></td></tr>
+  <tr class="rev"><td>20/02</td><td>Pousada paga</td><td class="r">750</td><td></td></tr>
+  <tr class="rev"><td>20/02</td><td>DAS (valor fictício)</td><td></td><td class="r">520</td></tr>
+ </table>
+ <div class="ok rev"><p><b>Sem nenhuma decisão nova:</b> 10/02 <b>2.030</b> · 13/02 2.930 · 17/02 3.480 · 18/02 2.280 · 20/02 3.110. Menor saldo: R$ 2.030.</p></div>
+</section>
+
+<section class="slide">
+ <div class="tag">Dilema 1</div>
+ <h1>Pagar antes com desconto?</h1>
+ <p>A Moto Peças oferece <b>6% de desconto</b> se ele pagar <b>hoje (10/02)</b> o boleto de R$ 1.200 que vence em 18/02.</p>
+ <div class="voto rev"><span>A · Aceito e pago hoje</span><span>B · Não aceito</span><span>C · Negocio outra data</span></div>
+ <div class="cards rev" style="margin-top:2vh">
+  <div class="card g"><b>R$ 72</b>de economia em 8 dias. É um ótimo "rendimento".</div>
+  <div class="card v"><b>R$ 902</b>no caixa em 10/02 (2.030 − 1.128). Fura o mínimo de R$ 1.000.</div>
+  <div class="card"><b>Dia 13</b>Se pagar com desconto no dia 13, o menor saldo fica em R$ 1.802.</div>
+ </div>
+ <div class="dica rev"><p><b>Lição:</b> desconto bom não é desconto a qualquer hora. Primeiro olhe o menor saldo; depois negocie a data.</p></div>
+</section>
+
+<section class="slide">
+ <div class="tag">Dilema 2</div>
+ <h1>Retirada para casa</h1>
+ <p>Os filhos voltam às aulas e ele precisa de <b>R$ 800</b> para o material escolar. Pode tirar hoje?</p>
+ <div class="voto rev"><span>A · Sim, os R$ 800</span><span>B · Só uma parte</span><span>C · Não, espera</span></div>
+ <div class="cards rev" style="margin-top:2vh">
+  <div class="card g"><b>Cabe</b>Saldos: 1.230 · 2.130 · 2.680 · 1.480 · 2.310. Nunca abaixo de 1.000.</div>
+  <div class="card"><b>R$ 1.030</b>é o máximo que ele pode tirar hoje sem furar o mínimo (2.030 − 1.000).</div>
+  <div class="card v"><b>R$ 102</b>é o que sobra se ele fizer a retirada <b>e</b> pagar o boleto com desconto no mesmo dia.</div>
+ </div>
+ <div class="dica rev"><p><b>Lição:</b> retirada é saída de caixa como qualquer outra. Combine um valor fixo (pró-labore) e não tire "quando sobra".</p></div>
+</section>
+
+<section class="slide">
+ <div class="tag">Dilema 3</div>
+ <h1>O serviço grande parcelado</h1>
+ <p>Um cliente quer reformar o motor por <b>R$ 2.000 em 4x no cartão</b> <span class="hip">taxa 3% · hipótese</span>. As peças custam <b>R$ 900 à vista, hoje</b>. A 1ª parcela só cai em março.</p>
+ <div class="voto rev"><span>A · Aceito</span><span>B · Recuso</span><span>C · Aceito com condição</span></div>
+ <div class="cards rev" style="margin-top:2vh">
+  <div class="card g"><b>R$ 1.040</b>de ganho: 2.000 − 3% = 1.940; menos 900 de peças.</div>
+  <div class="card"><b>R$ 1.130</b>no caixa hoje (2.030 − 900). Cabe, mas no limite.</div>
+  <div class="card v"><b>R$ 330</b>se ele também fizer a retirada de R$ 800. Não cabe.</div>
+ </div>
+ <div class="ok rev"><p><b>Saída de quem tem prática:</b> pedir <b>sinal de 50%</b> (R$ 1.000). As peças saem do dinheiro do cliente e o caixa fica em R$ 2.130.</p></div>
+</section>
+
+<section class="slide">
+ <div class="tag">Dilema 4 · fechamento</div>
+ <h1>Se você fosse o Ednaldo…</h1>
+ <p>Escolham uma combinação e mostrem a conta do menor saldo até 20/02.</p>
+ <div class="cards rev" style="margin-top:2vh">
+  <div class="card"><b>Desconto</b>R$ 72 de economia. Só funciona se pagar no dia 13.</div>
+  <div class="card"><b>Retirada</b>A família precisa. Cabe até R$ 1.030.</div>
+  <div class="card"><b>Motor</b>R$ 1.040 de ganho. Cabe com sinal.</div>
+ </div>
+ <div class="alerta rev"><p>Não há uma só resposta certa. Há a <b>conta</b>: o que fura o mínimo de R$ 1.000 em algum dia não serve, mesmo que dê lucro.</p></div>
+ <div class="ok rev"><p><b>Lucro e caixa são decisões diferentes.</b> O lucro diz se vale a pena; o caixa diz <b>quando</b> dá para fazer.</p></div>
+</section>
+
+<nav class="nav"><button id="prev" type="button">◀ Voltar</button><span class="n" id="num"></span><button id="next" type="button">Próximo ▶</button></nav>
+
+<script>
+(function(){
+ var S=[].slice.call(document.querySelectorAll('.slide')),at=0,$=function(i){return document.getElementById(i)};
+ function ir(i,voltando){
+  if(i<0||i>=S.length)return;
+  S[at].classList.remove('on');at=i;var s=S[at];s.classList.add('on');
+  s.querySelectorAll('.rev').forEach(function(n){n.classList.toggle('vis',!!voltando)});
+  s.scrollTop=0;atualizar();
+  try{history.replaceState(null,'','#'+(at+1))}catch(e){}
+ }
+ function atualizar(){
+  $('num').textContent=(at+1)+' / '+S.length;
+  $('bar').style.width=((at+1)/S.length*100)+'%';
+  $('prev').disabled=at===0;
+  $('next').disabled=at===S.length-1&&!S[at].querySelector('.rev:not(.vis)');
+ }
+ function avancar(){
+  var n=S[at].querySelector('.rev:not(.vis)');
+  if(n){n.classList.add('vis');if(innerWidth<=760)n.scrollIntoView({block:'nearest',behavior:'smooth'});atualizar();return}
+  ir(at+1);
+ }
+ $('next').onclick=avancar;$('prev').onclick=function(){ir(at-1,true)};
+ document.addEventListener('keydown',function(e){
+  if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();avancar()}
+  else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();ir(at-1,true)}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
+ });
+ var h=parseInt(location.hash.slice(1),10);S[0].classList.add('on');
+ if(h>1&&h<=S.length){at=0;ir(h-1,true)}else atualizar();
+})();
+</script>
+</body>
+</html>
