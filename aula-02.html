@@ -21,6 +21,7 @@ body{background:var(--bg);color:var(--fg);font:18px/1.5 var(--body);overflow:hid
 .bar{border-bottom-width:1px}.ctrl{border-top-width:1px;justify-content:space-between}
 .bar img{height:34px;width:auto}
 .bar .tit{font:700 20px var(--mono);color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .modo{flex:none;font:700 20px var(--body);color:var(--goldtxt);background:var(--goldsoft);border-radius:8px;padding:4px 12px}
 button,.btn{font:700 20px var(--body);background:var(--navy);color:var(--onnavy);border:0;border-radius:8px;padding:8px 16px;cursor:pointer;min-height:40px}
 button.sec{background:none;color:var(--navy);border:1px solid var(--line)}
 .stage button:not(.opt){font-size:max(20px,var(--min))}
@@ -28,6 +29,7 @@ button:disabled{opacity:.4;cursor:default}
 .pos{font:700 20px var(--mono);color:var(--muted)}
 .progress{height:4px;background:var(--gold);width:0;transition:width .3s}
 .deck{position:relative;flex:1;overflow:hidden;--s:1}
+body.esperando .deck{visibility:hidden}
 .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
 /* revelação por clique (igual à Aula 01): cada .rev aparece num clique em Próximo, na ordem do documento */
@@ -37,6 +39,14 @@ button:disabled{opacity:.4;cursor:default}
 /* tabela montada linha a linha: cada linha entra com um flash dourado (como o livro-caixa da Aula 01) */
 .lc tr.vis td{animation:lcLinha 1.6s ease}
 @keyframes lcLinha{0%{background:var(--goldsoft)}60%{background:var(--goldsoft)}100%{background:transparent}}
+/* versão de estudo (aula liberada aos alunos, aulas-liberadas.json): tudo aberto, sem transição; some o que é só do professor */
+body.estudo .slide,body.estudo .rev,body.estudo .progress{transition:none!important}
+body.estudo .lc tr.vis td{animation:none}
+body.estudo .stage [data-soprof]{display:none!important}
+body.estudo .g2:has(> [data-soprof]){grid-template-columns:1fr}
+/* estudo em telas baixas (ex.: notebook 1024x600): o fluxo diário fica mais compacto para caber com tudo aberto */
+body.estudo .stage:has(#fTab){padding-top:12px;padding-bottom:12px;gap:8px}
+body.estudo #fTab th,body.estudo #fTab td{padding:2px 12px;line-height:1.15}
 .stage{--min:calc(20px / var(--s));width:var(--w,1280px);height:720px;flex:none;transform:scale(var(--s));padding:36px 64px;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:max(24px,var(--min));line-height:1.35;overflow:hidden}
 .k{font:700 max(var(--min),.85em) var(--body);color:var(--goldtxt);letter-spacing:.12em;text-transform:uppercase}
 h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;text-transform:uppercase}
@@ -81,8 +91,8 @@ label{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
-<header class="bar"><img src="logo-lotus.png" alt="Instituto Lótus"><span class="tit">Aula 02 · Fluxo de caixa · GES2</span><span class="tit" id="quem" style="flex:none;max-width:40%"></span><a class="btn sec" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Aula 01</a>
+<body class="esperando">
+<header class="bar"><img src="logo-lotus.png" alt="Instituto Lótus"><span class="tit">Aula 02 · Fluxo de caixa · GES2</span><span class="modo" id="modo" hidden>Versão de estudo</span><span class="tit" id="quem" style="flex:none;max-width:40%"></span><a class="btn sec" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Aula 01</a>
   <button class="sec" id="tema" aria-label="Alternar tema claro e escuro">Tema</button></header>
 <div class="progress" id="prog"></div>
 <main class="deck" id="deck">
@@ -162,7 +172,7 @@ label{cursor:pointer}
   <p class="nota bad rev">Saldo de caixa <b>não é lucro</b>. Uma entrada de caixa pode ser dinheiro de venda antiga, de empréstimo ou do dono.</p></div></section>
 
 <!-- 10 intervalo -->
-<section class="slide"><div class="stage" style="align-items:center;text-align:center"><span class="k">20h00</span><h1>Intervalo</h1><p class="lead rev">Volte com uma pergunta: quantos dias o meu dinheiro fica preso entre pagar e receber?</p></div></section>
+<section class="slide" data-soprof="1"><div class="stage" style="align-items:center;text-align:center"><span class="k">20h00</span><h1>Intervalo</h1><p class="lead rev">Volte com uma pergunta: quantos dias o meu dinheiro fica preso entre pagar e receber?</p></div></section>
 
 <!-- 11 ciclo e NCG -->
 <section class="slide"><div class="stage"><span class="k">Simular · capital de giro, ciclo financeiro e NCG</span><h2>Quantos dias o dinheiro fica preso?</h2>
@@ -210,7 +220,7 @@ label{cursor:pointer}
   <div class="grid g2" style="align-items:center">
     <div class="col"><p class="rev">1. Registre venda, vencimento e recebimento.</p><p class="rev">2. Projete as próximas semanas.</p><p class="rev">3. Decida antes de faltar.</p><p class="rev">4. Acompanhe um indicador.</p>
       <p class="nota" id="resumoProg"></p></div>
-    <div class="qr" id="qr">Abra esta aula no celular: use o endereço da página.</div></div></div></section>
+    <div class="qr" id="qr" data-soprof="1">Abra esta aula no celular: use o endereço da página.</div></div></div></section>
 </main>
 <footer class="ctrl"><button class="sec" id="ant">◀ Anterior</button><span class="pos" id="pos"></span><button id="prox">Próximo ▶</button></footer>
 
@@ -226,6 +236,7 @@ var dt=function(d){return d<=31?String(d).padStart(2,'0')+'/01':String(d-31).pad
 // A chave da Aula 02 é própria ("ges2-a02-...") e nunca toca nos dados da Aula 01 ("ges2-gfpn-...").
 function alunoAtual(){try{var v=sessionStorage.getItem('ges2-gfpn-ses')||localStorage.getItem('ges2-gfpn-ses'),s=v&&JSON.parse(v);
   if(s&&s.aluno&&/^[A-Za-z0-9_-]{1,40}$/.test(String(s.aluno.id))&&(!s.expira||s.expira>Date.now()))return {id:String(s.aluno.id),nome:String(s.aluno.nome||s.aluno.id)}}catch(e){}return null}
+var AULA='a02',PROF=false;try{PROF=new URLSearchParams(location.search).has('prof')}catch(e){}
 var ALUNO=alunoAtual(),KEY=ALUNO?'ges2-a02-progresso-'+ALUNO.id:null,st={};
 // Sem sessão válida da Aula 01 nada é gravado no aparelho (só memória da aba); remove a chave anônima compartilhada de versões anteriores.
 try{localStorage.removeItem('ges2-a02-progresso-anonimo')}catch(e){}
@@ -235,16 +246,19 @@ $('quem').textContent=ALUNO?'Aluno: '+ALUNO.nome+' ('+ALUNO.id+')':'Sem login da
 function salvar(){if(!KEY)return;var a=alunoAtual();if(!a||a.id!==ALUNO.id)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 // ---- navegação, escala e tema
-var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,deck=$('deck');
+// TODOS = os 16 slides da versão da aula; na versão de estudo saem os marcados com data-soprof.
+// st.slide guarda sempre o número do slide na versão da aula (0 a 15), então o progresso é o mesmo nas duas versões.
+var TODOS=[].slice.call(document.querySelectorAll('.slide')),slides=TODOS.slice(),i=0,deck=$('deck'),ESTUDO=false;
 function ajusta(){if(window.innerWidth<=700){deck.style.setProperty('--s',1);slides.forEach(function(sl){sl.firstElementChild.style.margin=''});return}
   var s=Math.min(deck.clientWidth/1280,deck.clientHeight/720),w=deck.clientWidth/s;deck.style.setProperty('--s',s);deck.style.setProperty('--w',w+'px');
   slides.forEach(function(sl){var g=sl.firstElementChild;g.style.marginLeft=g.style.marginRight='-'+(w*(1-s)/2)+'px';g.style.marginTop=g.style.marginBottom='-'+(720*(1-s)/2)+'px'})}
 // Como na Aula 01: ao entrar num slide indo para a frente, os .rev começam escondidos e aparecem um a cada "Próximo";
 // só depois de revelar tudo o "Próximo" passa de slide. "Anterior" volta ao slide anterior já todo revelado.
-function ir(n,voltando){i=Math.max(0,Math.min(slides.length-1,n));slides[i].querySelectorAll('.rev').forEach(function(r){r.classList.toggle('vis',!!voltando)});
+// Versão de estudo: cada slide já abre completo e o "Próximo" sempre troca de slide.
+function ir(n,voltando){i=Math.max(0,Math.min(slides.length-1,n));slides[i].querySelectorAll('.rev').forEach(function(r){r.classList.toggle('vis',!!voltando||ESTUDO)});
   slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});
   $('pos').textContent=(i+1)+' / '+slides.length;$('prog').style.width=((i+1)/slides.length*100)+'%';botoes();
-  st.slide=i;salvar();if(i===slides.length-1)resumo()}
+  st.slide=TODOS.indexOf(slides[i]);salvar();if(i===slides.length-1)resumo()}
 // no último slide o Próximo só desliga quando não há mais nada para revelar
 function botoes(){$('ant').disabled=i===0;$('prox').disabled=i===slides.length-1&&!slides[i].querySelector('.rev:not(.vis)')}
 function avancar(){var n=slides[i].querySelector('.rev:not(.vis)');
@@ -252,7 +266,7 @@ function avancar(){var n=slides[i].querySelector('.rev:not(.vis)');
   if(i<slides.length-1)ir(i+1)}
 function voltar(){if(i>0)ir(i-1,true)}
 $('ant').onclick=voltar;$('prox').onclick=avancar;
-document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+document.addEventListener('keydown',function(e){if((document.body&&document.body.classList.contains('esperando'))||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!/BUTTON/.test(e.target.tagName))){e.preventDefault();avancar()}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();voltar()}});
 window.addEventListener('resize',ajusta);
@@ -326,9 +340,24 @@ document.querySelectorAll('#decide .opt').forEach(function(b){b.onclick=function
 // ---- resumo e QR
 function resumo(){var tot=0,ac=0;Object.keys(Q).forEach(function(id){Q[id].forEach(function(q,n){tot++;if(st[id]&&st[id][n]===q.c)ac++})});
   $('resumoProg').textContent='Seu resultado nas atividades: '+ac+' de '+tot+' certas. '+(KEY?'Progresso salvo só neste aparelho, na conta do aluno.':'Sem login: não foi salvo.');
+  if(ESTUDO)return;
   var u=location.href.split('#')[0],q=$('qr');if(typeof QRCode!=='undefined'&&!q.dataset.ok&&/^https?:/.test(u)){q.innerHTML='';new QRCode(q,{text:u,width:200,height:200,colorDark:'#2F3F70',colorLight:'#ffffff'});q.dataset.ok=1}}
 
-ajusta();ir(Math.min(st.slide||0,slides.length-1));
+function iniciar(modo){ESTUDO=modo==='estudo';
+  if(ESTUDO){slides=TODOS.filter(function(s){return !s.hasAttribute('data-soprof')});
+    TODOS.forEach(function(s){if(slides.indexOf(s)<0)s.parentNode.removeChild(s)});document.body.classList.add('estudo');$('modo').hidden=false}
+  // versão da aula: volta ao slide salvo, como sempre; versão de estudo: ao slide salvo ou, se ele saiu, ao anterior
+  var k=0;if(ESTUDO)slides.forEach(function(s,j){if(TODOS.indexOf(s)<=st.slide)k=j});
+  ajusta();ir(ESTUDO?k:Math.min(st.slide||0,slides.length-1));if(document.body)document.body.classList.remove('esperando')}
+
+// Regra de liberação (igual às Aulas 03 a 05; docs/plano-aulas-03-05.md, 1.3): ?prof → sempre a versão da aula. Senão lê aulas-liberadas.json;
+// com "a02" na lista → versão de estudo. Erro, arquivo inválido ou demora de mais de 1,5 s → versão da aula.
+(function(){var feito=false;function fim(m){if(feito)return;feito=true;iniciar(m)}
+  if(PROF){fim('aula');return}
+  try{var t=setTimeout(function(){fim('aula')},1500);
+    fetch('aulas-liberadas.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+    .then(function(j){clearTimeout(t);fim(j&&Array.isArray(j.liberadas)&&j.liberadas.indexOf(AULA)>=0?'estudo':'aula')})
+    .catch(function(){clearTimeout(t);fim('aula')})}catch(e){try{clearTimeout(t)}catch(e2){}fim('aula')}})();
 })();
 </script>
 </body>
