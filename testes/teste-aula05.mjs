@@ -1,0 +1,143 @@
+// Teste estático da Aula 05: cálculos (números do gabarito), estrutura da página, versão liberada,
+// segurança/privacidade e a planilha .xlsx do caderno (zip íntegro, fórmulas, valores, sem dado pessoal).
+// Uso: node testes/teste-aula05.mjs   (sai com código 1 se algo falhar)
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+const require = createRequire(import.meta.url);
+const A = require('../aula-05-calculos.js');
+const K = require('../aula-05-caderno.js');
+const html = readFileSync(new URL('../aula-05.html', import.meta.url), 'utf8');
+let ok = 0, falhas = 0;
+function t(nome, atual, esperado) {
+  const bom = JSON.stringify(atual) === JSON.stringify(esperado);
+  if (bom) ok++; else { falhas++; console.log('FALHOU:', nome, 'atual=', JSON.stringify(atual), 'esperado=', JSON.stringify(esperado)); }
+}
+const r2 = (x) => Math.round(x * 100) / 100;
+
+// ===== 1. Orçamento e cenários (gabarito 4.1)
+const cen = A.cenarios(12000, 15000, 18000, 16000);
+t('pessimista 12.000 → 690', cen.pess.lucro, 690);
+t('base 15.000 → 1.725 (MC 5.175)', [cen.base.mc, cen.base.lucro], [5175, 1725]);
+t('otimista 18.000 → 2.760', cen.otim.lucro, 2760);
+t('meta 16.000 → 2.070; falta 1.000 de vendas e 345 de lucro', [cen.meta.lucro, cen.faltaVendas, cen.faltaLucro], [2070, 1000, 345]);
+t('realizado 14.200 → 1.449', A.resultado(14200).lucro, 1449);
+t('desvio −276 (800 × 0,345)', [A.desvio(15000, 14200).lucro, A.desvio(15000, 14200).vendas], [-276, -800]);
+t('cada 1.000 a mais → 345', r2(A.resultado(16000).lucro - A.resultado(15000).lucro), 345);
+t('PE: vendas 10.000 → lucro 0', A.resultado(10000).lucro, 0);
+t('abaixo do PE (8.000) → prejuízo 690', A.cenarios(8000, 15000, 18000, 16000).abaixoPE, ['pess']);
+t('ordem trocada', A.cenarios(20000, 15000, 18000, 16000).ordemTrocada, true);
+t('campo vazio', A.cenarios(NaN, 15000, 18000, 16000).vazio, ['pess']);
+
+// ===== 2. Juros, Price e CET (gabarito 4.2 e 4.3)
+const j = A.juros(6000, 0.03, 12);
+t('juros simples 2.160 (montante 8.160)', [j.simples, j.montanteSimples], [2160, 8160]);
+t('compostos: montante 8.554,57; juros 2.554,57', [j.montante, j.compostos], [8554.57, 2554.57]);
+t('3% a.m. = 42,58% a.a.', r2(j.taxaAno * 100), 42.58);
+const pr = A.price(6000, 0.03, 12);
+t('Price: 602,77 · 7.233,24 · 1.233,24', [pr.parcela, pr.total, pr.juros], [602.77, 7233.24, 1233.24]);
+const ce = A.cet(6000, 0.03, 12, 300);
+t('CET 58,29% a.a.; cai 5.700', [ce.cetPct, ce.liberado], [58.29, 5700]);
+t('dias das parcelas (01/02/2027 → 01/02/2028)', ce.dias, [28, 59, 89, 120, 150, 181, 212, 242, 273, 303, 334, 365]);
+t('CET > taxa anual dos juros', ce.cetAno > j.taxaAno, true);
+t('taxa 0: parcela = valor ÷ n; juros 0; CET só dos custos (> 0)', [A.cet(6000, 0, 12, 300).parcela, A.cet(6000, 0, 12, 300).juros, A.cet(6000, 0, 12, 300).cetPct > 0], [500, 0, true]);
+t('taxa 0 e sem custos: CET 0', A.cet(6000, 0, 12, 0).cetPct, 0);
+t('custos >= valor: aviso', A.cet(6000, 0.03, 12, 6000).aviso, 'custos');
+t('1 parcela: 6.180 e CET calculado', [A.cet(6000, 0.03, 1, 300).parcela, A.cet(6000, 0.03, 1, 300).dias], [6180, [28]]);
+t('60 parcelas: 216,80', A.cet(6000, 0.03, 60, 300).parcela, 216.8);
+
+// ===== 3. "Sem juros", cheque especial, reserva (gabarito 4.4, 4.4b e 4.5)
+const em = A.embutidos(600, 10, 5400);
+t('10 × 600 ou 5.400: 1,96% a.m.; 26,27% a.a.; 600 a mais', [r2(em.mes * 100), r2(em.ano * 100), em.aMais], [1.96, 26.27, 600]);
+t('sem juros de verdade (10 × 540 = 5.400): 0%', A.embutidos(540, 10, 5400).mes, 0);
+t('cheque especial 6.000 × 1,08⁶ = 9.521,25', A.juros(6000, 0.08, 6).montante, 9521.25);
+const res = A.reserva(500, 0.006, 3250);
+t('reserva 500 a 0,6%: 7º mês, 3.563,63 (6º: 3.045,36)', [res.mes, res.saldo, res.saldoAnterior], [7, 3563.63, 3045.36]);
+t('reserva sem rendimento: 7º mês, 3.500', [A.reserva(500, 0, 3250).mes, A.reserva(500, 0, 3250).saldo], [7, 3500]);
+t('reserva a 1%: 7º mês, 3.606,77', A.reserva(500, 0.01, 3250).saldo, 3606.77);
+t('reserva depósito 0: nunca', A.reserva(0, 0.006, 3250).nunca, true);
+t('reserva meta 0: já chegou', A.reserva(500, 0.006, 0).jaChegou, true);
+t('juntar 600 a 0,6% para 5.400: 9 meses (8º: 4.902,02; 9º: 5.531,43)', [A.reserva(600, 0.006, 5400).mes, A.saldoReserva(600, 0.006, 8), A.saldoReserva(600, 0.006, 9)], [9, 4902.02, 5531.43]);
+
+// ===== 4. Expositor (gabarito 4.6)
+const ex = (v, f) => A.expositor(v, f);
+t('pessimista: MC 345, sobra 195, empréstimo −407,77, loja −405', [ex(1000, 'emprestimo').mcExtra, ex(1000, 'emprestimo').sobraSemParcela, ex(1000, 'emprestimo').sobraComParcela, ex(1000, 'loja').sobraComParcela], [345, 195, -407.77, -405]);
+t('base: MC 690, sobra 540, empréstimo −62,77, loja −60', [ex(2000, 'emprestimo').mcExtra, ex(2000, 'emprestimo').sobraSemParcela, ex(2000, 'emprestimo').sobraComParcela, ex(2000, 'loja').sobraComParcela], [690, 540, -62.77, -60]);
+t('otimista: empréstimo +282,23, loja +285', [ex(3000, 'emprestimo').sobraComParcela, ex(3000, 'loja').sobraComParcela], [282.23, 285]);
+t('retorno à vista 27,7 / 10,0 / 6,1 meses', [ex(1000, 'avista').retorno, ex(2000, 'avista').retorno, ex(3000, 'avista').retorno], [27.7, 10, 6.1]);
+t('retorno pelo preço cheio (loja, 6.000): 11,1 meses', ex(2000, 'loja').retorno, 11.1);
+t('retorno com o empréstimo (7.233,24 ÷ 540): 13,4 meses', ex(2000, 'emprestimo').retorno, 13.4);
+t('à vista: juntar 9 meses', ex(2000, 'avista').juntar.mes, 9);
+t('sobra <= 0: não se paga', [ex(400, 'loja').sePaga, ex(400, 'loja').retorno], [false, null]);
+
+// ===== 5. Estrutura da página
+const slides = [...html.matchAll(/<section class="slide" id="(a5-s\d+)"([^>]*)>/g)];
+t('23 slides na versão do professor', slides.length, 23);
+t('ids a5-s1 … a5-s23 em ordem', slides.map((m) => m[1]), Array.from({ length: 23 }, (_, k) => 'a5-s' + (k + 1)));
+t('só do professor: acesso (2), dinâmicas (11, 18) e intervalo (13)', slides.filter((m) => /data-soprof/.test(m[2])).map((m) => m[1]), ['a5-s2', 'a5-s11', 'a5-s13', 'a5-s18']);
+t('versão liberada: 19 slides', slides.length - slides.filter((m) => /data-soprof/.test(m[2])).length, 19);
+const blocos = html.split(/<section class="slide"/).slice(1).map((b) => b.split('</section>')[0]);
+t('cliques por slide (.rev)', blocos.map((b) => (b.match(/class="[^"]*\brev\b[^"]*"/g) || []).length), [0, 0, 4, 6, 3, 6, 3, 4, 5, 3, 0, 0, 1, 3, 4, 3, 0, 0, 0, 4, 0, 0, 4]);
+t('QR e cronômetros só em slides do professor', blocos.map((b, k) => /id="qr"|class="crono"/.test(b) ? k + 1 : 0).filter(Boolean), [2, 11, 18]);
+t('quizzes a5q1, a5q2, a5aval', [...html.matchAll(/data-quiz="(\w+)"/g)].map((m) => m[1]), ['a5q1', 'a5q2', 'a5aval']);
+t('progresso na chave ges2-a05-progresso-<id>', /'ges2-a05-progresso-'\+ALUNO\.id/.test(html), true);
+t('lê a liberação de aulas-liberadas.json sem cache e com id a05', /fetch\('aulas-liberadas\.json\?v='\+Date\.now\(\),\{cache:'no-store'\}\)/.test(html) && /indexOf\('a05'\)/.test(html), true);
+t('espera no máximo 1,5 s e cai na versão da aula', /setTimeout\(function\(\)\{fim\('aula'\)\},1500\)/.test(html) && /catch\(function\(\)\{fim\('aula'\)\}\)/.test(html), true);
+t('?prof sem senha (nenhum campo de senha)', /type="password"|senha/i.test(html), false);
+t('modo liberado: remove data-soprof, sem transição', /querySelectorAll\('\[data-soprof\]'\)\)\.forEach\(function\(s\)\{s\.remove\(\)\}\)/.test(html) && /\.modo-aluno \.slide,\.modo-aluno \.slide\.on,\.modo-aluno \.rev\{transition:none!important/.test(html), true);
+t('sessão da Aula 01 só leitura (nunca grava ges2-gfpn)', /setItem\('ges2-gfpn/.test(html), false);
+t('feedback em todas as alternativas dos quizzes', [...html.slice(html.indexOf('var Q={'), html.indexOf('var LETRA')).matchAll(/\['([^']+)','([^']*)'\]/g)].every((m) => m[2].length > 10), true);
+t('alternativa certa varia de posição', (html.match(/,c:(\d),o:\[/g) || []).map((s) => s[3]).join(''), '1202101201');
+t('identidade Lótus (#4A609D, #D4C236, #333333; Oswald/Montserrat)', ['#4A609D', '#D4C236', '#333333', 'Oswald', 'Montserrat'].every((x) => html.includes(x)), true);
+t('imagens com alt', [...html.matchAll(/<img [^>]*>/g)].every((m) => /alt="/.test(m[0])), true);
+t('selo "exemplo fictício" nos slides de crédito e expositor', ['a5-s8', 'a5-s9', 'a5-s10', 'a5-s11', 'a5-s14', 'a5-s15'].every((id) => blocos[+id.split('s')[1] - 1].includes('exemplo fictício')), true);
+t('sem alíquota de IOF ou de IR', /IOF (de )?\d+([,.]\d+)?\s?%|\d+([,.]\d+)?\s?% de IOF|imposto de renda de \d/i.test(html), false);
+t('CET cita a Res. CMN 4.881/2020; poupança cita a Lei 8.177/1991', html.includes('4.881/2020') && html.includes('Lei 8.177/1991'), true);
+t('frase do contador sobre pró-labore e INSS', html.includes('o valor do pró-labore e o INSS são definidos com o contador'), true);
+t('gancho do pró-labore de janeiro: −815', html.includes('−R$ 815'), true);
+t('sem e-mail, CPF ou telefone no código', /[\w.]+@[\w-]+\.\w+|\d{3}\.\d{3}\.\d{3}-\d{2}|\(\d{2}\)\s?\d{4,5}-\d{4}/.test(html + readFileSync(new URL('../aula-05-caderno.js', import.meta.url), 'utf8')), false);
+t('nenhuma biblioteca nova de CDN (só a qrcodejs com integrity, igual à Aula 02)', [...html.matchAll(/<script src="(https?:[^"]+)"([^>]*)>/g)].map((m) => [m[1].includes('qrcodejs/1.0.0'), /integrity=/.test(m[2])]), [[true, true]]);
+// gancho do pró-labore: agenda de janeiro da Aula 02 com −1.500 no dia 5
+{ let s = 5500; const ag = [[5, -3200 - 1500], [7, 3000], [10, -1200], [12, -450], [20, -965], [25, -2000]]; let menor = Infinity, dia = 0;
+  ag.forEach(([d, v]) => { s += v; if (s < menor) { menor = s; dia = d; } }); t('pró-labore de janeiro no dia 5: dia 25 fica em −815', [menor, dia], [-815, 25]); }
+
+// ===== 6. Planilha do caderno (.xlsx feita à mão)
+const bytes = K.gerarXlsx();
+const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+let eocd = bytes.length - 22; t('zip: fim do diretório central', dv.getUint32(eocd, true), 0x06054b50);
+const n = dv.getUint16(eocd + 10, true), cdOff = dv.getUint32(eocd + 16, true), dec = new TextDecoder();
+const arquivos = {}; let p = cdOff, crcOk = true;
+for (let k = 0; k < n; k++) {
+  const crc = dv.getUint32(p + 16, true), tam = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), off = dv.getUint32(p + 42, true);
+  const nome = dec.decode(bytes.subarray(p + 46, p + 46 + nl)), lnl = dv.getUint16(off + 26, true), dados = bytes.subarray(off + 30 + lnl, off + 30 + lnl + tam);
+  if (K.crc32(dados) !== crc) crcOk = false; arquivos[nome] = dec.decode(dados); p += 46 + nl;
+}
+t('zip: CRC de todos os arquivos confere', crcOk, true);
+t('xlsx: partes obrigatórias', ['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/styles.xml'].every((f) => f in arquivos), true);
+t('xlsx: 11 abas', Object.keys(arquivos).filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/.test(f)).length, 11);
+t('xlsx: recalcula ao abrir', /fullCalcOnLoad="1"/.test(arquivos['xl/workbook.xml']), true);
+const tudo = Object.values(arquivos).join('');
+const formulas = (tudo.match(/<f>/g) || []).length;
+t('xlsx: pelo menos 300 fórmulas', formulas >= 300, true);
+const abas = K.montarAbas(), cel = (nome, ref) => abas.find((a) => a.nome === nome).celulas[ref].v;
+const fv = (nome, ref) => { const c = cel(nome, ref); return typeof c === 'object' ? c.v : c; };
+t('xlsx: fórmulas-chave do curso', [cel('Custos', 'B6').f, cel('DRE e PE', 'B10').f, cel('Juros e CET', 'B14').f, cel('Juros e CET', 'B18').f, cel('Juros e CET', 'F9').f],
+  ['B3+B4-B5', 'B7/C6', 'ROUND(IF(B4=0,B3/B5,B3*B4/(1-(1+B4)^-B5)),2)', 'XIRR(C22:C82,B22:B82)', 'RATE(F5,-F4,F6)']);
+t('xlsx: valores (CMV, MC, PE, lucro, menor saldo)', [fv('Custos', 'B6'), fv('Custos', 'B21'), fv('DRE e PE', 'B10'), fv('DRE e PE', 'B8'), fv('Fluxo de caixa', 'E13')], [11085, 6900, 10000, 3450, 685]);
+t('xlsx: orçamento 690/1.725/2.070/2.760/1.449 e desvio −276', [7, 8, 9, 10, 11].map((r) => r2(fv('Orçamento', 'D' + r))).concat(r2(fv('Orçamento', 'B13'))), [690, 1725, 2070, 2760, 1449, -276]);
+t('xlsx: parcela 602,77, CET 58,29%, sem juros 1,96%, reserva 7º mês 3.563,63', [fv('Juros e CET', 'B14'), r2(fv('Juros e CET', 'B18') * 100), r2(fv('Juros e CET', 'F9') * 100), fv('Reserva', 'B6'), fv('Reserva', 'B7')], [602.77, 58.29, 1.96, 7, 3563.63]);
+t('xlsx: indicadores 3,67 / 0,89 / 19,50% / 15,68%', [r2(fv('Indicadores', 'B18')), r2(fv('Indicadores', 'B20')), r2(fv('Indicadores', 'B21') * 100), r2(fv('Indicadores', 'B23') * 100)], [3.67, 0.89, 19.5, 15.68]);
+t('xlsx: expositor −407,77 / −62,77 / +282,23', [10, 11, 12].map((r) => r2(fv('Expositor', 'E' + r))), [-407.77, -62.77, 282.23]);
+t('xlsx: plano de ação em branco (sem dado pessoal)', /Aluno|teste05|@/.test(tudo), false);
+t('xlsx: cabeçalho e textos em UTF-8 (acentos)', tudo.includes('Orçamento') && tudo.includes('Plano de ação'), true);
+
+// ===== 7. Página do caderno (HTML)
+const h = K.montarHTML({ logado: true, data: '18/12/2026', a02: { q1: { 0: 0, 1: 0, 2: 2 }, dec: { acao: 'nego', ind: 'atraso' } }, a03: null, a04: { a4q1: { 0: 1 }, tema: 'dark' },
+  a05: { quizzes: [{ titulo: 'Atividade 1', total: 3, primeira: 2, respondidas: 3 }], dec: { escolha: 'Juntar e comprar à vista', ind: '', mudaria: '<script>x</script>' }, plano: { oque: 'Meta <b>' }, sims: [] }, flash: [['DSDM', 'Diagnosticar…']] });
+t('caderno: Aula 02 com acertos reais (2 de 3)', h.includes('2 de 3</b> certas'), true);
+t('caderno: Aula 03 ausente tratada', h.includes('Nada salvo neste aparelho'), true);
+t('caderno: Aula 04 genérica', h.includes('Atividade 1: 1 questão respondida'), true);
+t('caderno: texto do aluno escapado (sem HTML injetado)', !h.includes('<script>x') && h.includes('&lt;script&gt;') && h.includes('Meta &lt;b&gt;'), true);
+t('caderno sem login avisa', K.montarHTML({ logado: false, data: 'x', a05: {}, flash: [] }).includes('Sem login da Aula 01'), true);
+
+console.log(`\n${ok} ok, ${falhas} falha(s)`);
+process.exit(falhas ? 1 : 0);
