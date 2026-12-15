@@ -224,15 +224,34 @@ Juntar R$ 600/mês a 0,6% para comprar o expositor à vista (5.400): 8 meses = 4
 | Otimista | 3.000 | 1.035 | 885 | **+282,23** | +285,00 | 6,1 meses |
 Retorno pelo preço cheio no cenário base: 6.000 ÷ 540 = 11,1 meses. Leitura: no cenário base o expositor se paga, mas a parcela aperta o caixa durante 12 meses; no pessimista, financiar piora o caixa em ~R$ 400 por mês. Opção do mundo real a discutir: pedir o expositor **em comodato** à distribuidora (empréstimo do equipamento; depende do fornecedor e costuma exigir vender a marca).
 
+### 4.7 Split payment no caixa (Reforma Tributária, IBS/CBS) · HIPÓTESE DE ENSINO (acrescentado em 15/12/2026)
+O que é (LC 214/2025, art. 31; Res. CGIBS 6/2026, art. 28): na liquidação do pagamento, o prestador de pagamento (banco, maquininha, Pix) separa o IBS e a CBS e recolhe ao governo; o fornecedor recebe o líquido. Fontes e o que está em definição: `docs/fontes-oficiais.md`, fontes 13 a 17.
+
+Hipóteses do simulador (slide 16), **todas de ensino**:
+- empresa no **regime regular** de IBS/CBS (no Simples "puro" o IBS e a CBS continuam no DAS);
+- **10% de cada venda retido** (não é alíquota real: o valor retido de verdade depende da alíquota, dos créditos das compras e do procedimento, padrão ou simplificado);
+- hoje o imposto da venda é pago no **dia 20 do mês seguinte** (como o DAS do caso); com vendas espalhadas pelo mês, a venda média é no dia 15 → o imposto sai, em média, **35 dias** depois da venda;
+- com o split, o imposto sai **no recebimento** (Res. CGIBS 6/2026, art. 31, I; venda parcelada: em cada parcela, art. 31, II).
+
+Contas (vendas de um mês comum, R$ 15.000, as do orçamento de fevereiro):
+| Prazo para receber | Imposto do mês | Cai na conta com o split | Folga de hoje | Capital de giro a mais = imposto × folga ÷ 30 | Falta da Aula 02 (3.250) com o split |
+|---|---|---|---|---|---|
+| 0 dias (Pix ou débito, na hora) | 1.500 | 13.500 | 35 dias | **+1.750** | **5.000** |
+| 30 dias (cartão de crédito) | 1.500 | 13.500 | 5 dias | +250 | 3.500 |
+| 35 dias | 1.500 | 13.500 | 0 | 0 (nada muda na média) | 3.250 |
+| 60 dias (fiado no boleto) | 1.500 | 13.500 | −25 dias | **−1.250 (alívio)**: hoje paga o imposto 25 dias antes de receber | 2.000 |
+Por que "× folga ÷ 30": o imposto nasce à razão de 1.500 por mês (50 por dia) e fica, em média, 35 dias no caixa; saldo médio = 50 × 35 = 1.750 (conferido dia a dia em `testes/conferencia-aulas-03-05.mjs`). Casos extremos: 0% ou vendas 0 → nada muda; vendas acima de R$ 1 bilhão, % acima de 50 ou prazo fora de 0–180 dias (ou quebrado) → aviso, sem conta.
+Leitura: o imposto total **não muda**; muda a **data**. Com recebimento rápido, a folga que hoje financia o giro some e a reserva precisa crescer. Com prazo longo, o split alivia, porque hoje a empresa paga o imposto antes de receber. O lado bom: some o boleto do imposto no fim do mês (fica só o acerto, se houver).
+
 ## 5. Gabaritos das atividades
 - **Aula 03** · Atividade 1: 1-a, 2-a, 3-a · Atividade 2: 1-a, 2-a, 3-a · Avaliação: 1-a, 2-a, 3-a, 4-a. (Na construção, as alternativas são embaralhadas por questão; a letra certa muda, o conteúdo não.)
 - **Aula 04** · Atividade 1: 1-a, 2-a, 3-a · Atividade 2: 1-a, 2-a, 3-a · Avaliação: 1-a, 2-a, 3-a, 4-a. Decisão (Mercadinho): sem resposta única.
-- **Aula 05** · Atividade 1: 1-a, 2-a, 3-a · Atividade 2: 1-a, 2-a, 3-a · Avaliação: 1-a, 2-a, 3-a, 4-a. Decisão (expositor): sem resposta única.
+- **Aula 05** · Atividade 1: 1-a, 2-a, 3-a · Atividade 2: 1-a, 2-a, 3-a, 4-a (a 4ª é a do split payment; no site, a certa é a alternativa c) · Avaliação: 1-a, 2-a, 3-a, 4-a. Decisão (expositor): sem resposta única.
 Os enunciados, alternativas e feedbacks completos estão em `plano-aulas-03-05.md`.
 
 ---
 
-## Saída completa de `node testes/conferencia-aulas-03-05.mjs` (14/12/2026)
+## Saída completa de `node testes/conferencia-aulas-03-05.mjs` (15/12/2026, com o split payment)
 ```
 
 == Aulas 01–02 (conferência de que nada mudou)
@@ -390,6 +409,15 @@ ok    · juntar R$ 600/mês a 0,6% · 9 meses (à vista 5.400) = 1
       otimista (+R$ 3.000,00 de vendas): MC extra R$ 1.035,00; sobra por mês sem parcela R$ 885,00; com parcela do banco R$ 282,23; com a loja (600) R$ 285,00; retorno à vista (5.400) em 6.1 meses
 ok    · base · caixa por mês com o empréstimo = -62.77
 ok    · base · retorno do preço cheio 6.000 em meses (1 casa) = 11.1
+
+== Aula 05 · split payment (HIPÓTESE DE ENSINO: 10% retido; imposto de hoje no dia 20 do mês seguinte)
+ok    · saldo médio de imposto no caixa (dia a dia) ≈ 1.500 × 35 ÷ 30 = 175000
+ok    · capital de giro a mais · prazo 0 dias = 1750
+ok    · capital de giro a mais · prazo 30 dias = 250
+ok    · capital de giro a mais · prazo 35 dias = 0
+ok    · capital de giro a mais · prazo 60 dias = -1250
+ok    · cai na conta com o split = 13500
+ok    · falta de capital de giro da Aula 02 com o split = 5000
 
 Todas as conferências passaram.
 ```

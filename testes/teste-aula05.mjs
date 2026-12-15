@@ -69,15 +69,30 @@ t('retorno com o empréstimo (7.233,24 ÷ 540): 13,4 meses', ex(2000, 'emprestim
 t('à vista: juntar 9 meses', ex(2000, 'avista').juntar.mes, 9);
 t('sobra <= 0: não se paga', [ex(400, 'loja').sePaga, ex(400, 'loja').retorno], [false, null]);
 
+// ===== 4b. Split payment (gabarito 4.7) · hipótese de ensino: 10% retido; imposto hoje no dia 20 do mês seguinte (35 dias)
+const sp = A.split(15000, 0.10, 0);
+t('split: 15.000 a 10%, na hora → imposto 1.500, entra 13.500', [sp.imposto, sp.liquido, sp.folga], [1500, 13500, 35]);
+t('split: capital de giro a mais 1.750 (1.500 × 35 ÷ 30); falta 3.250 → 5.000', [sp.cgMais, sp.faltaComSplit], [1750, 5000]);
+t('split: prazo 30 dias → +250 (folga 5)', [A.split(15000, 0.10, 30).cgMais, A.split(15000, 0.10, 30).faltaComSplit], [250, 3500]);
+t('split: prazo 35 → nada muda na média', [A.split(15000, 0.10, 35).cgMais, A.split(15000, 0.10, 35).nada], [0, true]);
+t('split: prazo 60 → alívio −1.250 (paga 25 dias antes de receber)', [A.split(15000, 0.10, 60).cgMais, A.split(15000, 0.10, 60).folga], [-1250, -25]);
+t('split: alíquota 0 → nada', [A.split(15000, 0, 0).imposto, A.split(15000, 0, 0).cgMais, A.split(15000, 0, 0).nada], [0, 0, true]);
+t('split: vendas 0 → nada', [A.split(0, 0.1, 0).imposto, A.split(0, 0.1, 0).liquido, A.split(0, 0.1, 0).nada], [0, 0, true]);
+t('split: centavos (12.345,67 a 26,5%, 7 dias)', [A.split(12345.67, 0.265, 7).imposto, A.split(12345.67, 0.265, 7).liquido, A.split(12345.67, 0.265, 7).cgMais], [3271.6, 9074.07, 3053.49]);
+t('split: limites (vendas > 1 bi, alíquota > 50%, prazo > 180, prazo quebrado, negativos, NaN)',
+  [A.split(2e9, 0.1, 0).erro, A.split(15000, 0.51, 0).erro, A.split(15000, 0.1, 181).erro, A.split(15000, 0.1, 2.5).erro, A.split(-1, 0.1, 0).erro, A.split(15000, -0.1, 0).erro, A.split(NaN, 0.1, 0).erro, A.split(15000, 0.1, NaN).erro],
+  ['vendas', 'aliq', 'prazo', 'prazo', 'vendas', 'aliq', 'vendas', 'prazo']);
+t('split: R$ 1 bilhão a 50%, 180 dias (sem estouro)', [A.split(1e9, 0.5, 180).imposto, A.split(1e9, 0.5, 180).cgMais], [5e8, -2416666666.67]);
+
 // ===== 5. Estrutura da página
 const slides = [...html.matchAll(/<section class="slide" id="(a5-s\d+)"([^>]*)>/g)];
-t('23 slides na versão do professor', slides.length, 23);
-t('ids a5-s1 … a5-s23 em ordem', slides.map((m) => m[1]), Array.from({ length: 23 }, (_, k) => 'a5-s' + (k + 1)));
-t('só do professor: acesso (2), dinâmicas (11, 18) e intervalo (13)', slides.filter((m) => /data-soprof/.test(m[2])).map((m) => m[1]), ['a5-s2', 'a5-s11', 'a5-s13', 'a5-s18']);
-t('versão liberada: 19 slides', slides.length - slides.filter((m) => /data-soprof/.test(m[2])).length, 19);
+t('25 slides na versão do professor', slides.length, 25);
+t('ids a5-s1 … a5-s25 em ordem', slides.map((m) => m[1]), Array.from({ length: 25 }, (_, k) => 'a5-s' + (k + 1)));
+t('só do professor: acesso (2), dinâmicas (11, 20) e intervalo (13)', slides.filter((m) => /data-soprof/.test(m[2])).map((m) => m[1]), ['a5-s2', 'a5-s11', 'a5-s13', 'a5-s20']);
+t('versão liberada: 21 slides', slides.length - slides.filter((m) => /data-soprof/.test(m[2])).length, 21);
 const blocos = html.split(/<section class="slide"/).slice(1).map((b) => b.split('</section>')[0]);
-t('cliques por slide (.rev)', blocos.map((b) => (b.match(/class="[^"]*\brev\b[^"]*"/g) || []).length), [0, 0, 4, 6, 3, 6, 3, 4, 5, 3, 0, 0, 1, 3, 4, 3, 0, 0, 0, 4, 0, 0, 4]);
-t('QR e cronômetros só em slides do professor', blocos.map((b, k) => /id="qr"|class="crono"/.test(b) ? k + 1 : 0).filter(Boolean), [2, 11, 18]);
+t('cliques por slide (.rev)', blocos.map((b) => (b.match(/class="[^"]*\brev\b[^"]*"/g) || []).length), [0, 0, 4, 6, 3, 6, 3, 4, 5, 3, 0, 0, 1, 3, 5, 4, 4, 3, 0, 0, 0, 4, 0, 0, 4]);
+t('QR e cronômetros só em slides do professor', blocos.map((b, k) => /id="qr"|class="crono"/.test(b) ? k + 1 : 0).filter(Boolean), [2, 11, 20]);
 t('quizzes a5q1, a5q2, a5aval', [...html.matchAll(/data-quiz="(\w+)"/g)].map((m) => m[1]), ['a5q1', 'a5q2', 'a5aval']);
 t('progresso na chave ges2-a05-progresso-<id>', /'ges2-a05-progresso-'\+ALUNO\.id/.test(html), true);
 t('lê a liberação de aulas-liberadas.json sem cache e com id a05', /fetch\('aulas-liberadas\.json\?v='\+Date\.now\(\),\{cache:'no-store'\}\)/.test(html) && /indexOf\('a05'\)/.test(html), true);
@@ -86,10 +101,14 @@ t('?prof sem senha (nenhum campo de senha)', /type="password"|senha/i.test(html)
 t('modo liberado: remove data-soprof, sem transição', /querySelectorAll\('\[data-soprof\]'\)\)\.forEach\(function\(s\)\{s\.remove\(\)\}\)/.test(html) && /\.modo-aluno \.slide,\.modo-aluno \.slide\.on,\.modo-aluno \.rev\{transition:none!important/.test(html), true);
 t('sessão da Aula 01 só leitura (nunca grava ges2-gfpn)', /setItem\('ges2-gfpn/.test(html), false);
 t('feedback em todas as alternativas dos quizzes', [...html.slice(html.indexOf('var Q={'), html.indexOf('var LETRA')).matchAll(/\['([^']+)','([^']*)'\]/g)].every((m) => m[2].length > 10), true);
-t('alternativa certa varia de posição', (html.match(/,c:(\d),o:\[/g) || []).map((s) => s[3]).join(''), '1202101201');
+t('alternativa certa varia de posição', (html.match(/,c:(\d),o:\[/g) || []).map((s) => s[3]).join(''), '12021021201');
 t('identidade Lótus (#4A609D, #D4C236, #333333; Oswald/Montserrat)', ['#4A609D', '#D4C236', '#333333', 'Oswald', 'Montserrat'].every((x) => html.includes(x)), true);
 t('imagens com alt', [...html.matchAll(/<img [^>]*>/g)].every((m) => /alt="/.test(m[0])), true);
-t('selo "exemplo fictício" nos slides de crédito e expositor', ['a5-s8', 'a5-s9', 'a5-s10', 'a5-s11', 'a5-s14', 'a5-s15'].every((id) => blocos[+id.split('s')[1] - 1].includes('exemplo fictício')), true);
+t('selo "exemplo fictício" nos slides de crédito e expositor', ['a5-s8', 'a5-s9', 'a5-s10', 'a5-s11', 'a5-s14', 'a5-s17'].every((id) => blocos[+id.split('s')[1] - 1].includes('exemplo fictício')), true);
+t('split: slide 15 cita LC 214/2025, Res. CGIBS 6/2026, o DAS do Simples e o contador; data da situação', ['LC 214/2025', 'Res. CGIBS 6/2026', 'DAS', 'contador', '15/12/2026'].every((x) => blocos[14].includes(x)), true);
+t('split: simulador rotulado como hipótese (não é alíquota real) e manda conferir com o contador', blocos[15].includes('hipótese') && blocos[15].includes('não a alíquota real') && blocos[15].includes('contador'), true);
+t('split: nenhuma data inventada de obrigatoriedade', /obrigat[óo]ri[oa] (a partir|desde|em) |a partir de (janeiro|julho|\d)/i.test(blocos[14] + blocos[15]), false);
+t('flashcards: 13 cartões, com split payment', (html.slice(html.indexOf('var FL='), html.indexOf('var fi=')).match(/\['[^']+','/g) || []).length === 13 && html.includes("['Split payment',") && html.includes('13 cartões'), true);
 t('sem alíquota de IOF ou de IR', /IOF (de )?\d+([,.]\d+)?\s?%|\d+([,.]\d+)?\s?% de IOF|imposto de renda de \d/i.test(html), false);
 t('CET cita a Res. CMN 4.881/2020; poupança cita a Lei 8.177/1991', html.includes('4.881/2020') && html.includes('Lei 8.177/1991'), true);
 t('frase do contador sobre pró-labore e INSS', html.includes('o valor do pró-labore e o INSS são definidos com o contador'), true);
@@ -113,7 +132,7 @@ for (let k = 0; k < n; k++) {
 }
 t('zip: CRC de todos os arquivos confere', crcOk, true);
 t('xlsx: partes obrigatórias', ['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/styles.xml'].every((f) => f in arquivos), true);
-t('xlsx: 11 abas', Object.keys(arquivos).filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/.test(f)).length, 11);
+t('xlsx: 12 abas', Object.keys(arquivos).filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/.test(f)).length, 12);
 t('xlsx: recalcula ao abrir', /fullCalcOnLoad="1"/.test(arquivos['xl/workbook.xml']), true);
 const tudo = Object.values(arquivos).join('');
 const formulas = (tudo.match(/<f>/g) || []).length;
@@ -127,6 +146,7 @@ t('xlsx: orçamento 690/1.725/2.070/2.760/1.449 e desvio −276', [7, 8, 9, 10, 
 t('xlsx: parcela 602,77, CET 58,29%, sem juros 1,96%, reserva 7º mês 3.563,63', [fv('Juros e CET', 'B14'), r2(fv('Juros e CET', 'B18') * 100), r2(fv('Juros e CET', 'F9') * 100), fv('Reserva', 'B6'), fv('Reserva', 'B7')], [602.77, 58.29, 1.96, 7, 3563.63]);
 t('xlsx: indicadores 3,67 / 0,89 / 19,50% / 15,68%', [r2(fv('Indicadores', 'B18')), r2(fv('Indicadores', 'B20')), r2(fv('Indicadores', 'B21') * 100), r2(fv('Indicadores', 'B23') * 100)], [3.67, 0.89, 19.5, 15.68]);
 t('xlsx: expositor −407,77 / −62,77 / +282,23', [10, 11, 12].map((r) => r2(fv('Expositor', 'E' + r))), [-407.77, -62.77, 282.23]);
+t('xlsx: split payment 1.500 / 13.500 / 35 / 1.750 / 5.000 e fórmulas', [9, 10, 11, 12, 13].map((r) => fv('Split payment', 'B' + r)).concat(cel('Split payment', 'B12').f), [1500, 13500, 35, 1750, 5000, 'ROUND(B9*B11/30,2)']);
 t('xlsx: plano de ação em branco (sem dado pessoal)', /Aluno|teste05|@/.test(tudo), false);
 t('xlsx: cabeçalho e textos em UTF-8 (acentos)', tudo.includes('Orçamento') && tudo.includes('Plano de ação'), true);
 

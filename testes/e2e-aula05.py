@@ -4,7 +4,7 @@
 #   real = arquivo do repo · a05 = {"liberadas":["a05"]} · erro = HTTP 500 · lento = responde a05 depois de 3 s
 # Cobre: cliques por slide (professor), nada entra revelado, fonte mínima >= 20 px e nada fora do palco em 1280x720,
 # sem corte em 1024x600 e 1024x768, simuladores com os números do gabarito e casos extremos, quizzes (erro e acerto),
-# decisão, plano, flashcards, versão liberada (19 slides, tudo aberto, sem transição, sem QR/dinâmicas/intervalo),
+# decisão, plano, flashcards, split payment, versão liberada (21 slides, tudo aberto, sem transição, sem QR/dinâmicas/intervalo),
 # ?prof, falha e demora do JSON, celular 375 px sem rolagem lateral, reduced-motion, tema, caderno (PDF e .xlsx,
 # conferido com openpyxl e, se houver Excel no Windows, recalculado no Excel) e nenhum erro de JS.
 import sys, os, json, time, threading, subprocess, tempfile, zipfile, shutil
@@ -45,9 +45,9 @@ def escuta(pg, rot):
     pg.on('console', lambda m: erros.append(rot + ' console: ' + m.text) if m.type == 'error' and 'fonts.g' not in m.text and 'favicon' not in m.text and 'Failed to load resource' not in m.text else None)
     pg.on('response', lambda r: erros.append(rot + ' http ' + str(r.status) + ': ' + r.url) if r.status >= 400 and 'favicon' not in r.url and 'aulas-liberadas' not in r.url else None)
 
-EXP = [0, 0, 4, 6, 3, 6, 3, 4, 5, 3, 0, 0, 1, 3, 4, 3, 0, 0, 0, 4, 0, 0, 4]   # cliques por slide (professor)
-SOPROF = [2, 11, 13, 18]
-CERTA = {'a5q1': [1, 2, 0], 'a5q2': [2, 1, 0], 'a5aval': [1, 2, 0, 1]}
+EXP = [0, 0, 4, 6, 3, 6, 3, 4, 5, 3, 0, 0, 1, 3, 5, 4, 4, 3, 0, 0, 0, 4, 0, 0, 4]   # cliques por slide (professor)
+SOPROF = [2, 11, 13, 20]
+CERTA = {'a5q1': [1, 2, 0], 'a5q2': [2, 1, 0, 2], 'a5aval': [1, 2, 0, 1]}
 MEDE = r"""() => {
   const sl = document.querySelector('.slide.on'), st = sl.firstElementChild, deck = document.getElementById('deck');
   const s = parseFloat(getComputedStyle(deck).getPropertyValue('--s')) || 1;
@@ -81,15 +81,15 @@ def interage(pg, sid):
             ok('certa' in pg.get_attribute(f'.slide.on .qq[data-n="{q}"] .opt[data-k="{c}"]', 'class') and txt(pg, f'.slide.on .qq[data-n="{q}"] .fb').startswith('✔'), f'{qid} q{q+1}: acerto com feedback')
             m = pg.evaluate(MEDE); ok(m['minF'] >= 19.9 and not m['fora'], f'{sid} questão {q+1} respondida: fonte {m["minF"]}px ({m["minEl"]}), fora {m["fora"]}')
         ok(txt(pg, '.slide.on .placar') == f'Certas de primeira: 0 de {len(CERTA[qid])}', f'{qid}: placar conta só o de primeira ({txt(pg, ".slide.on .placar")})')
-    if sid == 'a5-s16':
+    if sid == 'a5-s18':
         pg.click('#decide .opt[data-v="emp"]'); pg.click('#decide .opt[data-v="sobra"]'); pg.fill('#dMud', 'as vendas de bebidas não subirem em março')
         ok('13 meses' in txt(pg, '#dFb') and '−R$ 62,77' in txt(pg, '#dFb'), 'decisão: feedback do empréstimo')
-    if sid == 'a5-s19':
+    if sid == 'a5-s21':
         for k, v in {'pOque': 'Juntar reserva de capital de giro', 'pQuanto': 'R$ 3.250', 'pAte': 'julho de 2027', 'pMedir': 'saldo toda segunda',
                      'pA1': 'Guardar R$ 500 todo dia 5', 'pQ1': 'todo dia 5', 'pC1': 'R$ 0', 'pA2': 'Cobrar o Mercadinho em dia', 'pQ2': 'dia 7', 'pC2': 'R$ 0',
                      'pA3': 'Pedir expositor em comodato', 'pQ3': 'fevereiro', 'pC3': 'R$ 0', 'pInd': 'menor saldo previsto dos próximos 15 dias', 'pRev': 'toda segunda'}.items():
             pg.fill('#' + k, v)
-    if sid == 'a5-s22':
+    if sid == 'a5-s24':
         pg.click('#fCard'); ok(not pg.is_hidden('#fVerso'), 'flashcard vira no clique')
 
 def percorre(pg, rot, esperado, interagir=True, medir_fonte=True):
@@ -120,17 +120,17 @@ with sync_playwright() as p:
     # ================= 1. Professor/aula 1280x720 =================
     c = b.new_context(viewport={'width': 1280, 'height': 720}, accept_downloads=True); pg = c.new_page(); escuta(pg, '1280')
     abre(pg, U)
-    ok(pg.get_attribute('body', 'data-versao') == 'aula' and pos(pg) == '1 / 23', f'JSON do repo (lista vazia): versão da aula com 23 slides ({pos(pg)})')
+    ok(pg.get_attribute('body', 'data-versao') == 'aula' and pos(pg) == '1 / 25', f'JSON do repo (lista vazia): versão da aula com 25 slides ({pos(pg)})')
     cl = percorre(pg, '1280', EXP)
     ok(cl == EXP, f'cliques por slide {cl}')
-    ok(pg.is_disabled('#prox') and pos(pg) == '23 / 23', 'último slide: Próximo desliga depois de revelar tudo')
-    pg.click('#ant'); pg.wait_for_timeout(500); m = pg.evaluate(MEDE); ok(pos(pg) == '22 / 23', 'Anterior volta')
+    ok(pg.is_disabled('#prox') and pos(pg) == '25 / 25', 'último slide: Próximo desliga depois de revelar tudo')
+    pg.click('#ant'); pg.wait_for_timeout(500); m = pg.evaluate(MEDE); ok(pos(pg) == '24 / 25', 'Anterior volta')
     for _ in range(3): pg.click('#ant'); pg.wait_for_timeout(60)
-    m = pg.evaluate(MEDE); ok(m['id'] == 'a5-s19', 'Anterior chega ao 19')
+    m = pg.evaluate(MEDE); ok(m['id'] == 'a5-s21', 'Anterior chega ao 21')
     for _ in range(4): pg.click('#ant'); pg.wait_for_timeout(60)
-    m = pg.evaluate(MEDE); ok(m['id'] == 'a5-s15' and m['vis'] == m['revs'] == 4, f'Anterior: slide 15 volta todo revelado ({m["vis"]}/{m["revs"]})')
-    pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(150); ok(pg.evaluate(MEDE)['id'] == 'a5-s16', 'seta direita passa')
-    ok(pg.evaluate(MEDE)['vis'] == 0, 'slide 16 entra escondido pela seta')
+    m = pg.evaluate(MEDE); ok(m['id'] == 'a5-s17' and m['vis'] == m['revs'] == 4, f'Anterior: slide 17 volta todo revelado ({m["vis"]}/{m["revs"]})')
+    pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(150); ok(pg.evaluate(MEDE)['id'] == 'a5-s18', 'seta direita passa')
+    ok(pg.evaluate(MEDE)['vis'] == 0, 'slide 18 entra escondido pela seta')
     # ---- simuladores (números do gabarito) ----
     def vai(sid): abre(pg, U + '?t=' + str(time.time()) + '#' + sid); ok(pg.evaluate(MEDE)['id'] == sid, f'abre direto em #{sid}')
     vai('a5-s7')
@@ -156,19 +156,39 @@ with sync_playwright() as p:
     pg.fill('#rTx', '1'); ok(txt(pg, '#rSal') == 'R$ 3.606,77', 'reserva 1%: 3.606,77')
     pg.fill('#rDep', '0'); ok(txt(pg, '#rMes') == 'Nunca chega', 'reserva depósito 0: nunca chega')
     pg.fill('#rDep', '500'); pg.fill('#rMeta', '0'); ok(txt(pg, '#rMes') == 'Já chegou', 'reserva meta 0')
-    vai('a5-s15')
+    vai('a5-s16')
+    ok(txt(pg, '#spLiq') == 'R$ 13.500,00' and 'R$ 15.000,00' in txt(pg, '#spLiqT') and 'R$ 1.500,00' in txt(pg, '#spLiqT'), 'split: entra 13.500 (hoje 15.000; 1.500 saem na hora)')
+    ok(txt(pg, '#spCg') == 'R$ 1.750,00' and '35 dias' in txt(pg, '#spCgT') and 'bad' in pg.get_attribute('#spCgC', 'class'), 'split: capital de giro a mais 1.750 (35 dias)')
+    ok(txt(pg, '#spBol') == 'R$ 0,00' and 'R$ 1.500,00' in txt(pg, '#spBolT'), 'split: some o boleto de 1.500 do dia 20')
+    ok('R$ 5.000,00' in txt(pg, '#spN') and 'muda só a data' in txt(pg, '#spN') and 'bad' in pg.get_attribute('#spN', 'class'), 'split: falta 3.250 → 5.000')
+    pg.fill('#spP', '30'); ok(txt(pg, '#spCg') == 'R$ 250,00' and 'R$ 3.500,00' in txt(pg, '#spN'), 'split: prazo 30 → +250 (3.500)')
+    pg.fill('#spP', '35'); ok(txt(pg, '#spCg') == 'R$ 0,00' and 'nada muda' in txt(pg, '#spN'), 'split: prazo 35 → nada muda na média')
+    pg.fill('#spP', '60'); ok(txt(pg, '#spCg') == '−R$ 1.250,00' and 'ok' in pg.get_attribute('#spCgC', 'class') and 'alívio' in txt(pg, '#spCgT') and 'melhora' in txt(pg, '#spN') and 'R$ 1.250,00' in txt(pg, '#spN'), 'split: prazo 60 → alívio de 1.250')
+    pg.fill('#spP', '2,5'); ok(txt(pg, '#spCg') == '—' and '180 dias' in txt(pg, '#spN'), 'split: prazo quebrado avisa')
+    pg.fill('#spP', '181'); ok(txt(pg, '#spLiq') == '—' and '180 dias' in txt(pg, '#spN'), 'split: prazo 181 avisa')
+    pg.fill('#spP', '0'); pg.fill('#spA', '0'); ok(txt(pg, '#spLiq') == 'R$ 15.000,00' and txt(pg, '#spCg') == 'R$ 0,00' and 'nada muda no caixa' in txt(pg, '#spN') and 'sem imposto' in txt(pg, '#spBolT'), 'split: alíquota 0 → nada muda')
+    pg.fill('#spA', '60'); ok(txt(pg, '#spLiq') == '—' and '50%' in txt(pg, '#spN'), 'split: alíquota 60% avisa')
+    pg.fill('#spA', '10'); pg.fill('#spV', '0'); ok(txt(pg, '#spLiq') == 'R$ 0,00' and 'Sem vendas' in txt(pg, '#spN'), 'split: vendas 0 → nada a reter')
+    pg.fill('#spV', 'abc'); ok(txt(pg, '#spLiq') == '—' and 'vendas' in txt(pg, '#spN'), 'split: vendas inválidas avisam')
+    pg.fill('#spV', '2000000000'); ok(txt(pg, '#spLiq') == '—' and '1 bilhão' in txt(pg, '#spN'), 'split: vendas absurdas avisam')
+    pg.fill('#spV', '1.000.000.000'); pg.fill('#spA', '50'); pg.fill('#spP', '180'); ok(txt(pg, '#spLiq') == 'R$ 500.000.000,00' and txt(pg, '#spCg') == '−R$ 2.416.666.666,67', f'split: limite máximo calcula ({txt(pg, "#spCg")})')
+    pg.fill('#spV', '15.000'); pg.fill('#spA', '10'); pg.fill('#spP', '0'); ok(txt(pg, '#spCg') == 'R$ 1.750,00', 'split: aceita 15.000 com ponto e volta ao padrão')
+    m = pg.evaluate(MEDE); ok(m['minF'] >= 19.9 and not m['fora'], f'split: slide cabe e fonte {m["minF"]}px, fora {m["fora"]}')
+    vai('a5-s15'); t15 = txt(pg, '.slide.on'); ok(all(x in t15 for x in ['IBS', 'CBS', 'duas etapas', 'DAS', 'março de 2027', 'contador', 'LC 214/2025']), 'split: slide 15 com o que é certo e o que está em definição')
+    vai('a5-s17')
     ok(txt(pg, '#eMc') == 'R$ 690,00' and txt(pg, '#eSob') == '−R$ 62,77' and txt(pg, '#eRet') == '13,4 meses', 'expositor base/empréstimo: 690, −62,77, 13,4 meses')
     pg.click('[data-ev="1000"]'); ok(txt(pg, '#eSob') == '−R$ 407,77', 'expositor pessimista com empréstimo: −407,77')
     pg.click('[data-ev="3000"]'); ok(txt(pg, '#eSob') == 'R$ 282,23', 'expositor otimista: +282,23')
     pg.click('[data-ev="2000"]'); pg.select_option('#eF', 'loja'); ok(txt(pg, '#eSob') == '−R$ 60,00' and '1,96%' in txt(pg, '#eSobT') and txt(pg, '#eRet') == '11,1 meses', '"10x sem juros": −60, juros embutidos 1,96% a.m., 11,1 meses')
     pg.select_option('#eF', 'avista'); ok(txt(pg, '#eSob') == 'R$ 540,00' and '9 meses' in txt(pg, '#eSobT') and txt(pg, '#eRet') == '10,0 meses', 'à vista: 540, juntar 9 meses, retorno 10,0')
     pg.fill('#eV', '400'); ok(txt(pg, '#eRet') == 'Não se paga', 'expositor: sobra <= 0 não se paga')
-    vai('a5-s20'); t20 = txt(pg, '.slide.on'); ok(all(x in t20 for x in ['1.725', '1.449', '−276', '14.200']), 'previsto × realizado: 1.725 / 1.449 / −276')
+    vai('a5-s22'); t20 = txt(pg, '.slide.on'); ok(all(x in t20 for x in ['1.725', '1.449', '−276', '14.200']), 'previsto × realizado: 1.725 / 1.449 / −276')
     # placar de primeira
-    vai('a5-s17'); pg.click('.slide.on .qq[data-n="0"] .opt[data-k="2"]'); ok(txt(pg, '.slide.on .placar') == 'Certas de primeira: 1 de 3', 'placar: acerto de primeira conta')
+    vai('a5-s19'); pg.click('.slide.on .qq[data-n="0"] .opt[data-k="2"]'); ok(txt(pg, '.slide.on .placar') == 'Certas de primeira: 1 de 4', 'placar: acerto de primeira conta')
+    pg.click('.slide.on .quiz > .row button:nth-child(4)'); ok('split payment' in txt(pg, '.slide.on .qq[data-n="3"] h3').lower(), 'atividade 2: questão 4 é a do split payment')
     # tema
     pg.click('#tema'); ok(pg.get_attribute('html', 'data-theme') == 'dark', 'tema escuro');
-    if SHOT: pg.screenshot(path=os.path.join(SHOT, 'tema-escuro-s17.png'))
+    if SHOT: pg.screenshot(path=os.path.join(SHOT, 'tema-escuro-s19.png'))
     pg.click('#tema')
     # QR do slide 2 sem ?prof
     abre(pg, U + '?prof#a5-s2'); pg.wait_for_timeout(600)
@@ -181,23 +201,23 @@ with sync_playwright() as p:
     MODO['v'] = 'a05'
     c = b.new_context(viewport={'width': 1280, 'height': 720}); pg = c.new_page(); escuta(pg, 'lib')
     abre(pg, U)
-    ok(pg.get_attribute('body', 'data-versao') == 'liberada' and pos(pg) == '1 / 19' and txt(pg, '#modo') == 'Versão de estudo', f'liberada: 19 slides e "Versão de estudo" ({pos(pg)})')
+    ok(pg.get_attribute('body', 'data-versao') == 'liberada' and pos(pg) == '1 / 21' and txt(pg, '#modo') == 'Versão de estudo', f'liberada: 21 slides e "Versão de estudo" ({pos(pg)})')
     ids = pg.evaluate("() => [...document.querySelectorAll('.slide')].map(s => s.id)")
     ok(not any(f'a5-s{n}' in ids for n in SOPROF) and pg.query_selector('#qr') is None and pg.query_selector('.crono') is None and pg.query_selector('[data-soprof]') is None, 'liberada: sem QR, sem acesso, sem dinâmicas, sem intervalo')
-    ok(len(pg.query_selector_all('[data-quiz]')) == 3 and pg.query_selector('#fCard') and pg.query_selector('#bCadXlsx') and pg.query_selector('#cV'), 'liberada: quizzes, flashcards, simuladores e caderno ficam')
+    ok(len(pg.query_selector_all('[data-quiz]')) == 3 and pg.query_selector('#fCard') and pg.query_selector('#bCadXlsx') and pg.query_selector('#cV') and pg.query_selector('#spV') and 'a5-s15' in ids, 'liberada: quizzes, flashcards, simuladores (com o split) e caderno ficam')
     ok(pg.evaluate("() => getComputedStyle(document.querySelector('.slide')).transitionDuration") in ('0s', '0s, 0s'), 'liberada: sem transição')
-    cl = percorre(pg, 'lib', [0] * 19)
-    ok(cl == [0] * 19, f'liberada: cada slide abre completo (cliques {cl})')
-    pg.click('#ant'); pg.wait_for_timeout(100); ok(pos(pg) == '18 / 19', 'liberada: Anterior')
+    cl = percorre(pg, 'lib', [0] * 21)
+    ok(cl == [0] * 21, f'liberada: cada slide abre completo (cliques {cl})')
+    pg.click('#ant'); pg.wait_for_timeout(100); ok(pos(pg) == '20 / 21', 'liberada: Anterior')
     abre(pg, U + '?h=11#a5-s11'); ok(pg.evaluate(MEDE)['id'] == 'a5-s12', 'liberada: link para slide só do professor cai no seguinte')
-    abre(pg, U + '?prof'); ok(pg.get_attribute('body', 'data-versao') == 'prof' and pos(pg) == '1 / 23', '?prof com a05 liberada: versão do professor (23)')
+    abre(pg, U + '?prof'); ok(pg.get_attribute('body', 'data-versao') == 'prof' and pos(pg) == '1 / 25', '?prof com a05 liberada: versão do professor (25)')
     c.close()
     MODO['v'] = 'erro'
     c = b.new_context(viewport={'width': 1280, 'height': 720}); pg = c.new_page(); escuta(pg, 'erro')
-    abre(pg, U); ok(pg.get_attribute('body', 'data-versao') == 'aula' and pos(pg) == '1 / 23', 'JSON com erro: versão da aula')
+    abre(pg, U); ok(pg.get_attribute('body', 'data-versao') == 'aula' and pos(pg) == '1 / 25', 'JSON com erro: versão da aula')
     MODO['v'] = 'lento'
     t0 = time.time(); abre(pg, U); dt = time.time() - t0
-    ok(pg.get_attribute('body', 'data-versao') == 'aula' and pos(pg) == '1 / 23' and dt < 2.8, f'JSON lento (3 s): versão da aula em {dt:.1f} s')
+    ok(pg.get_attribute('body', 'data-versao') == 'aula' and pos(pg) == '1 / 25' and dt < 2.8, f'JSON lento (3 s): versão da aula em {dt:.1f} s')
     c.close(); MODO['v'] = 'real'
 
     # ================= 3. Telas menores: nada cortado =================
@@ -211,7 +231,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("() => getComputedStyle(document.querySelector('.rev')).transitionDuration") == '0s', 'reduced-motion: sem transição'); c.close()
 
     # ================= 4. Celular 375 px =================
-    for modo, total in [('real', 23), ('a05', 19)]:
+    for modo, total in [('real', 25), ('a05', 21)]:
         MODO['v'] = modo
         c = b.new_context(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True); pg = c.new_page(); escuta(pg, '375-' + modo)
         abre(pg, U); larg = []; guard = 0
@@ -236,19 +256,19 @@ with sync_playwright() as p:
         localStorage.setItem('ges2-a02-progresso-teste05', JSON.stringify({ slide: 15, q1: { 0: 0, 1: 0, 2: 2 }, q2: { 0: 0 }, dec: { acao: 'nego', ind: 'atraso' } }));
         localStorage.setItem('ges2-a04-progresso-teste05', JSON.stringify({ a4q1: { r: { 0: 1, 1: 0 } }, a4dec: { escolha: 'cobrar antes' } }));
       } })()""")
-    abre(pg, U + '#a5-s19')
+    abre(pg, U + '#a5-s21')
     pg.fill('#pOque', 'Juntar reserva de capital de giro'); pg.fill('#pA1', 'Guardar R$ 500 todo dia 5'); pg.fill('#pInd', 'menor saldo previsto')
-    abre(pg, U + '?r=1#a5-s19'); ok(pg.input_value('#pOque') == 'Juntar reserva de capital de giro', 'plano salvo no aparelho (com login) e reaberto')
+    abre(pg, U + '?r=1#a5-s21'); ok(pg.input_value('#pOque') == 'Juntar reserva de capital de giro', 'plano salvo no aparelho (com login) e reaberto')
     abre(pg, U + '?r=2#a5-s12'); pg.click('.slide.on .qq[data-n="0"] .opt[data-k="1"]')
-    abre(pg, U + '?r=3#a5-s16'); pg.click('#prox'); pg.click('#prox'); pg.wait_for_timeout(600); pg.click('#decide .opt[data-v="loja"]'); pg.click('#decide .opt[data-v="geladas"]')
-    abre(pg, U + '?r=4#a5-s23'); pg.click('#bCadPdf'); pg.wait_for_timeout(600)
+    abre(pg, U + '?r=3#a5-s18'); pg.click('#prox'); pg.click('#prox'); pg.wait_for_timeout(600); pg.click('#decide .opt[data-v="loja"]'); pg.click('#decide .opt[data-v="geladas"]')
+    abre(pg, U + '?r=4#a5-s25'); pg.click('#bCadPdf'); pg.wait_for_timeout(600)
     ok(not pg.is_hidden('#caderno') and pg.evaluate('window.__prints') == 1, 'caderno: abre a prévia e chama a impressão')
     tc = txt(pg, '#cadConteudo')
     ok('Juntar reserva de capital de giro' in tc and 'Guardar R$ 500 todo dia 5' in tc, 'caderno: plano de ação')
     ok('Atividade 1 · caixa × competência e datas: 2 de 3' in tc and 'Pedir ao Rio Negro' in tc, 'caderno: Aula 02 lida do aparelho (2 de 3, decisão)')
     ok('Aula 03' in tc and 'Nada salvo neste aparelho' in tc, 'caderno: Aula 03 ausente tratada')
     ok('Atividade 1: 2 questões respondidas' in tc and 'cobrar antes' in tc, 'caderno: Aula 04 lida de forma genérica')
-    ok('Atividade 1 · juros e crédito: 1 de 3' in tc and 'Comprar agora com a loja' in tc and 'Meus cenários de fevereiro' in tc and 'CET 58,29%' in tc, 'caderno: Aula 05 (quiz, decisão, simulações)')
+    ok('Atividade 1 · juros e crédito: 1 de 3' in tc and 'Comprar agora com a loja' in tc and 'Meus cenários de fevereiro' in tc and 'CET 58,29%' in tc and 'Meu split payment (hipótese de ensino)' in tc and 'capital de giro a mais R$ 1.750,00' in tc, 'caderno: Aula 05 (quiz, decisão, simulações com o split)')
     ok('Previsto × realizado' in tc and 'teste05' not in tc and 'Aluno Teste' not in tc, 'caderno: resumo do curso e nenhum nome/id do aluno')
     pg.emulate_media(media='print'); pdf = os.path.join(TMP, 'caderno.pdf'); pg.pdf(path=pdf, format='A4'); pg.emulate_media(media='screen')
     try:
@@ -264,10 +284,10 @@ with sync_playwright() as p:
     ok(dl.value.suggested_filename == 'caderno-ges2.xlsx', 'planilha: nome caderno-ges2.xlsx')
     xl = os.path.join(TMP, 'caderno-ges2.xlsx'); dl.value.save_as(xl)
     # sem login: aviso
-    c2 = b.new_context(viewport={'width': 1280, 'height': 720}); p2 = c2.new_page(); abre(p2, U + '#a5-s23'); p2.evaluate('window.print=()=>{}'); p2.click('#bCadPdf'); p2.wait_for_timeout(300)
+    c2 = b.new_context(viewport={'width': 1280, 'height': 720}); p2 = c2.new_page(); abre(p2, U + '#a5-s25'); p2.evaluate('window.print=()=>{}'); p2.click('#bCadPdf'); p2.wait_for_timeout(300)
     ok('Sem login da Aula 01' in txt(p2, '#cadConteudo'), 'caderno sem login: avisa'); c2.close()
     # caderno no celular
-    c2 = b.new_context(viewport={'width': 375, 'height': 812}, is_mobile=True); p2 = c2.new_page(); abre(p2, U + '#a5-s23'); p2.evaluate('window.print=()=>{}'); p2.click('#bCadPdf'); p2.wait_for_timeout(300)
+    c2 = b.new_context(viewport={'width': 375, 'height': 812}, is_mobile=True); p2 = c2.new_page(); abre(p2, U + '#a5-s25'); p2.evaluate('window.print=()=>{}'); p2.click('#bCadPdf'); p2.wait_for_timeout(300)
     ok(p2.evaluate("() => document.getElementById('caderno').scrollWidth") <= 375, 'caderno no celular: sem rolagem lateral'); c2.close()
     c.close(); b.close()
 
@@ -277,7 +297,7 @@ z = zipfile.ZipFile(xl); ok(z.testzip() is None, 'xlsx: zip íntegro (CRC)')
 bruto = b''.join(z.read(n) for n in z.namelist()).decode('utf-8')
 ok('teste05' not in bruto and 'Aluno Teste' not in bruto and '@' not in bruto, 'xlsx: nenhum dado pessoal')
 wb = openpyxl.load_workbook(xl); wv = openpyxl.load_workbook(xl, data_only=True)
-ok(wb.sheetnames == ['Leia-me', 'Fluxo de caixa', 'Custos', 'Preço', 'DRE e PE', 'Indicadores', 'Orçamento', 'Juros e CET', 'Reserva', 'Expositor', 'Plano de ação'], 'xlsx: 11 abas')
+ok(wb.sheetnames == ['Leia-me', 'Fluxo de caixa', 'Custos', 'Preço', 'DRE e PE', 'Indicadores', 'Orçamento', 'Juros e CET', 'Reserva', 'Expositor', 'Split payment', 'Plano de ação'], 'xlsx: 12 abas')
 nform = sum(1 for ws in wb.worksheets for r in ws.iter_rows() for cc in r if isinstance(cc.value, str) and cc.value.startswith('='))
 ok(nform >= 300, f'xlsx: {nform} fórmulas')
 ESP = {('Fluxo de caixa', 'E13'): 685, ('Custos', 'B6'): 11085, ('Custos', 'B19'): 13100, ('Custos', 'B20'): 3450, ('Custos', 'B21'): 6900, ('Custos', 'B22'): 0.345,
@@ -286,7 +306,8 @@ ESP = {('Fluxo de caixa', 'E13'): 685, ('Custos', 'B6'): 11085, ('Custos', 'B19'
        ('Orçamento', 'D7'): 690, ('Orçamento', 'D8'): 1725, ('Orçamento', 'D10'): 2760, ('Orçamento', 'D9'): 2070, ('Orçamento', 'D11'): 1449, ('Orçamento', 'B13'): -276,
        ('Juros e CET', 'B10'): 2160, ('Juros e CET', 'B11'): 8554.57, ('Juros e CET', 'B14'): 602.77, ('Juros e CET', 'B15'): 7233.24, ('Juros e CET', 'B16'): 1233.24,
        ('Juros e CET', 'B18'): 0.5829, ('Juros e CET', 'F9'): 0.0196, ('Juros e CET', 'F15'): 9521.25, ('Reserva', 'B6'): 7, ('Reserva', 'B7'): 3563.63, ('Reserva', 'B15'): 3045.36,
-       ('Expositor', 'E10'): -407.77, ('Expositor', 'E11'): -62.77, ('Expositor', 'F11'): -60, ('Expositor', 'G11'): 10}
+       ('Expositor', 'E10'): -407.77, ('Expositor', 'E11'): -62.77, ('Expositor', 'F11'): -60, ('Expositor', 'G11'): 10,
+       ('Split payment', 'B9'): 1500, ('Split payment', 'B10'): 13500, ('Split payment', 'B11'): 35, ('Split payment', 'B12'): 1750, ('Split payment', 'B13'): 5000}
 for (sh, ref), v in ESP.items():
     got = wv[sh][ref].value; tol = 0.00005 if abs(v) < 1 else 0.005
     if sh == 'Indicadores' and ref in ('B18', 'B20'): tol = 0.005
