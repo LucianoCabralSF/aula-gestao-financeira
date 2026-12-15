@@ -21,6 +21,7 @@ body{background:var(--bg);color:var(--fg);font:18px/1.5 var(--body);overflow:hid
 .bar{border-bottom-width:1px}.ctrl{border-top-width:1px;justify-content:space-between}
 .bar img{height:34px;width:auto}
 .bar .tit{font:700 20px var(--mono);color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .modo{flex:none;font:700 20px var(--body);color:var(--goldtxt);background:var(--goldsoft);border-radius:8px;padding:4px 12px}
 button,.btn{font:700 20px var(--body);background:var(--navy);color:var(--onnavy);border:0;border-radius:8px;padding:8px 16px;cursor:pointer;min-height:40px}
 button.sec{background:none;color:var(--navy);border:1px solid var(--line)}
 .stage button:not(.opt){font-size:max(20px,var(--min))}
@@ -28,6 +29,7 @@ button:disabled{opacity:.4;cursor:default}
 .pos{font:700 20px var(--mono);color:var(--muted)}
 .progress{height:4px;background:var(--gold);width:0;transition:width .3s}
 .deck{position:relative;flex:1;overflow:hidden;--s:1}
+body.esperando .deck{visibility:hidden}
 .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
 /* revelação por clique (igual à Aula 01): cada .rev aparece num clique em Próximo, na ordem do documento */
@@ -37,6 +39,14 @@ button:disabled{opacity:.4;cursor:default}
 /* tabela montada linha a linha: cada linha entra com um flash dourado (como o livro-caixa da Aula 01) */
 .lc tr.vis td{animation:lcLinha 1.6s ease}
 @keyframes lcLinha{0%{background:var(--goldsoft)}60%{background:var(--goldsoft)}100%{background:transparent}}
+/* versão de estudo (aula liberada aos alunos, aulas-liberadas.json): tudo aberto, sem transição; some o que é só do professor */
+body.estudo .slide,body.estudo .rev,body.estudo .progress{transition:none!important}
+body.estudo .lc tr.vis td{animation:none}
+body.estudo .stage [data-soprof]{display:none!important}
+body.estudo .g2:has(> [data-soprof]){grid-template-columns:1fr}
+/* estudo em telas baixas (ex.: notebook 1024x600): o fluxo diário fica mais compacto para caber com tudo aberto */
+body.estudo .stage:has(#fTab){padding-top:12px;padding-bottom:12px;gap:8px}
+body.estudo #fTab th,body.estudo #fTab td{padding:2px 12px;line-height:1.15}
 .stage{--min:calc(20px / var(--s));width:var(--w,1280px);height:720px;flex:none;transform:scale(var(--s));padding:36px 64px;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:max(24px,var(--min));line-height:1.35;overflow:hidden}
 .k{font:700 max(var(--min),.85em) var(--body);color:var(--goldtxt);letter-spacing:.12em;text-transform:uppercase}
 h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;text-transform:uppercase}
@@ -68,6 +78,80 @@ label{cursor:pointer}
 .qr{background:#fff;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:200px;min-width:200px;color:#4A609D;text-align:center;font-size:max(var(--min),.85em)}
 .marca{position:absolute;right:-70px;bottom:-90px;width:420px;opacity:.07;pointer-events:none}
 /* Celular: sem escala; o slide rola só na vertical, com fonte legível e uma coluna */
+/* ---- componentes da aula rica (mesma linguagem visual da Aula 01) ---- */
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.split.top{align-items:start}
+.bl{display:flex;gap:.8em;align-items:center}
+.bl-n{font:700 max(var(--min),.85em) var(--mono);color:var(--onnavy);background:var(--navy);border-radius:8px;padding:.2em .7em}
+.bl-h{font:700 max(var(--min),.85em) var(--mono);color:var(--goldtxt)}
+.foto{margin:0;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--cell);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+:root[data-theme="dark"] .foto img{filter:brightness(.9)}
+.big-q{font:600 2.1em/1.2 var(--display);color:var(--navy);text-transform:uppercase;text-wrap:balance;margin:0}
+.big-q u{text-decoration-color:var(--gold);text-decoration-thickness:.12em;text-underline-offset:.12em}
+.logo-capa{height:96px;width:auto;align-self:flex-start}
+.chip-t{display:inline-block;align-self:flex-start;font:700 max(var(--min),.66em) var(--body);border-radius:6px;padding:.2em .7em;background:var(--gold);color:#333;letter-spacing:.08em;text-transform:uppercase}
+.chip-t.din{background:var(--livesoft);color:var(--live)}
+.chip-t.dil{background:var(--badsoft);color:var(--bad)}
+ol.passos{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:.4em}
+ol.passos li{counter-increment:p;position:relative;padding-left:2.2em;min-height:1.6em;font-size:max(var(--min),.9em)}
+ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:700 .8em/1.9em var(--mono);background:var(--navy);color:var(--onnavy);border-radius:50%;width:1.9em;height:1.9em;text-align:center}
+.timer{display:flex;flex-direction:column;align-items:center;gap:.4em}
+.tm{font:700 3.2em var(--mono);color:var(--navy);line-height:1}
+.tm.fim{color:var(--bad)}
+.agenda{display:flex;flex-direction:column;gap:.3em}
+.ag{display:grid;grid-template-columns:4.2em 1fr auto;gap:.8em;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.25em .9em}
+.ag b{font:700 max(var(--min),.85em) var(--mono);color:var(--goldtxt)}
+.ag span{font:600 1em var(--display);color:var(--navy);text-transform:uppercase}
+.ag i{font-style:normal;font-size:max(var(--min),.8em);color:var(--muted)}
+.ag.pausa{background:var(--goldsoft)}
+/* documentos simulados (papel) com marca-texto revelado por clique */
+.doc{background:#FFFDF6;color:#2B2B2B;border:1px solid #D9D2B8;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:12px 16px;font:500 max(var(--min),.8em)/1.35 var(--mono);display:flex;flex-direction:column;gap:4px;transform:rotate(-1deg)}
+.g3>div:nth-child(2) .doc{transform:rotate(.8deg)}.g3>div:nth-child(3) .doc{transform:rotate(-.4deg)}
+.doc .dt{font:700 1.05em var(--display);letter-spacing:.06em;color:#4A609D;border-bottom:2px dashed #D9D2B8;padding-bottom:4px;text-transform:uppercase}
+.doc .ln{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hl{border-radius:4px;padding:0 4px;transition:background .5s,box-shadow .5s}
+.hl.rev{opacity:1;transform:none}
+.hl.rev.vis{background:#F3E46B;box-shadow:0 0 0 3px #D4C236}
+.doc .tag{font:700 1em var(--body);color:#2E7D4F;min-height:1.4em}
+.doc .tag.rev:not(.vis){visibility:hidden}
+/* relato do enunciado (caderno) */
+.relato{display:flex;flex-direction:column;gap:6px}
+.dia{display:grid;grid-template-columns:4.2em 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:5px 14px;font-size:max(var(--min),.88em)}
+.dia>b:first-child{font-family:var(--mono);color:var(--goldtxt)}
+/* barras e linha do tempo que crescem quando aparecem */
+.tl{display:flex;flex-direction:column;gap:10px}
+.tlr{display:grid;grid-template-columns:8.5em 1fr 8em;gap:14px;align-items:center}
+.tlr .lb{font-weight:700;font-size:max(var(--min),.85em)}
+.tlr .vl{font:700 max(var(--min),.85em) var(--mono);text-align:right}
+.trk{position:relative;height:1.3em;background:var(--cell);border-radius:8px}
+.trk .br{position:absolute;top:0;bottom:0;border-radius:8px;transform-origin:left center;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) .15s;min-width:10px}
+.rev.vis .trk .br{transform:none}
+.br.navy{background:var(--navy)}.br.gold{background:var(--gold)}.br.ok{background:var(--live)}.br.bad{background:var(--bad)}
+.eixo{display:flex;justify-content:space-between;margin:0 calc(8em + 14px) 0 calc(8.5em + 14px);font:700 max(var(--min),.7em) var(--mono);color:var(--muted)}
+/* painel semanal */
+.sem{display:inline-block;border-radius:999px;padding:0 12px;font-weight:700}
+.sem.verde{background:var(--livesoft);color:var(--live)}.sem.verm{background:var(--badsoft);color:var(--bad)}
+td.abaixo{color:var(--bad);font-weight:700;background:var(--badsoft)}
+tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
+.cmp td,.cmp th{padding:2px 10px;line-height:1.15}
+.stage:has(.cmp){padding-top:16px;padding-bottom:16px;gap:10px}
+/* flashcards (iguais aos da Aula 01) */
+.flash{display:flex;flex-direction:column;align-items:center;gap:.6em;width:100%}
+.fc-top{display:flex;justify-content:space-between;align-items:center;width:min(100%,1000px)}
+.fc-n{font:600 1em var(--display);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.fcard{width:min(100%,1000px);min-height:8.5em;background:var(--card);border:2px solid var(--navy);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:.8em 1.6em;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.5em;text-align:center;cursor:pointer;transition:border-color .3s}
+.fc-q{font:600 1.45em/1.25 var(--display);color:var(--navy);text-wrap:balance;margin:0}
+.fc-a{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;background:var(--goldsoft);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:.4em .9em;width:100%}
+.fc-a p{margin:.2em 0 0;font-size:1.05em}
+.flash.virada .fc-a{visibility:inherit;opacity:1;transform:none}
+.flash.virada .fcard{border-color:var(--gold)}
+.fc-nav{justify-content:center}
+.fc-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fc-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.fc-dots i.ja{background:var(--gold)}.fc-dots i.on{background:var(--navy)}
+body.estudo .fc-a{transition:none}
 @media (max-width:700px){
   .bar{flex-wrap:wrap;padding:6px 10px}.bar .tit{white-space:normal}
   .slide{align-items:flex-start;overflow-y:auto;overflow-x:hidden}
@@ -77,33 +161,64 @@ label{cursor:pointer}
   input[type=text],input[type=number],input[type=date],select{max-width:100%}
   .marca{display:none}.qr{min-width:0;max-width:100%}
   .rev:not(.vis){display:none}
+  .split,.split.top{grid-template-columns:1fr!important}
+  .tlr{grid-template-columns:1fr;gap:4px}.tlr .vl{text-align:left}.eixo{margin:0}
+  .ag{grid-template-columns:3.8em 1fr}.ag i{grid-column:2}
+  .dia{grid-template-columns:1fr;gap:2px}
+  .hl.rev:not(.vis){display:inline}.doc .tag.rev:not(.vis){display:none}
+  .doc{transform:none!important}.big-q{font-size:1.5em}.tm{font-size:2.4em}.logo-capa{height:64px}
+  .fc-q{font-size:1.2em}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
-<header class="bar"><img src="logo-lotus.png" alt="Instituto Lótus"><span class="tit">Aula 02 · Fluxo de caixa · GES2</span><span class="tit" id="quem" style="flex:none;max-width:40%"></span><a class="btn sec" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Aula 01</a>
+<body class="esperando">
+<header class="bar"><img src="logo-lotus.png" alt="Instituto Lótus"><span class="tit">Aula 02 · Fluxo de caixa · GES2</span><span class="modo" id="modo" hidden>Versão de estudo</span><span class="tit" id="quem" style="flex:none;max-width:40%"></span><a class="btn sec" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Aula 01</a>
   <button class="sec" id="tema" aria-label="Alternar tema claro e escuro">Tema</button></header>
 <div class="progress" id="prog"></div>
 <main class="deck" id="deck">
 
+<!-- ===================== ABERTURA ===================== -->
 <!-- 1 CAPA -->
-<section class="slide"><div class="stage"><img class="marca" src="simbolo-lotus.png" alt="">
+<section class="slide" id="s-capa"><div class="stage"><img class="marca" src="simbolo-lotus.png" alt="">
+  <img class="logo-capa" src="logo-lotus.png" alt="Instituto Lótus" width="200" height="96">
   <span class="k">Gestão Financeira para Pequenos Negócios · GES2 · 15/12/2026</span>
   <h1>Aula 02<br>Fluxo de caixa</h1>
   <p class="lead">Vendeu não é o mesmo que recebeu. Hoje você aprende a ver o dinheiro dia a dia, antes de ele faltar.</p>
   <p class="nota">Todos os números são fictícios. Quando um número é inventado só para ensinar, aparece o selo <span class="hip">hipótese</span>.</p></div></section>
 
-<!-- 2 DSDM -->
-<section class="slide"><div class="stage"><span class="k">Roteiro de hoje · metodologia DSDM</span><h2>Diagnosticar, Simular, Decidir, Monitorar</h2>
+<!-- 2 AGENDA -->
+<section class="slide" id="s-agenda"><div class="stage"><span class="k">Terça, 15/12 · 18h às 22h</span><h2>O caminho desta noite</h2>
+  <div class="agenda">
+    <div class="ag rev"><b>18h00</b><span>Vendeu não é recebeu</span><i>Diagnosticar</i></div>
+    <div class="ag rev"><b>18h25</b><span>Maquininha: quanto cai e quando cai</span><i>Simular</i></div>
+    <div class="ag rev"><b>19h00</b><span>Janeiro dia a dia e capital de giro</span><i>Simular</i></div>
+    <div class="ag pausa rev"><b>20h00</b><span>Intervalo</span><i>15 min</i></div>
+    <div class="ag rev"><b>20h15</b><span>Livro caixa da Oficina Duas Rodas</span><i>Mão na massa</i></div>
+    <div class="ag rev"><b>21h00</b><span>Os dilemas do Seu Ednaldo</span><i>Decidir</i></div>
+    <div class="ag rev"><b>21h35</b><span>Monitorar, revisar e encerrar</span><i>Monitorar</i></div></div></div></section>
+
+<!-- 3 QR DE ACESSO (só professor) -->
+<section class="slide" id="s-acesso" data-soprof="1"><div class="stage"><span class="k">Seu acesso</span><h2>Abra esta aula no seu celular</h2>
+  <div class="split">
+    <ol class="passos"><li class="rev">Leia o QR com a câmera do celular.</li><li class="rev">Para <b>salvar</b> as suas respostas, entre antes pela <b>Aula 01</b> com o seu ID e o seu código, no mesmo celular.</li><li class="rev">Hoje as atividades ficam na própria página: responda e leia a explicação de cada questão.</li></ol>
+    <div class="qr" id="qr0">Abra esta aula no celular: use o endereço da página.</div></div></div></section>
+
+<!-- 4 DSDM -->
+<section class="slide" id="s-dsdm"><div class="stage"><span class="k">Roteiro de hoje · metodologia DSDM</span><h2>Diagnosticar, Simular, Decidir, Monitorar</h2>
   <div class="grid g2">
     <div class="c rev"><span class="t">1 Diagnosticar</span><p>Caixa × competência. Venda, vencimento e recebimento: três datas diferentes.</p></div>
     <div class="c gold rev"><span class="t">2 Simular</span><p>Fluxo diário e mensal. Pix, débito e crédito com taxa. Atraso de cliente.</p></div>
-    <div class="c ok rev"><span class="t">3 Decidir</span><p>Capital de giro, ciclo financeiro e NCG. Escolher uma ação para cobrir a falta de caixa.</p></div>
+    <div class="c ok rev"><span class="t">3 Decidir</span><p>Capital de giro, ciclo financeiro e NCG. Pagamentos e retiradas diante de dilemas reais.</p></div>
     <div class="c bad rev"><span class="t">4 Monitorar</span><p>Escolher um indicador para acompanhar toda semana.</p></div></div></div></section>
 
-<!-- 3 DIAGNOSTICAR: caso -->
-<section class="slide"><div class="stage"><span class="k">Diagnosticar · onde paramos na Aula 01</span><h2>Comércio Nova Olinda, fim de dezembro</h2>
+<!-- ===================== BLOCO 1 · DIAGNOSTICAR ===================== -->
+<section class="slide" id="s-b1"><div class="stage"><div class="split"><div class="col"><div class="bl"><span class="bl-n">BLOCO 1</span><span class="bl-h">18h00 – 18h25</span></div>
+  <h1>Vendeu não é recebeu</h1><p class="lead">A Dona Rita fechou dezembro com R$ 5.500 no caixa. Parece folga. Será?</p></div>
+  <figure class="foto"><img src="assets/aula-01/01-separacao-financeira.webp" alt="Comerciante separa o dinheiro em dois envelopes no balcão da loja" loading="lazy" width="1672" height="941"></figure></div></div></section>
+
+<!-- 6 Onde paramos -->
+<section class="slide" id="s-caso"><div class="stage"><span class="k">Diagnosticar · onde paramos na Aula 01</span><h2>Comércio Nova Olinda, fim de dezembro</h2>
   <div class="grid g3">
     <div class="c ok rev"><span class="t">Caixa em 31/12</span><p class="num">R$ 5.500</p><p>5.000 + 12.000 − 10.000 − 1.500</p></div>
     <div class="c gold rev"><span class="t">A receber</span><p class="num">R$ 8.000</p><p>Mercadinho 3.000 em 07/01 e maquininha 5.000 em 30/01</p></div>
@@ -111,8 +226,17 @@ label{cursor:pointer}
   <p class="nota rev">Pergunta para a turma: se o caixa é R$ 5.500 e ainda há R$ 8.000 a receber, <b>o dinheiro vai dar em janeiro?</b></p>
   <p class="nota ok rev">Resposta: depende das <b>datas</b> em que o dinheiro entra e sai, não só do total. É o que vamos ver no fluxo de caixa de janeiro. O lucro continua sem poder ser calculado: faltam os custos das mercadorias vendidas.</p></div></section>
 
-<!-- 4 Caixa x competência -->
-<section class="slide"><div class="stage"><span class="k">Conceito</span><h2>Caixa × competência</h2>
+<!-- 7 A oferta (voto) -->
+<section class="slide" id="s-oferta"><div class="stage"><span class="k">Diagnosticar · a pergunta da noite</span><h2>A oferta de 02/01</h2>
+  <p class="lead">Um vendedor oferece à Dona Rita um lote de bebidas para o verão, com desconto: <b>R$ 2.500 à vista</b>, só até 02/01 <span class="hip">hipótese</span>. Ela tem <b>R$ 5.500</b> no caixa. <b>Ela pode comprar?</b></p>
+  <div class="grid g3">
+    <div class="c ok rev"><span class="t">A · Pode</span><p>Sobram R$ 3.000. Dá e sobra.</p></div>
+    <div class="c bad rev"><span class="t">B · Não pode</span><p>Vai faltar dinheiro em janeiro.</p></div>
+    <div class="c gold rev"><span class="t">C · Depende</span><p>Preciso ver mais alguma coisa antes.</p></div></div>
+  <p class="nota rev">Votem com a mão levantada e guardem o voto. A resposta sai do <b>fluxo de janeiro</b>, no bloco 3.</p></div></section>
+
+<!-- 8 Caixa x competência -->
+<section class="slide" id="s-competencia"><div class="stage"><span class="k">Conceito</span><h2>Caixa × competência</h2>
   <div class="grid g2">
     <div class="c rev"><span class="t">Competência</span><p>Registra quando a venda ou a despesa <b>aconteceu</b>, mesmo sem pagamento.</p><p><i>Venda a prazo em dezembro conta como venda de dezembro.</i></p></div>
     <div class="c gold rev"><span class="t">Caixa</span><p>Registra quando o dinheiro <b>entra ou sai</b> de verdade.</p><p><i>A mesma venda entra no caixa só quando o cliente paga.</i></p></div></div>
@@ -121,8 +245,17 @@ label{cursor:pointer}
     <tr class="rev"><td>Boleto de R$ 3.200 da Distribuidora (compra de dezembro)</td><td>Dezembro</td><td>05/01</td></tr></table>
   <p class="nota rev">O fluxo de caixa mostra o dinheiro por <b>data de movimento</b>. Ele não diz se houve lucro.</p></div></section>
 
-<!-- 5 três datas -->
-<section class="slide"><div class="stage"><span class="k">Diagnosticar · cartão de crédito</span><h2>Três datas: venda, vencimento, recebimento</h2>
+<!-- 9 Três papéis na gaveta (documentos simulados) -->
+<section class="slide" id="s-papeis"><div class="stage"><span class="k">Diagnosticar · documentos do caso</span><h2>Três papéis na gaveta da Dona Rita</h2>
+  <p class="lead">Cada papel tem várias datas. <b>Qual delas vai para o fluxo de caixa?</b></p>
+  <div class="grid g3">
+    <div class="rev"><div class="doc"><span class="dt">Nota de venda a prazo</span><span>Cliente: Mercadinho São José</span><span class="ln"><span>Venda:</span><span>dezembro/2026</span></span><span class="ln"><span>Valor:</span><b>R$ 3.000,00</b></span><span class="ln"><span>Vencimento:</span><b class="hl rev">07/01/2027</b></span><span class="tag rev">Entrada em 07/01, se pagar em dia</span></div></div>
+    <div class="rev"><div class="doc"><span class="dt">Boleto</span><span>Distribuidora Rio Negro</span><span class="ln"><span>Pedido:</span><span>dezembro/2026</span></span><span class="ln"><span>Valor:</span><b>R$ 3.200,00</b></span><span class="ln"><span>Vencimento:</span><b class="hl rev">05/01/2027</b></span><span class="tag rev">Saída em 05/01</span></div></div>
+    <div class="rev"><div class="doc"><span class="dt">Extrato da maquininha</span><span>Crédito parcelado</span><span class="ln"><span>Vendas:</span><span>dezembro/2026</span></span><span class="ln"><span>Líquido:</span><b>R$ 5.000,00</b></span><span class="ln"><span>Previsão:</span><b class="hl rev">30/01/2027</b></span><span class="tag rev">Entrada em 30/01</span></div></div></div>
+  <p class="nota rev">Regra: no fluxo vai a data em que o dinheiro <b>se move</b>. A data da venda ou do pedido fica para a competência.</p></div></section>
+
+<!-- 10 três datas -->
+<section class="slide" id="s-datas"><div class="stage"><span class="k">Diagnosticar · cartão de crédito</span><h2>Três datas: venda, vencimento, recebimento</h2>
   <div class="grid g3">
     <div class="c rev"><span class="t">Data da venda</span><p>Dia em que o cliente passou o cartão: <b>10/01</b>.</p></div>
     <div class="c gold rev"><span class="t">Vencimento</span><p>Dia em que a operadora deve pagar: <b>30 dias depois, 09/02</b>. <span class="hip">hipótese</span></p></div>
@@ -133,8 +266,20 @@ label{cursor:pointer}
     <tr class="rev"><td><b>Líquido a receber em 09/02</b></td><td class="r"><b>R$ 965,00</b></td></tr></table>
   <p class="nota rev">As taxas e prazos reais variam por operadora e contrato. Confira o seu contrato.</p></div></section>
 
-<!-- 6 Simulador cartão -->
-<section class="slide"><div class="stage"><span class="k">Simular · Pix, débito e crédito</span><h2>Quanto cai e quando cai</h2>
+<!-- 11 Atividade: mexe no caixa de janeiro? -->
+<section class="slide" id="s-mexe"><div class="stage" data-quiz="q4"><span class="k">Atividade · mexe no caixa de janeiro?</span><div class="quiz"></div></div></section>
+
+<!-- 12 frase -->
+<section class="slide" id="s-f1"><div class="stage" style="align-items:center;text-align:center"><img class="marca" src="simbolo-lotus.png" alt="">
+  <p class="big-q">Venda é promessa. Caixa é o dinheiro que <u>já se moveu</u>.</p><p class="lead rev">Fechamento do bloco 1</p></div></section>
+
+<!-- ===================== BLOCO 2 · SIMULAR: MAQUININHA ===================== -->
+<section class="slide" id="s-b2"><div class="stage"><div class="split"><div class="col"><div class="bl"><span class="bl-n">BLOCO 2</span><span class="bl-h">18h25 – 19h00</span></div>
+  <h1>Quanto cai e quando cai</h1><p class="lead">Pix, débito e crédito: a mesma venda chega em dias e valores diferentes.</p></div>
+  <figure class="foto"><img src="assets/aula-01/06-conferencia-caixa.webp" alt="Comerciante confere os comprovantes do dia e anota no caderno" loading="lazy" width="1672" height="941"></figure></div></div></section>
+
+<!-- 14 Simulador cartão -->
+<section class="slide" id="s-cartao"><div class="stage"><span class="k">Simular · Pix, débito e crédito</span><h2>Quanto cai e quando cai</h2>
   <div class="row"><label for="cV"><b>Venda (R$)</b></label><input id="cV" type="number" min="0" step="10" value="1000">
     <label for="cT"><b>Forma</b></label><select id="cT"><option value="Pix">Pix</option><option value="Debito">Débito</option><option value="Credito" selected>Crédito à vista</option></select>
     <label for="cD"><b>Data da venda</b></label><input id="cD" type="date" min="2026-12-01" max="2028-12-31" value="2027-01-10"></div>
@@ -144,28 +289,76 @@ label{cursor:pointer}
     <div class="c gold rev"><span class="t">Cai na conta em</span><p class="num" id="cDia" aria-live="polite"></p></div></div>
   <p class="nota">Hipóteses de ensino: Pix 0% no mesmo dia; débito 1,5% em 1 dia; crédito 3,5% em 30 dias. <span class="hip">hipótese</span> Taxa pode ser diferente no seu contrato.</p></div></section>
 
-<!-- 7 Atividade 1 -->
-<section class="slide"><div class="stage" data-quiz="q1"><span class="k">Atividade 1 · caixa × competência e datas</span><div class="quiz"></div></div></section>
+<!-- 15 Uma venda, três destinos -->
+<section class="slide" id="s-destinos"><div class="stage"><span class="k">Simular · uma venda de R$ 2.000</span><h2>Mesma venda, três destinos</h2>
+  <div class="tl">
+    <div class="eixo" aria-hidden="true"><span>hoje</span><span>10 dias</span><span>20 dias</span><span>30 dias</span></div>
+    <div class="tlr rev"><span class="lb">Pix</span><div class="trk"><span class="br ok" style="left:0;width:1.5%"></span></div><span class="vl">2.000 hoje</span></div>
+    <div class="tlr rev"><span class="lb">Débito</span><div class="trk"><span class="br gold" style="left:0;width:3.3%"></span></div><span class="vl">1.970 amanhã</span></div>
+    <div class="tlr rev"><span class="lb">Crédito</span><div class="trk"><span class="br bad" style="left:0;width:100%"></span></div><span class="vl">1.930 em 30 d</span></div></div>
+  <p class="nota rev">Pergunta para a turma: um cliente ia pagar no crédito. <b>Vale oferecer 3% de desconto para ele pagar no Pix?</b></p>
+  <p class="nota ok rev">No caixa, sim: Pix com 3% de desconto = <b>R$ 1.940 hoje</b>; crédito = <b>R$ 1.930 daqui a 30 dias</b> <span class="hip">hipótese</span>. Entra mais e antes. Se a sua taxa do crédito for menor, a conta muda: faça com o seu contrato.</p></div></section>
 
-<!-- 8 Fluxo diário -->
-<section class="slide"><div class="stage"><span class="k">Simular · fluxo de caixa diário de janeiro</span><h2>Janeiro dia a dia</h2>
-  <div class="row"><label for="fAt"><b>Mercadinho paga no dia</b></label><select id="fAt"><option value="7">7 (normal)</option><option value="14">14</option><option value="20">20</option><option value="26" selected>26 (atrasou)</option></select>
-    <label><input type="checkbox" id="fAn"> Antecipar a maquininha para o dia 19 (custo 3% <span class="hip">hipótese</span>)</label>
-    <label><input type="checkbox" id="fRn"> Pedir ao Rio Negro para vencer no dia 26</label></div>
-  <table id="fTab"></table>
-  <p class="nota rev" id="fRes"></p></div></section>
+<!-- 16 Atividade 1 -->
+<section class="slide" id="s-q1"><div class="stage" data-quiz="q1"><span class="k">Atividade 1 · caixa × competência e datas</span><div class="quiz"></div></div></section>
 
-<!-- 9 Fluxo mensal -->
-<section class="slide"><div class="stage"><span class="k">Simular · fluxo mensal</span><h2>Projeção de três meses</h2>
+<!-- 17 Dinâmica: a sua maquininha (só professor) -->
+<section class="slide" id="s-din-maq" data-soprof="1"><div class="stage"><div class="split"><div class="col"><span class="chip-t din">Dinâmica em duplas</span><h2>E a sua maquininha?</h2>
+  <p class="lead">Abram o aplicativo da maquininha ou do banco e descubram:</p>
+  <ol class="passos"><li class="rev">A taxa do <b>débito</b> e a do <b>crédito à vista</b>.</li><li class="rev">Em quantos dias cada uma <b>cai na conta</b>.</li><li class="rev">Quanto vocês pagaram de <b>taxa no último mês</b>, em reais.</li><li class="rev">Quem não tem maquininha: quanto vende no Pix e no fiado?</li></ol></div>
+  <div class="c ok" style="align-items:center;text-align:center;gap:.6em;padding:1.2em"><span class="k">Duplas · 8 min</span>
+    <div class="timer" data-s="480"><span class="tm">08:00</span><div class="row"><button type="button" data-tm="go">Iniciar</button><button type="button" class="sec" data-tm="reset">Zerar</button></div></div></div></div></div></section>
+
+<!-- 18 frase -->
+<section class="slide" id="s-f2"><div class="stage" style="align-items:center;text-align:center"><img class="marca" src="simbolo-lotus.png" alt="">
+  <p class="big-q">Taxa pequena todo dia vira <u>conta grande</u> no fim do mês.</p><p class="lead rev">Fechamento do bloco 2</p></div></section>
+
+<!-- ===================== BLOCO 3 · SIMULAR: JANEIRO E CAPITAL DE GIRO ===================== -->
+<section class="slide" id="s-b3"><div class="stage"><div class="split"><div class="col"><div class="bl"><span class="bl-n">BLOCO 3</span><span class="bl-h">19h00 – 20h00</span></div>
+  <h1>Janeiro, dia a dia</h1><p class="lead">O fluxo de caixa mostra o dia em que o dinheiro aperta. E quanto dinheiro o negócio precisa para girar.</p></div>
+  <figure class="foto"><img src="assets/aula-01/02-contas-futuras.webp" alt="Comerciante anota os vencimentos no caderno, com um calendário de mesa ao lado" loading="lazy" width="1672" height="941"></figure></div></div></section>
+
+<!-- 20 Janeiro normal, linha a linha -->
+<section class="slide" id="s-jan"><div class="stage"><span class="k">Simular · janeiro sem surpresas</span><h2>O fluxo de janeiro, linha a linha</h2>
+  <div class="split top" style="grid-template-columns:1.6fr 1fr"><table class="lc cmp" id="jTab"></table>
+    <div class="col"><p class="nota">Antes de ver: <b>qual é o menor saldo de janeiro, e em que dia?</b></p>
+      <p class="nota ok rev" id="jRes"></p>
+      <p class="nota rev">Repare: o caixa nunca fica negativo, mas no dia 25 sobram só <b>R$ 685</b>. Qualquer imprevisto derruba.</p></div></div></div></section>
+
+<!-- 21 Fluxo diário (simulador) -->
+<section class="slide" id="s-fluxo"><div class="stage"><span class="k">Simular · fluxo de caixa diário de janeiro</span><h2>E se o Mercadinho atrasar?</h2>
+  <div class="split top" style="grid-template-columns:1.6fr 1fr"><table id="fTab" class="cmp"></table>
+    <div class="col"><label for="fAt"><b>Mercadinho paga no dia</b></label><select id="fAt"><option value="7">7 (normal)</option><option value="14">14</option><option value="20">20</option><option value="26" selected>26 (atrasou)</option></select>
+      <label><input type="checkbox" id="fAn"> Antecipar a maquininha para o dia 19 (custo 3% <span class="hip">hipótese</span>)</label>
+      <label><input type="checkbox" id="fRn"> Pedir ao Rio Negro para vencer no dia 26</label>
+      <p class="nota rev" id="fRes"></p></div></div></div></section>
+
+<!-- 22 A virada: a oferta de 02/01 -->
+<section class="slide" id="s-virada"><div class="stage"><span class="k">Simular · lembra a oferta de 02/01?</span><h2>Comprar o lote de R$ 2.500</h2>
+  <div class="split top" style="grid-template-columns:1.6fr 1fr"><table class="lc cmp" id="vTab"></table>
+    <div class="col"><p class="nota">Com o lote pago em 02/01, o resto de janeiro fica igual. Acompanhe o saldo.</p>
+      <p class="nota bad rev" id="vRes"></p>
+      <p class="nota ok rev">Resposta da votação: <b>B</b>. Os R$ 5.500 já tinham dono: as contas de janeiro. Olhe o <b>menor saldo daqui para a frente</b>, não o saldo de hoje.</p></div></div></div></section>
+
+<!-- 23 Fluxo mensal -->
+<section class="slide" id="s-mensal"><div class="stage"><span class="k">Simular · fluxo mensal</span><h2>Projeção de três meses</h2>
   <table id="mTab"></table>
   <p class="nota rev">Janeiro vem da agenda real do caso. Fevereiro e março são <span class="hip">hipótese</span> para ensinar a projetar: entradas esperadas e saídas previstas.</p>
   <p class="nota bad rev">Saldo de caixa <b>não é lucro</b>. Uma entrada de caixa pode ser dinheiro de venda antiga, de empréstimo ou do dono.</p></div></section>
 
-<!-- 10 intervalo -->
-<section class="slide"><div class="stage" style="align-items:center;text-align:center"><span class="k">20h00</span><h1>Intervalo</h1><p class="lead rev">Volte com uma pergunta: quantos dias o meu dinheiro fica preso entre pagar e receber?</p></div></section>
+<!-- 24 Linha do tempo do ciclo -->
+<section class="slide" id="s-ciclo-tl"><div class="stage"><span class="k">Simular · onde o dinheiro fica preso</span><h2>A linha do tempo de uma compra</h2>
+  <div class="tl">
+    <div class="eixo" aria-hidden="true"><span>dia 0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+    <div class="tlr rev"><span class="lb">Estoque</span><div class="trk"><span class="br navy" style="left:0;width:60%"></span></div><span class="vl">30 dias</span></div>
+    <div class="tlr rev"><span class="lb">Receber</span><div class="trk"><span class="br gold" style="left:60%;width:40%"></span></div><span class="vl">+ 20 dias</span></div>
+    <div class="tlr rev"><span class="lb">Pagar</span><div class="trk"><span class="br ok" style="left:0;width:30%"></span></div><span class="vl">15 dias</span></div>
+    <div class="tlr rev"><span class="lb">Preso</span><div class="trk"><span class="br bad" style="left:30%;width:70%"></span></div><span class="vl">35 dias</span></div></div>
+  <p class="nota rev">Pergunta: a Dona Rita paga o fornecedor no dia 15 e só recebe do cliente no dia 50. <b>Quem paga as contas nesses 35 dias?</b></p>
+  <p class="nota ok rev">O caixa dela: é o <b>capital de giro</b>. Os prazos são <span class="hip">hipótese</span>; no próximo slide, mexa neles.</p></div></section>
 
-<!-- 11 ciclo e NCG -->
-<section class="slide"><div class="stage"><span class="k">Simular · capital de giro, ciclo financeiro e NCG</span><h2>Quantos dias o dinheiro fica preso?</h2>
+<!-- 25 ciclo e NCG -->
+<section class="slide" id="s-ncg"><div class="stage"><span class="k">Simular · capital de giro, ciclo financeiro e NCG</span><h2>Quantos dias o dinheiro fica preso?</h2>
   <div class="row"><label for="pme"><b>Estoque (dias)</b></label><input id="pme" type="number" min="0" value="30">
     <label for="pmr"><b>Receber (dias)</b></label><input id="pmr" type="number" min="0" value="20">
     <label for="pmp"><b>Pagar (dias)</b></label><input id="pmp" type="number" min="0" value="15">
@@ -176,11 +369,125 @@ label{cursor:pointer}
     <div class="c bad rev"><span class="t">NCG</span><p class="num" id="cNcg"></p><p>gasto por dia × ciclo financeiro</p></div></div>
   <p class="nota rev" id="cMsg"></p></div></section>
 
-<!-- 12 Atividade 2 -->
-<section class="slide"><div class="stage" data-quiz="q2"><span class="k">Atividade 2 · ciclo financeiro e NCG</span><div class="quiz"></div></div></section>
+<!-- 26 Atividade 2 -->
+<section class="slide" id="s-q2"><div class="stage" data-quiz="q2"><span class="k">Atividade 2 · ciclo financeiro e NCG</span><div class="quiz"></div></div></section>
 
-<!-- 13 Decidir -->
-<section class="slide"><div class="stage" id="decide"><span class="k">Decidir · atividade 3</span><h2>Mercadinho atrasou. O que fazer?</h2>
+<!-- 27 frase -->
+<section class="slide" id="s-f3"><div class="stage" style="align-items:center;text-align:center"><img class="marca" src="simbolo-lotus.png" alt="">
+  <p class="big-q">O saldo de hoje engana. Quem decide é o <u>menor saldo</u> dos próximos dias.</p><p class="lead rev">Fechamento do bloco 3</p></div></section>
+
+<!-- 28 intervalo (só professor) -->
+<section class="slide" id="s-intervalo" data-soprof="1"><div class="stage" style="align-items:center;text-align:center"><span class="k">20h00 – 20h15</span><h1>Intervalo</h1>
+  <div class="timer" data-s="900"><span class="tm">15:00</span><div class="row"><button type="button" data-tm="go">Iniciar</button><button type="button" class="sec" data-tm="reset">Zerar</button></div></div>
+  <p class="lead rev">Na volta, vocês serão o contador do Seu Ednaldo. Tragam caneta.</p></div></section>
+
+<!-- ===================== BLOCO 4 · MÃO NA MASSA: LIVRO CAIXA ===================== -->
+<section class="slide" id="s-b4"><div class="stage"><div class="split"><div class="col"><div class="bl"><span class="bl-n">BLOCO 4</span><span class="bl-h">20h15 – 21h00</span></div>
+  <h1>O livro caixa da Oficina Duas Rodas</h1><p class="lead">Seu Ednaldo conserta motos em Nova Olinda. Ele contou como foram os dez primeiros dias de fevereiro. Vocês montam o livro caixa.</p><p class="nota">Empresa fictícia. Valores de ensino.</p></div>
+  <figure class="foto"><img src="assets/aula-01/04-registro-movimentacoes.webp" alt="Pessoa anota uma movimentação no caderno, conferindo o comprovante" loading="lazy" width="1672" height="941"></figure></div></div></section>
+
+<!-- 30 Dinâmica: entrega e regras (só professor) -->
+<section class="slide" id="s-din-livro" data-soprof="1"><div class="stage"><div class="split"><div class="col"><span class="chip-t din">Dinâmica em duplas · folha em branco</span><h2>Montem o livro caixa</h2>
+  <p class="lead">Cada dupla recebe a folha <b>Livro caixa</b>. O relato do Seu Ednaldo vem a seguir, dia a dia.</p>
+  <ol class="passos"><li class="rev">Comecem pelo <b>saldo de 01/02: R$ 2.300</b>.</li><li class="rev">Lancem só o que <b>entrou ou saiu</b> do caixa, no dia em que se moveu.</li><li class="rev">Entrada numa coluna, saída na outra, e o <b>saldo</b> depois de cada linha.</li><li class="rev">No fim: totais, saldo de 10/02 e o <b>menor saldo</b>. O que ficou de fora, anotem embaixo.</li></ol></div>
+  <div class="c ok" style="align-items:center;text-align:center;gap:.6em;padding:1.2em"><span class="k">Duplas · 25 min</span>
+    <div class="timer" data-s="1500"><span class="tm">25:00</span><div class="row"><button type="button" data-tm="go">Iniciar</button><button type="button" class="sec" data-tm="reset">Zerar</button></div></div></div></div></div></section>
+
+<!-- 31 Enunciado 1 -->
+<section class="slide" id="s-ed1"><div class="stage"><span class="k">Enunciado · Oficina Duas Rodas · parte 1</span><h2>O relato do Seu Ednaldo: 01 a 03/02</h2>
+  <p class="nota"><b>Saldo em 01/02: R$ 2.300</b> (caixa e conta da oficina).</p>
+  <div class="relato">
+    <div class="dia rev"><b>01/02</b><span>Recebi <b>R$ 1.450</b> de serviços à vista (Pix e dinheiro). Comprei peças à vista na Moto Peças: <b>R$ 980</b>.</span></div>
+    <div class="dia rev"><b>02/02</b><span>Paguei o aluguel da oficina, <b>R$ 1.100</b>. Consertei as 3 motos da Pousada Rio Abacaxis: <b>R$ 750</b>, que a pousada paga em <b>20/02</b>.</span></div>
+    <div class="dia rev"><b>03/02</b><span>Fiz <b>R$ 1.300</b> em serviços: R$ 700 no Pix e R$ 600 no cartão de crédito (cai em 30 dias). Tirei <b>R$ 500</b> do caixa para a casa.</span></div></div>
+  <p class="nota rev">Antes de lançar, perguntem-se: <b>esse dinheiro já se moveu?</b> Em que dia?</p></div></section>
+
+<!-- 32 Enunciado 2 -->
+<section class="slide" id="s-ed2"><div class="stage"><span class="k">Enunciado · Oficina Duas Rodas · parte 2</span><h2>O relato do Seu Ednaldo: 04 a 10/02</h2>
+  <div class="relato">
+    <div class="dia rev"><b>04/02</b><span>Paguei a energia, <b>R$ 390</b>. Comprei um compressor de <b>R$ 1.800</b> em 6x no cartão de crédito da oficina (1ª fatura em 10/03).</span></div>
+    <div class="dia rev"><b>05/02</b><span>Recebi <b>R$ 1.650</b> de serviços à vista. Paguei o ajudante da semana: <b>R$ 450</b>.</span></div>
+    <div class="dia rev"><b>06/02</b><span>Recebi <b>R$ 900</b> de serviços à vista. Dona Ana pagou <b>R$ 200</b> de um conserto fiado de janeiro.</span></div>
+    <div class="dia rev"><b>08/02</b><span>Paguei o boleto da Moto Peças de uma compra de janeiro: <b>R$ 2.400</b>.</span></div>
+    <div class="dia rev"><b>09/02</b><span>Recebi <b>R$ 1.100</b> de serviços à vista.</span></div>
+    <div class="dia rev"><b>10/02</b><span>Paguei o ajudante da semana: <b>R$ 450</b>.</span></div></div></div></section>
+
+<!-- 33 Correção 1 -->
+<section class="slide" id="s-cor1"><div class="stage"><span class="k">Correção · livro caixa linha a linha</span><h2>De 01 a 05/02</h2>
+  <table class="lc cmp" id="oTab1"></table>
+  <p class="nota rev">A pousada (R$ 750) e o cartão (R$ 600) <b>não entraram</b>: o serviço foi feito, mas o dinheiro ainda não se moveu.</p></div></section>
+
+<!-- 34 Correção 2 -->
+<section class="slide" id="s-cor2"><div class="stage"><span class="k">Correção · livro caixa linha a linha</span><h2>De 06 a 10/02 e o fechamento</h2>
+  <table class="lc cmp" id="oTab2"></table>
+  <div class="grid g2"><p class="nota ok rev" id="oConf"></p><p class="nota bad rev" id="oMenor"></p></div></div></section>
+
+<!-- 35 Ficou fora -->
+<section class="slide" id="s-fora"><div class="stage"><span class="k">Correção · o que ficou fora do livro caixa</span><h2>Aconteceu, mas não mexeu no caixa</h2>
+  <div class="grid g3">
+    <div class="c gold rev"><span class="t">Pousada · R$ 750</span><p>Serviço feito em 02/02. O dinheiro só entra em <b>20/02</b>: é conta a receber.</p></div>
+    <div class="c gold rev"><span class="t">Cartão · R$ 600</span><p>Serviço de 03/02 no crédito. Cai em <b>30 dias</b>, em março.</p></div>
+    <div class="c bad rev"><span class="t">Compressor · R$ 1.800</span><p>Comprado em 04/02, mas a <b>1ª fatura é em 10/03</b>. Sai do caixa aos poucos, a partir de março.</p></div></div>
+  <div class="grid g2">
+    <p class="nota rev">E o fiado da Dona Ana? É serviço de <b>janeiro</b>, mas o dinheiro entrou em <b>06/02</b>: vai para o caixa de fevereiro.</p>
+    <p class="nota rev">E a retirada de R$ 500? <b>Sai do caixa</b> da oficina. Não é despesa da oficina: é dinheiro do dono.</p></div></div></section>
+
+<!-- ===================== BLOCO 5 · DECIDIR: DILEMAS ===================== -->
+<section class="slide" id="s-b5"><div class="stage"><div class="split"><div class="col"><div class="bl"><span class="bl-n">BLOCO 5</span><span class="bl-h">21h00 – 21h35</span></div>
+  <h1>Os dilemas do Seu Ednaldo</h1><p class="lead">Desconto, retirada, serviço grande. Não há uma única resposta certa. Mas há a conta.</p></div>
+  <figure class="foto"><img src="assets/aula-01/05-compras-e-custos.webp" alt="Comerciante confere uma nota de compra ao lado de mercadorias recém-chegadas" loading="lazy" width="1672" height="941"></figure></div></div></section>
+
+<!-- 37 A previsão até 20/02 -->
+<section class="slide" id="s-previsao"><div class="stage"><span class="k">Decidir · a régua do Seu Ednaldo</span><h2>A previsão de 10 a 20/02</h2>
+  <div class="split top" style="grid-template-columns:1.6fr 1fr"><table class="lc cmp" id="pTab"></table>
+    <div class="col"><div class="c bad"><span class="t">A regra dele</span><p>Manter no mínimo <b>R$ 1.000</b> em caixa, todos os dias.</p></div>
+      <p class="nota">Previsões, taxa e DAS são <span class="hip">hipótese</span>. Cada entrada foi lançada no último dia do seu período.</p>
+      <p class="nota ok rev" id="pRes"></p></div></div></div></section>
+
+<!-- 38 Dinâmica: votação dos dilemas (só professor) -->
+<section class="slide" id="s-din-dil" data-soprof="1"><div class="stage"><div class="split"><div class="col"><span class="chip-t din">Dinâmica em duplas · votação</span><h2>Como vamos decidir</h2>
+  <ol class="passos"><li class="rev">Leiam o dilema na tela. A dupla tem <b>2 minutos</b> para decidir.</li><li class="rev">Anotem no verso da folha: <b>decisão, conta e porquê</b>.</li><li class="rev">Votação com a mão: <b>A, B ou C</b>. Uma dupla de cada voto defende em 30 segundos.</li><li class="rev">Só então a conta aparece no telão.</li></ol></div>
+  <div class="c ok" style="align-items:center;text-align:center;gap:.6em;padding:1.2em"><span class="k">Duplas · 25 min · 4 dilemas</span>
+    <div class="timer" data-s="120"><span class="tm">02:00</span><div class="row"><button type="button" data-tm="go">Iniciar</button><button type="button" class="sec" data-tm="reset">Zerar</button></div></div></div></div></div></section>
+
+<!-- 39 Dilema 1 -->
+<section class="slide" id="s-dil1"><div class="stage"><div class="split top"><div class="col"><span class="chip-t dil">Dilema 1 de 4 · hoje é 10/02</span><h2>Desconto para pagar antes</h2>
+  <p>A Moto Peças dá <b>6% de desconto</b> se ele pagar <b>hoje</b> o boleto de <b>R$ 1.200</b> que vence em 18/02: paga <b>R$ 1.128</b>.</p>
+  <div class="c rev"><p><b>A</b> · Paga hoje e economiza R$ 72.</p></div>
+  <div class="c rev"><p><b>B</b> · Paga no dia 18, sem desconto.</p></div>
+  <div class="c rev"><p><b>C</b> · Tenta pagar no dia 13, com o desconto.</p></div></div>
+  <div class="col"><table class="cmp rev" id="d1Tab"></table>
+    <p class="nota bad rev">Pagando hoje, o caixa vai a <b>R$ 902</b>: R$ 98 abaixo do mínimo.</p>
+    <p class="nota ok rev">6% em 8 dias é um ótimo desconto. Se a Moto Peças aceitar o <b>dia 13</b>, depois de entrar o dinheiro dos serviços, o menor saldo fica em <b id="d1c"></b>.</p></div></div></div></section>
+
+<!-- 40 Dilema 2 -->
+<section class="slide" id="s-dil2"><div class="stage"><div class="split top"><div class="col"><span class="chip-t dil">Dilema 2 de 4 · hoje é 10/02</span><h2>A retirada</h2>
+  <p>Ele precisa de <b>R$ 800</b> para o material escolar dos filhos.</p>
+  <div class="c rev"><p><b>A</b> · Tira os R$ 800 hoje.</p></div>
+  <div class="c rev"><p><b>B</b> · Espera a pousada pagar, no dia 20.</p></div>
+  <div class="c rev"><p><b>C</b> · Tira hoje e ainda paga o boleto com desconto.</p></div>
+  <p class="nota rev">E a pergunta que importa: <b>quanto ele pode tirar hoje, no máximo?</b></p></div>
+  <div class="col"><table class="cmp rev" id="d2Tab"></table>
+    <p class="nota ok rev" id="d2Max"></p>
+    <p class="nota bad rev">As duas coisas juntas levam o caixa a <b>R$ 102</b>. Não dá: <b>tem que escolher</b>.</p></div></div></div></section>
+
+<!-- 41 Dilema 3 -->
+<section class="slide" id="s-dil3"><div class="stage"><div class="split top"><div class="col"><span class="chip-t dil">Dilema 3 de 4 · hoje é 10/02</span><h2>O serviço grande</h2>
+  <p>Um cliente quer reformar o motor: <b>R$ 2.000 em 4x</b> no cartão (taxa 3% <span class="hip">hipótese</span>, 1ª parcela em março). As peças custam <b>R$ 900 à vista, hoje</b>.</p>
+  <div class="c rev"><p><b>A</b> · Aceita: ganha R$ 1.040 no serviço.</p></div>
+  <div class="c rev"><p><b>B</b> · Aceita e tira os R$ 800 da retirada.</p></div>
+  <div class="c rev"><p><b>C</b> · Aceita, pedindo sinal de 50%.</p></div></div>
+  <div class="col"><table class="cmp rev" id="d3Tab"></table>
+    <p class="nota rev">Recebe R$ 1.940 só de março a junho; as peças saem hoje. <b>Serviço que dá lucro pode apertar o caixa.</b></p>
+    <p class="nota ok rev">Com <b>sinal de R$ 1.000</b>, o caixa de hoje fica em <b>R$ 2.130</b>.</p></div></div></div></section>
+
+<!-- 42 Dilema 4 -->
+<section class="slide" id="s-dil4"><div class="stage"><span class="chip-t dil">Dilema 4 de 4 · fechamento</span><h2>Se você fosse o Seu Ednaldo, qual combinação?</h2>
+  <div class="grid g3" id="d4Cards"></div>
+  <p class="nota rev">Lucro e caixa são decisões diferentes: o desconto e o serviço <b>aumentam o lucro</b>; a retirada <b>não muda o lucro</b>, mas tira caixa. A pergunta do caixa é sempre a mesma: <b>em que dia aperta?</b></p></div></section>
+
+<!-- 43 Decidir: Mercadinho (atividade 3) -->
+<section class="slide" id="s-decide"><div class="stage" id="decide"><span class="k">Decidir · atividade 3 · de volta à Dona Rita</span><h2>Mercadinho atrasou. O que fazer?</h2>
   <p class="lead">Cenário: o Mercadinho paga só no dia 26 e o caixa fica <b>− R$ 315 no dia 20</b>. Escolha uma ação e um indicador.</p>
   <div class="grid g2">
     <div class="col"><h3>Ação</h3>
@@ -193,8 +500,25 @@ label{cursor:pointer}
       <button class="opt rev" data-g="ind" data-v="atraso">Dias de atraso dos clientes que compram a prazo</button></div></div>
   <p class="fb" id="dFb">Escolha uma ação e um indicador.</p></div></section>
 
-<!-- 14 Monitorar -->
-<section class="slide"><div class="stage"><span class="k">Monitorar</span><h2>Três indicadores para a semana</h2>
+<!-- 44 frase -->
+<section class="slide" id="s-f5"><div class="stage" style="align-items:center;text-align:center"><img class="marca" src="simbolo-lotus.png" alt="">
+  <p class="big-q">Antes de pagar, de tirar ou de aceitar: <u>em que dia aperta?</u></p><p class="lead rev">Fechamento do bloco 5</p></div></section>
+
+<!-- ===================== BLOCO 6 · MONITORAR ===================== -->
+<section class="slide" id="s-b6"><div class="stage"><div class="split"><div class="col"><div class="bl"><span class="bl-n">BLOCO 6</span><span class="bl-h">21h35 – 22h00</span></div>
+  <h1>Monitorar</h1><p class="lead">Quem olha o caixa toda semana descobre o problema antes de ele chegar.</p></div>
+  <figure class="foto"><img src="assets/aula-01/03-formalizacao-documentos.webp" alt="Comerciante lê documentos da loja no balcão, com pastas e calculadora à frente" loading="lazy" width="1672" height="941"></figure></div></div></section>
+
+<!-- 46 Duas segundas-feiras -->
+<section class="slide" id="s-segundas"><div class="stage"><span class="k">Monitorar · o painel de segunda-feira</span><h2>Duas segundas-feiras da Dona Rita</h2>
+  <div class="grid g2">
+    <div class="rev"><div class="doc"><span class="dt">Segunda, 04/01 · próximos 15 dias</span><span class="ln"><span>Saldo hoje</span><b>R$ 5.500</b></span><span class="ln"><span>Entradas</span><b>R$ 3.000</b></span><span class="ln"><span>Saídas</span><b>R$ 4.850</b></span><span class="ln"><span>Menor saldo</span><b>R$ 2.300 em 05/01</b></span><span class="ln"><span>Sinal</span><span class="sem verde">Verde</span></span></div></div>
+    <div class="rev"><div class="doc"><span class="dt">Segunda, 11/01 · próximos 15 dias</span><span class="ln"><span>Saldo hoje</span><b>R$ 1.100</b></span><span class="ln"><span>Entradas</span><b>R$ 0 · Mercadinho só em 26/01</b></span><span class="ln"><span>Saídas</span><b>R$ 3.415</b></span><span class="ln"><span>Menor saldo</span><b>− R$ 2.315 em 25/01</b></span><span class="ln"><span>Sinal</span><span class="sem verm">Vermelho: falta em 20/01</span></span></div></div></div>
+  <p class="nota rev">Na segunda 11/01 ela ainda tem <b>9 dias</b> para agir: cobrar o Mercadinho, antecipar a maquininha (com custo) ou renegociar.</p>
+  <div class="grid g2"><p class="nota rev">Pergunta: adiar só o Atacado Madeira (dia 25) <b>resolve?</b></p><p class="nota bad rev"><b>Não</b>: o DAS do dia 20 já deixa o caixa em − R$ 315.</p></div></div></section>
+
+<!-- 47 Monitorar -->
+<section class="slide" id="s-monitorar"><div class="stage"><span class="k">Monitorar</span><h2>Três indicadores para a semana</h2>
   <div class="grid g3">
     <div class="c ok rev"><span class="t">Menor saldo previsto</span><p>Olhe os próximos 15 dias. Se ficar abaixo de zero, aja antes.</p></div>
     <div class="c gold rev"><span class="t">Atraso de recebimento</span><p>Quantos dias, em média, os clientes demoram além do combinado.</p></div>
@@ -202,15 +526,34 @@ label{cursor:pointer}
   <p class="nota ok rev">Rotina: toda segunda, atualize o fluxo, compare previsto × realizado e registre a decisão.</p>
   <p class="nota rev">Lembrete: o lucro do Comércio Nova Olinda <b>ainda não pode ser calculado</b>. Ele volta na Aula 03 (custos) e na Aula 04 (DRE).</p></div></section>
 
-<!-- 15 Atividade 4 avaliação -->
-<section class="slide"><div class="stage" data-quiz="q3"><span class="k">Atividade 4 · avaliação final</span><div class="quiz"></div></div></section>
+<!-- 48 Atividade 4 avaliação -->
+<section class="slide" id="s-q3"><div class="stage" data-quiz="q3"><span class="k">Atividade 4 · avaliação final</span><div class="quiz"></div></div></section>
 
-<!-- 16 Encerramento / QR -->
-<section class="slide"><div class="stage"><span class="k">Encerramento · feedback</span><h2>Leve o fluxo de caixa para o seu negócio</h2>
+<!-- 49 Flashcards -->
+<section class="slide" id="s-flash"><div class="stage"><span class="k">Flashcards · Aula 02</span><h2>Revisão rápida</h2>
+  <div class="flash"><div class="fc-top"><span class="chip-t din">Turma toda · resposta em voz alta</span><b class="fc-n"></b></div>
+    <div class="fcard" role="button" tabindex="0" title="Clique para virar a carta"><span class="k">Pergunta</span><p class="fc-q"></p><div class="fc-a"><span class="k">Resposta</span><p></p></div></div>
+    <div class="row fc-nav"><button type="button" class="sec" data-fcp="-1">◀ Carta</button><div class="fc-dots"></div><button type="button" class="sec" data-fcp="1">Carta ▶</button></div></div></div></section>
+
+<!-- 50 Desafio para casa: Kátia -->
+<section class="slide" id="s-casa"><div class="stage"><span class="k">Desafio extra · para casa</span><h2>O caderno da Kátia</h2>
+  <div class="split"><div class="col"><p class="lead">A Kátia tem o <b>Açaí Boto Rosa</b>. As anotações da 1ª quinzena de janeiro estão fora de ordem, com empréstimo, freezer parcelado, encomenda com sinal e maquininha.</p>
+    <ol class="passos"><li class="rev">Montem o fluxo de 01 a 15/01 na folha impressa.</li><li class="rev">Respondam o verso: o que ficou de fora, vendeu × entrou, e se não houvesse o empréstimo?</li><li class="rev">Tragam amanhã: a conferência é no começo da Aula 03.</li></ol></div>
+    <div class="c gold"><span class="t">Dica</span><p>Use as mesmas regras do Seu Ednaldo: <b>só entra no fluxo o dinheiro que se moveu</b>, no dia em que se moveu.</p></div></div></div></section>
+
+<!-- 51 Encerramento / QR -->
+<section class="slide" id="s-encerra"><div class="stage"><span class="k">Encerramento · feedback</span><h2>Leve o fluxo de caixa para o seu negócio</h2>
   <div class="grid g2" style="align-items:center">
     <div class="col"><p class="rev">1. Registre venda, vencimento e recebimento.</p><p class="rev">2. Projete as próximas semanas.</p><p class="rev">3. Decida antes de faltar.</p><p class="rev">4. Acompanhe um indicador.</p>
       <p class="nota" id="resumoProg"></p></div>
-    <div class="qr" id="qr">Abra esta aula no celular: use o endereço da página.</div></div></div></section>
+    <div class="qr" id="qr" data-soprof="1">Abra esta aula no celular: use o endereço da página.</div></div></div></section>
+
+<!-- 52 Fim -->
+<section class="slide" id="s-fim"><div class="stage"><img class="marca" src="simbolo-lotus.png" alt="">
+  <img class="logo-capa" src="logo-lotus.png" alt="Instituto Lótus" width="200" height="96">
+  <p class="big-q">Vendeu não é recebeu. Quem olha o caixa antes, <u>decide antes</u>.</p>
+  <p class="lead">Obrigado pela noite. Amanhã, às 18h: <b>Aula 03 · Custos e preços</b>.</p>
+  <p class="nota rev">Juntos, construímos histórias e transformações reais.</p></div></section>
 </main>
 <footer class="ctrl"><button class="sec" id="ant">◀ Anterior</button><span class="pos" id="pos"></span><button id="prox">Próximo ▶</button></footer>
 
@@ -220,12 +563,14 @@ label{cursor:pointer}
 (function(){
 var $=function(i){return document.getElementById(i)};
 var brl=function(v){return (v<0?'− ':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var n0=function(v){return Math.abs(v).toLocaleString('pt-BR')},sd=function(v){return (v<0?'− ':'')+n0(v)},fev=function(d){return String(d).padStart(2,'0')+'/02'};
 var dt=function(d){return d<=31?String(d).padStart(2,'0')+'/01':String(d-31).padStart(2,'0')+'/02'};
 // Progresso só neste aparelho (localStorage), separado por aluno. Gravação no Apps Script/planilha NÃO está ligada nesta entrega.
 // A identidade vem da sessão da Aula 01 (somente leitura de id e nome; o token nunca é usado aqui).
 // A chave da Aula 02 é própria ("ges2-a02-...") e nunca toca nos dados da Aula 01 ("ges2-gfpn-...").
 function alunoAtual(){try{var v=sessionStorage.getItem('ges2-gfpn-ses')||localStorage.getItem('ges2-gfpn-ses'),s=v&&JSON.parse(v);
   if(s&&s.aluno&&/^[A-Za-z0-9_-]{1,40}$/.test(String(s.aluno.id))&&(!s.expira||s.expira>Date.now()))return {id:String(s.aluno.id),nome:String(s.aluno.nome||s.aluno.id)}}catch(e){}return null}
+var AULA='a02',PROF=false;try{PROF=new URLSearchParams(location.search).has('prof')}catch(e){}
 var ALUNO=alunoAtual(),KEY=ALUNO?'ges2-a02-progresso-'+ALUNO.id:null,st={};
 // Sem sessão válida da Aula 01 nada é gravado no aparelho (só memória da aba); remove a chave anônima compartilhada de versões anteriores.
 try{localStorage.removeItem('ges2-a02-progresso-anonimo')}catch(e){}
@@ -235,24 +580,31 @@ $('quem').textContent=ALUNO?'Aluno: '+ALUNO.nome+' ('+ALUNO.id+')':'Sem login da
 function salvar(){if(!KEY)return;var a=alunoAtual();if(!a||a.id!==ALUNO.id)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 // ---- navegação, escala e tema
-var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,deck=$('deck');
+// TODOS = todos os slides da versão da aula; na versão de estudo saem os marcados com data-soprof.
+// st.slide guarda sempre o número do slide na versão da aula (índice em TODOS), então o progresso é o mesmo nas duas versões.
+var TODOS=[].slice.call(document.querySelectorAll('.slide')),slides=TODOS.slice(),i=0,deck=$('deck'),ESTUDO=false;
 function ajusta(){if(window.innerWidth<=700){deck.style.setProperty('--s',1);slides.forEach(function(sl){sl.firstElementChild.style.margin=''});return}
   var s=Math.min(deck.clientWidth/1280,deck.clientHeight/720),w=deck.clientWidth/s;deck.style.setProperty('--s',s);deck.style.setProperty('--w',w+'px');
   slides.forEach(function(sl){var g=sl.firstElementChild;g.style.marginLeft=g.style.marginRight='-'+(w*(1-s)/2)+'px';g.style.marginTop=g.style.marginBottom='-'+(720*(1-s)/2)+'px'})}
 // Como na Aula 01: ao entrar num slide indo para a frente, os .rev começam escondidos e aparecem um a cada "Próximo";
 // só depois de revelar tudo o "Próximo" passa de slide. "Anterior" volta ao slide anterior já todo revelado.
-function ir(n,voltando){i=Math.max(0,Math.min(slides.length-1,n));slides[i].querySelectorAll('.rev').forEach(function(r){r.classList.toggle('vis',!!voltando)});
+// Versão de estudo: cada slide já abre completo e o "Próximo" sempre troca de slide.
+function ir(n,voltando){i=Math.max(0,Math.min(slides.length-1,n));slides[i].querySelectorAll('.rev').forEach(function(r){r.classList.toggle('vis',!!voltando||ESTUDO)});
   slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});
   $('pos').textContent=(i+1)+' / '+slides.length;$('prog').style.width=((i+1)/slides.length*100)+'%';botoes();
-  st.slide=i;salvar();if(i===slides.length-1)resumo()}
+  st.slide=TODOS.indexOf(slides[i]);salvar();
+  if(slides[i].querySelector('.flash')){fc.i=voltando?FC.length-1:0;fc.r=voltando?1:0;fcMostra()}
+  if(slides[i].querySelector('#resumoProg'))resumo();desenhaQR(slides[i])}
 // no último slide o Próximo só desliga quando não há mais nada para revelar
 function botoes(){$('ant').disabled=i===0;$('prox').disabled=i===slides.length-1&&!slides[i].querySelector('.rev:not(.vis)')}
 function avancar(){var n=slides[i].querySelector('.rev:not(.vis)');
   if(n){n.classList.add('vis');if(window.innerWidth<=700&&n.scrollIntoView)n.scrollIntoView({block:'nearest',behavior:'smooth'});botoes();return}
+  // flashcards (versão da aula): Próximo vira a carta; de novo, passa para a seguinte; depois da última, troca de slide
+  if(!ESTUDO&&slides[i].querySelector('.flash')&&!(fc.i===FC.length-1&&fc.r)){if(!fc.r)fc.r=1;else{fc.i++;fc.r=0}fcMostra();return}
   if(i<slides.length-1)ir(i+1)}
 function voltar(){if(i>0)ir(i-1,true)}
 $('ant').onclick=voltar;$('prox').onclick=avancar;
-document.addEventListener('keydown',function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+document.addEventListener('keydown',function(e){if((document.body&&document.body.classList.contains('esperando'))||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!/BUTTON/.test(e.target.tagName))){e.preventDefault();avancar()}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();voltar()}});
 window.addEventListener('resize',ajusta);
@@ -266,14 +618,18 @@ function cartao(){var d=$('cD').value;
   $('cTaxa').textContent=brl(-r.taxa)+' ('+r.taxaPct+'%)';$('cLiq').textContent=brl(r.liquido);$('cDia').textContent=A2.formatarData(r.dataRecebimento)}
 ['cV','cT','cD'].forEach(function(x){$(x).addEventListener('input',cartao)});cartao();
 
+// ---- tabelas montadas linha a linha (cada linha é um .rev; os números vêm de aula-02-calculos.js)
+function linhas(f,fmt,rev,limite){return f.linhas.filter(function(l){return !limite||limite(l)}).map(function(l){return '<tr'+(rev?' class="rev"':'')+'><td>'+fmt(l.dia)+'</td><td>'+l.nome+'</td><td class="r">'+(l.valor>0?n0(l.valor):'')+'</td><td class="r">'+(l.valor<0?n0(l.valor):'')+'</td><td class="r'+(l.saldo<0?' neg':'')+'">'+sd(l.saldo)+'</td></tr>'}).join('')}
+var CAB='<tr><th>Dia</th><th>Histórico</th><th class="r">Entrada</th><th class="r">Saída</th><th class="r">Saldo</th></tr>';
+
 // ---- fluxo diário
 function fluxoDia(){var ev=A2.AGENDA_JAN.map(function(e){return {dia:e.dia,nome:e.nome,valor:e.valor}});
   ev.forEach(function(e){if(/Mercadinho/.test(e.nome)){e.dia=+$('fAt').value;if(e.dia!==7)e.nome+=' (fora do prazo)'}
     if($('fAn').checked&&/Maquininha/.test(e.nome)){var a=A2.antecipar(e.valor);e.dia=19;e.valor=a.liquido;e.nome='Maquininha antecipada (custo '+brl(a.custo)+')'}
     if($('fRn').checked&&/Rio Negro/.test(e.nome)){e.dia=26;e.nome+=' (renegociado)'}});
   var f=A2.fluxo(A2.SALDO_31_12,ev);
-  $('fTab').innerHTML='<tr><th>Dia</th><th>Movimento</th><th class="r">Valor</th><th class="r">Saldo</th></tr><tr><td>31/12</td><td>Saldo inicial</td><td class="r"></td><td class="r">'+brl(A2.SALDO_31_12)+'</td></tr>'+
-    f.linhas.map(function(l){return '<tr><td>'+dt(l.dia)+'</td><td>'+l.nome+'</td><td class="r">'+brl(l.valor)+'</td><td class="r'+(l.saldo<0?' neg':'')+'">'+brl(l.saldo)+'</td></tr>'}).join('');
+  // tabela compacta (sem R$ e centavos) para caber em 1024x600 com os controles ao lado
+  $('fTab').innerHTML=CAB+'<tr><td>31/12</td><td>Saldo inicial</td><td></td><td></td><td class="r">'+n0(A2.SALDO_31_12)+'</td></tr>'+linhas(f,dt,0);
   $('fRes').classList.remove('bad','ok');$('fRes').classList.add(f.primeiraFalta?'bad':'ok');
   $('fRes').innerHTML=f.primeiraFalta?'<b>Falta de caixa de '+brl(-f.primeiraFalta.saldo)+' em '+dt(f.primeiraFalta.dia)+'.</b> Menor saldo: '+brl(f.menorSaldo)+'.':'<b>Não falta caixa.</b> Menor saldo: '+brl(f.menorSaldo)+' em '+dt(f.diaMenor)+'.'}
 ['fAt','fAn','fRn'].forEach(function(x){$(x).addEventListener('input',fluxoDia)});fluxoDia();
@@ -281,6 +637,43 @@ function fluxoDia(){var ev=A2.AGENDA_JAN.map(function(e){return {dia:e.dia,nome:
 // ---- fluxo mensal
 (function(){var m=A2.mensal(5500,[{mes:'Janeiro',entradas:8000,saidas:7815},{mes:'Fevereiro (hipótese)',entradas:14000,saidas:12500},{mes:'Março (hipótese)',entradas:15000,saidas:12800}]);
   $('mTab').innerHTML='<tr><th>Mês</th><th class="r">Entradas</th><th class="r">Saídas</th><th class="r">Saldo final</th></tr>'+m.map(function(x){return '<tr><td>'+x.mes+'</td><td class="r">'+brl(x.entradas)+'</td><td class="r">'+brl(x.saidas)+'</td><td class="r">'+brl(x.saldo)+'</td></tr>'}).join('')})();
+
+// janeiro sem surpresas
+(function(){var f=A2.fluxo(A2.SALDO_31_12,A2.AGENDA_JAN);
+  $('jTab').innerHTML=CAB+'<tr><td>31/12</td><td>Saldo inicial</td><td></td><td></td><td class="r">'+n0(A2.SALDO_31_12)+'</td></tr>'+linhas(f,dt,1);
+  $('jRes').innerHTML='Menor saldo: <b>R$ '+n0(f.menorSaldo)+' em '+dt(f.diaMenor)+'</b>, depois de pagar o Atacado Madeira.'})();
+// a virada: lote de bebidas de R$ 2.500 em 02/01 (hipótese)
+(function(){var f=A2.fluxo(A2.SALDO_31_12,A2.AGENDA_JAN.concat([{dia:2,nome:'Lote de bebidas à vista',valor:-2500}]));
+  $('vTab').innerHTML=CAB+'<tr><td>31/12</td><td>Saldo inicial</td><td></td><td></td><td class="r">'+n0(A2.SALDO_31_12)+'</td></tr>'+linhas(f,dt,1);
+  var neg=f.linhas.filter(function(l){return l.saldo<0});
+  $('vRes').innerHTML='Falta dinheiro já em <b>'+dt(f.primeiraFalta.dia)+'</b> (− R$ '+n0(f.primeiraFalta.saldo)+') e de novo em <b>'+dt(f.diaMenor)+'</b> (− R$ '+n0(f.menorSaldo)+').'})();
+// livro caixa da Oficina Duas Rodas (correção)
+(function(){var O=A2.OFICINA,f=A2.fluxo(O.saldoInicial,O.livro),te=0,ts=0;O.livro.forEach(function(e){if(e.valor>0)te+=e.valor;else ts-=e.valor});
+  $('oTab1').innerHTML=CAB+'<tr class="rev"><td>01/02</td><td>Saldo inicial</td><td></td><td></td><td class="r">'+n0(O.saldoInicial)+'</td></tr>'+linhas(f,fev,1,function(l){return l.dia<=5});
+  $('oTab2').innerHTML=CAB+'<tr><td>05/02</td><td>Saldo que veio da parte 1</td><td></td><td></td><td class="r">'+n0(f.linhas.filter(function(l){return l.dia<=5}).pop().saldo)+'</td></tr>'+linhas(f,fev,1,function(l){return l.dia>5})+
+    '<tr class="tot rev"><td></td><td>Totais (sem o saldo inicial)</td><td class="r">'+n0(te)+'</td><td class="r">'+n0(ts)+'</td><td class="r">'+n0(f.saldoFinal)+'</td></tr>';
+  $('oConf').innerHTML='Conferência: '+n0(O.saldoInicial)+' + '+n0(te)+' − '+n0(ts)+' = <b>R$ '+n0(f.saldoFinal)+'</b>.';
+  $('oMenor').innerHTML='Menor saldo: <b>R$ '+n0(f.menorSaldo)+' no dia '+fev(f.diaMenor)+'</b>, depois do boleto de janeiro.'})();
+// previsão de 10 a 20/02 e dilemas (projeções de aula-02-calculos.js)
+(function(){var O=A2.OFICINA,s10=A2.fluxo(O.saldoInicial,O.livro).saldoFinal,f=A2.fluxo(s10,O.previsao);
+  $('pTab').innerHTML=CAB+'<tr><td>10/02</td><td>Saldo do livro caixa</td><td></td><td></td><td class="r">'+n0(s10)+'</td></tr>'+linhas(f,fev,1);
+  $('pRes').innerHTML='Sem nenhuma decisão nova, o menor saldo é <b>R$ '+n0(Math.min(s10,f.menorSaldo))+'</b> (hoje, 10/02). Folga sobre o mínimo: <b>R$ '+n0(Math.min(s10,f.menorSaldo)-O.minimo)+'</b>.';
+  function tab(id,cols){var P=cols.map(function(c){return A2.projetarOficina(c.ex,c.sb)});
+    function cel(v){return '<td class="r'+(v<O.minimo?' abaixo':'')+'">'+sd(v)+'</td>'}
+    $(id).innerHTML='<tr><th>Dia</th>'+cols.map(function(c){return '<th class="r">'+c.t+'</th>'}).join('')+'</tr>'+
+      O.dias.map(function(d,k){return '<tr><td>'+fev(d)+'</td>'+P.map(function(p){return cel(p.saldos[k])}).join('')+'</tr>'}).join('')+
+      '<tr class="tot"><td>Menor</td>'+P.map(function(p){return cel(p.menor)}).join('')+'</tr>';return P}
+  var DESC={dia:10,nome:'Boleto com 6% de desconto',valor:-1128},RET={dia:10,nome:'Retirada',valor:-800},PECAS={dia:10,nome:'Peças do motor',valor:-900},SINAL={dia:10,nome:'Sinal de 50%',valor:1000};
+  tab('d1Tab',[{t:'Sem decidir',ex:[]},{t:'Paga hoje',ex:[DESC],sb:1}]);
+  $('d1c').textContent='R$ '+n0(A2.projetarOficina([{dia:13,valor:-1128}],1).menor);
+  tab('d2Tab',[{t:'Sem decidir',ex:[]},{t:'Tira 800',ex:[RET]},{t:'Tira + desconto',ex:[RET,DESC],sb:1}]);
+  var mx=A2.projetarOficina([]).menor-O.minimo;
+  $('d2Max').innerHTML='Cabe: o menor saldo fica em R$ '+n0(A2.projetarOficina([RET]).menor)+'. O máximo hoje é <b>R$ '+n0(mx)+'</b>: menor saldo previsto ('+n0(mx+O.minimo)+') menos o mínimo ('+n0(O.minimo)+').';
+  tab('d3Tab',[{t:'Só o serviço',ex:[PECAS]},{t:'+ retirada',ex:[PECAS,RET]},{t:'Com sinal',ex:[PECAS,SINAL]}]);
+  var C4=[['Desconto no dia 13 + retirada de R$ 800','se a Moto Peças aceitar o dia 13',[{dia:13,valor:-1128},RET],1],
+          ['Serviço com sinal de 50% + retirada de R$ 800','o resto do serviço vem no cartão, a partir de março',[PECAS,SINAL,RET],0],
+          ['Tudo hoje: desconto, retirada e serviço sem sinal','a tentação de resolver tudo de uma vez',[DESC,RET,PECAS],1]];
+  $('d4Cards').innerHTML=C4.map(function(c){var p=A2.projetarOficina(c[2],c[3]);return '<div class="c '+(p.cabe?'ok':'bad')+' rev"><span class="t">'+c[0]+'</span><p>'+c[1]+'.</p><p>Menor saldo: <b class="num">'+sd(p.menor)+'</b></p><p><b>'+(p.cabe?'Cabe na régua de R$ 1.000':'Fura a régua')+'</b></p></div>'}).join('')})();
 
 // ---- ciclo e NCG
 function giro(){var a=+$('pme').value||0,b=+$('pmr').value||0,c=+$('pmp').value||0,d=+$('des').value||0,k=A2.ciclo(a,b,c),n=A2.ncg(d,k.financeiro);
@@ -299,6 +692,15 @@ q2:[
  {t:'Estoque 30 dias, receber em 20 e pagar em 15 (hipóteses). Qual é o ciclo financeiro?',o:['35 dias','65 dias','50 dias'],c:0,e:'Certo. 30 + 20 − 15 = 35 dias. O 50 é o ciclo operacional (30 + 20), antes de descontar o prazo do fornecedor.'},
  {t:'Com gasto de R$ 250 por dia e ciclo de 35 dias, qual é a NCG?',o:['R$ 8.750','R$ 285','R$ 5.500'],c:0,e:'Certo. 250 × 35 = R$ 8.750. Com R$ 5.500 em caixa, faltam R$ 3.250 de capital de giro (hipótese).'},
  {t:'Qual ação reduz a NCG sem pedir empréstimo?',o:['Receber os clientes em 10 dias em vez de 20','Aumentar o estoque','Pagar o fornecedor antes'],c:0,e:'Certo. Receber 10 dias antes reduz o ciclo para 25 dias: NCG de R$ 6.250, R$ 2.500 a menos.'}],
+q4:[
+ {t:'Venda de R$ 400 em dinheiro no balcão, em 04/01.',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:0,e:'Certo. Dinheiro na mão: entra no caixa no mesmo dia, 04/01.'},
+ {t:'Venda de R$ 600 no crédito à vista em 20/01 (cai em 30 dias, hipótese).',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:1,e:'Certo. A venda é de janeiro, mas o dinheiro cai em 19/02: vai para o caixa de fevereiro.'},
+ {t:'Boleto de R$ 3.200 pago em 05/01, de uma compra feita em dezembro.',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:0,e:'Certo. A compra é de dezembro, mas o dinheiro sai em 05/01: é saída de janeiro.'},
+ {t:'Pedido de R$ 1.800 de bebidas para o carnaval, feito em 15/01, com boleto para 15/02.',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:1,e:'Certo. O pedido não tira dinheiro. A saída é em 15/02.'},
+ {t:'A dona põe R$ 1.000 do dinheiro dela na conta da loja, em 18/01.',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:0,e:'Certo. É entrada de caixa. Mas cuidado: não é venda nem lucro, é dinheiro do dono.'},
+ {t:'Venda de R$ 300 no débito em 31/01 (cai no dia seguinte, hipótese).',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:1,e:'Certo. Cai em 01/02. Vendas do último dia do mês costumam escapar para o mês seguinte.'},
+ {t:'Orçamento de R$ 2.000 para uma festa, ainda não fechado.',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:1,e:'Certo. Orçamento não é venda nem dinheiro. Só entra na previsão quando fechar, e com a data de pagamento.'},
+ {t:'O Mercadinho São José paga em 07/01 a venda de R$ 3.000 feita em dezembro.',o:['Mexe no caixa de janeiro','Não mexe no caixa de janeiro'],c:0,e:'Certo. A venda é de dezembro (competência), mas o dinheiro entra em 07/01 (caixa).'}],
 q3:[
  {t:'Mercadinho atrasa para o dia 26. Qual o primeiro dia de falta de caixa e quanto falta?',o:['Dia 20, R$ 315','Dia 25, R$ 685','Não falta'],c:0,e:'Certo. Em 20/01 o saldo seria 2.685 − 3.000 = − R$ 315. Em 25/01 chegaria a − R$ 2.315.'},
  {t:'Antecipar R$ 5.000 da maquininha com custo de 3% (hipótese): o que acontece?',o:['Entram R$ 4.850 antes e o custo é R$ 150','Entram R$ 5.000 e não há custo','Entram R$ 5.150'],c:0,e:'Certo. 5.000 × 3% = R$ 150. Antecipar resolve a falta, mas custa. Compare com negociar prazo.'},
@@ -309,7 +711,7 @@ document.querySelectorAll('[data-quiz]').forEach(function(box){var id=box.getAtt
   // uma questão por vez (cabe em 648 px); todas acessíveis pelas abas
   var nav=document.createElement('div');nav.className='row';nav.setAttribute('role','group');nav.setAttribute('aria-label','Questões');
   function vai(n){box2.querySelectorAll('.qq').forEach(function(q){q.hidden=(+q.dataset.n!==n)});nav.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.n===n?'true':'false');x.className=(+x.dataset.n===n?'':'sec')})}
-  qs.forEach(function(q,n){var x=document.createElement('button');x.type='button';x.dataset.n=n;x.textContent='Questão '+(n+1);x.onclick=function(){vai(n)};nav.appendChild(x)});
+  qs.forEach(function(q,n){var x=document.createElement('button');x.type='button';x.dataset.n=n;x.textContent=(qs.length>4?'':'Questão ')+(n+1);x.setAttribute('aria-label','Questão '+(n+1));x.onclick=function(){vai(n)};nav.appendChild(x)});
   box2.insertBefore(nav,box2.firstChild);vai(0);
   box2.querySelectorAll('.qq').forEach(function(q){var n=+q.dataset.n;function mostra(k){q.querySelectorAll('.opt').forEach(function(b){var kk=+b.dataset.k;b.classList.toggle('certa',kk===qs[n].c);b.classList.toggle('errada',kk===k&&k!==qs[n].c)});
       q.querySelector('.fb').innerHTML=(k===qs[n].c?'✔ Certo. ':'✘ Resposta incorreta. ')+qs[n].e.replace(/^Certo\. /,'')}
@@ -326,9 +728,55 @@ document.querySelectorAll('#decide .opt').forEach(function(b){b.onclick=function
 // ---- resumo e QR
 function resumo(){var tot=0,ac=0;Object.keys(Q).forEach(function(id){Q[id].forEach(function(q,n){tot++;if(st[id]&&st[id][n]===q.c)ac++})});
   $('resumoProg').textContent='Seu resultado nas atividades: '+ac+' de '+tot+' certas. '+(KEY?'Progresso salvo só neste aparelho, na conta do aluno.':'Sem login: não foi salvo.');
-  var u=location.href.split('#')[0],q=$('qr');if(typeof QRCode!=='undefined'&&!q.dataset.ok&&/^https?:/.test(u)){q.innerHTML='';new QRCode(q,{text:u,width:200,height:200,colorDark:'#2F3F70',colorLight:'#ffffff'});q.dataset.ok=1}}
+}
+// QR para os alunos: sempre o endereço da página SEM ?prof (o aluno não deve cair na versão do professor). Não desenha na versão de estudo.
+function desenhaQR(sl){if(ESTUDO)return;var u=location.origin+location.pathname;sl.querySelectorAll('.qr').forEach(function(q){
+  if(typeof QRCode!=='undefined'&&!q.dataset.ok&&/^https?:/.test(u)){q.innerHTML='';new QRCode(q,{text:u,width:200,height:200,colorDark:'#2F3F70',colorLight:'#ffffff'});q.dataset.ok=1}})}
 
-ajusta();ir(Math.min(st.slide||0,slides.length-1));
+// ---- flashcards (revisão rápida)
+var FC=[
+ ['Vendeu R$ 3.000 a prazo em dezembro, recebe em 07/01. Em que mês entra no caixa?','Janeiro (07/01). Na competência, a venda é de dezembro.'],
+ ['Quais são as três datas de uma venda no cartão?','Venda, vencimento (quando a operadora deve pagar) e recebimento (quando cai de verdade).'],
+ ['Venda de R$ 1.000 no crédito, taxa de 3,5% (hipótese). Quanto cai?','R$ 965, em 30 dias.'],
+ ['Qual número do fluxo mostra o perigo antes de ele chegar?','O menor saldo previsto dos próximos dias, não o saldo de hoje.'],
+ ['Empréstimo de R$ 4.000 entrou na conta. É venda? É lucro?','Nenhum dos dois. É entrada de caixa, e vira dívida.'],
+ ['Ciclo financeiro: qual é a conta?','Dias de estoque + dias para receber − dias para pagar.'],
+ ['O que é a NCG?','O dinheiro que o negócio precisa para girar: gasto por dia × ciclo financeiro.'],
+ ['Antecipar R$ 5.000 com custo de 3% (hipótese): quanto entra?','R$ 4.850. Resolve a falta, mas custa R$ 150.'],
+ ['O Seu Ednaldo pode tirar quanto hoje sem furar a régua de R$ 1.000?','R$ 1.030: menor saldo previsto (2.030) menos o mínimo (1.000).'],
+ ['O caixa de março está alto. Isso prova lucro?','Não. Caixa e lucro são coisas diferentes.']];
+var fc={i:0,r:0};
+function fcMostra(){var el=document.querySelector('.flash');if(!el)return;fc.i=Math.max(0,Math.min(FC.length-1,fc.i));
+  el.classList.toggle('virada',!!fc.r);el.querySelector('.fc-q').textContent=FC[fc.i][0];el.querySelector('.fc-a p').textContent=FC[fc.i][1];
+  el.querySelector('.fc-n').textContent='Carta '+(fc.i+1)+' de '+FC.length;
+  el.querySelector('.fc-dots').innerHTML=FC.map(function(c,k){return '<i class="'+(k<fc.i||(k===fc.i&&fc.r)?'ja':k===fc.i?'on':'')+'"></i>'}).join('')}
+(function(){var el=document.querySelector('.flash');if(!el)return;var c=el.querySelector('.fcard');
+  c.onclick=function(){fc.r=fc.r?0:1;fcMostra()};c.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();c.onclick()}};
+  el.querySelectorAll('[data-fcp]').forEach(function(b){b.onclick=function(){fc.i+=+b.dataset.fcp;fc.r=0;fcMostra()}});fcMostra()})();
+
+// ---- cronômetro das dinâmicas e do intervalo
+function mmss(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tm]');if(!b)return;var t=b.closest('.timer'),tm=t.querySelector('.tm'),go=t.querySelector('[data-tm="go"]');
+  if(b.dataset.tm==='reset'){clearInterval(t._i);t._i=null;t._r=+t.dataset.s;tm.textContent=mmss(t._r);tm.classList.remove('fim');go.textContent='Iniciar';return}
+  if(t._i){clearInterval(t._i);t._i=null;go.textContent='Continuar';return}
+  if(t._r==null||t._r<=0)t._r=+t.dataset.s;tm.classList.remove('fim');go.textContent='Pausar';
+  t._i=setInterval(function(){t._r--;tm.textContent=mmss(Math.max(0,t._r));if(t._r<=0){clearInterval(t._i);t._i=null;tm.classList.add('fim');go.textContent='Iniciar'}},1000)});
+
+function iniciar(modo){ESTUDO=modo==='estudo';
+  if(ESTUDO){slides=TODOS.filter(function(s){return !s.hasAttribute('data-soprof')});
+    TODOS.forEach(function(s){if(slides.indexOf(s)<0)s.parentNode.removeChild(s)});document.body.classList.add('estudo');$('modo').hidden=false}
+  // versão da aula: volta ao slide salvo, como sempre; versão de estudo: ao slide salvo ou, se ele saiu, ao anterior
+  var k=0;if(ESTUDO)slides.forEach(function(s,j){if(TODOS.indexOf(s)<=st.slide)k=j});
+  ajusta();ir(ESTUDO?k:Math.min(st.slide||0,slides.length-1));if(document.body)document.body.classList.remove('esperando')}
+
+// Regra de liberação (igual às Aulas 03 a 05; docs/plano-aulas-03-05.md, 1.3): ?prof → sempre a versão da aula. Senão lê aulas-liberadas.json;
+// com "a02" na lista → versão de estudo. Erro, arquivo inválido ou demora de mais de 1,5 s → versão da aula.
+(function(){var feito=false;function fim(m){if(feito)return;feito=true;iniciar(m)}
+  if(PROF){fim('aula');return}
+  try{var t=setTimeout(function(){fim('aula')},1500);
+    fetch('aulas-liberadas.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+    .then(function(j){clearTimeout(t);fim(j&&Array.isArray(j.liberadas)&&j.liberadas.indexOf(AULA)>=0?'estudo':'aula')})
+    .catch(function(){clearTimeout(t);fim('aula')})}catch(e){try{clearTimeout(t)}catch(e2){}fim('aula')}})();
 })();
 </script>
 </body>
