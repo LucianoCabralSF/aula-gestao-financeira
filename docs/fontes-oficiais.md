@@ -41,3 +41,29 @@ Conferência feita em **14/12/2026, por volta das 15h04 (horário de Manaus, UTC
 - **DAS do Simples Nacional de uma ME** (o Comércio Nova Olinda): depende do faturamento dos últimos 12 meses e das tabelas da LC 123 (cálculo no PGDAS-D, feito pela contabilidade). No caso, o valor de **R$ 965,00** aparece como **"informado pela contabilidade — valor fictício"**.
 - **Regras de imposto sobre lucros distribuídos e INSS do pró-labore**: o site só diz que existem e que devem ser vistas com o contador. Não dá alíquotas.
 - **Enquadramento definitivo**: o simulador "Cabe no MEI?" faz só a triagem pelo faturamento.
+
+---
+
+# Aulas 03 a 05 (plano de 14/12/2026)
+
+Consultas feitas em **14/12/2026, entre 23h00 e 23h20 (horário de Manaus, UTC−4)**, para o plano `docs/plano-aulas-03-05.md`. Taxas mudam: **conferir de novo no dia de cada aula** (16, 17 e 18/12).
+
+| # | Fonte oficial | O que confirma | Onde entra |
+|---|---|---|---|
+| 7 | Banco Central, série SGS 432 (meta Selic definida pelo Copom): https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2026&dataFinal=31/01/2027 | Meta Selic **13,75% ao ano** desde **17/09/2026** (mudanças em 2026: 15,00 → 14,75 em 19/03 → 14,50 em 30/04 → 14,25 em 18/06 → 14,00 em 06/08 → 13,75 em 17/09). A série já mostra 13,75% até 27/01/2027 (até a próxima reunião). | Aula 05, slide 14 (nota) e questão 4 da avaliação |
+| 8 | Banco Central, série SGS 4389 (CDI anualizado): https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/3?formato=json | CDI de **13,65% ao ano** em 09, 10 e 11/12/2026. | Só referência: o rendimento de 1% ao mês do simulador é **exemplo fictício** |
+| 9 | Banco Central, séries SGS 195 (rentabilidade da poupança) e 226 (TR): https://api.bcb.gov.br/dados/serie/bcdata.sgs.195/dados/ultimos/3?formato=json e https://api.bcb.gov.br/dados/serie/bcdata.sgs.226/dados/ultimos/3?formato=json | Poupança no período de 11/12/2026 a 11/01/2027: **0,6109% no mês** (= 0,5% + TR de 0,1103%). Nos períodos que começam em 09/12 e 10/12: 0,6697% e 0,6447%. | Aula 05: "0,6% ao mês, perto do que a poupança pagou em dez/2026" |
+| 10 | Lei 8.177/1991, art. 12 (texto compilado no Planalto): https://www.planalto.gov.br/ccivil_03/leis/l8177.htm | Poupança rende a TR (inciso I) mais, **enquanto a meta Selic for superior a 8,5% ao ano, 0,5% ao mês** (inciso II, a, redação da Lei 12.703/2012); nos demais casos, **70% da meta Selic** mensalizada (II, b). § 2º e § 4º: o crédito é **mensal** para pessoas físicas e entidades sem fins lucrativos e **trimestral** para os demais depósitos. | Aula 05, slide 14 e avaliação (questão 4) |
+| 11 | Resolução CMN 4.881/2020 (site do BCB): https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/Resolu%C3%A7%C3%A3o4881.pdf | **Art. 1º**: vale para crédito a pessoas naturais e a **ME e EPP** (LC 123). **Art. 2º**: o CET é a taxa que consolida encargos e despesas. **Art. 3º**: entram amortizações, juros, **tarifas, tributos, seguros** e outras despesas. **Art. 4º**: fórmula por dias corridos (expoente dias/365); o CET é **taxa anual com duas casas decimais**. **Art. 7º**: a instituição deve informar o CET e o demonstrativo **antes da contratação**. **Art. 12**: vigência desde 01/02/2021 (revogou a Res. 3.517/2007). | Aula 05, slides 9 e 10, quiz 1 (questão 2), dinâmica 1. O script usa a fórmula do art. 4º. |
+| 12 | LC 123/2006, art. 13 (Planalto, mesmo link da fonte 1) | **Caput, I a VIII**: o DAS reúne IRPJ, IPI, CSLL, COFINS, PIS/Pasep, CPP, ICMS e ISS. **§ 1º, I**: o **IOF** é cobrado à parte. **§ 1º, V**: o **imposto de renda sobre aplicações financeiras** é cobrado à parte. | Aula 04 (nota da DRE: "os impostos do Simples já estão no DAS"); Aula 05 (o IOF existe; não se ensina alíquota) |
+
+## O que é **exemplo fictício** nas Aulas 03–05 (sem fonte, de propósito)
+- Juros do empréstimo (3% ao mês), tarifa (R$ 200), IOF (R$ 100), cheque especial (8% ao mês), preço do expositor (R$ 6.000 ou R$ 5.400 à vista), parcelamento da loja (10 × R$ 600), rendimento de 1% ao mês, energia extra (R$ 150).
+- Todos os números do Comércio Nova Olinda e das personas (estoque, CMV, preços dos produtos, preços dos concorrentes).
+- O imposto de 5% usado para formar preço é o DAS fictício de dezembro (R$ 965 ÷ R$ 20.000 = 4,825%) arredondado para cima. **Não** é alíquota oficial do Simples.
+
+## Pendente de conferência (Aulas 03–05)
+- **Alíquotas de IOF** de crédito para empresas: não consultadas (houve mudanças em 2025). O site não ensina alíquota.
+- **Imposto de renda** sobre rendimentos de aplicações e da poupança de pessoa jurídica: não consultado. O simulador mostra valores "antes de impostos".
+- **Pró-labore abaixo do salário mínimo** (R$ 1.500 < R$ 1.621) e a base mínima de contribuição ao INSS: não conferido na lei. Ver `plano-aulas-03-05.md`, seção 7.
+- Se a **Res. CMN 4.881/2020** teve alteração posterior: não verificado (lido o texto publicado pelo BCB).
