@@ -120,7 +120,22 @@
     };
   }
 
-  // Previsto × realizado (slide 20)
+  // Split payment (Reforma Tributária, IBS/CBS) · slide 16 · HIPÓTESE DE ENSINO (não é alíquota real).
+  // Hoje (hipótese do caso, como o DAS): o imposto da venda é pago no dia 20 do mês seguinte. Com vendas
+  // espalhadas pelo mês, a venda "média" é no dia 15: o imposto sai, em média, 35 dias depois da venda.
+  // Com o split, o imposto sai na liquidação do pagamento (no recebimento). Folga = 35 − prazo de recebimento.
+  // Capital de giro a mais (média) = imposto do mês × folga ÷ 30 (negativo = alívio: hoje paga antes de receber).
+  var SPLIT = { diasVencimento: 35, faltaAula02: 3250, limiteVendas: 1e9, maxAliq: 0.5, maxPrazo: 180 };
+  function split(vendas, aliq, prazo) {
+    if (!finito(vendas) || vendas < 0 || vendas > SPLIT.limiteVendas) return { erro: 'vendas' };
+    if (!finito(aliq) || aliq < 0 || aliq > SPLIT.maxAliq) return { erro: 'aliq' };
+    if (!finito(prazo) || prazo < 0 || prazo > SPLIT.maxPrazo || Math.round(prazo) !== prazo) return { erro: 'prazo' };
+    var imp = Math.round(C(vendas) * aliq), folga = SPLIT.diasVencimento - prazo, cg = Math.round(imp * folga / 30);
+    return { vendas: vendas, imposto: R(imp), liquido: R(C(vendas) - imp), folga: folga, cgMais: R(cg),
+      faltaComSplit: R(C(SPLIT.faltaAula02) + cg), nada: imp === 0 || folga === 0 };
+  }
+
+  // Previsto × realizado (slide 22)
   function desvio(orcado, realizado) {
     var a = resultado(orcado), b = resultado(realizado);
     return { orcado: a, realizado: b, vendas: realizado - orcado, mc: R(C(b.mc) - C(a.mc)), lucro: R(C(b.lucro) - C(a.lucro)) };
@@ -128,7 +143,7 @@
 
   var api = { CASO: CASO, C: C, R: R, resultado: resultado, cenarios: cenarios, juros: juros, price: price, cet: cet,
     embutidos: embutidos, reserva: reserva, saldoReserva: saldoReserva, expositor: expositor, desvio: desvio,
-    somaMeses: somaMeses, diaUTC: diaUTC, FORMAS: FORMAS };
+    somaMeses: somaMeses, diaUTC: diaUTC, FORMAS: FORMAS, SPLIT: SPLIT, split: split };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.A5 = api;
 })(typeof window !== 'undefined' ? window : this);

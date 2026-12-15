@@ -69,7 +69,7 @@
     [
       'Planilha de estudo com os números do caso Comércio Nova Olinda (empresa fictícia, valores de ensino).',
       'Células amarelas são entradas: troque pelos números do seu negócio. As outras têm fórmulas e se atualizam sozinhas.',
-      'Abas: Fluxo de caixa · Custos · Preço · DRE e PE · Indicadores · Orçamento · Juros e CET · Reserva · Expositor · Plano de ação.',
+      'Abas: Fluxo de caixa · Custos · Preço · DRE e PE · Indicadores · Orçamento · Juros e CET · Reserva · Expositor · Split payment · Plano de ação.',
       'Juros, tarifa, IOF, rendimentos, cheque especial e preço do expositor são exemplos fictícios. Taxas reais: confira no contrato.',
       'Os tributos do Simples Nacional ficam no DAS. O valor do pró-labore e o INSS são definidos com o contador.',
       'Funciona no Excel, no LibreOffice e no Google Planilhas. Metodologia do curso: Diagnosticar, Simular, Decidir, Monitorar.'
@@ -274,6 +274,23 @@
         F('IF(D' + r + '>0,$D$3/D' + r + ',"não se paga")', sob > 0 ? 5400 / sob : 'não se paga')], [S.normal, S.inR, S.R, S.R, S.R, S.R, S.N2]);
     });
     a.put('A14', 'Sobra negativa = o caixa piora todo mês enquanto paga. Pedir o expositor em comodato à distribuidora também é uma opção: depende do fornecedor.', S.nota);
+    abas.push(a);
+
+    // ---------- Split payment (Aula 05) · hipótese de ensino ----------
+    a = aba('Split payment', [70, 16]);
+    a.put('A1', 'Split payment no caixa (Aula 05) · hipótese de ensino', S.tit);
+    var spV = 15000, spA = 0.1, spP = 0, spD = 35, spImp = r2(spV * spA), spCg = r2(spImp * (spD - spP) / 30);
+    a.linha(3, ['Vendas do mês (R$)', spV], [S.normal, S.inR]);
+    a.linha(4, ['Imposto retido na venda (hipótese de ensino, não é a alíquota real)', spA], [S.normal, S.inP]);
+    a.linha(5, ['Prazo para receber (dias)', spP], [S.normal, S.inI]);
+    a.linha(6, ['Dias da venda até o imposto de hoje (venda média no dia 15; imposto no dia 20 do mês seguinte)', spD], [S.normal, S.inI]);
+    a.linha(7, ['Falta de capital de giro da Aula 02 (R$)', 3250], [S.normal, S.inR]);
+    a.linha(9, ['Imposto do mês (R$)', F('ROUND(B3*B4,2)', spImp)], [S.b, S.R]);
+    a.linha(10, ['Cai na conta no mês com o split (R$)', F('B3-B9', spV - spImp)], [S.b, S.R]);
+    a.linha(11, ['Folga de hoje (dias)', F('B6-B5', spD - spP)], [S.b, S.I]);
+    a.linha(12, ['Capital de giro a mais (R$; negativo = alívio)', F('ROUND(B9*B11/30,2)', spCg)], [S.b, S.R]);
+    a.linha(13, ['Necessidade de capital de giro com o split (R$)', F('B7+B12', 3250 + spCg)], [S.b, S.R]);
+    a.put('A15', 'O imposto total não muda: muda a data. O valor retido de verdade vai depender da alíquota, dos créditos das compras e do procedimento escolhido. Confira com o contador. Fontes: LC 214/2025, arts. 31 a 35; Res. CGIBS 6/2026, art. 33.', S.nota);
     abas.push(a);
 
     // ---------- Plano de ação (modelo em branco: nenhum dado pessoal) ----------

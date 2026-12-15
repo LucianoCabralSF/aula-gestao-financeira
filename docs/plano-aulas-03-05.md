@@ -340,6 +340,7 @@ Regra que cada aula (03–05) aplica ao abrir:
 3. Diferenciar **juros simples e compostos** e comparar ofertas de crédito pelo **CET**.
 4. Descobrir **juros embutidos** no "sem juros".
 5. Simular uma **reserva** e um **investimento de expansão**, com retorno e efeito no caixa.
+5b. Entender o **split payment** da Reforma Tributária (IBS/CBS): o que já é certo, o que está em definição e o efeito no capital de giro.
 6. Fazer o **plano de ação individual** e levar o **caderno** do curso.
 
 ### 5.2 Roteiro 18h–22h
@@ -350,12 +351,12 @@ Regra que cada aula (03–05) aplica ao abrir:
 | 19h00–19h40 | 8–10 | Simular | Juros simples × compostos; parcelas e CET; simulador de crédito |
 | 19h40–20h00 | 11–12 | Decidir | **Dinâmica 1** "Qual crédito?" (12 min); atividade 1 (quiz) |
 | 20h00–20h15 | 13 | — | Intervalo |
-| 20h15–21h00 | 14–17 | Decidir | Reserva; expositor em cenários; decisão; atividade 2 (quiz) |
-| 21h00–21h30 | 18–19 | Decidir | **Dinâmica 2** "Três cenários, um plano" (15 min); plano de ação individual |
-| 21h30–21h40 | 20 | Monitorar | Previsto × realizado |
-| 21h40–22h00 | 21–23 | Monitorar | Avaliação, flashcards, caderno e encerramento do curso |
+| 20h15–21h10 | 14–19 | Simular e Decidir | Reserva; **split payment** (explicação e simulador); expositor em cenários; decisão; atividade 2 (quiz, 4 questões) |
+| 21h10–21h35 | 20–21 | Decidir | **Dinâmica 2** "Três cenários, um plano" (15 min); plano de ação individual |
+| 21h35–21h45 | 22 | Monitorar | Previsto × realizado |
+| 21h45–22h00 | 23–25 | Monitorar | Avaliação, flashcards, caderno e encerramento do curso |
 
-### 5.3 Slides (23 na versão do professor; 19 na liberada)
+### 5.3 Slides (25 na versão do professor; 21 na liberada; split payment acrescentado em 15/12/2026)
 1. **Capa** · "Aula 05 · Planejamento". "Planejar não é adivinhar: é decidir antes, com números." Cliques: 0.
 2. **[sp] Abra a aula no celular** · QR para `aula-05.html`. Cliques: 0.
 3. **Roteiro DSDM** · Diagnosticar (onde estamos), Simular (orçamento, crédito, cenários), Decidir (expositor e plano), Monitorar (previsto × realizado). Cliques: 4.
@@ -370,15 +371,17 @@ Regra que cada aula (03–05) aplica ao abrir:
 12. **Atividade 1 · juros e crédito** (quiz, 3 questões). Cliques: 0.
 13. **[sp] Intervalo** · "Volte pensando: vale a pena pegar dinheiro emprestado para crescer?" Cliques: 1.
 14. **Simulador · reserva de capital de giro** · Meta 3.250 (a falta da Aula 02). Entradas: depósito por mês (500), rendimento ao mês (0,6%). Saídas (2 cliques): mês em que chega na meta (7º); saldo (3.563,63). Nota (1): "Em prazo curto, quem faz a reserva crescer é o depósito. Guardar rende ~0,6% ao mês; pegar emprestado custa 3% ao mês (exemplo fictício)." Nota com fonte (sem clique): poupança = 0,5% ao mês + TR quando a Selic passa de 8,5% ao ano; Selic em 13,75% ao ano (BCB, 14/12/2026). Cliques: 3.
-15. **Simulador · expositor de bebidas em três cenários** · `exemplo fictício`: expositor de R$ 6.000; energia +150/mês. Entradas: vendas a mais (1.000 / 2.000 / 3.000), forma de pagar (empréstimo 12 × 602,77; loja 10 × 600; à vista 5.400 depois de juntar 9 meses). Saídas (3 cliques): MC extra; sobra por mês com a parcela; meses para o retorno. Nota (1): "Pedir o expositor emprestado à distribuidora (comodato) também é uma opção: depende do fornecedor." Cliques: 4.
-16. **Decidir · compra ou não o expositor?** · Escolha (3 cliques revelam as opções): comprar agora com o empréstimo / comprar agora com a loja / juntar e comprar à vista / não comprar e pedir em comodato. Indicador (opções): sobra de caixa por mês; vendas de bebidas geladas por semana; total de juros pagos. Feedback por escolha (seção 5.5) + "Eu mudaria de ideia se…". Sem resposta única. Cliques: 3.
-17. **Atividade 2 · orçamento, reserva e cenários** (quiz, 3 questões). Cliques: 0.
-18. **[sp] Dinâmica 2 · Três cenários, um plano** · Cronômetro 15 min (5.6). Cliques: 0.
-19. **Meu plano de ação** · Formulário individual (fica só no aparelho): meta (o quê, quanto, até quando); 3 ações (o quê, quando, quanto custa); indicador para acompanhar; dia da revisão. Pode ser sobre o próprio negócio, um negócio da família ou uma ideia. Botão "Ver como vai sair impresso". Cliques: 0.
-20. **Monitorar · previsto × realizado** · Tabela de fevereiro: orçado 15.000 → 1.725; realizado (fictício) 14.200 → 1.449 (1); desvio −276 = 800 × 0,345 (1); pergunta (1): "O que a Dona Rita faz na semana seguinte?"; rotina (1): "toda segunda: atualizar o fluxo; todo fim de mês: DRE, PE e indicadores". Cliques: 4.
-21. **Avaliação final** (4 questões). Cliques: 0.
-22. **Flashcards** (12, dos cinco encontros). Cliques: 0.
-23. **Meu caderno e encerramento do curso** · Botões "Imprimir ou salvar PDF do meu caderno" e "Baixar a planilha do caderno". Os 4 passos do DSDM um a um (4 cliques). Cliques: 4.
+15. **Split payment: o imposto sai na hora** · Três cartões (1 clique cada): como funciona (o banco/maquininha/Pix separa o IBS e a CBS na liquidação e manda ao governo; a empresa recebe o líquido · LC 214/2025, art. 31); já é certo (está na lei; entra aos poucos, em pelo menos duas etapas · Res. CGIBS 6/2026, art. 33; 1ª etapa prevista só entre empresas, por Pix, boleto e transferência, opcional · manual preliminar do CGIBS, jun/2026); em definição (sem data oficial para todos; consumidor final e cartão em etapa posterior). Nota (1): Simples "puro" continua com IBS/CBS no DAS; quem optar pelo regime regular (híbrido) segue as regras gerais; próxima janela em março de 2027, para o 2º semestre; decidir com o contador. Nota (1): o imposto pago no mês seguinte é capital de giro emprestado sem perceber; com o split, a folga some. Rodapé (sem clique): fontes e "situação em 15/12/2026". Cliques: 5.
+16. **Simulador · split payment** · `hipótese` de ensino. Entradas: vendas do mês (15.000), imposto retido % (10, hipótese, não é alíquota real), prazo para receber em dias (0). Hoje (hipótese do caso, como o DAS): imposto pago no dia 20 do mês seguinte = em média 35 dias depois da venda. Saídas (3 cliques): cai na conta 13.500 (hoje 15.000); capital de giro a mais 1.750 (1.500 × 35 ÷ 30); boleto do dia 20 some (hoje 1.500). Nota (1): a falta de 3.250 da Aula 02 vai para 5.000. Casos: prazo 30 → +250; 35 → nada muda; 60 → alívio de 1.250; 0% ou vendas 0 → nada muda; vendas > R$ 1 bilhão, % > 50 ou prazo fora de 0–180 → aviso. Cliques: 4.
+17. **Simulador · expositor de bebidas em três cenários** · `exemplo fictício`: expositor de R$ 6.000; energia +150/mês. Entradas: vendas a mais (1.000 / 2.000 / 3.000), forma de pagar (empréstimo 12 × 602,77; loja 10 × 600; à vista 5.400 depois de juntar 9 meses). Saídas (3 cliques): MC extra; sobra por mês com a parcela; meses para o retorno. Nota (1): "Pedir o expositor emprestado à distribuidora (comodato) também é uma opção: depende do fornecedor." Cliques: 4.
+18. **Decidir · compra ou não o expositor?** · Escolha (3 cliques revelam as opções): comprar agora com o empréstimo / comprar agora com a loja / juntar e comprar à vista / não comprar e pedir em comodato. Indicador (opções): sobra de caixa por mês; vendas de bebidas geladas por semana; total de juros pagos. Feedback por escolha (seção 5.5) + "Eu mudaria de ideia se…". Sem resposta única. Cliques: 3.
+19. **Atividade 2 · orçamento, reserva e split payment** (quiz, 4 questões). Cliques: 0.
+20. **[sp] Dinâmica 2 · Três cenários, um plano** · Cronômetro 15 min (5.6). Cliques: 0.
+21. **Meu plano de ação** · Formulário individual (fica só no aparelho): meta (o quê, quanto, até quando); 3 ações (o quê, quando, quanto custa); indicador para acompanhar; dia da revisão. Pode ser sobre o próprio negócio, um negócio da família ou uma ideia. Botão "Ver como vai sair impresso". Cliques: 0.
+22. **Monitorar · previsto × realizado** · Tabela de fevereiro: orçado 15.000 → 1.725; realizado (fictício) 14.200 → 1.449 (1); desvio −276 = 800 × 0,345 (1); pergunta (1): "O que a Dona Rita faz na semana seguinte?"; rotina (1): "toda segunda: atualizar o fluxo; todo fim de mês: DRE, PE e indicadores". Cliques: 4.
+23. **Avaliação final** (4 questões). Cliques: 0.
+24. **Flashcards** (13, dos cinco encontros). Cliques: 0.
+25. **Meu caderno e encerramento do curso** · Botões "Imprimir ou salvar PDF do meu caderno" e "Baixar a planilha do caderno". Os 4 passos do DSDM um a um (4 cliques). Cliques: 4.
 
 ### 5.4 Simuladores da Aula 05
 | Slide | Simulador | Padrão | Casos extremos |
@@ -386,7 +389,8 @@ Regra que cada aula (03–05) aplica ao abrir:
 | 7 | Cenários | 12.000 / 15.000 / 18.000; meta 16.000 | abaixo do PE; ordem trocada; campo vazio |
 | 10 | Crédito (Price + CET por dias) | 6.000; 3% a.m.; 12×; custos 300 | taxa 0; custos ≥ valor; 1 parcela; 60 parcelas |
 | 14 | Reserva | 500/mês; 0,6% a.m.; meta 3.250 | depósito 0 ("nunca chega"); meta 0; rendimento 0 |
-| 15 | Expositor | +2.000; empréstimo | sobra ≤ 0 → "não se paga"; cenário pessimista com empréstimo (−407,77/mês) |
+| 16 | Split payment (hipótese) | 15.000; 10%; 0 dias | prazo 30/35/60 (+250 / 0 / alívio 1.250); 0%; vendas 0; vendas > 1 bilhão; % > 50; prazo fora de 0–180 ou quebrado |
+| 17 | Expositor | +2.000; empréstimo | sobra ≤ 0 → "não se paga"; cenário pessimista com empréstimo (−407,77/mês) |
 
 ### 5.5 Quizzes e decisão da Aula 05
 **Atividade 1 · juros e crédito** (`exemplo fictício`)
@@ -394,10 +398,11 @@ Regra que cada aula (03–05) aplica ao abrir:
 2. *Duas ofertas de empréstimo com a mesma parcela. Qual número comparar?* a) **O CET** ✔ "O CET soma juros, tarifas, impostos e seguros. O banco tem de informar antes de contratar." b) Só a taxa de juros ✘ "Tarifas e IOF ficam de fora da taxa: o CET mostra o custo inteiro." c) Só a parcela ✘ "Parcela igual com prazo maior custa mais."
 3. *Expositor: R$ 5.400 à vista ou 10 × R$ 600 "sem juros". O que é verdade?* a) **O parcelado tem juros embutidos de cerca de 2% ao mês** ✔ "Quem parcela paga R$ 600 a mais; a taxa que iguala é 1,96% ao mês." b) Tanto faz, é sem juros ✘ "Se o à vista tem desconto, o 'sem juros' tem juros." c) À vista é sempre melhor ✘ "Só se o dinheiro existir sem faltar para o capital de giro."
 
-**Atividade 2 · orçamento, reserva e cenários**
+**Atividade 2 · orçamento, reserva e split payment**
 1. *Orçamento de fevereiro: vendas de R$ 15.000, MC 34,5%, fixas 3.450. Lucro previsto?* a) **R$ 1.725** ✔ b) R$ 5.175 ✘ "Essa é a MC: faltam as fixas." c) R$ 11.550 ✘ "Isso tira só as fixas das vendas; os variáveis também saem."
 2. *Fevereiro vendeu R$ 14.200 em vez de 15.000. Quanto o lucro fica abaixo do orçado?* a) **R$ 276** ✔ "800 × 0,345." b) R$ 800 ✘ "As vendas caíram 800; o lucro cai só a MC dessas vendas." c) R$ 1.449 ✘ "1.449 é o lucro realizado, não a diferença."
 3. *Guardando R$ 500 por mês a 0,6% ao mês, em que mês a reserva passa de R$ 3.250?* a) **No 7º** ✔ "No 6º mês: 3.045,36; no 7º: 3.563,63." b) No 2º ✘ "Rendimento de 0,6% não multiplica o dinheiro." c) No 12º ✘ "Some os depósitos: 7 × 500 já passa de 3.250."
+4. *Split payment, hipótese de ensino: R$ 15.000 de vendas por mês, 10% retido, tudo recebido na hora. O imposto do mês continua R$ 1.500. Por que o caixa aperta?* a) **Porque o imposto sai na hora e some a folga de R$ 1.750 que hoje ajuda no giro** ✔ "1.500 × 35 dias ÷ 30 = 1.750. Imposto igual, data diferente: a falta de R$ 3.250 iria para R$ 5.000." b) Não aperta: o imposto é o mesmo ✘ "O total é o mesmo, mas a data muda. Hoje os R$ 1.500 ficam, em média, 35 dias no caixa." c) Porque o banco passa a cobrar uma tarifa para separar o imposto ✘ "O split não é tarifa: o banco ou a maquininha só separa o IBS e a CBS e repassa ao governo." (No site, a certa é a alternativa c.)
 
 **Decisão do expositor (feedback por escolha):**
 - Empréstimo agora: "No cenário base, o expositor se paga em cerca de 11 meses, mas a parcela de 602,77 deixa o caixa −62,77 por mês durante 1 ano. No pessimista, −407,77 por mês. Precisa da reserva antes."
@@ -421,7 +426,7 @@ Regra que cada aula (03–05) aplica ao abrir:
 > Otimista: vendas de R$ 18.000; o expositor chegou em comodato.
 > Tarefas: 1) Calculem o lucro do cenário (MC 34,5%; fixas R$ 3.450). 2) Escrevam **uma meta** com o quê, quanto, até quando e como medir. 3) Escolham **duas ações** com data e custo. 4) Escolham **um indicador** para acompanhar toda semana. 5) Apresentem em 1 minuto.
 
-### 5.7 Flashcards da Aula 05 (12, revisão do curso)
+### 5.7 Flashcards da Aula 05 (13, revisão do curso)
 1. **DSDM** → Diagnosticar, Simular, Decidir, Monitorar.
 2. **Caixa × lucro** → dinheiro disponível × resultado do período.
 3. **Fluxo de caixa** → saldo anterior + entradas − saídas, por data; olhe o menor saldo.
@@ -433,7 +438,8 @@ Regra que cada aula (03–05) aplica ao abrir:
 9. **CET** → o custo total do crédito, com juros, tarifas, impostos e seguros, em % ao ano.
 10. **"Sem juros"** → compare com o preço à vista.
 11. **Reserva** → dinheiro guardado para o capital de giro; cresce pelo depósito.
-12. **Previsto × realizado** → o desvio mostra onde agir.
+12. **Split payment** → o banco ou a maquininha separa o IBS e a CBS na hora do pagamento: entra o valor líquido e some a folga do imposto no caixa.
+13. **Previsto × realizado** → o desvio mostra onde agir.
 
 ### 5.8 Avaliação final da Aula 05 (4 questões)
 1. *Com MC de 34,5%, cada R$ 1.000 a mais de vendas aumenta o lucro em…* a) **R$ 345** ✔ b) R$ 1.000 ✘ "Os variáveis também sobem." c) R$ 655 ✘ "655 é o variável (65,5%)."

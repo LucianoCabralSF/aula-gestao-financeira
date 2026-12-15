@@ -151,7 +151,7 @@ ol.passos{margin:0;padding-left:1.4em;font-size:max(var(--min),.9em)}ol.passos l
 <section class="slide" id="a5-s3"><div class="stage"><span class="k">Roteiro de hoje · metodologia DSDM</span><h2>Diagnosticar, Simular, Decidir, Monitorar</h2>
   <div class="grid g2">
     <div class="c rev"><span class="t">1 Diagnosticar</span><p>Onde estamos: lucro de dezembro, ponto de equilíbrio e o caixa de janeiro.</p></div>
-    <div class="c gold rev"><span class="t">2 Simular</span><p>Orçamento de fevereiro, cenários, juros, parcelas e CET.</p></div>
+    <div class="c gold rev"><span class="t">2 Simular</span><p>Orçamento de fevereiro, cenários, juros, CET e o split payment de 2027.</p></div>
     <div class="c ok rev"><span class="t">3 Decidir</span><p>Comprar ou não um expositor de bebidas? E o seu plano de ação.</p></div>
     <div class="c bad rev"><span class="t">4 Monitorar</span><p>Previsto × realizado: o desvio mostra onde agir.</p></div></div></div></section>
 
@@ -259,8 +259,32 @@ ol.passos{margin:0;padding-left:1.4em;font-size:max(var(--min),.9em)}ol.passos l
   <p class="nota rev" id="rNota">Em prazo curto, quem faz a reserva crescer é o <b>depósito</b>. Guardar rende cerca de 0,6% ao mês; pegar emprestado custa 3% ao mês <span class="hip">exemplo fictício</span>.</p>
   <p class="lead">Poupança: 0,5% ao mês + TR enquanto a Selic passar de 8,5% ao ano (Lei 8.177/1991, art. 12). Selic: 13,75% ao ano (Banco Central, 14/12/2026). Valores antes de impostos.</p></div></section>
 
-<!-- 15 SIMULADOR EXPOSITOR -->
-<section class="slide" id="a5-s15"><div class="stage"><span class="k">Simular · investimento · exemplo fictício</span><h2>Expositor de bebidas: vale a pena?</h2>
+<!-- 15 SPLIT PAYMENT (Reforma Tributária) -->
+<section class="slide" id="a5-s15"><div class="stage"><span class="k">Simular · Reforma Tributária · capital de giro em 2027</span><h2>Split payment: o imposto sai na hora</h2>
+  <div class="grid g3">
+    <div class="c rev"><span class="t">Como funciona</span><p>Na venda paga por Pix, boleto ou cartão, o banco ou a maquininha separa o IBS e a CBS e manda direto ao governo. A empresa recebe o valor líquido.</p></div>
+    <div class="c ok rev"><span class="t">Já é certo</span><p>Está na lei e entra aos poucos, em pelo menos duas etapas. A 1ª etapa prevista: só entre empresas, por Pix, boleto e transferência, e opcional.</p></div>
+    <div class="c bad rev"><span class="t">Em definição</span><p>Não há data oficial para valer para todos. A venda ao consumidor final e o cartão ficam para uma etapa posterior.</p></div></div>
+  <p class="nota rev"><b>Simples Nacional:</b> no Simples “puro”, o IBS e a CBS continuam no DAS. Quem optar pelo regime regular de IBS/CBS (híbrido) segue as regras gerais. Próxima janela: março de 2027, para o 2º semestre. Decida com o contador.</p>
+  <p class="nota bad rev"><b>No caixa:</b> hoje o imposto da venda só é pago no mês seguinte e, até lá, ajuda a pagar fornecedor: é capital de giro emprestado sem perceber. Com o split, essa folga some.</p>
+  <p class="lead">LC 214/2025 (arts. 31 a 35) · Res. CGIBS 6/2026 (art. 33) · manual preliminar do CGIBS (jun/2026) · Receita Federal. Situação em 15/12/2026.</p></div></section>
+
+<!-- 16 SIMULADOR SPLIT PAYMENT -->
+<section class="slide" id="a5-s16"><div class="stage"><span class="k">Simular · split payment · hipótese de ensino</span><h2>Quanto o split aperta o caixa?</h2>
+  <p class="lead">Empresa no regime regular de IBS/CBS. Hoje: imposto pago no dia 20 do mês seguinte, como o DAS.</p>
+  <div class="grid g3">
+    <label class="campo" for="spV">Vendas do mês (R$)<input id="spV" type="text" inputmode="decimal" value="15000"></label>
+    <label class="campo" for="spA">Imposto retido (%, hipótese)<input id="spA" type="text" inputmode="decimal" value="10"></label>
+    <label class="campo" for="spP">Prazo para receber (dias)<input id="spP" type="text" inputmode="numeric" value="0"></label></div>
+  <div class="grid g3">
+    <div class="c rev"><span class="t">Cai na conta no mês</span><p class="num" id="spLiq"></p><p id="spLiqT"></p></div>
+    <div class="c bad rev" id="spCgC"><span class="t">Capital de giro a mais</span><p class="num" id="spCg"></p><p id="spCgT"></p></div>
+    <div class="c ok rev"><span class="t">Boleto do dia 20</span><p class="num" id="spBol"></p><p id="spBolT"></p></div></div>
+  <p class="nota rev" id="spN"></p>
+  <p class="lead">10% é hipótese, não a alíquota real: o retido depende da alíquota, dos créditos e do procedimento. Confira com o contador.</p></div></section>
+
+<!-- 17 SIMULADOR EXPOSITOR -->
+<section class="slide" id="a5-s17"><div class="stage"><span class="k">Simular · investimento · exemplo fictício</span><h2>Expositor de bebidas: vale a pena?</h2>
   <p class="lead">Preço R$ 6.000 (ou R$ 5.400 à vista). Energia a mais: R$ 150 por mês. Margem de contribuição: 34,5%.</p>
   <div class="row"><label class="campo" for="eV" style="flex:1">Vendas a mais por mês (R$)<input id="eV" type="text" inputmode="decimal" value="2000"></label>
     <span style="display:flex;gap:8px;align-self:flex-end;flex-wrap:wrap"><button type="button" class="sec" data-ev="1000">Pessimista</button><button type="button" class="sec" data-ev="2000">Base</button><button type="button" class="sec" data-ev="3000">Otimista</button></span>
@@ -271,8 +295,8 @@ ol.passos{margin:0;padding-left:1.4em;font-size:max(var(--min),.9em)}ol.passos l
     <div class="c ok rev"><span class="t">Retorno</span><p class="num" id="eRet"></p><p id="eRetT"></p></div></div>
   <p class="nota rev">Pedir o expositor emprestado à distribuidora (<b>comodato</b>) também é uma opção: depende do fornecedor.</p></div></section>
 
-<!-- 16 DECIDIR -->
-<section class="slide" id="a5-s16"><div class="stage" id="decide"><span class="k">Decidir · atividade 3 · não há resposta única</span><h2>Compro ou não o expositor?</h2>
+<!-- 18 DECIDIR -->
+<section class="slide" id="a5-s18"><div class="stage" id="decide"><span class="k">Decidir · atividade 3 · não há resposta única</span><h2>Compro ou não o expositor?</h2>
   <div class="grid g2">
     <div class="rev"><h3 style="margin-bottom:6px">Decisão</h3>
       <button class="opt" data-g="escolha" data-v="emp">Comprar agora com o empréstimo</button>
@@ -286,11 +310,11 @@ ol.passos{margin:0;padding-left:1.4em;font-size:max(var(--min),.9em)}ol.passos l
   <label class="campo rev" for="dMud">Eu mudaria de ideia se…<input id="dMud" type="text" maxlength="160" autocomplete="off"></label>
   <p class="fb" id="dFb" aria-live="polite"></p></div></section>
 
-<!-- 17 ATIVIDADE 2 -->
-<section class="slide" id="a5-s17"><div class="stage" data-quiz="a5q2"><span class="k">Atividade 2 · orçamento, reserva e cenários</span><div class="quiz"></div></div></section>
+<!-- 19 ATIVIDADE 2 -->
+<section class="slide" id="a5-s19"><div class="stage" data-quiz="a5q2"><span class="k">Atividade 2 · orçamento, reserva e split payment</span><div class="quiz"></div></div></section>
 
-<!-- 18 DINÂMICA 2 (só na aula) -->
-<section class="slide" id="a5-s18" data-soprof="1"><div class="stage"><span class="k">Decidir · dinâmica 2 · duplas ou trios · 15 minutos</span><h2>Três cenários, um plano</h2>
+<!-- 20 DINÂMICA 2 (só na aula) -->
+<section class="slide" id="a5-s20" data-soprof="1"><div class="stage"><span class="k">Decidir · dinâmica 2 · duplas ou trios · 15 minutos</span><h2>Três cenários, um plano</h2>
   <p class="lead">Cada grupo recebe um cenário para fevereiro. Com 2 grupos, todos fazem também o cenário base.</p>
   <div class="grid g3">
     <div class="c bad"><span class="t">Pessimista</span><p>Vendas de R$ 12.000. O Mercadinho atrasou de novo.</p></div>
@@ -299,8 +323,8 @@ ol.passos{margin:0;padding-left:1.4em;font-size:max(var(--min),.9em)}ol.passos l
   <ol class="passos"><li>Calculem o lucro do cenário (MC 34,5%; fixas R$ 3.450).</li><li>Escrevam uma meta: o quê, quanto, até quando e como medir.</li><li>Escolham duas ações, com data e custo.</li><li>Escolham um indicador para acompanhar toda semana.</li><li>Apresentem em 1 minuto.</li></ol>
   <div class="crono" data-min="15"><span class="crono-t"></span><button type="button" data-c="ini">Iniciar</button><button type="button" class="sec" data-c="zer">Zerar</button></div></div></section>
 
-<!-- 19 PLANO DE AÇÃO -->
-<section class="slide" id="a5-s19"><div class="stage plano" id="plano"><span class="k">Decidir · atividade 4 · individual</span><h2>Meu plano de ação</h2>
+<!-- 21 PLANO DE AÇÃO -->
+<section class="slide" id="a5-s21"><div class="stage plano" id="plano"><span class="k">Decidir · atividade 4 · individual</span><h2>Meu plano de ação</h2>
   <p class="lead">Sobre o seu negócio, um negócio da família ou uma ideia. Fica só neste aparelho.</p>
   <div class="grid g4">
     <label class="campo" for="pOque">Meta: o quê<input id="pOque" type="text" maxlength="120" autocomplete="off"></label>
@@ -315,8 +339,8 @@ ol.passos{margin:0;padding-left:1.4em;font-size:max(var(--min),.9em)}ol.passos l
     <label class="campo" for="pRev" style="flex:1">Dia da revisão<input id="pRev" type="text" maxlength="60" autocomplete="off"></label>
     <button type="button" id="bPrevia">Ver como vai sair impresso</button></div></div></section>
 
-<!-- 20 MONITORAR -->
-<section class="slide" id="a5-s20"><div class="stage"><span class="k">Monitorar · previsto × realizado</span><h2>Fevereiro: previsto × realizado</h2>
+<!-- 22 MONITORAR -->
+<section class="slide" id="a5-s22"><div class="stage"><span class="k">Monitorar · previsto × realizado</span><h2>Fevereiro: previsto × realizado</h2>
   <table class="lc"><tr><th></th><th class="r">Vendas</th><th class="r">Margem (34,5%)</th><th class="r">Fixas</th><th class="r">Lucro</th></tr>
     <tr><td>Orçado</td><td class="r">15.000</td><td class="r">5.175</td><td class="r">3.450</td><td class="r">1.725</td></tr>
     <tr class="rev"><td>Realizado <span class="hip">fictício</span></td><td class="r">14.200</td><td class="r">4.899</td><td class="r">3.450</td><td class="r">1.449</td></tr>
@@ -324,16 +348,16 @@ ol.passos{margin:0;padding-left:1.4em;font-size:max(var(--min),.9em)}ol.passos l
   <p class="nota rev">Pergunta para a turma: <b>o que a Dona Rita faz na semana seguinte?</b></p>
   <p class="nota ok rev"><b>Rotina:</b> toda segunda, atualizar o fluxo de caixa; todo fim de mês, DRE, ponto de equilíbrio e indicadores.</p></div></section>
 
-<!-- 21 AVALIAÇÃO -->
-<section class="slide" id="a5-s21"><div class="stage" data-quiz="a5aval"><span class="k">Avaliação final da Aula 05</span><div class="quiz"></div></div></section>
+<!-- 23 AVALIAÇÃO -->
+<section class="slide" id="a5-s23"><div class="stage" data-quiz="a5aval"><span class="k">Avaliação final da Aula 05</span><div class="quiz"></div></div></section>
 
-<!-- 22 FLASHCARDS -->
-<section class="slide" id="a5-s22"><div class="stage"><span class="k">Revisão dos cinco encontros · 12 cartões</span><h2>Flashcards</h2>
+<!-- 24 FLASHCARDS -->
+<section class="slide" id="a5-s24"><div class="stage"><span class="k">Revisão dos cinco encontros · 13 cartões</span><h2>Flashcards</h2>
   <div class="flash"><button type="button" class="fcard" id="fCard" aria-live="polite"><span class="ff" id="fFrente"></span><span class="fv" id="fVerso" hidden></span><span class="lead" id="fDica">Toque no cartão para virar.</span></button>
     <div class="row" style="justify-content:center"><button type="button" class="sec" id="fAnt">◀ Cartão</button><span class="pos" id="fPos"></span><button type="button" class="sec" id="fProx">Cartão ▶</button></div></div></div></section>
 
-<!-- 23 CADERNO E ENCERRAMENTO -->
-<section class="slide" id="a5-s23"><div class="stage"><span class="k">Monitorar · encerramento do curso</span><h2>Meu caderno e próximos passos</h2>
+<!-- 25 CADERNO E ENCERRAMENTO -->
+<section class="slide" id="a5-s25"><div class="stage"><span class="k">Monitorar · encerramento do curso</span><h2>Meu caderno e próximos passos</h2>
   <div class="grid g2" style="align-items:start">
     <div style="display:flex;flex-direction:column;gap:12px">
       <button type="button" id="bCadPdf">Imprimir ou salvar PDF do meu caderno</button>
@@ -400,7 +424,7 @@ function ir(n,voltando){i=Math.max(0,Math.min(slides.length-1,n));slides[i].quer
   slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});
   $('pos').textContent=(i+1)+' / '+slides.length;$('prog').style.width=((i+1)/slides.length*100)+'%';botoes();
   try{history.replaceState(null,'',location.pathname+location.search+'#'+slides[i].id)}catch(e){}
-  st.slideId=slides[i].id;salvar();if(slides[i].id==='a5-s23')resumo();if(slides[i].id==='a5-s2')fazQR()}
+  st.slideId=slides[i].id;salvar();if(slides[i].id==='a5-s25')resumo();if(slides[i].id==='a5-s2')fazQR()}
 function botoes(){$('ant').disabled=i===0;$('prox').disabled=i===slides.length-1&&!slides[i].querySelector('.rev:not(.vis)')}
 function avancar(){var n=slides[i].querySelector('.rev:not(.vis)');
   if(n){n.classList.add('vis');if(window.innerWidth<=700&&n.scrollIntoView)n.scrollIntoView({block:'nearest',behavior:'smooth'});botoes();return}
@@ -481,6 +505,25 @@ function expositor(){var v=num($('eV').value),f=$('eF').value;
 document.querySelectorAll('[data-ev]').forEach(function(b){b.onclick=function(){$('eV').value=b.dataset.ev;$('eV').dispatchEvent(new Event('input'))}});
 liga(['eV','eF'],expositor);
 
+// slide 16 · split payment (hipótese de ensino: % retido não é alíquota real)
+function splitSim(){var a=num($('spA').value),r=A5.split(num($('spV').value),a/100,num($('spP').value)),n=$('spN');
+  if(r.erro){['spLiq','spCg','spBol'].forEach(function(x){txt(x,'—');txt(x+'T','')});
+    n.textContent={vendas:'Informe as vendas do mês: de R$ 0 a R$ 1 bilhão.',aliq:'Imposto retido: use de 0% a 50%.',prazo:'Prazo para receber: de 0 a 180 dias (número inteiro).'}[r.erro];n.classList.add('bad');n.classList.remove('ok');simTxt.split=null;return}
+  txt('spLiq',brl(r.liquido));txt('spLiqT','hoje: '+brl(r.vendas)+'; '+brl(r.imposto)+' saem na hora');
+  txt('spCg',brl(r.cgMais));$('spCgC').classList.toggle('bad',r.cgMais>0);$('spCgC').classList.toggle('ok',r.cgMais<0);
+  txt('spCgT',r.imposto===0?'não há imposto retido':r.folga>0?int(r.imposto)+' × '+r.folga+' dias ÷ 30: hoje o imposto fica, em média, '+r.folga+' dias no caixa':
+    r.folga<0?'alívio: hoje o imposto sai '+(-r.folga)+' dias antes de você receber':'hoje o imposto já sai perto do dia em que o dinheiro entra');
+  txt('spBol',brl(0));txt('spBolT',r.imposto>0?'hoje: '+brl(r.imposto)+' no dia 20; com o split, já saiu (fica só o acerto, se houver)':'sem imposto a pagar');
+  var m,bad=false;
+  if(r.vendas===0)m='Sem vendas, não há imposto a reter: nada muda.';
+  else if(r.imposto===0)m='Sem imposto retido (0%), nada muda no caixa.';
+  else if(r.folga>0){m='O imposto continua '+brl(r.imposto)+': muda só a data. Com a falta da Aula 02 (R$ 3.250), a necessidade vai para <b>'+brl(r.faltaComSplit)+'</b>: a reserva precisa crescer.';bad=true}
+  else if(r.folga<0)m='Venda a prazo longo: hoje você paga o imposto antes de receber. Com o split, ele só sai quando o cliente paga: o caixa melhora, em média, <b>'+brl(-r.cgMais)+'</b>.';
+  else m='Recebendo em 35 dias, nada muda na média: hoje o imposto já sai perto do dia em que o dinheiro entra.';
+  n.innerHTML=m;n.classList.toggle('bad',bad);n.classList.toggle('ok',!bad&&r.folga<0);
+  simTxt.split='vendas '+brl(r.vendas)+', '+int(a)+'% retido (hipótese), recebendo em '+int(num($('spP').value))+' dias: entra '+brl(r.liquido)+' no mês; capital de giro a mais '+brl(r.cgMais)}
+liga(['spV','spA','spP'],splitSim);
+
 // ---- cronômetros das dinâmicas
 document.querySelectorAll('.crono').forEach(function(c){var tot=+c.dataset.min*60,rest=tot,tm=null,vis=c.querySelector('.crono-t'),b1=c.querySelector('[data-c=ini]'),b2=c.querySelector('[data-c=zer]');
   function mostra(){vis.textContent=rest===0?'Tempo!':String(Math.floor(rest/60)).padStart(2,'0')+':'+String(rest%60).padStart(2,'0');c.classList.toggle('fim',rest===0)}
@@ -503,7 +546,7 @@ a5q1:{titulo:'Atividade 1 · juros e crédito',qs:[
   ['O parcelado tem juros embutidos de cerca de 2% ao mês','Quem parcela paga R$ 600 a mais; a taxa que iguala as contas é 1,96% ao mês.'],
   ['Tanto faz, é sem juros','Se o à vista tem desconto, o “sem juros” tem juros.'],
   ['À vista é sempre melhor','Só se o dinheiro existir sem faltar para o capital de giro.']]}]},
-a5q2:{titulo:'Atividade 2 · orçamento, reserva e cenários',qs:[
+a5q2:{titulo:'Atividade 2 · orçamento, reserva e split payment',qs:[
  {t:'Orçamento de fevereiro: vendas de R$ 15.000, margem de contribuição de 34,5% e fixas de R$ 3.450. Qual o lucro previsto?',c:2,o:[
   ['R$ 5.175','Essa é a margem de contribuição: ainda faltam as despesas fixas.'],
   ['R$ 11.550','Isso tira só as fixas das vendas; os custos variáveis também saem.'],
@@ -515,7 +558,11 @@ a5q2:{titulo:'Atividade 2 · orçamento, reserva e cenários',qs:[
  {t:'Guardando R$ 500 por mês a 0,6% ao mês, em que mês a reserva passa de R$ 3.250?',c:0,o:[
   ['No 7º','No 6º mês: R$ 3.045,36; no 7º: R$ 3.563,63.'],
   ['No 2º','Rendimento de 0,6% não multiplica o dinheiro: quem faz a reserva crescer é o depósito.'],
-  ['No 12º','Some os depósitos: 7 × 500 já passa de 3.250.']]}]},
+  ['No 12º','Some os depósitos: 7 × 500 já passa de 3.250.']]},
+ {t:'Split payment, hipótese de ensino: R$ 15.000 de vendas por mês, 10% retido, tudo recebido na hora. O imposto do mês continua R$ 1.500. Por que o caixa aperta?',c:2,o:[
+  ['Não aperta: o imposto é o mesmo, então o caixa fica igual','O total é o mesmo, mas a data muda. Hoje os R$ 1.500 ficam, em média, 35 dias no caixa e ajudam a pagar fornecedores.'],
+  ['Porque o banco passa a cobrar uma tarifa para separar o imposto','O split não é tarifa: o banco ou a maquininha só separa o IBS e a CBS e repassa ao governo.'],
+  ['Porque o imposto sai na hora e some a folga de R$ 1.750 que hoje ajuda no giro','1.500 × 35 dias ÷ 30 = 1.750. Imposto igual, data diferente: a falta de R$ 3.250 iria para R$ 5.000.']]}]},
 a5aval:{titulo:'Avaliação final',qs:[
  {t:'Com margem de contribuição de 34,5%, cada R$ 1.000 a mais de vendas aumenta o lucro em…',c:1,o:[
   ['R$ 1.000','Os custos variáveis também sobem com a venda.'],
@@ -574,7 +621,7 @@ var FL=[['DSDM','Diagnosticar, Simular, Decidir, Monitorar.'],['Caixa × lucro',
   ['Ponto de equilíbrio','Despesas fixas ÷ margem de contribuição %.'],['Meta','O quê, quanto, até quando e como medir.'],
   ['Orçamento','O resultado que se espera do mês, antes de ele acontecer.'],['Juros compostos','Juros sobre juros.'],
   ['CET','O custo total do crédito, com juros, tarifas, impostos e seguros, em % ao ano.'],['“Sem juros”','Compare com o preço à vista.'],
-  ['Reserva','Dinheiro guardado para o capital de giro; cresce pelo depósito.'],['Previsto × realizado','O desvio mostra onde agir.']];
+  ['Reserva','Dinheiro guardado para o capital de giro; cresce pelo depósito.'],['Split payment','O banco ou a maquininha separa o IBS e a CBS na hora do pagamento: entra o valor líquido e some a folga do imposto no caixa.'],['Previsto × realizado','O desvio mostra onde agir.']];
 var fi=0,fv=false;
 function fMostra(){$('fFrente').textContent=FL[fi][0];$('fVerso').textContent=FL[fi][1];$('fVerso').hidden=!fv;$('fDica').hidden=fv;$('fCard').classList.toggle('virada',fv);
   $('fPos').textContent=(fi+1)+' / '+FL.length;$('fAnt').disabled=fi===0;$('fProx').disabled=fi===FL.length-1}
@@ -584,7 +631,7 @@ $('fCard').onclick=function(){fv=!fv;fMostra()};$('fAnt').onclick=function(){if(
 function lerAula(n){if(!ALUNO)return null;try{var v=localStorage.getItem('ges2-a0'+n+'-progresso-'+ALUNO.id),o=v&&JSON.parse(v);return o&&typeof o==='object'?o:null}catch(e){return null}}
 function dadosCaderno(){var qz=Object.keys(Q).map(function(id){var s=st[id]||{r:{},p:{}},p=0,r=0;Q[id].qs.forEach(function(x,n){if(s.r[n]!==undefined)r++;if(s.p[n]===x.c)p++});return {titulo:Q[id].titulo,total:Q[id].qs.length,primeira:p,respondidas:r}});
   var sims=[];if(simTxt.cen)sims.push(['Meus cenários de fevereiro',simTxt.cen]);if(simTxt.cred)sims.push(['Meu crédito simulado',simTxt.cred]);
-  if(simTxt.res)sims.push(['Minha reserva',simTxt.res]);if(simTxt.exp)sims.push(['Meu expositor',simTxt.exp]);
+  if(simTxt.res)sims.push(['Minha reserva',simTxt.res]);if(simTxt.split)sims.push(['Meu split payment (hipótese de ensino)',simTxt.split]);if(simTxt.exp)sims.push(['Meu expositor',simTxt.exp]);
   return {logado:!!ALUNO,data:new Date().toLocaleDateString('pt-BR',{timeZone:'America/Manaus'}),a02:lerAula(2),a03:lerAula(3),a04:lerAula(4),
     a05:{quizzes:qz,dec:{escolha:dec.escolha?DE[dec.escolha].nome:'',ind:dec.ind?DI[dec.ind].nome:'',mudaria:dec.mudaria||''},plano:st.a5plano,sims:sims},flash:FL}}
 function abreCaderno(imprimir){$('cadConteudo').innerHTML=Caderno.montarHTML(dadosCaderno());$('caderno').hidden=false;$('cadFechar').focus();

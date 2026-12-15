@@ -218,5 +218,15 @@ for (const [nome, dv] of [['pessimista', 1000], ['base', 2000], ['otimista', 300
 confere('base · caixa por mês com o empréstimo', R(Math.round(C(2000) * mcPct) - C(150) - parcela), -62.77);
 confere('base · retorno do preço cheio 6.000 em meses (1 casa)', Math.round(6000 / 540 * 10) / 10, 11.1);
 
+linha('Aula 05 · split payment (HIPÓTESE DE ENSINO: 10% retido; imposto de hoje no dia 20 do mês seguinte)');
+// venda média no dia 15 de um mês de 30 dias; vencimento no dia 20 do mês seguinte: 15 + 20 = 35 dias
+{ const T = C(15000 * 0.10);
+  // saldo médio de imposto ainda não pago ao longo de um mês, dia a dia (confere a fórmula T × 35 ÷ 30)
+  let soma = 0; for (let d = 0; d < 3000; d++) { const t = (d + 0.5) / 100; soma += (t < 20 ? T + T * t / 30 : T * t / 30); }
+  confere('saldo médio de imposto no caixa (dia a dia) ≈ 1.500 × 35 ÷ 30', Math.round(soma / 3000), Math.round(T * 35 / 30), 1);
+  for (const [prazo, esp] of [[0, 1750], [30, 250], [35, 0], [60, -1250]]) confere('capital de giro a mais · prazo ' + prazo + ' dias', R(Math.round(T * (35 - prazo) / 30)), esp);
+  confere('cai na conta com o split', R(C(15000) - T), 13500);
+  confere('falta de capital de giro da Aula 02 com o split', R(C(3250) + Math.round(T * 35 / 30)), 5000); }
+
 console.log('\n' + (falhas ? falhas + ' FALHA(S)' : 'Todas as conferências passaram.'));
 process.exit(falhas ? 1 : 0);
