@@ -1139,7 +1139,7 @@ var FC={};
 var deckEl=$('deck');
 deckEl.innerHTML=DECK.map(function(s,i){
   var id=s.t==='atv'?'c-'+s.id:'s'+i;if(s.t==='flash')FC[id]=s.c;
-  return '<section class="slide" id="'+id+'" data-b="'+s.b+'"'+(s.t==='atv'?' data-atv="'+s.id+'"':'')+(s.soProf||s.t==='din'||s.t==='flash'?' data-soprof="1"':'')+'><div class="stage"><div class="fit'+(s.foto?' comfoto'+(s.foto.lado==='esq'?' foto-esq':''):'')+'">'+(s.foto?'<div class="fitm">':'')+MODELO[s.t](s)+(s.conc?concRow(s.conc):'')+(s.foto?'</div>'+fotoHtml(s.foto):'')+'</div></div></section>';
+  return '<section class="slide" id="'+id+'" data-b="'+s.b+'"'+(s.t==='atv'?' data-atv="'+s.id+'"':'')+(s.soProf||s.t==='din'?' data-soprof="1"':'')+'><div class="stage"><div class="fit'+(s.foto?' comfoto'+(s.foto.lado==='esq'?' foto-esq':''):'')+'">'+(s.foto?'<div class="fitm">':'')+MODELO[s.t](s)+(s.conc?concRow(s.conc):'')+(s.foto?'</div>'+fotoHtml(s.foto):'')+'</div></div></section>';
 }).join('');
 var todos=[].slice.call(deckEl.querySelectorAll('.slide')),slides=[],atual=0,nav=$('nav');
 todos.forEach(function(sl,i){if(DECK[i].t!=='html')return;
