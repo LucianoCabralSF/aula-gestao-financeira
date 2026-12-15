@@ -2,9 +2,10 @@
 # Uso: py testes/e2e-aula02-estudo.py [pasta-para-prints]
 # Sobe um servidor próprio na porta 8812 que serve o repositório e, SÓ NO TESTE, troca a resposta de
 # aulas-liberadas.json (lista real, com "a02", inválida, 404 ou lenta). O arquivo do repositório não é alterado.
-# Cobre: versão da aula intacta com a lista real (16 slides, revelar por clique, transição), versão de estudo
-# (15 slides, sem o intervalo e sem o QR, tudo aberto, sem transição, um Próximo = um slide, "Versão de estudo"
-# na barra, quizzes/simuladores/decisão ficam), sem corte e fonte efetiva >= 20 px em 1280x720 e 1024x600 com
+# Cobre: versão da aula intacta com a lista real (todos os slides, revelar por clique, transição), versão de estudo
+# (sem os slides só do professor: QR de acesso, dinâmicas e intervalo; tudo aberto, sem transição, um Próximo = um
+# slide, "Versão de estudo" na barra; quizzes, simuladores, decisão, enunciado/correção do livro caixa, dilemas e
+# flashcards ficam), sem corte e fonte efetiva >= 20 px em 1280x720 e 1024x600 com
 # as atividades respondidas, ?prof, falhas do JSON (inválido, 404, lento), celular 375 px sem rolagem lateral,
 # progresso por aluno igual nas duas versões e nenhum erro de JS.
 import sys, os, time, threading, functools
@@ -39,8 +40,12 @@ erros, falhas, log = [], [], []
 def ok(c, t):
     (log if c else falhas).append(('ok  ' if c else 'FALHA ') + t)
 
-# títulos (h1/h2 ou .k) da versão da aula, na ordem; o 10 (intervalo) é só do professor
-TOTAL_AULA, SOPROF = 16, {10}
+import re
+_html = open(os.path.join(RAIZ, 'aula-02.html'), encoding='utf-8').read()
+TOTAL_AULA = len(re.findall(r'<section class="slide"', _html))
+SOPROF_IDS = re.findall(r'<section class="slide" id="([^"]+)" data-soprof', _html)
+TOTAL_ESTUDO = TOTAL_AULA - len(SOPROF_IDS)
+NQUIZ = len(re.findall(r'data-quiz=', _html))
 
 MEDE = r"""() => {
   const sl = document.querySelector('.slide.on'), st = sl.firstElementChild, deck = document.getElementById('deck');
@@ -81,9 +86,11 @@ def mede(pg, rotulo):
 def atividades(pg, rotulo):
     """Responde cada alternativa dos quizzes e as opções da decisão, medindo cada estado."""
     if pg.evaluate("() => !!document.querySelector('.slide.on [data-quiz]')"):
-        for q in range(3):
+        nq = pg.evaluate("() => document.querySelectorAll('.slide.on .qq').length")
+        for q in range(nq):
             pg.click(f'.slide.on .quiz > .row button:nth-child({q+1})')
-            for k in range(3):
+            no = pg.evaluate(f"() => document.querySelectorAll('.slide.on .qq[data-n=\"{q}\"] .opt').length")
+            for k in range(no):
                 pg.click(f'.slide.on .qq[data-n="{q}"] .opt[data-k="{k}"]'); pg.wait_for_timeout(30)
                 mede(pg, f'{rotulo} questão {q+1} alternativa {k+1}')
     if pg.evaluate("() => !!document.querySelector('.slide.on #fTab')"):
@@ -107,24 +114,25 @@ with sync_playwright() as p:
     ok(pos(pg) == f'1 / {TOTAL_AULA}' and pg.is_hidden('#modo'), f'lista real: versão da aula ({pos(pg)}), sem selo')
     ok(not pg.evaluate("() => document.body.classList.contains('estudo')"), 'lista real: sem classe estudo')
     pg.click('#prox'); pg.wait_for_timeout(60); m = pg.evaluate(MEDE)
-    ok(pos(pg) == f'2 / {TOTAL_AULA}' and m['vis'] == 0 and m['revs'] == 4, f'lista real: slide 2 entra escondido ({m["vis"]}/{m["revs"]})')
+    ok(pos(pg) == f'2 / {TOTAL_AULA}' and m['vis'] == 0 and m['revs'] > 0, f'lista real: slide 2 entra escondido ({m["vis"]}/{m["revs"]})')
     td = pg.evaluate("() => getComputedStyle(document.querySelector('.slide.on')).transitionDuration")
     ok('0.4s' in td, f'lista real: transição fade ({td})')
-    ok(pg.evaluate("() => document.querySelectorAll('.slide[data-soprof]').length") == 1, 'lista real: slide de intervalo continua na aula')
+    ok(pg.evaluate("() => document.querySelectorAll('.slide[data-soprof]').length") == len(SOPROF_IDS) == 5, f'lista real: os 5 slides só do professor continuam na aula ({SOPROF_IDS})')
     c.close()
 
     # ---------- 2. versão de estudo (JSON com "a02") em 1280x720 e 1024x600 ----------
     MODO['v'] = 'a02'
     for (w, h) in ((1280, 720), (1024, 600)):
         c, pg = novo(b, w, h); abre(pg, U, 300)
-        ok(pos(pg) == '1 / 15', f'estudo {w}x{h}: 15 slides ({pos(pg)})')
+        ok(pos(pg) == f'1 / {TOTAL_ESTUDO}', f'estudo {w}x{h}: {TOTAL_ESTUDO} slides ({pos(pg)})')
         ok(pg.is_visible('#modo') and txt(pg, '#modo') == 'Versão de estudo', f'estudo {w}x{h}: selo "Versão de estudo" na barra')
         fs = pg.evaluate("() => parseFloat(getComputedStyle(document.getElementById('modo')).fontSize)")
         ok(fs >= 20, f'estudo {w}x{h}: selo com fonte {fs}px')
         ok(pg.evaluate("() => document.querySelectorAll('.slide[data-soprof]').length") == 0, f'estudo {w}x{h}: slide só do professor removido')
         tits = []
-        for k in range(15):
-            m = pg.evaluate(MEDE); tits.append(m['tit'])
+        ids = []
+        for k in range(TOTAL_ESTUDO):
+            m = pg.evaluate(MEDE); tits.append(m['tit']); ids.append(pg.evaluate("() => document.querySelector('.slide.on').id"))
             ok(m['revs'] == m['vis'], f'estudo {w}x{h} slide {k+1} ({m["tit"]}): abre completo ({m["vis"]}/{m["revs"]})')
             td = pg.evaluate("() => getComputedStyle(document.querySelector('.slide.on')).transitionDuration")
             tr = pg.evaluate("() => [...document.querySelectorAll('.slide.on .rev')].map(e => getComputedStyle(e).transitionDuration)")
@@ -132,26 +140,34 @@ with sync_playwright() as p:
             mede(pg, f'estudo {w}x{h} slide {k+1}')
             atividades(pg, f'estudo {w}x{h} slide {k+1}')
             if SHOT and w == 1280: pg.screenshot(path=os.path.join(SHOT, f'estudo-{k+1:02d}.png'))
-            if k < 14:
+            if k < TOTAL_ESTUDO - 1:
                 antes = pos(pg); pg.click('#prox'); pg.wait_for_timeout(40)
                 ok(pos(pg) != antes, f'estudo {w}x{h} slide {k+1}: um Próximo troca de slide')
         ok(pg.is_disabled('#prox'), f'estudo {w}x{h}: Próximo desliga no último slide')
-        ok(not any('INTERVALO' in t.upper() for t in tits), f'estudo {w}x{h}: sem intervalo ({tits})')
+        ok(not any('INTERVALO' in t.upper() for t in tits), f'estudo {w}x{h}: sem intervalo')
+        ok(not set(ids) & set(SOPROF_IDS), f'estudo {w}x{h}: sem QR de acesso e sem dinâmicas ({set(ids) & set(SOPROF_IDS)})')
+        ok({'s-ed1', 's-ed2', 's-cor1', 's-cor2', 's-dil1', 's-dil4', 's-flash', 's-casa'} <= set(ids), f'estudo {w}x{h}: enunciado, correção, dilemas, flashcards e desafio ficam')
         ok(pg.is_hidden('#qr') and not pg.evaluate("() => !!document.querySelector('#qr img, #qr canvas')"), f'estudo {w}x{h}: QR do encerramento escondido e não desenhado')
         ok('Seu resultado nas atividades' in txt(pg, '#resumoProg') and pg.is_visible('#resumoProg'), f'estudo {w}x{h}: resumo do aluno visível')
-        ok(pg.evaluate("() => document.querySelectorAll('[data-quiz]').length") == 3 and pg.evaluate("() => !!document.getElementById('decide') && !!document.getElementById('cV') && !!document.getElementById('fTab') && !!document.getElementById('pme')"),
+        ok(pg.evaluate("() => document.querySelectorAll('[data-quiz]').length") == NQUIZ == 4 and pg.evaluate("() => !!document.getElementById('decide') && !!document.getElementById('cV') && !!document.getElementById('fTab') && !!document.getElementById('pme')"),
            f'estudo {w}x{h}: quizzes (3), decisão e simuladores ficam')
         pg.click('#ant'); pg.wait_for_timeout(40); m = pg.evaluate(MEDE)
-        ok(m['revs'] == m['vis'] and pos(pg) == '14 / 15', f'estudo {w}x{h}: Anterior também abre completo')
+        ok(m['revs'] == m['vis'] and pos(pg) == f'{TOTAL_ESTUDO-1} / {TOTAL_ESTUDO}', f'estudo {w}x{h}: Anterior também abre completo')
         c.close()
 
     # simuladores funcionam na versão de estudo
     c, pg = novo(b, 1280, 720); abre(pg, U, 200)
-    while pos(pg) != '6 / 15': pg.click('#prox'); pg.wait_for_timeout(20)
+    vai = lambda sid: [pg.click('#prox') for _ in range(200) if pg.evaluate("() => document.querySelector('.slide.on').id") != sid]
+    vai('s-cartao')
     pg.fill('#cV', '500'); pg.wait_for_timeout(50)
     ok(txt(pg, '#cLiq') == 'R$ 482,50', f'estudo: simulador de cartão responde ({txt(pg, "#cLiq")})')
-    while pos(pg) != '10 / 15': pg.click('#prox'); pg.wait_for_timeout(20)
-    ok(txt(pg, '#cNcg') == 'R$ 8.750,00', f'estudo: slide 10 é o ciclo/NCG ({txt(pg, "#cNcg")})')
+    vai('s-ncg')
+    ok(txt(pg, '#cNcg') == 'R$ 8.750,00', f'estudo: simulador de NCG responde ({txt(pg, "#cNcg")})')
+    vai('s-flash')
+    ok(not pg.evaluate("() => document.querySelector('.flash').classList.contains('virada')"), 'estudo: flashcard abre com a pergunta')
+    pg.click('.fcard'); ok(pg.evaluate("() => document.querySelector('.flash').classList.contains('virada')"), 'estudo: clique na carta mostra a resposta')
+    pg.click('[data-fcp="1"]'); ok(txt(pg, '.fc-n') == 'Carta 2 de 10', f'estudo: botão passa para a carta seguinte ({txt(pg, ".fc-n")})')
+    a = pos(pg); pg.click('#prox'); pg.wait_for_timeout(40); ok(pos(pg) != a, 'estudo: no flashcard, o Próximo troca de slide')
     c.close()
 
     # ---------- 3. ?prof com "a02" na lista → versão da aula ----------
@@ -184,8 +200,8 @@ with sync_playwright() as p:
     for modo in ('real', 'a02'):
         MODO['v'] = modo
         c, pg = novo(b, 375, 812, is_mobile=True, has_touch=True); abre(pg, U, 300)
-        total = TOTAL_AULA if modo == 'real' else 15; larg = []; guard = 0
-        while guard < 200:
+        total = TOTAL_AULA if modo == 'real' else TOTAL_ESTUDO; larg = []; guard = 0
+        while guard < 900:
             guard += 1
             larg.append(pg.evaluate("() => Math.max(document.documentElement.scrollWidth, document.querySelector('.slide.on').scrollWidth, document.querySelector('.slide.on .stage').scrollWidth)"))
             if pg.is_disabled('#prox'): break
@@ -201,20 +217,21 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: erros.append(f'progresso pageerror: {e}'))
     pg.add_init_script("try{sessionStorage.setItem('ges2-gfpn-ses', JSON.stringify({aluno:{id:'teste01',nome:'Aluno Teste'},expira:Date.now()+3600e3}))}catch(e){}")
     abre(pg, U, 200)
-    while pos(pg) != '11 / 16': pg.click('#prox'); pg.wait_for_timeout(20)
+    IDX = pg.evaluate("() => Object.fromEntries([...document.querySelectorAll('.slide')].map((s, i) => [s.id, i]))")
+    while pg.evaluate("() => document.querySelector('.slide.on').id") != 's-ncg': pg.click('#prox'); pg.wait_for_timeout(10)
     sl = pg.evaluate("() => JSON.parse(localStorage.getItem('ges2-a02-progresso-teste01')).slide")
-    ok(sl == 10, f'aula: slide 11 salvo como índice 10 ({sl})')
+    ok(sl == IDX['s-ncg'], f'aula: slide do NCG salvo como índice {IDX["s-ncg"]} ({sl})')
     MODO['v'] = 'a02'; abre(pg, U, 200)
     m = pg.evaluate(MEDE)
-    ok(pos(pg) == '10 / 15' and 'DINHEIRO FICA PRESO' in m['tit'].upper(), f'estudo: abre no mesmo slide salvo ({pos(pg)}, {m["tit"]})')
+    ok('DINHEIRO FICA PRESO' in m['tit'].upper(), f'estudo: abre no mesmo slide salvo ({pos(pg)}, {m["tit"]})')
     pg.click('#prox'); pg.wait_for_timeout(40)
     sl = pg.evaluate("() => JSON.parse(localStorage.getItem('ges2-a02-progresso-teste01')).slide")
-    ok(sl == 11, f'estudo: slide 11/15 salvo como índice 11 da aula ({sl})')
-    pg.evaluate("() => { const k='ges2-a02-progresso-teste01', s=JSON.parse(localStorage.getItem(k)); s.slide=9; localStorage.setItem(k, JSON.stringify(s)) }")
+    ok(sl == IDX['s-ncg'] + 1, f'estudo: o slide seguinte é salvo com o índice da aula ({sl})')
+    pg.evaluate(f"() => {{ const k='ges2-a02-progresso-teste01', s=JSON.parse(localStorage.getItem(k)); s.slide={IDX['s-intervalo']}; localStorage.setItem(k, JSON.stringify(s)) }}")
     abre(pg, U, 200)
-    ok(pos(pg) == '9 / 15', f'estudo: salvo no intervalo (só do professor) abre no slide anterior ({pos(pg)})')
+    ok(pg.evaluate("() => document.querySelector('.slide.on').id") == 's-f3', f'estudo: salvo no intervalo (só do professor) abre no slide anterior ({pos(pg)})')
     MODO['v'] = 'real'; abre(pg, U, 200)
-    ok(pos(pg) == '9 / 16', f'aula: volta ao slide 9 salvo ({pos(pg)})')
+    ok(pos(pg) == f'{IDX["s-intervalo"]+1} / {TOTAL_AULA}', f'aula: volta ao intervalo salvo ({pos(pg)})')
     chaves = pg.evaluate("() => Object.keys(localStorage)")
     ok(chaves == ['ges2-a02-progresso-teste01'], f'progresso: só a chave do aluno na Aula 02 ({chaves})')
     c.close(); b.close()

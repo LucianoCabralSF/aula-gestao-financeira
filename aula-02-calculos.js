@@ -91,8 +91,52 @@
     });
   }
 
+
+  // Dinâmica principal da Aula 02: livro caixa da Oficina Duas Rodas (empresa FICTÍCIA), 01 a 10/02/2027.
+  // A previsão de 11 a 20/02, a taxa do cartão e o DAS são HIPÓTESES de ensino.
+  var OFICINA = {
+    saldoInicial: 2300, minimo: 1000, dias: [10, 13, 17, 18, 20],
+    livro: [
+      { dia: 1, nome: 'Serviços à vista (Pix e dinheiro)', valor: 1450 },
+      { dia: 1, nome: 'Peças à vista na Moto Peças', valor: -980 },
+      { dia: 2, nome: 'Aluguel da oficina', valor: -1100 },
+      { dia: 3, nome: 'Serviços no Pix', valor: 700 },
+      { dia: 3, nome: 'Retirada para a casa', valor: -500 },
+      { dia: 4, nome: 'Energia', valor: -390 },
+      { dia: 5, nome: 'Serviços à vista', valor: 1650 },
+      { dia: 5, nome: 'Ajudante da semana', valor: -450 },
+      { dia: 6, nome: 'Serviços à vista', valor: 900 },
+      { dia: 6, nome: 'Dona Ana paga o fiado de janeiro', valor: 200 },
+      { dia: 8, nome: 'Boleto da Moto Peças (compra de janeiro)', valor: -2400 },
+      { dia: 9, nome: 'Serviços à vista', valor: 1100 },
+      { dia: 10, nome: 'Ajudante da semana', valor: -450 }
+    ],
+    previsao: [
+      { dia: 13, nome: 'Serviços até 13/02', valor: 900 },
+      { dia: 17, nome: 'Serviços de 15 a 17/02', valor: 1000 },
+      { dia: 17, nome: 'Ajudante da semana', valor: -450 },
+      { dia: 18, nome: 'Boleto da Moto Peças', valor: -1200, boleto: true },
+      { dia: 20, nome: 'Serviços de 18 a 20/02', valor: 600 },
+      { dia: 20, nome: 'Pousada Rio Abacaxis paga', valor: 750 },
+      { dia: 20, nome: 'DAS (valor fictício)', valor: -520 }
+    ]
+  };
+  // Saldo no fim de cada dia pedido (o saldo continua igual nos dias sem movimento).
+  function saldosNosDias(saldoInicial, eventos, dias) {
+    var f = fluxo(saldoInicial, eventos);
+    return dias.map(function (d) { var s = saldoInicial; f.linhas.forEach(function (l) { if (l.dia <= d) s = l.saldo; }); return s; });
+  }
+  // Projeção da Oficina de 10 a 20/02 a partir do saldo de 10/02, com decisões extras e, se pedido, sem o boleto do dia 18.
+  function projetarOficina(extras, semBoleto) {
+    var saldo10 = fluxo(OFICINA.saldoInicial, OFICINA.livro).saldoFinal;
+    var ev = OFICINA.previsao.filter(function (e) { return !(semBoleto && e.boleto); }).concat(extras || []);
+    var s = saldosNosDias(saldo10, ev, OFICINA.dias);
+    return { saldos: s, menor: Math.min.apply(null, s), cabe: Math.min.apply(null, s) >= OFICINA.minimo };
+  }
+
   var API = { C: C, R: R, HIP: HIP, SALDO_31_12: SALDO_31_12, AGENDA_JAN: AGENDA_JAN,
               eData: eData, somarDias: somarDias, formatarData: formatarData,
-              fluxo: fluxo, liquidacao: liquidacao, antecipar: antecipar, ciclo: ciclo, ncg: ncg, mensal: mensal };
+              fluxo: fluxo, liquidacao: liquidacao, antecipar: antecipar, ciclo: ciclo, ncg: ncg, mensal: mensal,
+              OFICINA: OFICINA, saldosNosDias: saldosNosDias, projetarOficina: projetarOficina };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.A2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);

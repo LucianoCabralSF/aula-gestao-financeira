@@ -11,6 +11,7 @@ const A2 = require('../aula-02-calculos.js');
 const html = readFileSync(new URL('../aula-02.html', import.meta.url), 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const codigo = scripts[scripts.length - 1];
+const NSLIDES = (html.match(/<section class="slide"/g) || []).length;
 let ok = 0, falhas = 0;
 function t(nome, atual, esperado) {
   if (JSON.stringify(atual) === JSON.stringify(esperado)) ok++;
@@ -49,14 +50,15 @@ function abre(local, sessao) {
   const textos = {};
   const documento = {
     getElementById: id => (textos[id] = textos[id] || stub({ value: '', textContent: '' })),
-    querySelectorAll: sel => (sel === '.slide' ? Array.from({ length: 16 }, () => stub()) : []),
+    querySelectorAll: sel => (sel === '.slide' ? Array.from({ length: NSLIDES }, () => stub()) : []),
+    querySelector: () => null,
     addEventListener() {},
     documentElement: stub()
   };
   const janela = { innerWidth: 1280, addEventListener() {} };
   const ctx = {
     document: documento, window: janela, localStorage: local, sessionStorage: sessao, A2,
-    location: { href: 'http://localhost:8790/aula-02.html', origin: 'http://localhost:8790' },
+    location: { href: 'http://localhost:8790/aula-02.html', origin: 'http://localhost:8790', pathname: '/aula-02.html' },
     QRCode: undefined, console
   };
   ctx.globalThis = ctx;
@@ -121,5 +123,6 @@ t('chaves da Aula 01 intactas', depois, antes);
 // a Aula 02 não grava o token nem a sessão
 t('sem token gravado pela Aula 02', Object.entries(local.d).some(([k, v]) => k.startsWith('ges2-a02-') && /tok-fake/.test(v)), false);
 
+t('a aula tem mais de 40 slides (versão rica)', NSLIDES > 40, true);
 console.log(falhas ? `FALHAS: ${falhas} (ok: ${ok})` : `OK: ${ok} verificações passaram`);
 process.exit(falhas ? 1 : 0);
