@@ -14,6 +14,7 @@
 | a1aval | Avaliação (8 questões) | 7 | 8 | ATIVIDADES, PROGRESSO |
 
 ## Aulas 02 a 05 (só estrutura)
+Plano detalhado das Aulas 03, 04 e 05 (slides, simuladores, quizzes, dinâmicas, flashcards, versão liberada): `plano-aulas-03-05.md` (AGUARDANDO OK). Números do caso: `gabarito-aulas-03-05.md`.
 Abas já criadas na planilha: FLUXO_CAIXA, CAPITAL_GIRO, CUSTOS, PRECIFICACAO, DRE, BALANCO, INDICADORES, SIMULACOES, PLANO_ACAO, EXPORTACOES. Os ids das atividades novas entram na lista `ATIVIDADES` do backend no mesmo deployment, antes de liberar em aula.
 
 ## Pendências de decisão

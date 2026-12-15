@@ -18,7 +18,7 @@ Toda entrega precisa atender, além dos critérios específicos da Issue:
 - Slides 1280×720 sem rolagem; menor fonte ≥ 20 px no projetor; celular sem rolagem lateral; temas claro/escuro; identidade Lótus; imagens sem distorção e com `alt`.
 
 ## Versão liberada aos alunos (depois da aula)
-- Vale para toda aula liberada aos alunos com o site completo (CONFIG `completo` = SIM):
+- Vale para toda aula liberada aos alunos: Aula 01 pelo CONFIG `completo` = SIM; Aulas 02–05 pela lista `aulas-liberadas.json`:
   - cada slide abre completo, sem revelar por clique e sem transição;
   - saem os slides de atividade com QR code, o slide "Como entrar nas atividades" e as dinâmicas em dupla/trio;
   - os flashcards de revisão ficam.
