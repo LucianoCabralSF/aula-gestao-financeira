@@ -68,30 +68,21 @@ t('Açaí', dg('A'), [700, 10, 5600, 0.11, 0.07, 80, 1500]);
 t('Costureira', dg('B'), [300, 7.5, 3625, 20, 12.5, 2.5, 7800]);
 t('Mercadinho', dg('C'), [-800, -2.67, 33200, 1.08, 0.03, 81.36, 5500]);
 
-// 8 estrutura da página
-const html = readFileSync(new URL('../aula-04.html', import.meta.url), 'utf8');
-const ids = [...html.matchAll(/<section class="slide" id="([^"]+)"/g)].map(m => m[1]);
-t('22 slides na versão da aula', ids.length, 22);
-t('ids a4-s1 … a4-s22 em ordem', ids, Array.from({ length: 22 }, (_, k) => 'a4-s' + (k + 1)));
-const soprof = [...html.matchAll(/<section class="slide" id="([^"]+)" data-soprof="1"/g)].map(m => m[1]);
-t('só na aula: acesso, dinâmica 1, intervalo, dinâmica 2', soprof, ['a4-s2', 'a4-s7', 'a4-s12', 'a4-s17']);
-t('18 slides na versão de estudo', ids.length - soprof.length, 18);
-t('QR só no slide de acesso', [...html.matchAll(/id="qr/g)].length, 1);
-t('quizzes a4q1, a4q2, a4aval', [...html.matchAll(/data-quiz="([^"]+)"/g)].map(m => m[1]), ['a4q1', 'a4q2', 'a4aval']);
-t('progresso próprio da Aula 04', /'ges2-a04-progresso-'\+ALUNO\.id/.test(html), true);
-t('sessão da Aula 01 só leitura (não grava ges2-gfpn)', /setItem\(['"]ges2-gfpn/.test(html), false);
-t('lê aulas-liberadas.json sem cache', /aulas-liberadas\.json\?v='\+Date\.now\(\),\{cache:'no-store'\}/.test(html), true);
-t('?prof sem senha (nenhum campo de senha)', /type="password"|senha/i.test(html), false);
-t('tem 1280x720', /1280px/.test(html) && /720px/.test(html), true);
-t('tem tema escuro', /data-theme="dark"/.test(html), true);
-const htmlProjetor = html.replace(/@media \(max-width:700px\)\{[\s\S]*?\r?\n\}\r?\n/, '');
-t('layout de celular existe (sem escala)', /@media \(max-width:700px\)[\s\S]*transform:none/.test(html), true);
-t('sem fonte menor que 20px (px literais, projetor)', [...htmlProjetor.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter(x => +x[1] < 20).length, 0);
+// 8 estrutura: desde 16/12/2026 a Aula 04 vive dentro do index.html (site único); aula-04.html só redireciona
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const redir = readFileSync(new URL('../aula-04.html', import.meta.url), 'utf8');
+const deck = [...html.matchAll(/\{b:'(?:Aula 4|A4·\d)',t:'(\w+)',id:'([\w-]+)'(.*)/g)].map(x => ({ t: x[1], id: x[2], soProf: /soProf:1/.test(x[3]) || x[1] === 'din' }));
+const a4 = html.slice(html.indexOf('AULA 4 · SAÚDE FINANCEIRA'), html.indexOf("id:'a4-fim'"));
+t('36 slides da Aula 4 no deck', deck.length, 36);
+t('atividades com QR na ordem', deck.filter(s => s.t === 'atv').map(s => s.id), ['a4dre', 'a4luc', 'a4ind', 'a4dec', 'a4aval']);
+t('só professor: acesso, dinâmica 1, intervalo, dinâmica 2', deck.filter(s => s.soProf).map(s => s.id), ['a4-acesso', 'a4-din1', 'a4-intervalo', 'a4-din2']);
+t('versão de estudo: 27 slides', deck.filter(s => !s.soProf && s.t !== 'atv').length, 27);
+t('seções das atividades existem', ['a4dre', 'a4luc', 'a4ind', 'a4dec', 'a4aval'].every(id => html.includes('<section class="atv" id="' + id + '">')), true);
+t('aula-04.html redireciona para #a4', /location\.replace\('index\.html'\+location\.search\+'#'\+alvo\)/.test(redir) && /'a4'/.test(redir), true);
+t('frase do contador sobre pró-labore e INSS', /pró-labore e o INSS são definidos com o contador/.test(a4), true);
+t('explica por que antes não dava', /Nas Aulas 1 e 2 <b>não dava<\/b>/.test(a4), true);
+t('10 flashcards da Aula 4', (html.match(/id:'a4-flash'[\s\S]*?\]\]\}/)[0].match(/\['/g) || []).length, 10);
 t('imagens com alt', [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length, 0);
-t('cores da identidade', ['#4A609D', '#D4C236', '#333333'].every(c => html.includes(c)), true);
-t('frase do contador sobre pró-labore e INSS', /pró-labore e o INSS são definidos com o contador/.test(html), true);
-t('explica por que antes não dava', /Nas Aulas 01 e 02 <b>não dava<\/b>/.test(html), true);
-t('sem e-mail ou telefone', /@[a-z0-9-]+\.[a-z]|\(\d{2}\)\s?\d{4,5}-\d{4}/i.test(html.replace(/@media|@keyframes/g, '')), false);
 
 console.log(falhas ? `FALHAS: ${falhas} (ok: ${ok})` : `OK: ${ok} verificações passaram`);
 process.exit(falhas ? 1 : 0);

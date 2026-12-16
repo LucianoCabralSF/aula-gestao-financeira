@@ -18,7 +18,7 @@
 var TZ = 'America/Manaus';
 var AULAS_EXISTENTES = [1, 2, 3, 4, 5];
 var TURMA = 'GES2';
-var VERSAO_BACKEND = 'v2';
+var VERSAO_BACKEND = 'v4';
 var SESSAO_HORAS = 14;          // sessão do aluno: cobre uma noite de aula
 var SESSAO_PROF_HORAS = 14;
 var MAX_TENTATIVAS = 5;          // código errado: depois de 5, espera 10 minutos
@@ -74,7 +74,13 @@ var ATIVIDADES = {
   a3class:  { aula: 3, titulo: 'A3·1 Custos de dezembro classificados', total: 12 },
   a3cmv:    { aula: 3, titulo: 'A3·2 CMV e margem', total: 3 },
   a3preco:  { aula: 3, titulo: 'A3·3 Markup, preço e promoção', total: 3 },
-  a3aval:   { aula: 3, titulo: 'A3·4 Avaliação final', total: 4 }
+  a3aval:   { aula: 3, titulo: 'A3·4 Avaliação final', total: 4 },
+  // Aula 04 · Saúde financeira (acrescentadas em 16/12/2026)
+  a4dre:    { aula: 4, titulo: 'A4·1 A DRE de dezembro', total: 15 },
+  a4luc:    { aula: 4, titulo: 'A4·2 DRE, caixa e ponto de equilíbrio', total: 3 },
+  a4ind:    { aula: 4, titulo: 'A4·3 Indicadores', total: 3 },
+  a4dec:    { aula: 4, titulo: 'A4·4 Mercadinho a prazo: decisão', total: 2 },
+  a4aval:   { aula: 4, titulo: 'A4·5 Avaliação final', total: 4 }
 };
 
 // ---------------------------------------------------------------------
@@ -158,6 +164,29 @@ var A3_CLASS = [
   ['DAS de dezembro (% das vendas)', 965, 'dv'], ['Energia e água', 450, 'df'], ['Saldo do caixa em 31/12', 5500, 'fora'],
   ['Internet e mensalidade da maquininha', 300, 'df']];
 var A3_TIPOS = ['cv', 'dv', 'cf', 'df', 'fora'], A3_VAR = 13100, A3_FIX = 3450;
+// Aula 04: gabaritos (iguais aos do site)
+var A4_QUIZ = {
+  a4luc:  { certas: [1, 2, 0], nopc: [3, 3, 3] },
+  a4ind:  { certas: [2, 0, 1], nopc: [3, 3, 3] },
+  a4aval: { certas: [1, 0, 2, 1], nopc: [3, 3, 3, 3] }
+};
+// [ficha, valor, d = entra na DRE · f = fica fora]
+var A4_DRE = [
+  ['Vendas de dezembro', 20000, 'd'],
+  ['Mercadorias vendidas (CMV)', 11085, 'd'],
+  ['Frete do barco das compras', 900, 'd'],
+  ['Sacolas e embalagens', 150, 'd'],
+  ['DAS de dezembro (pago em 20/01)', 965, 'd'],
+  ['Aluguel do ponto', 1200, 'd'],
+  ['Energia e água', 450, 'd'],
+  ['Internet e maquininha', 300, 'd'],
+  ['Pró-labore da Dona Rita', 1500, 'd'],
+  ['Mercadinho paga em 07/01 a venda de dezembro', 3000, 'f'],
+  ['Pagamento do boleto do Rio Negro em 05/01', 3200, 'f'],
+  ['Saldo do caixa em 31/12', 5500, 'f'],
+  ['Estoque em 31/12', 9115, 'f']];
+var A4_MC = 6900, A4_LUCRO = 3450;
+var A4_DEC_ACOES = ['prazo', 'vista', 'limite'], A4_DEC_IND = ['menor', 'total', 'atraso'];
 var A2_LIVRO = [
   ['01/02 Serviços à vista (Pix e dinheiro)', 1450, 'e'], ['01/02 Peças à vista na Moto Peças', 980, 's'],
   ['02/02 Aluguel da oficina', 1100, 's'], ['02/02 Motos da Pousada Rio Abacaxis (paga em 20/02)', 750, 'n'],
@@ -544,6 +573,35 @@ var CORRIGIR = {
       dominio: { aba: 'CUSTOS', linhas: [{ dados: JSON.stringify({ mes: 'dezembro', classificacao: cls, variaveis: tv, fixas: tf }) }] },
       resultado: { acertos: nota, variaveisCerto: okV, fixasCerto: okF } };
   },
+  a4luc: function (d) { return corrigirQuiz('a4luc', d); },
+  a4ind: function (d) { return corrigirQuiz('a4ind', d); },
+  a4aval: function (d) { return corrigirQuiz('a4aval', d); },
+  a4dre: function (d) {
+    var t = (d && d.t) || {}, nota = 0, resp = {}, fichas = [];
+    for (var i = 0; i < A4_DRE.length; i++) {
+      var v = t['i' + i];
+      if (v !== 'd' && v !== 'f') return { erro: 'Decida as ' + A4_DRE.length + ' fichas.' };
+      if (v === A4_DRE[i][2]) nota++;
+      resp['i' + i] = v; fichas.push({ ficha: A4_DRE[i][0], valor: A4_DRE[i][1], informado: v === 'd' ? 'DRE' : 'FORA', correto: A4_DRE[i][2] === 'd' ? 'DRE' : 'FORA' });
+    }
+    var mc = Number(d.mc), lu = Number(d.luc);
+    if (!isFinite(mc) || Math.abs(mc) > 1e7 || !isFinite(lu) || Math.abs(lu) > 1e7) return { erro: 'Digite a margem de contribuição e o lucro.' };
+    var okM = Math.abs(mc - A4_MC) < 0.005, okL = Math.abs(lu - A4_LUCRO) < 0.005;
+    if (okM) nota++; if (okL) nota++;
+    resp.mc = String(Math.round(mc * 100) / 100); resp.luc = String(Math.round(lu * 100) / 100);
+    return { nota: nota, dados: { t: t, mc: mc, luc: lu }, respostas: resp,
+      dominio: { aba: 'DRE', linhas: [{ dados: JSON.stringify({ mes: 'dezembro', fichas: fichas, margem_contribuicao: mc, lucro: lu }) }] },
+      resultado: { acertos: nota, mcCerta: okM, lucroCerto: okL } };
+  },
+  a4dec: function (d) {
+    if (!d || A4_DEC_ACOES.indexOf(d.acao) < 0 || A4_DEC_IND.indexOf(d.ind) < 0) return { erro: 'Escolha uma ação e um indicador.' };
+    var mud = limpar(d.mud, 300);
+    if (mud.length < 5) return { erro: 'Complete a frase: eu mudaria de ideia se…' };
+    var nota = (d.acao !== 'prazo' ? 1 : 0) + (d.ind !== 'total' ? 1 : 0);
+    return { nota: nota, dados: { acao: d.acao, ind: d.ind, mud: mud }, respostas: { acao: d.acao, ind: d.ind },
+      dominio: { aba: 'INDICADORES', linhas: [{ dados: JSON.stringify({ decisao: 'mercadinho_quer_prazo', acao: d.acao, indicador: d.ind, mudaria_se: mud }) }] },
+      resultado: { acertos: nota } };
+  },
   a2dec: function (d) {
     if (!d || A2_DEC_ACOES.indexOf(d.acao) < 0 || A2_DEC_IND.indexOf(d.ind) < 0) return { erro: 'Escolha uma ação e um indicador.' };
     var nota = (d.acao !== 'nada' ? 1 : 0) + (d.ind !== 'vendas' ? 1 : 0);
@@ -554,7 +612,7 @@ var CORRIGIR = {
 };
 // questionário de múltipla escolha: vale a primeira resposta de cada questão
 function corrigirQuiz(id, d) {
-  var g = A2_QUIZ[id] || A3_QUIZ[id], r = (d && d.r) || {}, nota = 0, resp = {};
+  var g = A2_QUIZ[id] || A3_QUIZ[id] || A4_QUIZ[id], r = (d && d.r) || {}, nota = 0, resp = {};
   for (var i = 0; i < g.certas.length; i++) {
     var v = r['q' + i];
     if (!(typeof v === 'number' && v >= 0 && v < g.nopc[i] && Math.floor(v) === v)) return { erro: 'Responda as ' + g.certas.length + ' questões.' };

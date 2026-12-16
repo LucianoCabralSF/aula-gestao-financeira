@@ -101,16 +101,12 @@ t('dilema 4: desconto no 13 + retirada', P([{ dia: 13, valor: -1128 }, { dia: 10
 t('dilema 4: sinal + retirada', P([{ dia: 10, valor: -900 }, { dia: 10, valor: 1000 }, { dia: 10, valor: -800 }]).menor, 1330);
 t('dilema 4: tudo hoje', P([{ dia: 10, valor: -1128 }, { dia: 10, valor: -800 }, { dia: 10, valor: -900 }], true).menor, -798);
 
-// 7 estrutura da página
-const html = readFileSync(new URL('../aula-02.html', import.meta.url), 'utf8');
-t('tem 16:9 1280x720', /1280px/.test(html) && /720px/.test(html), true);
-t('tem tema escuro', /data-theme="dark"/.test(html), true);
-// o bloco @media (max-width:700px) é o layout de celular (18px legível, sem escala); o projetor usa o restante
-const htmlProjetor = html.replace(/@media \(max-width:700px\)\{[\s\S]*?\r?\n\}\r?\n/, '');
-t('layout de celular existe (sem escala)', /@media \(max-width:700px\)[\s\S]*transform:none/.test(html), true);
-t('sem fonte menor que 20px (px literais, projetor)', [...htmlProjetor.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].filter(x => +x[1] < 20).length, 0);
+// 7 estrutura: desde 15/12/2026 a Aula 02 vive no index.html; aula-02.html só redireciona
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+t('Aula 2 no index.html (58 slides)', [...html.matchAll(/\{b:'(?:Aula 2|A2·\d)',t:'\w+',id:'[\w-]+'/g)].length, 58);
+t('aula-02.html redireciona', /location\.replace\('index\.html'/.test(readFileSync(new URL('../aula-02.html', import.meta.url), 'utf8')), true);
 t('imagens com alt', [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length, 0);
-t('slides só do professor marcados (QR, dinâmicas, intervalo)', (html.match(/<section class="slide"[^>]*data-soprof/g) || []).length, 5);
+t('Aula 2: 5 slides só do professor (QR de acesso, 2 dinâmicas, regras, intervalo)', [...html.matchAll(/\{b:'(?:Aula 2|A2·\d)',t:'(\w+)',id:'[\w-]+'([^\n]*)/g)].filter(m => m[1] === 'din' || /soProf:1/.test(m[2])).length, 5);
 t('gabarito impresso da Kátia não está no site', /3\.455|1\.855|2\.145/.test(html), false);
 t('sem lucro calculado do caso', /lucro d[oe] (Comércio )?Nova Olinda é/i.test(html), false);
 

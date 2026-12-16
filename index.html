@@ -504,6 +504,18 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
 .leg3 i{display:inline-block;width:.75em;height:.75em;border-radius:3px;margin-right:.3em;vertical-align:-.05em}
 .bC{background:var(--navy)}.bI{background:var(--bad)}.bF{background:var(--gold)}.bL{background:var(--live)}
 .ccops{display:flex;flex-wrap:wrap;gap:6px}.ccops .btn{padding:6px 10px;font-size:.85rem;min-height:40px}
+/* ---------- Aula 4: DRE, ponto de equilíbrio e "E se…?" ---------- */
+.det{display:block;color:var(--muted);font-size:.75em;font-weight:500}
+.ft td.neg{color:var(--bad);font-weight:700}
+.a4bar{position:relative;height:1.2em;background:var(--cell);border-radius:6px;margin-top:.3em}
+.a4bar .bv{position:absolute;left:0;top:0;bottom:0;background:var(--navy);border-radius:6px;width:0;transition:width .6s}
+.a4bar .bpe{position:absolute;top:-.3em;bottom:-.3em;width:5px;background:var(--gold);border-radius:2px}
+.a4ese{grid-template-columns:5fr 6fr;align-items:start}
+.esebt{display:flex;flex-direction:column;gap:.35em}
+.esebt .btn{text-align:left;font-size:.8em;padding:.3em .7em}
+.seta{font-weight:700}.seta.ok{color:var(--live)}.seta.bad{color:var(--bad)}
+#a4dec textarea{width:100%;font:500 1rem var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+@media (max-width:760px){.a4ese{grid-template-columns:1fr}}
 @media (max-width:760px){.a3sim{grid-template-columns:1fr}.campos{grid-template-columns:1fr 1fr}.formula{font-size:.95em}}
 @media (max-width:760px){
   .a2s,.a2d{grid-template-columns:1fr}
@@ -861,6 +873,64 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
   <p class="sync" data-sync></p>
 </div></section>
 
+<!-- ---------- AULA 4 ---------- -->
+<section class="atv" id="a4dre"><div class="atv-in">
+  <span class="addr">AULA 4 · ATIVIDADE 1 · A DRE</span>
+  <h2>A DRE de dezembro no celular</h2>
+  <p>Para cada ficha da Dona Rita: ela <b>entra na DRE</b> de dezembro ou <b>fica fora</b>? Depois, digite a margem de contribuição e o lucro. <span class="fake">DADOS FICTÍCIOS</span></p>
+  <div id="drLista"></div>
+  <div class="card">
+    <div class="row"><label for="drMc"><b>Margem de contribuição (R$)</b></label><input class="money" id="drMc" type="text" inputmode="decimal" placeholder="0,00"></div>
+    <div class="row"><label for="drLuc"><b>Lucro de dezembro (R$)</b></label><input class="money" id="drLuc" type="text" inputmode="decimal" placeholder="0,00"></div>
+    <button class="btn sm" type="button" id="drDica">Preciso de uma dica</button>
+    <div class="note" id="drDicas" hidden></div>
+  </div>
+  <div class="row"><button class="btn on" type="button" id="drEnviar">Conferir e enviar</button><span class="score" id="drScore"></span></div>
+  <p class="toast" id="drErr" role="alert"></p>
+  <div id="drRes" aria-live="polite"></div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a4luc"><div class="atv-in">
+  <span class="addr">AULA 4 · ATIVIDADE 2 · DRE, CAIXA E PE</span>
+  <h2>DRE, caixa e ponto de equilíbrio</h2>
+  <p>Vale a primeira resposta de cada questão. Errou? Leia a dica e tente de novo.</p>
+  <div class="qz" id="a4lucQ"></div>
+  <p class="score" id="a4lucS"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a4ind"><div class="atv-in">
+  <span class="addr">AULA 4 · ATIVIDADE 3 · INDICADORES</span>
+  <h2>Indicadores</h2>
+  <p>Vale a primeira resposta de cada questão. Errou? Leia a dica e tente de novo.</p>
+  <div class="qz" id="a4indQ"></div>
+  <p class="score" id="a4indS"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a4dec"><div class="atv-in">
+  <span class="addr">AULA 4 · ATIVIDADE 4 · DECISÃO</span>
+  <h2>O Mercadinho quer mais R$ 3.000 a prazo</h2>
+  <p>Mercadinho São José: prejuízo de R$ 800 no mês, vende abaixo do PE (30.000 &lt; 33.200), liquidez imediata 0,03, endividamento 81%. Não há resposta única. <span class="fake">DADOS FICTÍCIOS</span></p>
+  <div class="card q"><b>1. O que a Dona Rita faz?</b><div class="opts" id="d4Acao"></div></div>
+  <div class="card q"><b>2. Que indicador ela acompanha?</b><div class="opts" id="d4Ind"></div></div>
+  <div class="card q"><label for="d4Mud"><b>3. Eu mudaria de ideia se…</b></label><textarea id="d4Mud" rows="2" maxlength="300"></textarea></div>
+  <div class="row"><button class="btn on" type="button" id="d4Enviar">Enviar a minha decisão</button></div>
+  <p class="toast" id="d4Err" role="alert"></p>
+  <div id="d4Res" aria-live="polite"></div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a4aval"><div class="atv-in">
+  <span class="addr">AULA 4 · ATIVIDADE 5 · AVALIAÇÃO</span>
+  <h2>O que ficou da Aula 4?</h2>
+  <p>Vale a primeira resposta de cada questão. Errou? Leia a dica e tente de novo para aprender.</p>
+  <div class="qz" id="a4avalQ"></div>
+  <p class="score" id="a4avalS"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
 </div>
 
 <div class="ctrl">
@@ -892,6 +962,7 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 <script src="aula-02-calculos.js"></script>
 <script src="aula-03-calculos.js"></script>
+<script src="aula-04-calculos.js"></script>
 <script>
 var AULA={
   chave:'ges2-gfpn',
@@ -1505,7 +1576,155 @@ var DECK=[
   ['Qual é a fórmula do <b>markup divisor</b>?','Preço = custo ÷ (1 − soma dos percentuais).'],
   ['Antes de dar uma <b>promoção</b>, o que calcular?','Quanto vender a mais: o desconto sai inteiro da margem.']]},
 {b:'A3·4',t:'lista',id:'a3-encerra',k:'Encerramento · leve para casa',h:'Custos e preços no seu negócio',itens:['Conte o <b>estoque</b> no começo e no fim do mês.','Separe os gastos <b>fixos</b> dos <b>variáveis</b>.','Calcule a sua <b>margem de contribuição</b>.','Forme o <b>preço com o divisor</b> e compare com o vizinho.']},
-{b:'A3·4',t:'fim',id:'a3-fim',h:'Preço bom é o que paga o custo, as fixas e <u>ainda sobra</u>.',p:'Obrigado pela noite. Amanhã, às 18h: <b>Aula 4 · o lucro de dezembro na DRE</b>.'}
+{b:'A3·4',t:'fim',id:'a3-fim',h:'Preço bom é o que paga o custo, as fixas e <u>ainda sobra</u>.',p:'Obrigado pela noite. Amanhã, às 18h: <b>Aula 4 · o lucro de dezembro na DRE</b>.'},
+// =================== AULA 4 · SAÚDE FINANCEIRA (17/12) ===================
+{b:'Aula 4',t:'capaAula',id:'a4-capa',k:'Gestão Financeira para Pequenos Negócios · GES2 · Aula 4 · quinta, 17/12',h:'Saúde financeira',p:'Lucro, patrimônio e sinais de alerta: o negócio está saudável?',nota:'Todos os números são fictícios. Número inventado só para ensinar leva o selo <span class="hip">hipótese</span> ou <span class="hip">exemplo fictício</span>.'},
+{b:'Aula 4',t:'agenda',id:'a4-agenda',k:'Aula 4 · quinta, 17/12 · 18h às 22h',h:'O caminho desta noite',itens:[
+  ['18h00','O lucro de dezembro na DRE','Diagnosticar'],
+  ['18h20','Lucro × caixa e a DRE com fichas','Diagnosticar'],
+  ['19h00','Balanço e ponto de equilíbrio','Simular'],
+  ['20h15','Sinais de saúde e o “E se…?”','Decidir'],
+  ['21h00','Médico de empresas e o Mercadinho','Decidir'],
+  ['21h30','Painel do mês e encerramento','Monitorar']],
+  nota:'Intervalo de 15 minutos às 20h00.'},
+{b:'Aula 4',t:'html',id:'a4-acesso',k:'Seu acesso',soProf:1,h:'As atividades de hoje, no celular',html:'<div class="grid g3">'+
+  '<div class="c"><b class="t">1 · Leia o QR</b><p>Quando o professor liberar, aponte a câmera do celular para o QR code do telão.</p></div>'+
+  '<div class="c gold"><b class="t">2 · Entre com o seu ID</b><p>Use o <b>ID</b> e o <b>código</b> que você anotou na Aula 1. Esqueceu o código? O professor gera um novo.</p></div>'+
+  '<div class="c ok"><b class="t">3 · Chegou hoje?</b><p>Faça o <b>primeiro acesso</b> com o seu nome completo e o código da turma.</p></div></div>'+
+  '<p class="nota rev">As respostas ficam no <b>seu</b> registro. No telão aparece só o total da turma, sem nomes.</p>'},
+{b:'Aula 4',t:'cards',id:'a4-dsdm',k:'Roteiro de hoje · método DSDM',h:'Diagnosticar, Simular, Decidir, Monitorar',cols:4,c:[
+  ['1 · Diagnosticar','DRE de dezembro e balanço: quanto a loja lucrou, o que tem e o que deve.'],
+  ['2 · Simular','Ponto de equilíbrio: quanto vender por mês para não ter prejuízo.','gold'],
+  ['3 · Decidir','Indicadores de saúde e a venda a prazo ao Mercadinho.','ok'],
+  ['4 · Monitorar','O painel do mês: cinco números para olhar em todo fechamento.','bad']]},
+
+// ----- Bloco 1 · 18h00 -----
+{b:'A4·1',t:'bloco',id:'a4-b1',n:'Bloco 1',hora:'18h00 – 19h00',h:'Agora dá para saber o lucro',p:'Desde a Aula 1 ficou a pergunta: quanto a Dona Rita lucrou em dezembro?',foto:{n:'03-formalizacao-documentos',alt:'Comerciante organiza notas e documentos da loja em pastas'}},
+{b:'A4·1',t:'html',id:'a4-agora',k:'Diagnosticar · a pergunta que ficou desde a Aula 1',h:'Agora dá: quanto a Dona Rita lucrou em dezembro?',html:'<div class="grid g4">'+
+  '<div class="c"><span class="k">Vendeu</span><b class="t num">R$ 20.000</b></div><div class="c ok"><span class="k">Recebeu</span><b class="t num">R$ 12.000</b></div>'+
+  '<div class="c bad"><span class="k">Pagou</span><b class="t num">R$ 10.000</b></div><div class="c gold"><span class="k">A receber</span><b class="t num">R$ 8.000</b></div></div>'+
+  '<p class="nota rev">Nas Aulas 1 e 2 <b>não dava</b>: faltava saber quanto custou a mercadoria <b>vendida</b>, as compras a prazo, o DAS de dezembro e o pró-labore. Na Aula 3 esses dados chegaram: <b>margem de contribuição R$ 6.900</b> e <b>despesas fixas R$ 3.450</b>.</p>'+
+  '<p class="nota ok rev"><b>Qual é o seu palpite para o lucro?</b> Anote um número antes do próximo slide.</p>'},
+{b:'A4·1',t:'html',id:'a4-dre',k:'Diagnosticar · DRE gerencial (competência)',h:'DRE de dezembro, linha a linha',html:'<div class="tablewrap"><table class="ft"><thead><tr><th>Linha</th><th class="r">R$</th><th class="r">% vendas</th></tr></thead><tbody>'+
+  '<tr class="rev"><td>Vendas de dezembro</td><td class="r">20.000</td><td class="r">100%</td></tr>'+
+  '<tr class="rev"><td>(−) Custos e despesas variáveis<span class="det">mercadoria vendida 11.085 · frete 900 · embalagens 150 · DAS 965</span></td><td class="r">13.100</td><td class="r">65,5%</td></tr>'+
+  '<tr class="rev tot"><td>(=) Margem de contribuição</td><td class="r">6.900</td><td class="r">34,5%</td></tr>'+
+  '<tr class="rev"><td>(−) Despesas fixas<span class="det">aluguel 1.200 · energia e água 450 · internet 300 · pró-labore 1.500</span></td><td class="r">3.450</td><td class="r">17,25%</td></tr>'+
+  '<tr class="rev tot"><td>(=) Lucro de dezembro</td><td class="r">3.450</td><td class="r">17,25%</td></tr></tbody></table></div>'+
+  '<p class="nota rev">Simplificações: sem desgaste dos equipamentos e sem juros. Os impostos do Simples já estão no DAS.</p>'+
+  '<p class="nota bad rev">Esquecer o pró-labore daria R$ 4.950: lucro de mentira. No negócio real, o valor do pró-labore e o INSS são definidos com o contador.</p>',conc:['dre']},
+{b:'A4·1',t:'html',id:'a4-ponte',k:'Diagnosticar · lucro × caixa',h:'Lucrou 3.450. Por que o caixa só subiu 500?',html:'<div class="tablewrap"><table class="ft"><thead><tr><th>Do lucro ao caixa</th><th class="r">R$</th></tr></thead><tbody>'+
+  '<tr class="rev"><td>Lucro de dezembro (DRE)</td><td class="r">3.450</td></tr>'+
+  '<tr class="rev"><td>(−) Vendas que ainda não entraram (Mercadinho e maquininha)</td><td class="r neg">− 8.000</td></tr>'+
+  '<tr class="rev"><td>(−) Dinheiro que virou estoque (9.115 − 8.000)</td><td class="r neg">− 1.115</td></tr>'+
+  '<tr class="rev"><td>(+) Compras ainda não pagas (Rio Negro e Atacado Madeira)</td><td class="r">+ 5.200</td></tr>'+
+  '<tr class="rev"><td>(+) DAS de dezembro ainda não pago (vence 20/01)</td><td class="r">+ 965</td></tr>'+
+  '<tr class="rev tot"><td>(=) Quanto o caixa subiu (de 5.000 para 5.500)</td><td class="r">500</td></tr></tbody></table></div>'+
+  '<p class="nota ok rev">Lucro e caixa medem coisas diferentes. O lucro diz se o negócio vale a pena; o caixa diz se dá para pagar as contas na data.</p>',conc:['lucro','caixa']},
+{b:'A4·1',t:'din',id:'a4-din1',k:'Dinâmica 1 · folha impressa',h:'Monte a DRE com fichas',p:'A contadora deixou as fichas de dezembro misturadas. Ordem: <b>vendas → (−) variáveis → (=) MC → (−) fixas → (=) lucro</b>.',passos:['Montem a DRE com as fichas, nessa ordem.','Separem as fichas que <b>não entram na DRE</b> e digam onde aparecem (no caixa? no balanço?).','Quanto deu a margem de contribuição? E o lucro?','Sem contar o pró-labore, o que mudaria na decisão da Dona Rita?'],grupo:'Duplas ou trios',min:12},
+{b:'A4·1',t:'atv',id:'a4dre',h:'A DRE no celular',p:'Passem a dinâmica para o celular: o que entra na DRE, a margem de contribuição e o lucro.',passos:['Leia o QR e entre com o <b>seu ID e o seu código</b> (ou faça o primeiro acesso).','Para cada ficha: <b>entra na DRE</b> ou <b>fica fora</b>.','Digite a margem de contribuição e o lucro de dezembro e envie.'],min:6},
+{b:'A4·1',t:'gab',id:'a4-dre-cor',k:'Correção · atividade 1',h:'O que entra na DRE',cab:['Fichas','Onde ficam'],itens:[
+  ['Vendas, mercadorias vendidas, frete, embalagens e DAS','Entram: vendas 20.000 e variáveis 13.100'],
+  ['Aluguel, energia e água, internet e pró-labore','Entram: despesas fixas 3.450'],
+  ['Mercadinho em 07/01 e boleto do Rio Negro em 05/01','Ficam fora: são caixa de janeiro (fluxo de caixa)'],
+  ['Saldo do caixa e estoque em 31/12','Ficam fora: estão no balanço'],
+  ['Margem de contribuição e lucro','R$ 6.900 e R$ 3.450']]},
+{b:'A4·1',t:'frase',id:'a4-f1',h:'Lucro diz se vale a pena. Caixa diz se <u>dá para pagar hoje</u>.',p:'Fechamento do bloco 1'},
+
+// ----- Bloco 2 · 19h00 -----
+{b:'A4·2',t:'bloco',id:'a4-b2',n:'Bloco 2',hora:'19h00 – 20h00',h:'O que a loja tem, o que deve e o mínimo para não perder',p:'Balanço e ponto de equilíbrio.',foto:{n:'02-contas-futuras',alt:'Calendário e boletos organizados sobre a mesa'}},
+{b:'A4·2',t:'html',id:'a4-balanco',k:'Diagnosticar · balanço simplificado',h:'O que a loja tem e o que deve',html:'<div class="grid g2 a2d" style="align-items:start">'+
+  '<div class="tablewrap"><table class="ft"><thead><tr><th>Tem (ativo)</th><th class="r">01/12</th><th class="r">31/12</th></tr></thead><tbody>'+
+  '<tr class="rev"><td>Caixa</td><td class="r">5.000</td><td class="r">5.500</td></tr><tr class="rev"><td>A receber</td><td class="r">0</td><td class="r">8.000</td></tr>'+
+  '<tr class="rev"><td>Estoque</td><td class="r">8.000</td><td class="r">9.115</td></tr><tr class="rev"><td>Equipamentos</td><td class="r">9.000</td><td class="r">9.000</td></tr>'+
+  '<tr class="rev tot"><td>Ativo total</td><td class="r">22.000</td><td class="r">31.615</td></tr></tbody></table></div>'+
+  '<div class="tablewrap"><table class="ft"><thead><tr><th>Deve e é da dona</th><th class="r">01/12</th><th class="r">31/12</th></tr></thead><tbody>'+
+  '<tr class="rev"><td>Fornecedores</td><td class="r">0</td><td class="r">5.200</td></tr><tr class="rev"><td>DAS a pagar</td><td class="r">0</td><td class="r">965</td></tr>'+
+  '<tr class="rev tot"><td>Passivo total</td><td class="r">0</td><td class="r">6.165</td></tr>'+
+  '<tr class="rev tot"><td>Patrimônio líquido<span class="det">ativo − passivo</span></td><td class="r">22.000</td><td class="r">25.450</td></tr></tbody></table></div></div>'+
+  '<p class="nota ok rev">O patrimônio cresceu R$ 3.450: exatamente o lucro. Em 01/12 eram R$ 15.000 de capital investido + R$ 7.000 de lucros guardados de antes <span class="hip">hipótese</span>.</p>',conc:['patrimonio']},
+{b:'A4·2',t:'html',id:'a4-pe',k:'Simular · ponto de equilíbrio (PE)',h:'Quanto vender para não perder?',html:'<div class="c rev"><b class="t">Fórmula</b><p><b>PE = despesas fixas ÷ MC%</b>. É a venda em que a margem de contribuição paga exatamente as fixas: lucro zero.</p></div>'+
+  '<p class="formula rev">3.450 ÷ 0,345 = R$ 10.000 por mês</p>'+
+  '<p class="nota ok rev">Margem de segurança de dezembro: (20.000 − 10.000) ÷ 20.000 = <b>50%</b>. As vendas podiam cair até a metade antes do prejuízo.</p>'+
+  '<p class="nota rev">Pergunta para a turma: <b>e se janeiro vender R$ 9.000?</b></p>'+
+  '<p class="nota bad rev">9.000 × 0,345 = 3.105 de margem; 3.105 − 3.450 = <b>prejuízo de R$ 345</b>. Abaixo do PE, falta margem para pagar as fixas.</p>',conc:['pe']},
+{b:'A4·2',t:'html',id:'a4-pesim',k:'Simular · ponto de equilíbrio',h:'Mexa nos números',html:'<div class="row"><label for="a4peV"><b>Vendas do mês (R$)</b></label><input class="n" id="a4peV" type="number" min="0" step="100" value="20000">'+
+  '<label for="a4peM"><b>MC (%)</b></label><input class="n" id="a4peM" type="text" inputmode="decimal" value="34,5">'+
+  '<label for="a4peF"><b>Fixas (R$)</b></label><input class="n" id="a4peF" type="number" min="0" step="50" value="3450"></div>'+
+  '<div class="grid g3"><div class="c rev"><span class="k">Ponto de equilíbrio</span><b class="t num" id="a4pePE"></b></div>'+
+  '<div class="c gold rev"><span class="k">Lucro ou prejuízo</span><b class="t num" id="a4peL"></b></div>'+
+  '<div class="c ok rev"><span class="k">Margem de segurança</span><b class="t num" id="a4peMS"></b></div></div>'+
+  '<div class="rev"><div class="a4bar" role="img" aria-label="Vendas comparadas ao ponto de equilíbrio"><div class="bv" id="a4peBv"></div><div class="bpe" id="a4peBpe"></div></div>'+
+  '<p class="leg3" style="margin-top:.3em"><span><i class="bC"></i>vendas</span><span><i class="bF"></i>ponto de equilíbrio</span></p></div>'+
+  '<p class="nota rev" id="a4peMsg"></p>'},
+{b:'A4·2',t:'atv',id:'a4luc',h:'DRE, caixa e ponto de equilíbrio',p:'Três questões sobre o dezembro da Dona Rita.',passos:['Leia o QR e entre com o seu ID e o seu código.','Responda as 3 questões. Faça a conta antes de escolher.','Errou? Leia a dica e tente de novo: vale a primeira resposta.'],min:6},
+{b:'A4·2',t:'gab',id:'a4-luc-cor',k:'Correção · atividade 2',h:'DRE, caixa e ponto de equilíbrio',cab:['Questão','Resposta'],itens:[
+  ['Lucro de dezembro?','R$ 3.450 = MC 6.900 − fixas 3.450'],
+  ['Por que o caixa subiu só 500?','8.000 ainda não entraram e 1.115 viraram estoque; 6.165 ainda não foram pagos'],
+  ['Quanto vender para não ter prejuízo?','R$ 10.000 por mês = 3.450 ÷ 0,345']]},
+{b:'A4·2',t:'frase',id:'a4-f2',h:'Abaixo do ponto de equilíbrio, <u>cada mês aumenta o buraco</u>.',p:'Fechamento do bloco 2'},
+{b:'A4·2',t:'pausa',id:'a4-intervalo',soProf:1,min:15},
+
+// ----- Bloco 3 · 20h15 -----
+{b:'A4·3',t:'bloco',id:'a4-b3',n:'Bloco 3',hora:'20h15 – 21h30',h:'Os sinais de saúde',p:'Dá para ter lucro e ficar sem dinheiro?',foto:{n:'08-insuficiencia-caixa',alt:'Comerciante preocupado olha o caixa quase vazio'}},
+{b:'A4·3',t:'cards',id:'a4-sinais',k:'Decidir · indicadores em 31/12',h:'Quatro sinais de saúde',cols:2,c:[
+  ['Lucratividade · 17,25%','lucro ÷ vendas = 3.450 ÷ 20.000. De cada R$ 100 vendidos, R$ 17,25 viraram lucro.'],
+  ['Rentabilidade · 15,68% no mês','lucro ÷ patrimônio do início = 3.450 ÷ 22.000. Atenção: dezembro é mês de Natal.','gold'],
+  ['Liquidez · corrente 3,67 · imediata 0,89','corrente: (5.500 + 8.000 + 9.115) ÷ 6.165. Imediata: só o caixa, 5.500 ÷ 6.165.','ok'],
+  ['Endividamento · 19,5%','passivo ÷ ativo = 6.165 ÷ 31.615. Quase 1/5 do que a loja tem é de terceiros.','bad']],conc:['liquidez']},
+{b:'A4·3',t:'html',id:'a4-liq',k:'Decidir · ler os indicadores juntos',h:'Liquidez de 3,67 e só R$ 685 no dia 25?',html:'<p class="lead">Se os bens de curto prazo cobrem 3,67 vezes as dívidas, por que o caixa quase acabou em janeiro?</p>'+
+  '<div class="grid g3"><div class="c"><p>O dinheiro está no <b>estoque (R$ 9.115)</b> e no <b>a receber (R$ 8.000)</b>, não no caixa.</p></div>'+
+  '<div class="c gold"><p><b>Liquidez imediata 0,89</b>: o caixa de hoje (5.500) não paga tudo o que vence em janeiro (6.165).</p></div>'+
+  '<div class="c ok"><p><b>Aula 2:</b> no fluxo de janeiro, o menor saldo foi R$ 685 no dia 25. Com o Mercadinho atrasando, faltaria dinheiro no dia 20.</p></div></div>'+
+  '<p class="nota rev">Indicador não decide sozinho: leia junto com as datas do fluxo de caixa.</p>'},
+{b:'A4·3',t:'html',id:'a4-ese',k:'Simular · E se…?',h:'O que acontece com os indicadores?',html:'<p class="lead">Antes de cada botão: qual indicador melhora e qual piora?</p>'+
+  '<div class="grid a4ese"><div class="esebt" role="group" aria-label="Escolha uma ação" id="a4eseBt">'+
+  '<button type="button" class="btn" data-a="nada">Nada muda (31/12)</button><button type="button" class="btn" data-a="pagarForn">Pagar hoje os fornecedores (5.200)</button>'+
+  '<button type="button" class="btn" data-a="mercadinho">Mercadinho paga hoje (3.000)</button><button type="button" class="btn" data-a="emprestimo">Empréstimo de curto prazo (3.000)</button>'+
+  '<button type="button" class="btn" data-a="estoquePrazo">Comprar 3.000 de estoque a prazo</button></div>'+
+  '<div class="tablewrap"><table class="ft" id="a4eseTab"></table></div></div>'+
+  '<p class="nota" id="a4eseMsg" aria-live="polite"></p>'},
+{b:'A4·3',t:'atv',id:'a4ind',h:'Indicadores',p:'Três questões: o que cada indicador quer dizer.',passos:['Leia o QR e entre com o seu ID e o seu código.','Responda as 3 questões.','Errou? Leia a dica e tente de novo: vale a primeira resposta.'],min:6},
+{b:'A4·3',t:'gab',id:'a4-ind-cor',k:'Correção · atividade 3',h:'Indicadores',cab:['Questão','Resposta'],itens:[
+  ['Liquidez imediata de 0,89 quer dizer…','O caixa de hoje paga 89% das dívidas de curto prazo'],
+  ['Endividamento de 19,5% quer dizer…','19,5% do que a loja tem é dinheiro de terceiros'],
+  ['Rentabilidade de 15,68% no mês: o que concluir?','Dezembro foi forte; compare a média de vários meses']]},
+{b:'A4·3',t:'html',id:'a4-din2',k:'Dinâmica 2 · folha impressa',soProf:1,h:'Médico de empresas',html:'<div class="grid g2 a2d" style="align-items:start"><div class="col"><span class="chip-t din">DUPLAS OU TRIOS · 15 MIN</span>'+
+  '<p>Um negócio por grupo. Calculem: <b>lucratividade</b>, <b>ponto de equilíbrio</b>, <b>liquidez corrente</b>, <b>liquidez imediata</b> e <b>endividamento</b>.</p>'+
+  '<p>Depois: o diagnóstico em uma frase e <b>uma</b> recomendação.</p><p class="nota">Para todos: se vocês fossem a Dona Rita, venderiam a prazo para esse negócio? Por quê?</p><div class="timer" data-s="900" style="flex-direction:row;gap:.6em;align-self:flex-start"><span class="tm" style="font-size:1.6em">15:00</span><button class="btn on" type="button" data-tm="go">Iniciar</button><button class="btn" type="button" data-tm="reset">Zerar</button><button class="btn mus" type="button" data-tm="mus" title="Música de fundo enquanto o cronômetro roda">♪ Música</button></div></div>'+
+  '<div class="col"><div class="row" role="group" aria-label="Fichas" id="a4fichaBt"><button type="button" class="btn on" data-f="A">Ficha A</button><button type="button" class="btn" data-f="B">Ficha B</button><button type="button" class="btn" data-f="C">Ficha C</button></div>'+
+  '<div class="tablewrap"><table class="ft" id="a4fichaTab"></table></div><p class="hint">Com 2 grupos, a 3ª ficha é feita juntos no telão.</p></div></div>'},
+{b:'A4·3',t:'atv',id:'a4dec',h:'O Mercadinho quer mais R$ 3.000 a prazo',p:'Prejuízo de R$ 800 no mês, vende abaixo do PE, liquidez imediata 0,03, endividamento 81%. O que a Dona Rita faz?',passos:['Leia o QR e entre com o seu ID e o seu código.','Escolha uma <b>ação</b> e um <b>indicador</b> para acompanhar.','Complete: “Eu mudaria de ideia se…” e envie.'],min:6},
+{b:'A4·3',t:'cards',id:'a4-dec-cor',k:'Decidir · o que cada escolha faz',h:'Mercadinho: não há resposta única',cols:3,c:[
+  ['Vender a prazo de novo','Risco alto: prejuízo, quase sem caixa e já atrasou. Em janeiro a Dona Rita tem pouca folga (R$ 685 no dia 25).','bad'],
+  ['Só à vista ou no Pix','Protege o caixa: o dinheiro entra na hora. O risco é perder a venda.','ok'],
+  ['A prazo, com entrada e limite de R$ 1.000','Meio-termo: mantém o cliente e limita a perda. Combine a data por escrito.','gold']],
+  nota:'Indicador: o <b>menor saldo previsto</b> e os <b>dias de atraso</b> mostram o risco. O total vendido, sozinho, engana.'},
+{b:'A4·3',t:'frase',id:'a4-f3',h:'Nenhum indicador decide sozinho. <u>Leia junto com as datas</u>.',p:'Fechamento do bloco 3'},
+
+// ----- Bloco 4 · 21h30 -----
+{b:'A4·4',t:'bloco',id:'a4-b4',n:'Bloco 4',hora:'21h30 – 22h00',h:'O painel do mês',p:'Cinco números para olhar em todo fechamento.',foto:{n:'06-conferencia-caixa',alt:'Comerciante confere o dinheiro do caixa com uma calculadora'}},
+{b:'A4·4',t:'cards',id:'a4-painel',k:'Monitorar · o painel do mês',h:'Cinco números para todo fechamento',cols:3,c:[
+  ['Vendas × PE','<b class="num">20.000 × 10.000</b>. Alerta: vendas abaixo do PE.'],
+  ['MC%','<b class="num">34,5%</b>. Alerta: caiu? Preço ou custo mudou.','gold'],
+  ['Lucro','<b class="num">R$ 3.450</b>. Alerta: prejuízo ou queda forte.','ok'],
+  ['Liquidez imediata','<b class="num">0,89</b>. Abaixo de 1: confira as datas do fluxo.'],
+  ['Endividamento','<b class="num">19,5%</b>. Alerta: subindo mês a mês.','bad']],
+  nota:'Rotina: no fechamento do mês, depois de contar o estoque, atualize os cinco números e compare com o mês anterior.'},
+{b:'A4·4',t:'atv',id:'a4aval',h:'Avaliação da Aula 4',p:'Quatro questões. Se errar, leia a dica e tente de novo: vale a nota da primeira tentativa.',passos:['Responda as 4 questões.','Leia a explicação de cada uma.','Quem terminar, ajuda o colega sem dar a resposta.'],min:8},
+{b:'A4·4',t:'flash',id:'a4-flash',k:'Flashcards · Aula 4',h:'Revisão rápida',c:[
+  ['O que a <b>DRE</b> mostra?','Se o mês deu lucro ou prejuízo (por competência).'],
+  ['<b>Lucro × caixa</b>: qual a diferença?','Lucro é resultado; caixa é dinheiro disponível. Prazos e estoque separam os dois.'],
+  ['O que o <b>balanço</b> mostra?','O que a empresa tem (ativo), o que deve (passivo) e o que é do dono (patrimônio líquido).'],
+  ['Como se calcula o <b>patrimônio líquido</b>?','Ativo − passivo. Cresce com o lucro que fica no negócio.'],
+  ['Qual é a conta do <b>ponto de equilíbrio</b>?','Despesas fixas ÷ MC%.'],
+  ['O que é <b>margem de segurança</b>?','Quanto as vendas podem cair antes do prejuízo.'],
+  ['<b>Lucratividade</b> divide o lucro por quê?','Pelas vendas.'],
+  ['<b>Rentabilidade</b> divide o lucro por quê?','Pelo patrimônio líquido.'],
+  ['<b>Liquidez corrente</b> × <b>imediata</b>?','Corrente: (caixa + a receber + estoque) ÷ dívidas de curto prazo. Imediata: só o caixa ÷ essas dívidas.'],
+  ['O que é <b>endividamento</b>?','Passivo ÷ ativo: quanto do negócio é financiado por terceiros.']]},
+{b:'A4·4',t:'lista',id:'a4-encerra',k:'Encerramento · leve para casa',h:'Saúde financeira no seu negócio',itens:['Monte a <b>DRE</b> do seu mês (ou de um negócio da família).','Calcule o seu <b>ponto de equilíbrio</b>: fixas ÷ MC%.','Olhe a <b>liquidez imediata</b>: o caixa de hoje paga o que vence?','Amanhã, na Aula 5: <b>planejar fevereiro</b>.']},
+{b:'A4·4',t:'fim',id:'a4-fim',h:'Lucro, caixa e patrimônio: <u>os três contam a história</u>.',p:'Obrigado pela noite. Amanhã, às 18h: <b>Aula 5 · Planejamento</b>.'}
 ];
 
 (function(){
@@ -1679,6 +1898,9 @@ var GLOS={
   'cmv':{t:'CMV',h:'Custo das Mercadorias Vendidas (CMV)',d:'Quanto custou a mercadoria que saiu da prateleira no mês. Conta: estoque do início + compras − estoque do fim.',ex:'Dona Rita: 8.000 + 12.200 − 9.115 = R$ 11.085. Ela comprou 12.200, mas vendeu mercadoria que custou 11.085.',q:'Por que comprar mais do que vendeu não aumenta o CMV?'},
   'mc':{t:'margem de contribuição',h:'Margem de contribuição (MC)',d:'O que sobra das vendas depois de tirar os custos e as despesas variáveis. É com ela que o negócio paga as despesas fixas e forma o lucro.',ex:'Dezembro: 20.000 − 13.100 = R$ 6.900 (34,5% das vendas).',q:'Se a MC for menor que as fixas, o que acontece?'},
   'markup':{t:'markup',h:'Markup × margem',d:'Markup é quanto se põe em cima do custo (divide pelo custo). Margem é quanto sobra em relação ao preço (divide pelo preço). Os mesmos reais, bases diferentes.',ex:'Custa R$ 6, vende por R$ 9: markup de 50% (3 ÷ 6), margem de 33,3% (3 ÷ 9).',q:'Por que um markup de 30% pode dar prejuízo?'},
+  'dre':{t:'DRE',h:'DRE: Demonstração do Resultado',d:'O relatório que mostra se o mês deu lucro ou prejuízo, por competência: vendas − variáveis = margem de contribuição; − fixas = lucro.',ex:'Dezembro: 20.000 − 13.100 = 6.900; 6.900 − 3.450 = lucro de R$ 3.450.',q:'Por que a compra de mercadorias não entra na DRE?'},
+  'pe':{t:'ponto de equilíbrio',h:'Ponto de equilíbrio (PE)',d:'A venda do mês em que a margem de contribuição paga exatamente as despesas fixas: lucro zero. Conta: fixas ÷ MC%.',ex:'3.450 ÷ 0,345 = R$ 10.000 por mês. Vendendo 9.000, prejuízo de R$ 345.',q:'O que acontece com o PE se o aluguel subir?'},
+  'liquidez':{t:'liquidez',h:'Liquidez corrente e imediata',d:'Mostra se o negócio consegue pagar as dívidas de curto prazo. Corrente: (caixa + a receber + estoque) ÷ dívidas. Imediata: só o caixa ÷ dívidas.',ex:'31/12: corrente 3,67 e imediata 0,89. O dinheiro estava no estoque e no a receber, não no caixa.',q:'Por que a liquidez corrente alta não garante dinheiro no dia 25?'},
   'contas':{t:'contas a pagar e a receber',h:'Contas a pagar e a receber',d:'Duas listas com quem deve, quanto, e até quando. Organizadas por data, mostram com antecedência quando vai faltar ou sobrar dinheiro.',ex:'Receber R$ 3.000 do Mercadinho no dia 7; pagar R$ 3.200 à distribuidora no dia 5.',q:'O que fazer quando uma conta a pagar vence antes de um recebimento importante?'}
 };
 var DES={};
@@ -2436,6 +2658,131 @@ function a3Promo(){var d=a3v('a3dD'),r=A3.promocao(a3v('a3dP'),a3v('a3dC'),a3v('
   else{res.textContent=r.fator>=10?Math.round(r.fator)+' vezes':a3pct(r.aMaisPct)+' a mais';rd.textContent=a3brlx(r.mcAntiga).replace('R$ ','')+' ÷ '+a3brlx(r.mcNova).replace('R$ ','')+' = '+r.fator.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+': a cada 100 vendidas antes, '+r.de100+' agora'}}
 ['a3dP','a3dC','a3dI','a3dD'].forEach(function(x){$(x).addEventListener('input',a3Promo)});a3Promo();
 
+
+// =============== AULA 4 · ATIVIDADES ===============
+// questões escritas com a certa em primeiro lugar; pos diz em que posição ela aparece na tela
+function qzPos(l,pos){return l.map(function(q,i){var o=q.o.slice(1),p=pos[i];o.splice(p,0,q.o[0]);return {t:q.t,o:o.map(function(x){return x[0]}),c:p,e:'Isso. '+q.o[0][1],fs:o.map(function(x){return x[1]})}})}
+quizAtv('a4luc',qzPos([
+ {t:'Qual foi o lucro de dezembro do Comércio Nova Olinda?',o:[['R$ 3.450','MC 6.900 − fixas 3.450 = 3.450.'],['R$ 4.950','Faltou o pró-labore de 1.500: o trabalho da Dona Rita também custa.'],['R$ 500','500 é quanto o caixa subiu, não o lucro.']]},
+ {t:'Por que o lucro (3.450) é maior que o aumento do caixa (500)?',o:[['Porque 8.000 ainda não entraram e 1.115 viraram estoque, enquanto 6.165 ainda não foram pagos','3.450 − 8.000 − 1.115 + 6.165 = 500.'],['Porque a Dona Rita gastou o lucro','A retirada de 1.500 já está na DRE como pró-labore. A diferença vem de prazos e estoque.'],['Porque a DRE está errada','As duas contas estão certas: a DRE é competência; o caixa é a data do dinheiro (Aula 2).']]},
+ {t:'Com fixas de R$ 3.450 e MC de 34,5%, quanto a loja precisa vender por mês para não ter prejuízo?',o:[['R$ 10.000','3.450 ÷ 0,345 = 10.000.'],['R$ 3.450','Vendendo 3.450, sobram só 34,5% disso (cerca de 1.190) para pagar as fixas.'],['R$ 5.652','Esse é o PE sem o pró-labore: ilusão de que é fácil.']]}],[1,2,0]));
+quizAtv('a4ind',qzPos([
+ {t:'Liquidez imediata de 0,89 quer dizer…',o:[['O dinheiro em caixa hoje paga 89% das dívidas de curto prazo','5.500 ÷ 6.165. Falta caixa para pagar tudo de uma vez; o fluxo de caixa mostra quando.'],['A loja vai quebrar','Não sozinho: ela tem 8.000 a receber e estoque. A liquidez corrente é 3,67.'],['A loja lucrou 89%','Liquidez fala de pagar dívidas, não de lucro.']]},
+ {t:'Endividamento de 19,5% quer dizer…',o:[['De tudo o que a loja tem, 19,5% é dinheiro de terceiros (fornecedores e imposto)','6.165 ÷ 31.615 = 19,5%.'],['Ela deve 19,5% das vendas','A base é o ativo (o que ela tem), não as vendas.'],['Ela pegou empréstimo','Não há empréstimo: a dívida é com fornecedores e o DAS.']]},
+ {t:'A rentabilidade de dezembro foi 15,68% no mês. O que é mais prudente concluir?',o:[['Dezembro foi um mês forte; para comparar com outras aplicações, use a média de vários meses','Lucro de Natal não se repete todo mês.'],['Rende sempre 15,68% ao mês','Um mês não é tendência.'],['Rentabilidade é igual a lucratividade','Lucratividade divide pelas vendas (17,25%); rentabilidade, pelo patrimônio (15,68%).']]}],[2,0,1]));
+quizAtv('a4aval',qzPos([
+ {t:'Qual foi a lucratividade de dezembro?',o:[['17,25%','3.450 ÷ 20.000 = 17,25%.'],['34,5%','Essa é a MC%; ainda faltam as fixas.'],['15,68%','Essa é a rentabilidade (÷ patrimônio).']]},
+ {t:'Qual era o patrimônio líquido em 31/12?',o:[['R$ 25.450','31.615 − 6.165 = 25.450.'],['R$ 31.615','Esse é o ativo; falta tirar o que a loja deve.'],['R$ 5.500','Esse é só o caixa.']]},
+ {t:'Se as vendas de um mês ficarem em R$ 12.000 (mesma MC e mesmas fixas), o resultado é…',o:[['lucro de R$ 690','12.000 × 0,345 − 3.450 = 690.'],['prejuízo, porque caiu muito','12.000 ainda está acima do PE (10.000).'],['lucro de R$ 4.140','4.140 é a MC; ainda falta tirar as fixas.']]},
+ {t:'O Mercadinho tem PE de R$ 33.200 e vende R$ 30.000. O que isso indica?',o:[['Que ele vende abaixo do ponto de equilíbrio e está no prejuízo','Prejuízo de 800 no mês: risco para quem vende a prazo para ele.'],['Que está quase lucrando muito','Abaixo do PE, cada mês aumenta o buraco.'],['Nada, PE não importa','O PE mostra o mínimo de vendas para não perder.']]}],[1,0,2,1]));
+
+// a DRE no celular (gabarito igual ao do servidor): d = entra na DRE · f = fica fora
+var DR=[
+  ['Vendas de dezembro',20000,'d','Entra: é a primeira linha da DRE.'],
+  ['Mercadorias vendidas (CMV)',11085,'d','Entra como variável: é o custo do que foi vendido (Aula 3).'],
+  ['Frete do barco das compras',900,'d','Entra como variável.'],
+  ['Sacolas e embalagens',150,'d','Entra como variável.'],
+  ['DAS de dezembro (pago em 20/01)',965,'d','Entra como variável: a DRE é por competência, mesmo que o pagamento seja em janeiro.'],
+  ['Aluguel do ponto',1200,'d','Entra como despesa fixa.'],
+  ['Energia e água',450,'d','Entra como despesa fixa.'],
+  ['Internet e maquininha',300,'d','Entra como despesa fixa.'],
+  ['Pró-labore da Dona Rita',1500,'d','Entra como despesa fixa. Esquecer dá um lucro de mentira.'],
+  ['Mercadinho paga em 07/01 a venda de dezembro',3000,'f','Fica fora: é caixa de janeiro. A venda já está nas vendas de dezembro.'],
+  ['Pagamento do boleto do Rio Negro em 05/01',3200,'f','Fica fora: é caixa de janeiro. A mercadoria entra no custo quando é vendida.'],
+  ['Saldo do caixa em 31/12',5500,'f','Fica fora: está no balanço.'],
+  ['Estoque em 31/12',9115,'f','Fica fora: está no balanço (o que a loja tem).']];
+var DR_MC=6900,DR_LUC=3450,dr={t:{},mc:'',luc:''};
+var DR_OP=[['d','Entra na DRE'],['f','Fica fora']];
+function drDesenhar(fb){
+  $('drLista').innerHTML=DR.map(function(m,i){var v=dr.t['i'+i],ok=fb&&v===m[2];
+    return '<div class="card mvlin'+(fb?(ok?' certo':' errado'):'')+'"><div class="mvtop"><span>'+(i+1)+'. '+esc(m[0])+'</span><b class="num">'+brl(m[1])+'</b></div>'+
+    '<div class="seg" role="group" aria-label="Ficha '+(i+1)+'">'+DR_OP.map(function(o){return '<button type="button" data-r="'+i+'" data-t="'+o[0]+'" aria-pressed="'+(v===o[0])+'"'+(v===o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'+
+    (fb?'<p class="mvfb">'+(ok?'✓ ':'✗ ')+esc(m[3])+'</p>':'')+'</div>'}).join('')}
+registrar('a4dre',{
+  montar:function(){drDesenhar();
+    $('drLista').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b)return;dr.t['i'+b.dataset.r]=b.dataset.t;drDesenhar();rascunho('a4dre',dr)});
+    $('drMc').addEventListener('input',function(){dr.mc=this.value;rascunho('a4dre',dr)});
+    $('drLuc').addEventListener('input',function(){dr.luc=this.value;rascunho('a4dre',dr)});
+    dicas('drDica','drDicas',['A DRE é por competência: o que aconteceu em dezembro, mesmo que o dinheiro entre ou saia depois.','Dinheiro que entra ou sai em janeiro é fluxo de caixa. O que a loja tem em 31/12 (caixa, estoque) fica no balanço.','MC = vendas − variáveis (13.100). Lucro = MC − fixas (3.450, com o pró-labore).']);
+    $('drEnviar').addEventListener('click',function(){
+      var falta=DR.filter(function(m,i){return !dr.t['i'+i]}).length;
+      if(falta){$('drErr').textContent='Falta decidir '+falta+' ficha'+(falta>1?'s':'')+'.';return}
+      if(String(dr.mc).trim()===''||String(dr.luc).trim()===''){$('drErr').textContent='Digite a margem de contribuição e o lucro.';return}
+      $('drErr').textContent='';var mc=Math.round(num(dr.mc)*100)/100,lu=Math.round(num(dr.luc)*100)/100,ac=DR.filter(function(m,i){return dr.t['i'+i]===m[2]}).length,okM=perto(mc,DR_MC),okL=perto(lu,DR_LUC);
+      drDesenhar(true);$('drScore').textContent=(ac+(okM?1:0)+(okL?1:0))+' de 15';
+      $('drRes').innerHTML='<div class="card">'+(okM?'<p class="okbox">Margem de contribuição certa: <b>R$ 6.900</b> (20.000 − 13.100).</p>':'<p class="warn">Margem de contribuição: você digitou '+brl(mc)+'. Faça vendas − variáveis (13.100).</p>')+
+        (okL?'<p class="okbox">Lucro certo: <b>R$ 3.450</b> (6.900 − 3.450).</p>':'<p class="warn">Lucro: você digitou '+brl(lu)+'. '+(perto(lu,4950)?'Faltou o pró-labore de R$ 1.500.':'Faça MC − fixas (3.450, com o pró-labore).')+'</p>')+
+        '<p class="hint">Pode corrigir e enviar de novo: a versão anterior fica guardada.</p></div>';
+      enviarAtv('a4dre',{t:dr.t,mc:mc,luc:lu},$('a4dre').querySelector('[data-sync]'))})},
+  carregar:function(d){if(!d)return;dr={t:d.t||{},mc:d.mc===undefined?'':String(d.mc),luc:d.luc===undefined?'':String(d.luc)};
+    $('drMc').value=dr.mc===''?'':brl(num(dr.mc)).replace('R$ ','');$('drLuc').value=dr.luc===''?'':brl(num(dr.luc)).replace('R$ ','');drDesenhar()}});
+
+// decisão: o Mercadinho quer mais R$ 3.000 a prazo (sem resposta única)
+var D4_ACAO=[['prazo','Vender a prazo de novo',0,'Risco alto: o Mercadinho está no prejuízo, quase sem caixa e já atrasou. Mais R$ 3.000 a prazo podem virar dinheiro parado, e em janeiro a Dona Rita tem pouca folga (R$ 685 no dia 25).'],
+  ['vista','Vender só à vista ou no Pix',1,'Protege o caixa: o dinheiro entra na hora. O risco é perder a venda, porque o Mercadinho tem só R$ 500 em caixa.'],
+  ['limite','A prazo, com entrada e limite de R$ 1.000',1,'Meio-termo: mantém o cliente e limita a perda possível a R$ 1.000. Combine a data por escrito e acompanhe o atraso.']];
+var D4_IND=[['menor','Menor saldo previsto do caixa',1,'Bom indicador: mostra se a Dona Rita aguenta esperar o dinheiro antes de faltar.'],
+  ['total','Total vendido ao Mercadinho',0,'Sozinho, engana: vender muito a quem não paga piora o caixa. Junte com o atraso ou com o saldo previsto.'],
+  ['atraso','Dias de atraso do Mercadinho',1,'Bom indicador: mede o risco direto. Se o atraso crescer, corte o prazo.']];
+var d4={acao:'',ind:'',mud:'',fb:false};
+function d4Desenhar(){
+  function op(lista,campo){return lista.map(function(o){var on=d4[campo]===o[0];return '<button type="button" class="btn'+(on?(d4.fb?(o[2]?' right':' wrong'):' on'):'')+'" data-d4="'+campo+'" data-v="'+o[0]+'" aria-pressed="'+on+'">'+esc(o[1])+'</button>'}).join('')}
+  $('d4Acao').innerHTML=op(D4_ACAO,'acao');$('d4Ind').innerHTML=op(D4_IND,'ind');
+  if(!d4.fb||!d4.acao||!d4.ind){$('d4Res').innerHTML='';return}
+  var a=D4_ACAO.filter(function(o){return o[0]===d4.acao})[0],n=D4_IND.filter(function(o){return o[0]===d4.ind})[0];
+  $('d4Res').innerHTML='<div class="card"><p class="'+(a[2]?'okbox':'warn')+'"><b>Ação:</b> '+esc(a[3])+'</p><p class="'+(n[2]?'okbox':'warn')+'"><b>Indicador:</b> '+esc(n[3])+'</p>'+(d4.acao==='prazo'&&d4.ind==='total'?'<p class="warn">Vender a prazo e olhar só o total vendido é a combinação mais arriscada.</p>':'')+'<p class="hint">Pode mudar e enviar de novo: a versão anterior fica guardada.</p></div>'}
+registrar('a4dec',{
+  montar:function(){d4Desenhar();
+    $('a4dec').addEventListener('click',function(e){var b=e.target.closest('[data-d4]');if(!b)return;d4[b.dataset.d4]=b.dataset.v;d4.fb=false;d4Desenhar();rascunho('a4dec',{acao:d4.acao,ind:d4.ind,mud:d4.mud})});
+    $('d4Mud').addEventListener('input',function(){d4.mud=this.value.slice(0,300);rascunho('a4dec',{acao:d4.acao,ind:d4.ind,mud:d4.mud})});
+    $('d4Enviar').addEventListener('click',function(){if(!d4.acao||!d4.ind){$('d4Err').textContent='Escolha uma ação e um indicador.';return}
+      if(String(d4.mud).trim().length<5){$('d4Err').textContent='Complete a frase: eu mudaria de ideia se…';return}
+      $('d4Err').textContent='';d4.fb=true;d4Desenhar();enviarAtv('a4dec',{acao:d4.acao,ind:d4.ind,mud:d4.mud},$('a4dec').querySelector('[data-sync]'))})},
+  carregar:function(d,orig){if(!d)return;d4={acao:d.acao||'',ind:d.ind||'',mud:d.mud||'',fb:orig==='enviada'};$('d4Mud').value=d4.mud;d4Desenhar()}});
+
+// =============== AULA 4 · SIMULAÇÕES DOS SLIDES ===============
+function a4n(id){var v=String($(id).value).trim().replace(',','.');return v===''||isNaN(+v)?null:+v}
+function a4pct(v){return v.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%'}
+function a4dec2(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function a4PE(){var r=A4.pontoEquilibrio(a4n('a4peV'),a4n('a4peM'),a4n('a4peF')),m=$('a4peMsg');m.classList.remove('ok','bad');
+  if(r.erro){$('a4pePE').textContent=$('a4peL').textContent=$('a4peMS').textContent='—';$('a4peBv').style.width='0';$('a4peBpe').style.left='0';m.classList.add('bad');
+    m.textContent=r.erro==='vazio'?'Preencha os três campos para calcular.':r.erro==='negativo'?'Vendas e despesas fixas não podem ser negativas.':'A MC não pode passar de 100%: os custos variáveis não podem ser negativos.';return}
+  $('a4peL').textContent=(r.lucro<0?'prejuízo ':'lucro ')+brl0(Math.abs(r.lucro));$('a4peL').style.color=r.lucro<0?'var(--bad)':'';
+  var v=a4n('a4peV');
+  if(r.semPE){$('a4pePE').textContent='não existe';$('a4peMS').textContent='—';$('a4peBv').style.width='100%';$('a4peBpe').style.left='0';m.classList.add('bad');
+    m.innerHTML='Com essa margem, <b>nenhuma venda paga as fixas</b>. Reveja o preço ou os custos variáveis.';return}
+  $('a4pePE').textContent=brl0(r.pe);
+  $('a4peMS').textContent=r.margemSeg===null?'negativa':a4pct(r.margemSeg);$('a4peMS').style.color=(r.margemSeg===null||r.margemSeg<0)?'var(--bad)':'';
+  var mx=Math.max(v,r.pe)*1.1||1;$('a4peBv').style.width=(v/mx*100)+'%';$('a4peBpe').style.left='calc('+(r.pe/mx*100)+'% - 2px)';
+  if(r.pe===0){m.classList.add('ok');m.textContent='Sem despesas fixas, o PE é zero: qualquer venda com margem positiva dá lucro.'}
+  else if(v===0){m.classList.add('bad');m.innerHTML='Sem vendas, o prejuízo é igual às fixas ('+brl0(a4n('a4peF'))+'). Faltam '+brl0(r.pe)+' de vendas para chegar ao PE.'}
+  else if(r.lucro<0){m.classList.add('bad');m.innerHTML='Vendas abaixo do PE: <b>prejuízo</b>. Faltam '+brl0(r.faltaParaPE)+' de vendas para empatar.'}
+  else if(r.lucro===0){m.classList.add('ok');m.textContent='Vendas exatamente no PE: lucro zero.'}
+  else{m.classList.add('ok');m.innerHTML='Vendas acima do PE: <b>lucro</b>. As vendas podem cair '+a4pct(r.margemSeg)+' antes do prejuízo.'}}
+['a4peV','a4peM','a4peF'].forEach(function(x){$(x).addEventListener('input',a4PE)});a4PE();
+var A4_ESE={nada:'Balanço de 31/12: caixa de R$ 5.500 e R$ 6.165 de dívidas que vencem em janeiro.',
+  pagarForn:'Endividamento e liquidez corrente ficam ótimos, mas sobram só R$ 300 no caixa: sem folga para o aluguel e o DAS de janeiro. Indicador bonito, caixa apertado.',
+  mercadinho:'Só troca um direito (a receber) por dinheiro: a liquidez corrente não muda, e a imediata passa de 1.',
+  emprestimo:'Entra dinheiro hoje, mas a dívida cresce e a liquidez corrente cai. E ainda haverá juros, que não estão nesta conta.',
+  estoquePrazo:'Mais mercadoria e mais dívida, sem dinheiro novo: a liquidez imediata e a corrente caem, e o endividamento sobe.'};
+function a4Ese(a){var b=A4.eSe('nada'),x=A4.eSe(a);
+  function seta(v0,v1,maior){if(v1===v0)return '<span class="seta">igual</span>';var bom=(v1>v0)===maior;return '<span class="seta '+(bom?'ok':'bad')+'">'+(v1>v0?'▲ ':'▼ ')+(bom?'melhora':'piora')+'</span>'}
+  var L=[['Caixa',brl0(b.caixa),brl0(x.caixa),seta(b.caixa,x.caixa,true)],['Liquidez corrente',a4dec2(b.liqCorrente),a4dec2(x.liqCorrente),seta(b.liqCorrente,x.liqCorrente,true)],
+    ['Liquidez imediata',a4dec2(b.liqImediata),a4dec2(x.liqImediata),seta(b.liqImediata,x.liqImediata,true)],['Endividamento',a4pct(b.endividamento),a4pct(x.endividamento),seta(b.endividamento,x.endividamento,false)]];
+  $('a4eseTab').innerHTML='<thead><tr><th>Indicador</th><th class="r">31/12</th><th class="r">Depois</th><th></th></tr></thead><tbody>'+L.map(function(l){return '<tr><td>'+l[0]+'</td><td class="r">'+l[1]+'</td><td class="r"><b>'+l[2]+'</b></td><td>'+l[3]+'</td></tr>'}).join('')+'</tbody>';
+  $('a4eseMsg').textContent=A4_ESE[a];$('a4eseMsg').className='nota'+(a==='nada'?'':' ok');
+  document.querySelectorAll('#a4eseBt button').forEach(function(bt){var on=bt.dataset.a===a;bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on?'true':'false')})}
+document.querySelectorAll('#a4eseBt button').forEach(function(bt){bt.addEventListener('click',function(){a4Ese(bt.dataset.a)})});a4Ese('nada');
+function a4Ficha(f){var p=A4.PERSONAS[f],n=function(v){return v.toLocaleString('pt-BR')};
+  $('a4fichaTab').innerHTML='<thead><tr><th colspan="4">'+esc(p.nome)+' · um mês</th></tr></thead><tbody>'+
+    '<tr><td>Vendas</td><td class="r">'+n(p.vendas)+'</td><td>Caixa</td><td class="r">'+n(p.caixa)+'</td></tr>'+
+    '<tr><td>Custos variáveis</td><td class="r">'+n(p.variaveis)+'</td><td>A receber</td><td class="r">'+n(p.aReceber)+'</td></tr>'+
+    '<tr><td>Despesas fixas</td><td class="r">'+n(p.fixas)+'</td><td>Estoque</td><td class="r">'+n(p.estoque)+'</td></tr>'+
+    '<tr><td>Equipamentos</td><td class="r">'+n(p.equipamentos)+'</td><td>Deve em 12 meses</td><td class="r">'+n(p.passivoCurto)+'</td></tr>'+
+    '<tr><td colspan="3">Deve depois de 12 meses</td><td class="r">'+n(p.passivoLongo)+'</td></tr></tbody>';
+  document.querySelectorAll('#a4fichaBt button').forEach(function(b){var on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+document.querySelectorAll('#a4fichaBt button').forEach(function(b){b.addEventListener('click',function(){a4Ficha(b.dataset.f)})});a4Ficha('A');
+
 // =============== SIMULAÇÕES DOS SLIDES ===============
 // Fim de semana da Dona Rita: vender muito e faltar dinheiro na terça
 function zFds(){var v=+$('zFdsV').value,r=+$('zFdsR').value,tem=800+v-r,falta=2400-tem;
@@ -2590,7 +2937,9 @@ var PAINEL={
   a1aval:function(){return [{t:'Acertos de primeira, por questão',tipo:'acerto',itens:AV.map(function(q,i){var nm={};q.o.forEach(function(op,k){nm[String(k)]=op});return ['q'+i,(i+1)+'. '+q.t,String(q.c),nm]})}]}
 };
 function painelQuiz(id){return function(){var Q=QZ[id];return [{t:'Acertos de primeira, por questão',tipo:'acerto',itens:Q.map(function(q,i){var nm={};q.o.forEach(function(op,k){nm[String(k)]=op});return ['q'+i,(i+1)+'. '+q.t,String(q.c),nm]})}]}}
-['a2mexe','a2maq','a2ciclo','a2aval','a3cmv','a3preco','a3aval'].forEach(function(id){PAINEL[id]=painelQuiz(id)});
+['a2mexe','a2maq','a2ciclo','a2aval','a3cmv','a3preco','a3aval','a4luc','a4ind','a4aval'].forEach(function(id){PAINEL[id]=painelQuiz(id)});
+PAINEL.a4dre=function(){return [{t:'A DRE: acertos por ficha',tipo:'acerto',nomes:{d:'Entra na DRE',f:'Fica fora'},itens:DR.map(function(m,i){return ['i'+i,m[0],m[2]]}).concat([['mc','Margem de contribuição (certo: R$ 6.900)','6900'],['luc','Lucro (certo: R$ 3.450)','3450']])}]};
+PAINEL.a4dec=function(){var na={},ni={};D4_ACAO.forEach(function(o){na[o[0]]=o[1]});D4_IND.forEach(function(o){ni[o[0]]=o[1]});return [{t:'Ação escolhida',tipo:'barras',k:'acao',nomes:na},{t:'Indicador escolhido',tipo:'barras',k:'ind',nomes:ni}]};
 PAINEL.a3class=function(){var nm={};CC_OP.forEach(function(o){nm[o[0]]=o[1]});return [{t:'Custos de dezembro: acertos por ficha',tipo:'acerto',nomes:nm,itens:CC.map(function(m,i){return ['i'+i,m[0],m[2]]}).concat([['tv','Total dos variáveis (certo: R$ 13.100)','13100'],['tf','Total dos fixos (certo: R$ 3.450)','3450']])}]};
 PAINEL.a2livro=function(){return [{t:'Livro caixa da Oficina: acertos por movimentação',tipo:'acerto',nomes:NOMES_MV,itens:LV.map(function(m,i){return ['i'+i,m[0],m[2]]}).concat([['saldo','Saldo de 10/02 (certo: R$ 2.030)','2030'],['menor','Menor saldo (certo: R$ 1.380)','1380']])}]};
 PAINEL.a2dec=function(){var na={},ni={};DC_ACAO.forEach(function(o){na[o[0]]=o[1]});DC_IND.forEach(function(o){ni[o[0]]=o[1]});return [{t:'Ação escolhida',tipo:'barras',k:'acao',nomes:na},{t:'Indicador escolhido',tipo:'barras',k:'ind',nomes:ni}]};
