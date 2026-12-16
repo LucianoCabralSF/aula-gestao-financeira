@@ -2,7 +2,7 @@
 
 Curso do Instituto Lótus (14 a 18/12/2026, 18h às 22h) em formato de **site interativo em slides** (1280×720, sem rolagem no projetor). As atividades abrem no celular do aluno pelo QR code de cada slide e gravam na planilha da turma.
 
-**Situação:** Aula 01 pronta e testada localmente. **Nada publicado** (aguardando OK do Luciano). Aulas 02 a 05: só a estrutura (abas da planilha e rotas do backend).
+**Equipe do Instituto: comece pelo [GUIA-DA-EQUIPE.md](GUIA-DA-EQUIPE.md)** (o que é cada peça, como liberar aulas, acessos, como continuar com o Claude Code, como publicar e testar).
 
 ## Arquivos
 | Arquivo | O que é |
