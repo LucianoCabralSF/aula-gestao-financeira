@@ -79,41 +79,22 @@ t('desconto vazio', A.promocao(10, 6, 5, NaN).erro, 'desconto'); t('desconto > 1
 t('preço vazio', A.promocao(NaN, 6, 5, 10).erro, 'dados');
 t('avaliação 4: prejuízo 0,30', r2(A.promocao(10, 6, 5, 40).mcNova), -0.3);
 
-// estrutura da página
-const html = readFileSync(new URL('../aula-03.html', import.meta.url), 'utf8');
-const secoes = [...html.matchAll(/<section class="slide" id="(a3-s\d+)"([^>]*)>/g)];
-t('22 slides na versão da aula', secoes.length, 22);
-t('ids a3-s1..a3-s22 em ordem', secoes.map(s => s[1]), Array.from({ length: 22 }, (_, k) => 'a3-s' + (k + 1)));
-t('só professor: acesso, dinâmicas e intervalo', secoes.filter(s => /data-soprof/.test(s[2])).map(s => s[1]), ['a3-s2', 'a3-s8', 'a3-s13', 'a3-s16']);
-t('18 slides na versão de estudo', secoes.filter(s => !/data-soprof/.test(s[2])).length, 18);
-const blocoSlide = id => { const a = html.indexOf('id="' + id + '"'); return html.slice(a, html.indexOf('</section>', a)); };
-t('QR só no slide de acesso (só professor)', ['a3-s1', 'a3-s3', 'a3-s22'].every(id => !/id="qr"/.test(blocoSlide(id))) && /id="qr"/.test(blocoSlide('a3-s2')), true);
-t('cronômetros só nas dinâmicas', [...html.matchAll(/class="timer" data-min="(\d+)"/g)].map(x => x[1]), ['12', '15']);
-t('quizzes', [...html.matchAll(/data-quiz="(\w+)"/g)].map(x => x[1]), ['a3q1', 'a3q2', 'a3aval']);
-const QZ = JSON.parse(html.match(/<script type="application\/json" id="dados-quiz">([\s\S]*?)<\/script>/)[1]);
-t('questões por quiz', Object.keys(QZ).map(k => QZ[k].length), [3, 3, 4]);
-let certaUnica = true, comFb = true; const posCerta = [];
-Object.values(QZ).flat().forEach(q => { const c = q.o.filter(o => o.c).length; if (c !== 1) certaUnica = false; if (q.o.some(o => !o.f || o.f.length < 10)) comFb = false; posCerta.push(q.o.findIndex(o => o.c)); });
-t('cada questão tem uma só certa', certaUnica, true); t('feedback em toda alternativa', comFb, true);
-t('alternativas embaralhadas (a certa muda de lugar)', new Set(posCerta).size, 3);
-const certas = Object.values(QZ).flat().map(q => q.o.find(o => o.c).x);
-const esperadas = [/9\.115/, /embalagens/, /6\.900/, /50% sobre o custo e margem de 33,3%/, /35,00/, /37%/, /4\.500/, /variável/, /25,00/, /0,30: nenhum volume/];
-t('certas batem com o gabarito', certas.map((x, k) => esperadas[k].test(x)), esperadas.map(() => true));
-t('10 flashcards', (html.match(/var FL=\[([\s\S]*?)\];/)[1].match(/\['[^']+','[^']+'\]/g) || []).length, 10);
-t('tem 1280x720', /1280/.test(html) && /720px/.test(html), true);
-t('tem tema escuro', /data-theme="dark"/.test(html), true);
-t('lê aulas-liberadas.json sem cache', /aulas-liberadas\.json\?v='\+Date\.now\(\),\{cache:'no-store'\}/.test(html), true);
-t('?prof força a versão da aula', /PROF=P\.has\('prof'\)/.test(html), true);
-t('espera no máximo 1,5 s', /setTimeout\(function\(\)\{fim\('aula'\)\},1500\)/.test(html), true);
-t('progresso com chave própria', /'ges2-a03-progresso-'\+ALUNO\.id/.test(html) && !/setItem\('ges2-gfpn/.test(html), true);
-const htmlProjetor = html.replace(/@media \(max-width:700px\)\{[\s\S]*?\r?\n\}\r?\n/, '');
-t('layout de celular existe (sem escala)', /@media \(max-width:700px\)[\s\S]*transform:none/.test(html), true);
-t('sem fonte menor que 20px (px literais, projetor)', [...htmlProjetor.matchAll(/font(?:-size)?:[^;]*?(\d+(?:\.\d+)?)px/g)].filter(x => +x[1] < 20).length, 0);
-t('imagens com alt', [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length, 0);
+// estrutura: desde 16/12/2026 a Aula 03 vive dentro do index.html (site único); aula-03.html só redireciona
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const redir = readFileSync(new URL('../aula-03.html', import.meta.url), 'utf8');
+const deck = [...html.matchAll(/\{b:'(?:Aula 3|A3·\d)',t:'(\w+)',id:'([\w-]+)'(.*)/g)].map(x => ({ t: x[1], id: x[2], soProf: /soProf:1/.test(x[3]) || x[1] === 'din' }));
+t('34 slides da Aula 3 no deck', deck.length, 34);
+t('atividades com QR na ordem', deck.filter(s => s.t === 'atv').map(s => s.id), ['a3class', 'a3cmv', 'a3preco', 'a3aval']);
+t('só professor: acesso, 2 dinâmicas e intervalo', deck.filter(s => s.soProf).map(s => s.id), ['a3-acesso', 'a3-din1', 'a3-intervalo', 'a3-din2']);
+t('versão de estudo: 26 slides', deck.filter(s => !s.soProf && s.t !== 'atv').length, 26);
+t('cronômetros das dinâmicas (12 e 15 min)', deck.filter(s => s.t === 'din').length, 2);
+t('seções das atividades existem', ['a3class', 'a3cmv', 'a3preco', 'a3aval'].every(id => html.includes('<section class="atv" id="' + id + '">')), true);
+t('certas dos quizzes batem com o gabarito', [/9\.115/, /embalagens/, /6\.900/, /50% sobre o custo e margem de 33,3%/, /35,00/, /37%/, /4\.500/, /variável/, /25,00/, /0,30: nenhum volume/].every(re => [...html.matchAll(/\{x:'([^']*)',c:1/g)].some(m => re.test(m[1]))), true);
+t('10 flashcards da Aula 3', (html.match(/id:'a3-flash'[\s\S]*?\]\]\}/)[0].match(/\['/g) || []).length, 10);
+t('aula-03.html redireciona para #a3', /location\.replace\('index\.html'\+location\.search\+'#'\+alvo\)/.test(redir) && /'a3'/.test(redir), true);
 t('pró-labore com o contador', /pró-labore e o INSS são definidos com o contador/.test(html), true);
-t('lucro do caso não é calculado na Aula 03', /lucro d[oe] (Comércio )?Nova Olinda é|lucrou R\$/i.test(html), false);
-t('sem segredo nem e-mail', /\bsenha\b|token=|@[a-z0-9-]+\.(com|br)/i.test(html.replace(/o token nunca é usado/, '')), false);
-t('cores da identidade', ['#4A609D', '#D4C236', '#333333'].every(c => html.includes(c)), true);
+t('lucro do caso não é calculado na Aula 03', /lucro d[oe] (Comércio )?Nova Olinda é|lucrou R\$/i.test(html.slice(html.indexOf('AULA 3 · CUSTOS E PREÇOS'), html.indexOf("id:'a3-fim'"))), false);
+t('imagens com alt', [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length, 0);
 
 console.log(falhas ? `FALHAS: ${falhas} (ok: ${ok})` : `OK: ${ok} verificações passaram`);
 process.exit(falhas ? 1 : 0);

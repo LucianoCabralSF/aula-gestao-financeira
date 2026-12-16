@@ -69,7 +69,12 @@ var ATIVIDADES = {
   a2ciclo:  { aula: 2, titulo: 'A2·3 Ciclo financeiro e NCG', total: 3 },
   a2livro:  { aula: 2, titulo: 'A2·4 Livro caixa da Oficina', total: 18 },
   a2dec:    { aula: 2, titulo: 'A2·5 Mercadinho atrasou: decisão', total: 2 },
-  a2aval:   { aula: 2, titulo: 'A2·6 Avaliação final', total: 6 }
+  a2aval:   { aula: 2, titulo: 'A2·6 Avaliação final', total: 6 },
+  // Aula 03 · Custos e preços (acrescentadas em 16/12/2026)
+  a3class:  { aula: 3, titulo: 'A3·1 Custos de dezembro classificados', total: 12 },
+  a3cmv:    { aula: 3, titulo: 'A3·2 CMV e margem', total: 3 },
+  a3preco:  { aula: 3, titulo: 'A3·3 Markup, preço e promoção', total: 3 },
+  a3aval:   { aula: 3, titulo: 'A3·4 Avaliação final', total: 4 }
 };
 
 // ---------------------------------------------------------------------
@@ -140,6 +145,19 @@ var A2_QUIZ = {
   a2aval: { certas: [0, 1, 2, 1, 2, 1], nopc: [3, 3, 3, 3, 3, 3] }
 };
 // livro caixa da Oficina Duas Rodas (01 a 10/02): e = entrada, s = saída, r = retirada do dono, n = não mexe no caixa
+// Aula 03: gabaritos (iguais aos do site)
+var A3_QUIZ = {
+  a3cmv:  { certas: [1, 2, 0], nopc: [3, 3, 3] },
+  a3preco:{ certas: [2, 0, 1], nopc: [3, 3, 3] },
+  a3aval: { certas: [1, 0, 2, 1], nopc: [3, 3, 3, 3] }
+};
+// [descrição, valor, tipo] · cv custo variável · dv despesa variável · cf custo fixo · df despesa fixa · fora não é gasto do mês
+var A3_CLASS = [
+  ['Mercadoria vendida em dezembro (CMV)', 11085, 'cv'], ['Aluguel do ponto', 1200, 'df'], ['Frete do barco das mercadorias', 900, 'cv'],
+  ['Compra de mercadorias de dezembro', 12200, 'fora'], ['Sacolas e embalagens', 150, 'dv'], ['Pró-labore da Dona Rita', 1500, 'df'],
+  ['DAS de dezembro (% das vendas)', 965, 'dv'], ['Energia e água', 450, 'df'], ['Saldo do caixa em 31/12', 5500, 'fora'],
+  ['Internet e mensalidade da maquininha', 300, 'df']];
+var A3_TIPOS = ['cv', 'dv', 'cf', 'df', 'fora'], A3_VAR = 13100, A3_FIX = 3450;
 var A2_LIVRO = [
   ['01/02 Serviços à vista (Pix e dinheiro)', 1450, 'e'], ['01/02 Peças à vista na Moto Peças', 980, 's'],
   ['02/02 Aluguel da oficina', 1100, 's'], ['02/02 Motos da Pousada Rio Abacaxis (paga em 20/02)', 750, 'n'],
@@ -506,6 +524,26 @@ var CORRIGIR = {
     return { nota: nota, dados: { t: t, saldo: saldo, menor: menor }, respostas: resp, dominio: { aba: 'MOVIMENTACOES', linhas: lin },
       resultado: { acertos: nota, saldoCerto: okS, menorCerto: okM } };
   },
+  a3cmv: function (d) { return corrigirQuiz('a3cmv', d); },
+  a3preco: function (d) { return corrigirQuiz('a3preco', d); },
+  a3aval: function (d) { return corrigirQuiz('a3aval', d); },
+  a3class: function (d) {
+    var t = (d && d.t) || {}, nota = 0, resp = {}, cls = [];
+    for (var i = 0; i < A3_CLASS.length; i++) {
+      var v = t['i' + i];
+      if (A3_TIPOS.indexOf(v) < 0) return { erro: 'Classifique as ' + A3_CLASS.length + ' fichas.' };
+      if (v === A3_CLASS[i][2]) nota++;
+      resp['i' + i] = v; cls.push({ ficha: A3_CLASS[i][0], valor: A3_CLASS[i][1], informado: v, correto: A3_CLASS[i][2] });
+    }
+    var tv = Number(d.tv), tf = Number(d.tf);
+    if (!isFinite(tv) || Math.abs(tv) > 1e7 || !isFinite(tf) || Math.abs(tf) > 1e7) return { erro: 'Digite o total dos variáveis e o dos fixos.' };
+    var okV = Math.abs(tv - A3_VAR) < 0.005, okF = Math.abs(tf - A3_FIX) < 0.005;
+    if (okV) nota++; if (okF) nota++;
+    resp.tv = String(Math.round(tv * 100) / 100); resp.tf = String(Math.round(tf * 100) / 100);
+    return { nota: nota, dados: { t: t, tv: tv, tf: tf }, respostas: resp,
+      dominio: { aba: 'CUSTOS', linhas: [{ dados: JSON.stringify({ mes: 'dezembro', classificacao: cls, variaveis: tv, fixas: tf }) }] },
+      resultado: { acertos: nota, variaveisCerto: okV, fixasCerto: okF } };
+  },
   a2dec: function (d) {
     if (!d || A2_DEC_ACOES.indexOf(d.acao) < 0 || A2_DEC_IND.indexOf(d.ind) < 0) return { erro: 'Escolha uma ação e um indicador.' };
     var nota = (d.acao !== 'nada' ? 1 : 0) + (d.ind !== 'vendas' ? 1 : 0);
@@ -516,7 +554,7 @@ var CORRIGIR = {
 };
 // questionário de múltipla escolha: vale a primeira resposta de cada questão
 function corrigirQuiz(id, d) {
-  var g = A2_QUIZ[id], r = (d && d.r) || {}, nota = 0, resp = {};
+  var g = A2_QUIZ[id] || A3_QUIZ[id], r = (d && d.r) || {}, nota = 0, resp = {};
   for (var i = 0; i < g.certas.length; i++) {
     var v = r['q' + i];
     if (!(typeof v === 'number' && v >= 0 && v < g.nopc[i] && Math.floor(v) === v)) return { erro: 'Responda as ' + g.certas.length + ' questões.' };
