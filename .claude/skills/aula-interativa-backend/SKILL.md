@@ -3,6 +3,9 @@ name: aula-interativa-backend
 description: Backend das aulas interativas do Luciano. É o Google Apps Script ligado a uma planilha nova por turma: boletim do aluno (aba Registro), controle do professor (senha, atividades liberadas, site completo), respostas anônimas para o painel parcial ao vivo e a reflexão de cada encontro (Avaliações). A skill cobre criar a planilha, publicar com clasp sempre no MESMO deployment, autorizar, testar com turma simulada e proteger o estado real do professor em dia de aula. Use sempre que uma aula/curso interativo precisar gravar respostas, quando entrar atividade nova com QR, quando "não grava", "não libera", "não aparece no parcial", ou para criar/mexer na planilha de registro da turma.
 ---
 
+> **Cópia da equipe:** `referencia/backend.js` é o modelo simples de outro curso (identifica o aluno pelo nome e tem parcial aberto) e tem limites de segurança conhecidos. **No GES2, siga `apps-script/backend.js` deste repositório**: ID + código individual com hash, código da turma, token de sessão e parcial só para o professor.
+
+
 # Backend: Apps Script + planilha da turma
 
 Referência que funcionou com 6 alunos ao mesmo tempo:
