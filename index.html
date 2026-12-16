@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gestão Financeira para Pequenos Negócios · GES2</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Patrick+Hand&display=swap">
 <style>
 /* Gestão Financeira para Pequenos Negócios (turma GES2, Instituto Lótus). Slides de 1280x720 que se ajustam à tela
    (nada rola no projetor). As atividades abrem no celular do aluno pelo QR code (?a=<id>) e gravam no registro dele.
@@ -15,7 +15,7 @@
   --navy:#4A609D; --navydark:#34467A; --onnavy:#FFFFFF; --gold:#D4C236; --goldtxt:#7A6E0B; --goldsoft:#FAF6D9;
   --live:#2E7D4F; --livesoft:#E3F2E9; --bad:#B4372B; --badsoft:#FCE9E6; --cell:#EEF1F7;
   --p1:#4A609D; --bubble:#E8ECF6;
-  --display:"Oswald","Arial Narrow",sans-serif; --body:"Montserrat",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+  --display:"Oswald","Arial Narrow",sans-serif; --body:"Montserrat",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace; --mao:"Patrick Hand","Segoe Print","Comic Sans MS",cursive;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -539,6 +539,30 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
 .cad-sec{break-inside:avoid}
 @media print{body.imprCad #caderno{display:block!important;position:static;overflow:visible;padding:0;background:#fff}body.imprCad #qrPrint{display:none!important}body.imprCad .cad-barra{display:none}body.imprCad .cad-folha{max-width:none;padding:0;border-radius:0}}
 @media (max-width:760px){.p5acao{grid-template-columns:1fr}.cad-folha{padding:16px}.stage select.n{max-width:100%}}
+/* quadro branco da Aula 3: a conta se escreve uma linha por clique */
+.quadro{--tinta:#24325E;--caneta:#B4372B;--marca:#D4C236;background:#FFFFFF;color:var(--tinta);border:7px solid #D9DDE6;outline:1px solid #B9C0CF;border-radius:12px;box-shadow:0 3px 0 #B9C0CF;padding:.35em .8em .45em}
+.conta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.05em}
+.conta li{display:grid;grid-template-columns:6.6em auto 1fr;gap:0 .7em;align-items:baseline;padding:.06em .3em}
+.conta li .k{margin:0;font-size:.6em;color:#6B7285;letter-spacing:.08em}
+.conta .cx{font-weight:600;color:var(--tinta);line-height:1.2}
+.conta .cn{font:400 .98em/1.1 var(--mao);color:var(--caneta)}
+.conta li.n .cx,.conta li.res .cx,.conta li.arm .cx{font:400 1.32em/1.12 var(--mao);color:var(--tinta)}
+.conta li.f .cx{font-weight:700;border-bottom:2px dashed #C9CFDC}
+.conta li.res .cx{justify-self:start;padding:.05em .7em;border:3px solid var(--caneta);border-radius:48% 52% 45% 55%/60% 50% 55% 45%;transform:rotate(-1deg)}
+.conta li.ler .cx{grid-column:2/-1;font-weight:500;color:#333}
+.conta li.arm{padding-top:0;padding-bottom:0}
+.conta li.arm .cx{display:inline-grid;grid-template-columns:1em 5.6em;justify-items:end;column-gap:.25em}
+.conta li.arm .cx b{font-weight:400}
+.conta li.arm.tot .v{border-top:3px solid var(--tinta);width:100%;text-align:right}
+.conta li.arm.res .cx{border:0;padding:0;transform:none}
+.conta li.arm.res .v{text-decoration:underline 4px var(--marca);text-underline-offset:6px;color:var(--caneta)}
+.conta li.rev{transform:none;transition:opacity .15s}
+.conta li.esc .cx,.conta li.esc .cn{animation:escrever .8s ease-out both}
+.conta li.esc .cn{animation-delay:.55s}
+@keyframes escrever{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.a3prova{font:600 .8em var(--mono);color:var(--navy);margin-top:.3em}
+#a3cmvQ .fb,#a3precoQ .fb,#a3avalQ .fb{white-space:pre-line}
+@media (max-width:760px){.conta li{grid-template-columns:1fr}.conta li.ler .cx{grid-column:auto}.conta li.arm{grid-template-columns:auto 1fr;align-items:center}.conta li.arm .k{display:none}.conta .cx,.conta .cn{overflow-wrap:anywhere}.conta li.arm .cx{grid-template-columns:1em 4.6em}}
 @media (max-width:760px){.a3sim{grid-template-columns:1fr}.campos{grid-template-columns:1fr 1fr}.formula{font-size:.95em}}
 @media (max-width:760px){
   .a2s,.a2d{grid-template-columns:1fr}
@@ -1551,12 +1575,7 @@ var DECK=[
 
 // ----- Bloco 1 · 18h00 -----
 {b:'A3·1',t:'bloco',id:'a3-b1',n:'Bloco 1',hora:'18h00 – 19h00',h:'Quanto custou o que foi vendido?',p:'A Dona Rita vendeu R$ 20.000 em dezembro. Quanto disso ficou com ela?',foto:{n:'05-compras-e-custos',alt:'Comerciante confere notas de compra de mercadorias no balcão'}},
-{b:'A3·1',t:'html',id:'a3-lucro',k:'Diagnosticar · onde paramos',h:'Dá para saber o lucro de dezembro?',html:'<div class="grid g3">'+
-  '<div class="c gold"><span class="k">Vendeu</span><b class="t num">R$ 20.000</b><p>vendas de dezembro (faturamento)</p></div>'+
-  '<div class="c bad"><span class="k">Pagou</span><b class="t num">R$ 10.000</b><p>mercadorias, aluguel, frete e contas</p></div>'+
-  '<div class="c ok"><span class="k">Caixa em 31/12</span><b class="t num">R$ 5.500</b><p>5.000 + 12.000 − 10.000 − 1.500</p></div></div>'+
-  '<p class="nota rev">Pergunta para a turma: com esses números, dá para dizer <b>quanto a Dona Rita lucrou</b> em dezembro?</p>'+
-  '<p class="nota ok rev">Ainda não. Falta saber quanto custou o que foi <b>vendido</b>. Hoje a Dona Rita traz os dados que faltavam.</p>'},
+{b:'A3·1',t:'html',id:'a3-lucro',k:'Diagnosticar · onde paramos',h:'Dá para saber o lucro de dezembro?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Caixa do fim = início + entrou − saiu</span><span class="cn">→ 5.000 + 12.000 − 10.000 − 1.500</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">5.000</b></span><span class="cn">caixa em 01/12</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">+</b><b class="v">12.000</b></span><span class="cn">vendas recebidas (8.000 ainda vão entrar)</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">17.000</b></span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">10.000</b></span><span class="cn">compras e contas pagas</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">7.000</b></span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">1.500</b></span><span class="cn">retirada da dona</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">R$ 5.500</b></span><span class="cn">← caixa em 31/12</span></li></ol></div><p class="nota rev">Pergunta: esses R$ 5.500 são o lucro de dezembro?</p><p class="nota rev ok">Ainda não. Caixa é o dinheiro que ela tem; falta o custo do que foi <b>vendido</b>.</p>'},
 {b:'A3·1',t:'html',id:'a3-dados',k:'Diagnosticar · dados novos do caso',h:'Os dados que faltavam',html:'<div class="tablewrap"><table class="ft"><thead><tr><th>Dado</th><th class="r">Valor</th></tr></thead><tbody>'+
   '<tr class="rev"><td>Estoque em 01/12 (a Dona Rita contou a prateleira)</td><td class="r">R$ 8.000</td></tr>'+
   '<tr class="rev"><td>Estoque em 31/12 (contou de novo)</td><td class="r">R$ 9.115</td></tr>'+
@@ -1569,91 +1588,73 @@ var DECK=[
   ['Despesa','O que mantém a <b>loja funcionando</b>. <i>Na lanchonete: o contador e o gás da cozinha.</i>','gold'],
   ['Variável','<b>Acompanha as vendas</b>: vende mais, gasta mais. <i>Na lanchonete: o copo descartável.</i>','ok'],
   ['Fixo','É <b>igual</b> vendendo muito ou pouco. <i>Na lanchonete: a mensalidade do contador.</i>','bad']],
-  nota:'Regra prática: <b>se a loja vender o dobro, esse gasto dobra?</b> Se sim, é variável.'},
-{b:'A3·1',t:'html',id:'a3-cmv',k:'Diagnosticar · custo das mercadorias vendidas (CMV)',h:'Comprou 12.200. Quanto custou o que vendeu?',html:'<div class="tablewrap"><table class="ft"><thead><tr><th>Conta do CMV</th><th class="r">R$</th></tr></thead><tbody>'+
-  '<tr class="rev"><td>Estoque do início (01/12)</td><td class="r">8.000</td></tr>'+
-  '<tr class="rev"><td>+ Compras de dezembro (7.000 pagas + 5.200 a prazo)</td><td class="r">+ 12.200</td></tr>'+
-  '<tr class="rev"><td>= Mercadoria disponível para vender</td><td class="r">= 20.200</td></tr>'+
-  '<tr class="rev"><td>− Estoque do fim (31/12)</td><td class="r">− 9.115</td></tr>'+
-  '<tr class="rev tot"><td>= CMV: custo das mercadorias vendidas</td><td class="r">= 11.085</td></tr></tbody></table></div>'+
-  '<p class="nota rev">R$ 1.115 (9.115 − 8.000) viraram <b>mercadoria parada na prateleira</b>. Comprar não é o mesmo que vender.</p>',conc:['cmv']},
+  nota:'Regra prática: <b>se a loja vender o dobro, esse gasto dobra?</b> Teste com números <span class="hip">hipótese</span>: vendendo 2 × 20.000 = R$ 40.000, as sacolas vão de R$ 150 para cerca de 2 × 150 = R$ 300: <b>variável</b>. O aluguel continua R$ 1.200: <b>fixo</b>.'},
+{b:'A3·1',t:'html',id:'a3-cmv',k:'Diagnosticar · custo das mercadorias vendidas (CMV)',h:'Comprou 12.200. Quanto custou o que vendeu?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">CMV = estoque do início + compras − estoque do fim</span></li><li class="rev n"><span class="k">Com os números</span><span class="cx">8.000 + 12.200 − 9.115</span><span class="cn">compras: 7.000 + 5.200 = 12.200</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">8.000</b></span><span class="cn">estoque em 01/12</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">+</b><b class="v">12.200</b></span><span class="cn">compras de dezembro</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">20.200</b></span><span class="cn">havia para vender</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">9.115</b></span><span class="cn">estoque em 31/12</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">R$ 11.085</b></span><span class="cn">← CMV: o custo do que foi vendido</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">A mercadoria que saiu da prateleira e foi vendida custou R$ 11.085.</span></li></ol></div><p class="nota rev">O resto da compra: 12.200 − 11.085 = 1.115 de <b>mercadoria parada na prateleira</b>.</p>',conc:['cmv']},
 {b:'A3·1',t:'din',id:'a3-din1',k:'Dinâmica 1 · duplas ou trios',h:'Custo ou despesa? Fixo ou variável?',p:'Vocês ajudam a Dona Rita a fechar dezembro com as fichas da folha.',passos:['Coloquem cada ficha num dos <b>quatro quadros</b>: custo variável, despesa variável, custo fixo, despesa fixa.','Ficha que <b>não é gasto do mês</b> fica fora do quadro, com o porquê.','Somem os variáveis e os fixos.','Usem a regra “vende o dobro, o gasto dobra?” nas fichas difíceis.'],grupo:'Duplas ou trios',min:12},
 {b:'A3·1',t:'atv',id:'a3class',h:'Custos de dezembro classificados',p:'Passem a folha da dinâmica para o celular: as 10 fichas e os dois totais.',passos:['Leia o QR e entre com o <b>seu ID e o seu código</b> (ou faça o primeiro acesso).','Classifique cada ficha: custo ou despesa, fixo ou variável, ou <b>não é gasto do mês</b>.','Digite o total dos variáveis e o dos fixos e envie.'],min:6},
-{b:'A3·1',t:'html',id:'a3-class-cor',k:'Diagnosticar · correção da dinâmica 1',h:'Dezembro classificado',html:'<div class="grid g2 a2d" style="align-items:start">'+
-  '<div class="tablewrap"><table class="ft"><thead><tr><th>Variáveis</th><th class="r">R$</th></tr></thead><tbody>'+
-  '<tr class="rev"><td>Mercadoria vendida (CMV) · custo</td><td class="r">11.085</td></tr><tr class="rev"><td>Frete do barco · custo</td><td class="r">900</td></tr>'+
-  '<tr class="rev"><td>Sacolas e embalagens · despesa</td><td class="r">150</td></tr><tr class="rev"><td>DAS (% das vendas) · despesa</td><td class="r">965</td></tr></tbody></table></div>'+
-  '<div class="tablewrap"><table class="ft"><thead><tr><th>Fixas</th><th class="r">R$</th></tr></thead><tbody>'+
-  '<tr class="rev"><td>Aluguel do ponto · despesa</td><td class="r">1.200</td></tr><tr class="rev"><td>Energia e água · despesa (não segue as vendas)</td><td class="r">450</td></tr>'+
-  '<tr class="rev"><td>Internet e maquininha · despesa</td><td class="r">300</td></tr><tr class="rev"><td>Pró-labore · despesa</td><td class="r">1.500</td></tr></tbody></table></div></div>'+
-  '<p class="nota rev"><b>Variáveis: R$ 13.100</b> (65,5% das vendas) · <b>Fixas: R$ 3.450</b>. Fora do quadro: a compra de 12.200 (entra o CMV) e o saldo do caixa.</p>'},
+{b:'A3·1',t:'html',id:'a3-class-cor',k:'Diagnosticar · correção da dinâmica 1',h:'Dezembro classificado e somado',html:'<div class="grid g2 a2d" style="align-items:start"><div class="tablewrap"><table class="ft"><thead><tr><th>Variáveis</th><th class="r">R$</th><th class="r">Soma</th></tr></thead><tbody><tr class="rev"><td>Mercadoria vendida (CMV) · custo</td><td class="r">11.085</td><td class="r">11.085</td></tr><tr class="rev"><td>Frete do barco · custo</td><td class="r">900</td><td class="r">11.985</td></tr><tr class="rev"><td>Sacolas e embalagens · despesa</td><td class="r">150</td><td class="r">12.135</td></tr><tr class="rev"><td>DAS (% das vendas) · despesa</td><td class="r">965</td><td class="r">13.100</td></tr><tr class="rev tot"><td>Total</td><td class="r"></td><td class="r">13.100</td></tr></tbody></table></div><div class="tablewrap"><table class="ft"><thead><tr><th>Fixas (todas despesas)</th><th class="r">R$</th><th class="r">Soma</th></tr></thead><tbody><tr class="rev"><td>Aluguel do ponto</td><td class="r">1.200</td><td class="r">1.200</td></tr><tr class="rev"><td>Energia e água</td><td class="r">450</td><td class="r">1.650</td></tr><tr class="rev"><td>Internet e maquininha</td><td class="r">300</td><td class="r">1.950</td></tr><tr class="rev"><td>Pró-labore</td><td class="r">1.500</td><td class="r">3.450</td></tr><tr class="rev tot"><td>Total</td><td class="r"></td><td class="r">3.450</td></tr></tbody></table></div></div><p class="nota rev">Quanto os variáveis pesam nas vendas: 13.100 ÷ 20.000 = 0,655 → 0,655 × 100 = <b>65,5%</b>.</p><p class="nota rev">Fora do quadro: a compra de 12.200 (no lugar dela entra o CMV, 11.085) e o saldo do caixa (dinheiro guardado não é gasto).</p>'},
 {b:'A3·1',t:'frase',id:'a3-f1',h:'Comprar não é vender. O custo é do que <u>saiu da prateleira</u>.',p:'Fechamento do bloco 1'},
 
 // ----- Bloco 2 · 19h00 -----
 {b:'A3·2',t:'bloco',id:'a3-b2',n:'Bloco 2',hora:'19h00 – 20h00',h:'O que sobra de cada venda',p:'Margem de contribuição e markup: duas contas que parecem iguais e não são.',foto:{n:'06-conferencia-caixa',alt:'Comerciante confere o dinheiro do caixa com uma calculadora'}},
-{b:'A3·2',t:'html',id:'a3-mc',k:'Simular · margem de contribuição (MC)',h:'O que sobra de cada venda',html:'<div class="grid g3">'+
-  '<div class="c"><span class="k">Conceito</span><b class="t">MC = vendas − custos e despesas variáveis</b></div>'+
-  '<div class="c gold"><span class="k">Dezembro</span><b class="t num">R$ 6.900</b><p>20.000 − 13.100</p></div>'+
-  '<div class="c ok"><span class="k">Em percentual</span><b class="t num">34,5%</b><p>de cada R$ 100 vendidos, sobram R$ 34,50</p></div></div>'+
-  '<p class="nota rev">Pergunta: com R$ 6.900 dá para pagar as fixas de R$ 3.450? E o que sobra, é lucro?</p>'+
-  '<p class="nota ok rev">Paga e sobra. Amanhã montamos a DRE e conferimos o lucro de verdade.</p>',conc:['mc']},
+{b:'A3·2',t:'html',id:'a3-mc',k:'Simular · margem de contribuição (MC) · 1/2',h:'O que sobra de cada venda, em reais',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">MC = vendas − custos e despesas variáveis</span></li><li class="rev n"><span class="k">Com os números</span><span class="cx">20.000 − 13.100</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">20.000</b></span><span class="cn">vendas de dezembro</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">13.100</b></span><span class="cn">variáveis (11.085 + 900 + 150 + 965)</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">R$ 6.900</b></span><span class="cn">← MC de dezembro</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">Depois de pagar tudo o que acompanha as vendas, sobraram R$ 6.900 para pagar as fixas e formar o lucro.</span></li></ol></div><p class="nota rev">Pergunta: com R$ 6.900 dá para pagar as fixas de R$ 3.450? E o que sobra, é lucro?</p><p class="nota rev ok">Paga e sobra: 6.900 − 3.450 = 3.450. Amanhã montamos a DRE e conferimos o lucro de verdade.</p>',conc:['mc']},
+{b:'A3·2',t:'html',id:'a3-mc2',k:'Simular · margem de contribuição (MC) · 2/2',h:'De cada R$ 100 vendidos, quanto sobra?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">MC % = MC ÷ vendas × 100</span></li><li class="rev n"><span class="k">Com os números</span><span class="cx">6.900 ÷ 20.000 × 100</span></li><li class="rev n"><span class="k">Passo 1</span><span class="cx">6.900 ÷ 20.000 = 0,345</span><span class="cn">← a parte dividida pelo todo</span></li><li class="rev n"><span class="k">Passo 2</span><span class="cx">0,345 × 100 = 34,5</span><span class="cn">← × 100 vira porcentagem</span></li><li class="rev res"><span class="k">Resultado</span><span class="cx">MC = 34,5% das vendas</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">De cada R$ 100 vendidos, sobram 100 × 0,345 = R$ 34,50 para as fixas e o lucro.</span></li></ol></div><p class="nota rev">Confira: variáveis 65,5% + MC 34,5% = 100% das vendas.</p>'},
 {b:'A3·2',t:'atv',id:'a3cmv',h:'CMV e margem',p:'Três questões sobre o dezembro da Dona Rita.',passos:['Leia o QR e entre com o seu ID e o seu código.','Responda as 3 questões. Faça a conta antes de escolher.','Errou? Leia a dica e tente de novo: vale a primeira resposta.'],min:6},
-{b:'A3·2',t:'gab',id:'a3-cmv-cor',k:'Correção · atividade 2',h:'CMV e margem',cab:['Questão','Resposta'],itens:[
-  ['Comprou 12.200, mas o CMV foi 11.085. Por quê?','O estoque subiu de 8.000 para 9.115: R$ 1.115 ficaram na prateleira'],
-  ['Qual destes gastos é variável?','Sacolas e embalagens: vende mais, gasta mais'],
-  ['Margem de contribuição de dezembro?','R$ 6.900 (34,5%) = 20.000 − 13.100']]},
-{b:'A3·2',t:'html',id:'a3-markup',k:'Simular · markup × margem',h:'Põe 50% em cima: ganha 50%?',html:'<div class="row"><label for="a3mC"><b>Custo (R$)</b></label><input class="n" id="a3mC" type="number" min="0" step="0.01" value="6">'+
+{b:'A3·2',t:'gab',id:'a3-cmv-cor',k:'Correção · atividade 2',h:'CMV e margem',cab:['Questão','A conta'],itens:[
+  ['Comprou 12.200, mas o CMV foi 11.085. Por quê?','CMV = 8.000 + 12.200 − 9.115 = 11.085. O estoque subiu: 9.115 − 8.000 = <b>1.115 ficaram na prateleira</b>.'],
+  ['Qual destes gastos é variável?','<b>Sacolas e embalagens</b>: vendendo o dobro, gasta o dobro (2 × 150 = cerca de 300). Aluguel e internet ficam iguais.'],
+  ['Margem de contribuição de dezembro?','Variáveis: 11.085 + 900 + 150 + 965 = 13.100 → MC: 20.000 − 13.100 = <b>R$ 6.900</b> → 6.900 ÷ 20.000 = 0,345 → × 100 = <b>34,5%</b>']]},
+{b:'A3·2',t:'html',id:'a3-mk1',k:'Simular · markup × margem · exemplo 1/2',h:'Põe 50% em cima: ganha 50%?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Preço = custo + markup % × custo</span></li><li class="rev n"><span class="k">Com os números</span><span class="cx">6,00 + 50% × 6,00</span><span class="cn">refrigerante 2 L, custo R$ 6,00</span></li><li class="rev n"><span class="k">Passo 1</span><span class="cx">50 ÷ 100 = 0,50</span><span class="cn">← % vira decimal</span></li><li class="rev n"><span class="k">Passo 2</span><span class="cx">0,50 × 6,00 = 3,00</span><span class="cn">← o que ela põe em cima</span></li><li class="rev res"><span class="k">Preço</span><span class="cx">6,00 + 3,00 = R$ 9,00</span></li><li class="rev f"><span class="k">Margem</span><span class="cx">Margem % = (preço − custo) ÷ preço × 100</span></li><li class="rev n"><span class="k">Passo 3</span><span class="cx">3,00 ÷ 9,00 = 0,333</span><span class="cn">← agora divide pelo preço</span></li><li class="rev res"><span class="k">Margem</span><span class="cx">0,333 × 100 = 33,3%</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">Os mesmos R$ 3,00 são 50% do custo, mas só 33,3% do preço.</span></li></ol></div>',conc:['markup']},
+{b:'A3·2',t:'html',id:'a3-mk2',k:'Simular · markup × margem · exemplo 2/2',h:'E quanto fica de lucro nos R$ 9,00?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Lucro = preço − custo − imposto − fixas</span></li><li class="rev n"><span class="k">Imposto</span><span class="cx">5% de 9,00 = 0,05 × 9,00 = 0,45</span><span class="cn">imposto: 5% do preço</span></li><li class="rev n"><span class="k">Fixas</span><span class="cx">23% de 9,00 = 0,23 × 9,00 = 2,07</span><span class="cn">fixas: 23% do preço (vem depois do intervalo)</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">9,00</b></span><span class="cn">preço</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">6,00</b></span><span class="cn">custo</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">0,45</b></span><span class="cn">imposto</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">2,55</b></span><span class="cn">← a MC de cada unidade</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">2,07</b></span><span class="cn">fixas</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">R$ 0,48</b></span><span class="cn">← lucro por unidade</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">Em %: 0,48 ÷ 9,00 = 0,053 → 5,3% do preço. Pôs 50% em cima e ficou com 5,3%.</span></li></ol></div>'},
+{b:'A3·2',t:'html',id:'a3-markup',k:'Simular · markup × margem',h:'Simulador: mude o markup',html:'<div class="row"><label for="a3mC"><b>Custo (R$)</b></label><input class="n" id="a3mC" type="number" min="0" step="0.01" value="6">'+
   '<label for="a3mM"><b>Markup sobre o custo (%)</b></label><input class="n" id="a3mM" type="number" min="0" step="1" value="50"></div>'+
   '<p class="lead">Na conta: imposto de 5% e despesas fixas de 23% do preço (de onde vêm, depois do intervalo).</p>'+
   '<div class="grid g3"><div class="c rev"><span class="k">Preço</span><b class="t num" id="a3mPreco"></b><p id="a3mPrecoD"></p></div>'+
   '<div class="c gold rev"><span class="k">Margem sobre o preço</span><b class="t num" id="a3mMarg"></b><p id="a3mMargD"></p></div>'+
   '<div class="c ok rev" id="a3mLucC"><span class="k">Lucro por unidade</span><b class="t num" id="a3mLuc"></b><p id="a3mLucD"></p></div></div>'+
-  '<p class="nota rev">Markup de 30%: R$ 7,80 → <b>prejuízo de R$ 0,38</b> por unidade. Markup é sobre o <b>custo</b>; margem é sobre o <b>preço</b>.</p>',conc:['markup']},
+  '<p class="nota rev">Teste o markup de 30%: 6,00 × 1,30 = 7,80 → 7,80 − 6,00 − 0,39 − 1,79 = <b>prejuízo de R$ 0,38</b> por unidade. Markup é sobre o <b>custo</b>; margem é sobre o <b>preço</b>.</p>'},
 {b:'A3·2',t:'frase',id:'a3-f2',h:'Markup é sobre o custo. Margem é sobre o <u>preço</u>.',p:'Fechamento do bloco 2'},
 {b:'A3·2',t:'pausa',id:'a3-intervalo',soProf:1,min:15},
 
 // ----- Bloco 3 · 20h15 -----
 {b:'A3·3',t:'bloco',id:'a3-b3',n:'Bloco 3',hora:'20h15 – 21h30',h:'O preço certo',p:'Se o seu produto custa R$ 6, por quanto você venderia? Por quê?',foto:{n:'07-fachada-recorte',alt:'Fachada de um pequeno comércio de bairro'}},
-{b:'A3·3',t:'html',id:'a3-divisor',k:'Decidir · formação de preço',h:'Preço pelo markup divisor',html:'<p class="formula">preço = custo ÷ (1 − (imposto + fixas + lucro))</p>'+
-  '<div class="grid g2 a2s" style="align-items:center"><div class="tablewrap"><table class="ft"><thead><tr><th>Percentual sobre o preço</th><th class="r">%</th></tr></thead><tbody>'+
-  '<tr class="rev"><td>Imposto (o DAS deu 4,825%; arredondado para cima)</td><td class="r">5%</td></tr>'+
-  '<tr class="rev"><td>Fixas: 3.450 ÷ 15.000, vendas de um mês comum <span class="hip">hipótese</span></td><td class="r">23%</td></tr>'+
-  '<tr class="rev"><td>Lucro desejado</td><td class="r">12%</td></tr>'+
-  '<tr class="rev tot"><td>Soma 40% → divisor = 1 − 0,40</td><td class="r">0,60</td></tr></tbody></table></div>'+
-  '<div class="c ok rev"><span class="k">Refrigerante 2 L</span><b class="t num">6,00 ÷ 0,60 = R$ 10,00</b><p>custo com frete R$ 6,00</p></div></div>'+
-  '<p class="nota rev">Por que 15.000 e não 20.000? Dezembro tem Natal. Preço feito com o mês forte fica <b>barato demais</b> nos meses fracos.</p>'},
+{b:'A3·3',t:'html',id:'a3-divisor',k:'Decidir · formação de preço · 1/3',h:'De onde vêm os 5%, 23% e 12%',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Percentual = parte ÷ total × 100</span></li><li class="rev n"><span class="k">Imposto</span><span class="cx">965 ÷ 20.000 = 0,04825</span><span class="cn">DAS ÷ vendas de dezembro</span></li><li class="rev n"><span class="k"></span><span class="cx">0,04825 × 100 = 4,825%</span><span class="cn">← arredonda para 5%</span></li><li class="rev n"><span class="k">Fixas</span><span class="cx">3.450 ÷ 15.000 = 0,23</span><span class="cn">fixas ÷ vendas de um mês comum</span></li><li class="rev res"><span class="k"></span><span class="cx">0,23 × 100 = 23%</span><span class="cn"><span class="hip">hipótese</span></span></li><li class="rev n"><span class="k">Lucro</span><span class="cx">12%</span><span class="cn">← o que a Dona Rita quer ganhar no preço</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">Imposto, fixas e lucro são pedaços do preço: 5% + 23% + 12% = 40% de cada venda.</span></li></ol></div><p class="nota rev">Por que 15.000 e não 20.000? Dezembro tem Natal. Preço feito com o mês forte fica <b>barato demais</b> nos meses fracos.</p>'},
+{b:'A3·3',t:'html',id:'a3-div2',k:'Decidir · formação de preço · 2/3',h:'O divisor: o que sobra para o custo',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Divisor = 100% − (imposto + fixas + lucro), em decimal</span></li><li class="rev n"><span class="k">Com os números</span><span class="cx">100% − (5% + 23% + 12%)</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">100%</b></span><span class="cn">o preço inteiro</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">5%</b></span><span class="cn">imposto</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">23%</b></span><span class="cn">fixas</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">12%</b></span><span class="cn">lucro</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">60%</b></span><span class="cn">sobra para pagar o custo</span></li><li class="rev res"><span class="k">Resultado</span><span class="cx">60 ÷ 100 = 0,60</span><span class="cn">← o divisor</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">De cada R$ 1,00 do preço, R$ 0,60 pagam o custo e R$ 0,40 vão para imposto, fixas e lucro.</span></li></ol></div>'},
+{b:'A3·3',t:'html',id:'a3-div3',k:'Decidir · formação de preço · 3/3',h:'O preço do refrigerante, com a prova real',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Preço = custo ÷ divisor</span></li><li class="rev n"><span class="k">Com os números</span><span class="cx">6,00 ÷ 0,60 = 10,00</span></li><li class="rev res"><span class="k">Resultado</span><span class="cx">Preço = R$ 10,00</span></li><li class="rev f"><span class="k">Prova real</span><span class="cx">Preço − imposto − fixas − lucro tem de dar o custo</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">10,00</b></span><span class="cn">preço</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">0,50</b></span><span class="cn">imposto: 0,05 × 10,00</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">2,30</b></span><span class="cn">fixas: 0,23 × 10,00</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">1,20</b></span><span class="cn">lucro: 0,12 × 10,00</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">6,00</b></span><span class="cn">← volta o custo ✓</span></li></ol></div><p class="nota rev">Cuidado: 6,00 × 1,40 = 8,40 <b>não</b> é a mesma coisa. Os 40% são do preço, não do custo: por isso se divide por 0,60.</p>'},
 {b:'A3·3',t:'html',id:'a3-calc',k:'Decidir · simulador',h:'Calculadora de preço',html:'<div class="grid a3sim">'+
   '<div class="campos"><label for="a3pC"><b>Custo (R$)</b></label><input class="n" id="a3pC" type="number" min="0" step="0.01" value="6">'+
   '<label for="a3pI"><b>Imposto (%)</b></label><input class="n" id="a3pI" type="number" min="0" step="0.1" value="5">'+
   '<label for="a3pF"><b>Fixas (%)</b></label><input class="n" id="a3pF" type="number" min="0" step="0.1" value="23">'+
   '<label for="a3pL"><b>Lucro (%)</b></label><input class="n" id="a3pL" type="number" step="0.1" value="12">'+
   '<label for="a3pV"><b>Concorrente (R$)</b></label><input class="n" id="a3pV" type="number" min="0" step="0.01" placeholder="opcional"></div>'+
-  '<div class="col"><div class="grid g2"><div class="c ok rev"><span class="k">Preço sugerido</span><b class="t num" id="a3pPreco"></b></div>'+
-  '<div class="c gold rev"><span class="k">Multiplicador</span><b class="t num" id="a3pMult"></b><p id="a3pMk"></p></div></div>'+
-  '<div class="c rev"><span class="k">De onde vem cada centavo</span><div class="barra3" id="a3pBarra" role="img" aria-label="Divisão do preço"></div><div class="leg3" id="a3pLeg"></div></div>'+
+  '<div class="col"><div class="grid g2"><div class="c ok rev"><span class="k">Preço sugerido</span><b class="t num" id="a3pPreco"></b><p id="a3pPrecoD"></p></div>'+
+  '<div class="c gold rev"><span class="k">Divisor</span><b class="t num" id="a3pMult"></b><p id="a3pMk"></p></div></div>'+
+  '<div class="c rev"><span class="k">De onde vem cada centavo</span><div class="barra3" id="a3pBarra" role="img" aria-label="Divisão do preço"></div><div class="leg3" id="a3pLeg"></div><p class="a3prova" id="a3pProva"></p></div>'+
   '<p class="nota" id="a3pMsg" aria-live="polite" hidden></p></div></div>'},
 {b:'A3·3',t:'din',id:'a3-din2',k:'Dinâmica 2 · duplas ou trios',h:'Preço justo',p:'Imposto <b>5%</b>, fixas <b>23%</b>, lucro <b>12%</b>. Cartões: <b>A</b> refrigerante 2 L (custo 6,00 · vizinho 9,50) · <b>B</b> arroz 5 kg (21,00 · 29,90) · <b>C</b> panetone (15,00 · 27,90). <span class="hip">exemplo fictício</span>',passos:['Calculem o preço pelo markup divisor.','No preço do vizinho: qual a MC e o lucro por unidade?','Decidam: manter, acompanhar o vizinho ou outra coisa?','Completem: “Nós mudaríamos de ideia se…”.'],grupo:'Duplas ou trios',min:15},
-{b:'A3·3',t:'html',id:'a3-promo',k:'Decidir · promoção no refrigerante · só para empatar',h:'10% de desconto: quanto vender a mais?',html:'<div class="row"><label for="a3dP"><b>Preço (R$)</b></label><input class="n" id="a3dP" type="number" min="0" step="0.01" value="10">'+
+{b:'A3·3',t:'html',id:'a3-pr1',k:'Decidir · promoção no refrigerante · exemplo 1/2',h:'10% de desconto: quanto sobra por unidade?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">MC por unidade = preço − custo − imposto</span></li><li class="rev n"><span class="k">Imposto antes</span><span class="cx">0,05 × 10,00 = 0,50</span><span class="cn">preço R$ 10,00 · custo R$ 6,00 · imposto 5%</span></li><li class="rev n"><span class="k">MC antes</span><span class="cx">10,00 − 6,00 − 0,50 = 3,50</span></li><li class="rev n"><span class="k">Desconto</span><span class="cx">0,10 × 10,00 = 1,00</span><span class="cn">← 10% de 10,00</span></li><li class="rev n"><span class="k">Preço novo</span><span class="cx">10,00 − 1,00 = 9,00</span></li><li class="rev n"><span class="k">Imposto novo</span><span class="cx">0,05 × 9,00 = 0,45</span></li><li class="rev n"><span class="k">MC nova</span><span class="cx">9,00 − 6,00 − 0,45 = 2,55</span></li><li class="rev res"><span class="k">Resultado</span><span class="cx">MC: de R$ 3,50 para R$ 2,55</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">O cliente ganhou R$ 1,00 de desconto e a sobra da loja caiu 3,50 − 2,55 = R$ 0,95 em cada venda.</span></li></ol></div>'},
+{b:'A3·3',t:'html',id:'a3-pr2',k:'Decidir · promoção no refrigerante · exemplo 2/2',h:'Quanto vender a mais só para empatar?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Vender a mais = MC antes ÷ MC nova − 1</span></li><li class="rev n"><span class="k">Com os números</span><span class="cx">3,50 ÷ 2,55 − 1</span></li><li class="rev n"><span class="k">Passo 1</span><span class="cx">3,50 ÷ 2,55 = 1,3725</span><span class="cn">← quantas vezes a MC nova cabe na antiga</span></li><li class="rev n"><span class="k">Passo 2</span><span class="cx">1,3725 − 1 = 0,3725</span></li><li class="rev n"><span class="k">Passo 3</span><span class="cx">0,3725 × 100 = 37,25%</span><span class="cn">← × 100 vira porcentagem</span></li><li class="rev res"><span class="k">Resultado</span><span class="cx">Vender cerca de 37% a mais</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">Antes, 100 refrigerantes davam 100 × 3,50 = R$ 350. Agora são precisos 138: 138 × 2,55 = R$ 351,90.</span></li></ol></div><p class="nota rev">O desconto de 10% no preço comeu 27% da MC: 0,95 ÷ 3,50 = 0,27 → 0,27 × 100 = 27%.</p>'},
+{b:'A3·3',t:'html',id:'a3-promo',k:'Decidir · promoção no refrigerante · só para empatar',h:'Simulador: mude o desconto',html:'<div class="row"><label for="a3dP"><b>Preço (R$)</b></label><input class="n" id="a3dP" type="number" min="0" step="0.01" value="10">'+
   '<label for="a3dC"><b>Custo (R$)</b></label><input class="n" id="a3dC" type="number" min="0" step="0.01" value="6">'+
   '<label for="a3dI"><b>Imposto (%)</b></label><input class="n" id="a3dI" type="number" min="0" step="0.1" value="5">'+
   '<label for="a3dD"><b>Desconto (%)</b></label><input class="n" id="a3dD" type="number" min="0" max="100" step="1" value="10"></div>'+
   '<div class="grid g3"><div class="c rev"><span class="k">Preço com desconto</span><b class="t num" id="a3dPN"></b><p id="a3dPND"></p></div>'+
   '<div class="c gold rev"><span class="k">MC por unidade</span><b class="t num" id="a3dMC"></b><p id="a3dMCD"></p></div>'+
   '<div class="c ok rev" id="a3dResC"><span class="k">Para empatar</span><b class="t num" id="a3dRes"></b><p id="a3dResD"></p></div></div>'+
-  '<p class="nota rev">Promoção vale a pena para girar estoque parado, produto perto da validade ou trazer o cliente para outros produtos. Com 40% de desconto, cada venda dá prejuízo: <b>nenhum volume compensa</b>.</p>'},
+  '<p class="nota rev">Promoção vale a pena para girar estoque parado, produto perto da validade ou trazer o cliente para outros produtos. Com 40% de desconto: preço 6,00, imposto 0,05 × 6,00 = 0,30 → 6,00 − 6,00 − 0,30 = − 0,30. Cada venda dá prejuízo: <b>nenhum volume compensa</b>.</p>'},
 {b:'A3·3',t:'atv',id:'a3preco',h:'Markup, preço e promoção',p:'Três questões com conta. Use a calculadora do celular.',passos:['Leia o QR e entre com o seu ID e o seu código.','Responda as 3 questões.','Errou? Leia a dica e tente de novo: vale a primeira resposta.'],min:7},
-{b:'A3·3',t:'gab',id:'a3-preco-cor',k:'Correção · atividade 3',h:'Markup, preço e promoção',cab:['Questão','Resposta'],itens:[
-  ['Custa R$ 6,00, vende por R$ 9,00: markup e margem?','Markup 50% (3 ÷ 6) e margem 33,3% (3 ÷ 9)'],
-  ['Arroz de R$ 21,00 com 5% + 23% + 12%?','R$ 35,00 = 21 ÷ 0,60'],
-  ['Promoção de 10% no refrigerante: vender quanto a mais?','Cerca de 37% a mais: a MC cai de 3,50 para 2,55']]},
+{b:'A3·3',t:'gab',id:'a3-preco-cor',k:'Correção · atividade 3',h:'Markup, preço e promoção',cab:['Questão','A conta'],itens:[
+  ['Custa R$ 6,00, vende por R$ 9,00: markup e margem?','Ganho: 9,00 − 6,00 = 3,00 → markup 3,00 ÷ 6,00 = 0,50 → <b>50%</b> · margem 3,00 ÷ 9,00 = 0,333 → <b>33,3%</b>'],
+  ['Arroz de R$ 21,00 com 5% + 23% + 12%?','5% + 23% + 12% = 40% → 100% − 40% = 60% → 0,60 → 21,00 ÷ 0,60 = <b>R$ 35,00</b>. Prova: 35,00 − 1,75 − 8,05 − 4,20 = 21,00'],
+  ['Promoção de 10% no refrigerante: vender quanto a mais?','MC antes 10,00 − 6,00 − 0,50 = 3,50 · MC nova 9,00 − 6,00 − 0,45 = 2,55 → 3,50 ÷ 2,55 = 1,37 → <b>cerca de 37% a mais</b>']]},
 {b:'A3·3',t:'frase',id:'a3-f3',h:'O desconto sai inteiro da margem. <u>Faça a conta antes</u> de dar.',p:'Fechamento do bloco 3'},
 
 // ----- Bloco 4 · 21h30 -----
 {b:'A3·4',t:'bloco',id:'a3-b4',n:'Bloco 4',hora:'21h30 – 22h00',h:'Monitorar',p:'Três números para olhar no último dia de cada mês.',foto:{n:'04-registro-movimentacoes',alt:'Caderno de anotações financeiras aberto sobre o balcão'}},
 {b:'A3·4',t:'cards',id:'a3-monitorar',k:'Monitorar',h:'Três números para acompanhar todo mês',cols:3,c:[
-  ['MC% do mês','<b class="num">34,5%</b> em dezembro. Caiu? Algum preço ou custo mudou.','ok'],
-  ['Estoque parado','<b class="num">+ R$ 1.115</b> em dezembro (compras − CMV): dinheiro na prateleira.','gold'],
-  ['Preço × concorrente','<b class="num">5 produtos</b>: os que mais vendem, o seu preço e o do vizinho.']],
+  ['MC% do mês','6.900 ÷ 20.000 = 0,345 → <b class="num">34,5%</b> em dezembro. Caiu? Algum preço ou custo mudou.','ok'],
+  ['Estoque parado','12.200 de compras − 11.085 de CMV = <b class="num">R$ 1.115</b> a mais na prateleira: dinheiro parado.','gold'],
+  ['Preço × concorrente','<b class="num">5 produtos</b> que mais vendem. Ex.: (10,00 − 9,50) ÷ 9,50 = 0,053 → 5,3% mais caro que o vizinho.']],
   nota:'Rotina: no último dia do mês, conte o estoque, calcule o CMV e a MC e compare com o mês anterior.'},
 {b:'A3·4',t:'atv',id:'a3aval',h:'Avaliação da Aula 3',p:'Quatro questões. Se errar, leia a dica e tente de novo: vale a nota da primeira tentativa.',passos:['Responda as 4 questões.','Leia a explicação de cada uma.','Quem terminar, ajuda o colega sem dar a resposta.'],min:8},
 {b:'A3·4',t:'flash',id:'a3-flash',k:'Flashcards · Aula 3',h:'Revisão rápida',c:[
@@ -2314,7 +2315,7 @@ function fcPasso(sl,dir){var el=sl&&sl.querySelector('.flash'),c=el&&FC[sl.id];i
   fcMostrar(sl,i,r);return true}
 deckEl.addEventListener('click',function(e){var c=e.target.closest('.fcard');if(!c)return;var sl=c.closest('.slide'),el=sl.querySelector('.flash');fcMostrar(sl,+el.dataset.i,+el.dataset.r?0:1)});
 deckEl.addEventListener('keydown',function(e){if((e.key==='Enter')&&e.target.classList.contains('fcard')){e.preventDefault();e.target.click()}});
-function avancar(){if(fcPasso(slides[atual],1))return;var s=slides[atual],n=s&&s.querySelector('.rev:not(.vis)');if(n){n.classList.add('vis');if(n.dataset.g)revelarGrupo(s,n.dataset.g);if(innerWidth<=760)n.scrollIntoView({block:'nearest',behavior:'smooth'});travarProximo();return}ir(atual+1)}
+function avancar(){if(fcPasso(slides[atual],1))return;var s=slides[atual],n=s&&s.querySelector('.rev:not(.vis)');if(n){n.classList.add('vis');if(n.closest('.conta')){n.classList.add('esc');setTimeout(function(){n.classList.remove('esc')},1500)}if(n.dataset.g)revelarGrupo(s,n.dataset.g);if(innerWidth<=760)n.scrollIntoView({block:'nearest',behavior:'smooth'});travarProximo();return}ir(atual+1)}
 // no último slide, o Próximo só trava depois de revelar tudo o que falta
 function travarProximo(){var s=slides[atual];$('next').disabled=atual===slides.length-1&&!(s&&s.querySelector('.rev:not(.vis)'))}
 // um avanço revela juntas as peças que o professor explica juntas (destaque no documento + explicação)
@@ -2811,58 +2812,58 @@ function a2Giro(){var a=+$('a2pme').value||0,b=+$('a2pmr').value||0,c=+$('a2pmp'
 function qzDe(l){return l.map(function(q){var c=0;q.o.forEach(function(o,k){if(o.c)c=k});return {t:q.t,o:q.o.map(function(o){return o.x}),c:c,e:q.o[c].f,fs:q.o.map(function(o){return o.f})}})}
 quizAtv('a3cmv',qzDe([
  {t:'Em dezembro a Dona Rita comprou R$ 12.200 de mercadorias, mas o custo das mercadorias vendidas foi R$ 11.085. Por quê?',o:[
-  {x:'Porque ela só pagou R$ 7.000 até agora.',f:'Pagar é caixa. O custo da mercadoria vendida não depende de quando ela paga o fornecedor.'},
-  {x:'Parte do que foi comprado ficou na prateleira: o estoque subiu de 8.000 para 9.115.',c:1,f:'CMV = estoque do início + compras − estoque do fim. Os R$ 1.115 que sobraram ainda não foram vendidos.'},
-  {x:'Porque o frete foi descontado da compra.',f:'O frete é outro gasto (R$ 900). A diferença de 1.115 está na prateleira: compare o estoque do início e do fim.'}]},
+  {x:'Porque ela só pagou R$ 7.000 até agora.',f:'Pagar é caixa. O custo da mercadoria vendida não depende de quando ela paga o fornecedor. Monte a conta: estoque do início + compras − estoque do fim.'},
+  {x:'Parte do que foi comprado ficou na prateleira: o estoque subiu de 8.000 para 9.115.',c:1,f:'Isso.\nCMV = estoque do início + compras − estoque do fim\n8.000 + 12.200 = 20.200\n20.200 − 9.115 = 11.085\nNa prateleira: 9.115 − 8.000 = 1.115 que ainda não foram vendidos.'},
+  {x:'Porque o frete foi descontado da compra.',f:'O frete é outro gasto (R$ 900). Compare o estoque: 9.115 − 8.000 = 1.115, a mesma diferença de 12.200 − 11.085.'}]},
  {t:'Qual destes gastos é variável?',o:[
   {x:'O aluguel do ponto.',f:'O aluguel é o mesmo vendendo muito ou pouco: é fixo. Pergunte: se vender o dobro, esse gasto dobra?'},
   {x:'A mensalidade da internet e da maquininha.',f:'Mensalidade não muda com as vendas: é fixa.'},
-  {x:'As sacolas e embalagens.',c:1,f:'Isso. Quanto mais vende, mais sacola gasta.'}]},
+  {x:'As sacolas e embalagens.',c:1,f:'Isso. Quanto mais vende, mais sacola gasta: vendendo o dobro, 2 × 150 = cerca de R$ 300 de sacolas.'}]},
  {t:'Qual foi a margem de contribuição de dezembro?',o:[
-  {x:'R$ 6.900',c:1,f:'Isso. 20.000 − 13.100 (mercadoria vendida 11.085 + frete 900 + embalagens 150 + DAS 965) = 6.900, ou 34,5%.'},
-  {x:'R$ 7.800',f:'Você usou a compra (12.200). Use o custo do que foi vendido (11.085) e some os outros variáveis.'},
-  {x:'R$ 8.915',f:'Você tirou só a mercadoria (20.000 − 11.085). Frete, embalagens e DAS também acompanham as vendas.'}]}]));
+  {x:'R$ 6.900',c:1,f:'Isso.\nVariáveis: 11.085 + 900 + 150 + 965 = 13.100\nMC = 20.000 − 13.100 = 6.900\nEm %: 6.900 ÷ 20.000 = 0,345 → 0,345 × 100 = 34,5%'},
+  {x:'R$ 7.800',f:'Você fez 20.000 − 12.200 = 7.800 e usou a compra. Use o custo do que foi vendido e some os outros variáveis: 11.085 + 900 + 150 + 965.'},
+  {x:'R$ 8.915',f:'Você fez 20.000 − 11.085 = 8.915 e tirou só a mercadoria. Frete, embalagens e DAS também acompanham as vendas: some 11.085 + 900 + 150 + 965.'}]}]));
 quizAtv('a3preco',qzDe([
  {t:'O refrigerante custa R$ 6,00 e a Dona Rita vende por R$ 9,00. Qual é o markup e qual é a margem?',o:[
-  {x:'Os dois são 50%.',f:'Markup divide pelo custo (6); margem divide pelo preço (9). Os R$ 3 são os mesmos, as bases não.'},
-  {x:'Markup de 33,3% e margem de 50%.',f:'Trocou as bases: markup é sobre o custo, margem é sobre o preço.'},
-  {x:'Markup de 50% sobre o custo e margem de 33,3% sobre o preço.',c:1,f:'Isso. 3 ÷ 6 = 50%; 3 ÷ 9 = 33,3%. E ainda faltam imposto e fixas: o lucro fica em R$ 0,48.'}]},
+  {x:'Os dois são 50%.',f:'O ganho é o mesmo: 9,00 − 6,00 = 3,00. Mas o markup divide pelo custo (3,00 ÷ 6,00) e a margem divide pelo preço (3,00 ÷ 9,00).'},
+  {x:'Markup de 33,3% e margem de 50%.',f:'Trocou as bases. Markup: 3,00 ÷ 6,00 (o custo). Margem: 3,00 ÷ 9,00 (o preço).'},
+  {x:'Markup de 50% sobre o custo e margem de 33,3% sobre o preço.',c:1,f:'Isso.\nGanho: 9,00 − 6,00 = 3,00\nMarkup: 3,00 ÷ 6,00 = 0,50 → 0,50 × 100 = 50%\nMargem: 3,00 ÷ 9,00 = 0,333 → 0,333 × 100 = 33,3%\nE ainda faltam imposto e fixas: o lucro fica em R$ 0,48.'}]},
  {t:'Com imposto 5%, fixas 23% e lucro 12%, qual o preço de um arroz que custa R$ 21,00?',o:[
-  {x:'R$ 35,00',c:1,f:'Isso. 1 − 0,40 = 0,60; 21 ÷ 0,60 = 35. Confira: 1,75 + 8,05 + 4,20 + 21 = 35.'},
-  {x:'R$ 29,40',f:'Você somou 40% em cima do custo (21 × 1,4). Os percentuais são do preço: divida por 0,60.'},
-  {x:'R$ 25,20',f:'21 × 1,2 só cobre o lucro em cima do custo; faltam imposto e fixas. Use o divisor 0,60.'}]},
+  {x:'R$ 35,00',c:1,f:'Isso.\nSoma: 5% + 23% + 12% = 40%\nDivisor: 100% − 40% = 60% → 0,60\nPreço: 21,00 ÷ 0,60 = 35,00\nProva: 35,00 − 1,75 − 8,05 − 4,20 = 21,00 (o custo)'},
+  {x:'R$ 29,40',f:'Você fez 21,00 × 1,40 = 29,40 e pôs 40% em cima do custo. Os percentuais são do preço: 100% − 40% = 60% → divida 21,00 por 0,60.'},
+  {x:'R$ 25,20',f:'Você fez 21,00 × 1,20 = 25,20: só o lucro em cima do custo. Faltam imposto e fixas: 5% + 23% + 12% = 40%, e divida pelo que sobra (0,60).'}]},
  {t:'Promoção de 10% no refrigerante (de R$ 10,00 para R$ 9,00, custo R$ 6,00, imposto 5%). Para manter a mesma margem total, quanto precisa vender a mais?',o:[
-  {x:'10% a mais.',f:'O desconto sai inteiro da margem, não do preço todo: a MC cai 27%. Faça 3,50 ÷ 2,55.'},
-  {x:'Cerca de 37% a mais.',c:1,f:'Isso. A MC cai de 3,50 para 2,55; 3,50 ÷ 2,55 = 1,37.'},
-  {x:'Não precisa vender mais: o cliente volta depois.',f:'Pode até voltar, mas a conta do mês muda já. Calcule a MC com o preço novo.'}]}]));
+  {x:'10% a mais.',f:'O desconto sai inteiro da margem, não do preço todo. MC antes: 10,00 − 6,00 − 0,50 = 3,50. MC nova: 9,00 − 6,00 − 0,45 = 2,55. Faça 3,50 ÷ 2,55.'},
+  {x:'Cerca de 37% a mais.',c:1,f:'Isso.\nMC antes: 10,00 − 6,00 − 0,50 = 3,50\nPreço novo: 10,00 − 1,00 = 9,00\nMC nova: 9,00 − 6,00 − 0,45 = 2,55\n3,50 ÷ 2,55 = 1,37 → 1,37 − 1 = 0,37 → 37% a mais'},
+  {x:'Não precisa vender mais: o cliente volta depois.',f:'Pode até voltar, mas a conta do mês muda já. Calcule a MC com o preço novo: 9,00 − 6,00 − 0,45.'}]}]));
 quizAtv('a3aval',qzDe([
  {t:'Uma loja tinha R$ 2.000 de estoque, comprou R$ 5.000 e terminou o mês com R$ 2.500. Qual o CMV?',o:[
-  {x:'R$ 5.000',f:'Isso é a compra; parte ficou no estoque.'},
-  {x:'R$ 4.500',c:1,f:'Isso. 2.000 + 5.000 − 2.500 = 4.500.'},
-  {x:'R$ 9.500',f:'O estoque do fim se subtrai, não se soma.'}]},
+  {x:'R$ 5.000',f:'Isso é a compra; parte ficou no estoque. Monte: estoque do início + compras − estoque do fim.'},
+  {x:'R$ 4.500',c:1,f:'Isso.\nCMV = estoque do início + compras − estoque do fim\n2.000 + 5.000 = 7.000\n7.000 − 2.500 = 4.500'},
+  {x:'R$ 9.500',f:'2.000 + 5.000 + 2.500 = 9.500 soma o estoque do fim. Ele se subtrai: 2.000 + 5.000 − 2.500.'}]},
  {t:'O DAS do Simples é um percentual das vendas. Ele é…',o:[
-  {x:'variável.',c:1,f:'Isso. Vendeu mais, paga mais.'},
+  {x:'variável.',c:1,f:'Isso. Vendeu mais, paga mais: em dezembro, 965 ÷ 20.000 = 0,04825 → 4,825% das vendas.'},
   {x:'fixo, porque é imposto.',f:'Ser imposto não define. O DAS do MEI tem valor fixo; o do Simples da ME acompanha o faturamento.'},
   {x:'não é gasto.',f:'É gasto do mês, mesmo pago no mês seguinte.'}]},
  {t:'Produto com custo de R$ 15,00 e percentuais somando 40%. Qual o preço pelo divisor?',o:[
-  {x:'R$ 21,00',f:'15 × 1,4 põe os 40% em cima do custo.'},
-  {x:'R$ 37,50',f:'15 ÷ 0,40 divide pelos percentuais, não pelo que sobra (0,60).'},
-  {x:'R$ 25,00',c:1,f:'Isso. 15 ÷ 0,60 = 25.'}]},
+  {x:'R$ 21,00',f:'15,00 × 1,40 = 21,00 põe os 40% em cima do custo. Divida pelo que sobra: 15,00 ÷ 0,60.'},
+  {x:'R$ 37,50',f:'15,00 ÷ 0,40 = 37,50 divide pelos percentuais. Divida pelo que sobra: 100% − 40% = 60% → 0,60.'},
+  {x:'R$ 25,00',c:1,f:'Isso.\nDivisor: 100% − 40% = 60% → 0,60\n15,00 ÷ 0,60 = 25,00\nProva: 0,40 × 25,00 = 10,00 → 25,00 − 10,00 = 15,00 (o custo)'}]},
  {t:'Desconto de 40% no refrigerante (custo R$ 6,00, preço R$ 10,00, imposto 5%). O que acontece?',o:[
-  {x:'Precisa vender 40% a mais.',f:'Com MC negativa, vender mais aumenta o prejuízo.'},
-  {x:'Cada venda dá prejuízo de R$ 0,30: nenhum volume compensa.',c:1,f:'Isso. 6,00 − 6,00 − 0,30 = − 0,30.'},
-  {x:'Empata.',f:'Preço igual ao custo ainda paga imposto.'}]}]));
+  {x:'Precisa vender 40% a mais.',f:'Com MC negativa (6,00 − 6,00 − 0,30 = − 0,30), vender mais aumenta o prejuízo.'},
+  {x:'Cada venda dá prejuízo de R$ 0,30: nenhum volume compensa.',c:1,f:'Isso.\nPreço: 10,00 − 40% × 10,00 = 10,00 − 4,00 = 6,00\nImposto: 0,05 × 6,00 = 0,30\nMC: 6,00 − 6,00 − 0,30 = − 0,30 por venda'},
+  {x:'Empata.',f:'Preço igual ao custo ainda paga imposto: 0,05 × 6,00 = 0,30.'}]}]));
 
 // classificação dos custos de dezembro (gabarito igual ao do servidor)
 var CC_OP=[['cv','Custo variável'],['dv','Despesa variável'],['cf','Custo fixo'],['df','Despesa fixa'],['fora','Não é gasto do mês']];
 var CC=[
-  ['Mercadoria vendida em dezembro (CMV)',11085,'cv','Ligada ao produto vendido e acompanha as vendas: custo variável.'],
+  ['Mercadoria vendida em dezembro (CMV)',11085,'cv','Ligada ao produto vendido e acompanha as vendas: custo variável. Conta: 8.000 + 12.200 − 9.115 = 11.085.'],
   ['Aluguel do ponto',1200,'df','Mantém a loja e é igual todo mês: despesa fixa.'],
   ['Frete do barco das mercadorias',900,'cv','Faz parte do custo da mercadoria e cresce com as compras para vender: custo variável.'],
-  ['Compra de mercadorias de dezembro',12200,'fora','Comprar não é gastar no mês: o que entra é o CMV (11.085). O resto ficou na prateleira.'],
+  ['Compra de mercadorias de dezembro',12200,'fora','Comprar não é gastar no mês: o que entra é o CMV (11.085). 12.200 − 11.085 = 1.115 ficaram na prateleira.'],
   ['Sacolas e embalagens',150,'dv','Vende mais, gasta mais sacola: despesa variável.'],
   ['Pró-labore da Dona Rita',1500,'df','O “salário” combinado da dona é o mesmo todo mês: despesa fixa.'],
-  ['DAS de dezembro (% das vendas)',965,'dv','É um percentual das vendas: despesa variável, mesmo pago só em janeiro.'],
+  ['DAS de dezembro (% das vendas)',965,'dv','É um percentual das vendas (965 ÷ 20.000 = 0,04825 → 4,825%): despesa variável, mesmo pago só em janeiro.'],
   ['Energia e água',450,'df','Não segue as vendas: despesa fixa.'],
   ['Saldo do caixa em 31/12',5500,'fora','Saldo é dinheiro guardado, não é gasto.'],
   ['Internet e mensalidade da maquininha',300,'df','Mensalidade não muda com as vendas: despesa fixa.']];
@@ -2887,8 +2888,8 @@ registrar('a3class',{
       var sv=0,sf=0;CC.forEach(function(m,i){var v=cc.t['i'+i];if(v==='cv'||v==='dv')sv+=m[1];else if(v==='cf'||v==='df')sf+=m[1]});
       ccDesenhar(true);$('ccScore').textContent=(ac+(okV?1:0)+(okF?1:0))+' de 12';
       $('ccRes').innerHTML='<div class="card"><b>Os totais</b><p>Pelas suas marcações: variáveis '+brl(sv)+' · fixos '+brl(sf)+'.</p>'+
-        (okV?'<p class="okbox">Variáveis certo: <b>R$ 13.100</b> (65,5% das vendas).</p>':'<p class="warn">Variáveis: você digitou '+brl(tv)+'. '+(perto(sv,CC_VAR)?'Suas marcações estão certas: refaça a soma.':'Corrija as fichas com ✗ e some de novo.')+'</p>')+
-        (okF?'<p class="okbox">Fixos certo: <b>R$ 3.450</b>.</p>':'<p class="warn">Fixos: você digitou '+brl(tf)+'. '+(perto(sf,CC_FIX)?'Suas marcações estão certas: refaça a soma.':'Corrija as fichas com ✗ e some de novo.')+'</p>')+
+        (okV?'<p class="okbox">Variáveis certo: 11.085 + 900 + 150 + 965 = <b>R$ 13.100</b>. Em %: 13.100 ÷ 20.000 = 0,655 → 65,5% das vendas.</p>':'<p class="warn">Variáveis: você digitou '+brl(tv)+'. '+(perto(sv,CC_VAR)?'Suas marcações estão certas: refaça a soma.':'Corrija as fichas com ✗ e some de novo.')+' A conta: CMV 11.085 + frete 900 + sacolas 150 + DAS 965 = 13.100.</p>')+
+        (okF?'<p class="okbox">Fixos certo: 1.200 + 450 + 300 + 1.500 = <b>R$ 3.450</b>.</p>':'<p class="warn">Fixos: você digitou '+brl(tf)+'. '+(perto(sf,CC_FIX)?'Suas marcações estão certas: refaça a soma.':'Corrija as fichas com ✗ e some de novo.')+' A conta: aluguel 1.200 + energia 450 + internet 300 + pró-labore 1.500 = 3.450.</p>')+
         '<p class="hint">Pode corrigir e enviar de novo: a versão anterior fica guardada.</p></div>';
       enviarAtv('a3class',{t:cc.t,tv:tv,tf:tf},$('a3class').querySelector('[data-sync]'))})},
   carregar:function(d){if(!d)return;cc={t:d.t||{},tv:d.tv===undefined?'':String(d.tv),tf:d.tf===undefined?'':String(d.tf)};
@@ -2898,19 +2899,22 @@ registrar('a3class',{
 function a3v(id){var v=$(id).value;return v===''?NaN:parseFloat(v)}
 function a3pct(v,c){c=c===undefined?2:c;var r=Math.round(v*Math.pow(10,c))/Math.pow(10,c);return (r<0?'− ':'')+Math.abs(r).toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c})+'%'}
 function a3brlx(v){var c=Math.abs(v*100-Math.round(v*100))>1e-6?3:2,r=Math.round(v*Math.pow(10,c))/Math.pow(10,c);return (r<0?'− ':'')+'R$ '+Math.abs(r).toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c})}
+function a3n(v,mn,mx){return v.toLocaleString('pt-BR',{minimumFractionDigits:mn===undefined?2:mn,maximumFractionDigits:mx===undefined?2:mx})}
 function a3Markup(){var c=a3v('a3mC'),mk=a3v('a3mM'),r=A3.markup(c,mk);
   if(r.erro){$('a3mPreco').textContent=$('a3mMarg').textContent=$('a3mLuc').textContent='—';$('a3mPrecoD').textContent=r.erro==='custo'?'Informe um custo maior que zero.':'Informe um markup de 0% ou mais.';$('a3mMargD').textContent=$('a3mLucD').textContent='';return}
-  $('a3mPreco').textContent=brl(r.preco);$('a3mPrecoD').textContent='custo + '+a3pct(mk,0)+' do custo';
-  $('a3mMarg').textContent=a3pct(r.margemPct);$('a3mMargD').textContent=brl(r.preco-c)+' de '+brl(r.preco);
+  $('a3mPreco').textContent=brl(r.preco);$('a3mPrecoD').textContent=a3n(c)+' × (1 + '+a3n(mk/100,2,4)+') = '+a3n(c)+' × '+a3n(1+mk/100,2,4);
+  $('a3mMarg').textContent=a3pct(r.margemPct);$('a3mMargD').textContent='('+a3n(r.preco)+' − '+a3n(c)+') ÷ '+a3n(r.preco)+' = '+a3n((r.preco-c)/r.preco,2,4)+' → × 100';
   $('a3mLuc').textContent=brl(r.lucro);$('a3mLucC').classList.toggle('bad',r.lucro<0);$('a3mLucC').classList.toggle('ok',r.lucro>=0);
-  $('a3mLucD').textContent=(r.lucro<0?'Prejuízo. ':'')+'MC '+brl(r.mc)+' − fixas '+brl(r.fixas)+(r.lucro>=0?' ('+a3pct(r.lucroPct)+' do preço)':'')}
+  $('a3mLucD').textContent=(r.lucro<0?'Prejuízo: ':'')+a3n(r.preco)+' − '+a3n(c)+' − '+a3n(r.imposto)+' de imposto − '+a3n(r.fixas)+' de fixas'+(r.lucro>=0?' ('+a3pct(r.lucroPct)+' do preço)':'')}
 ['a3mC','a3mM'].forEach(function(x){$(x).addEventListener('input',a3Markup)});a3Markup();
 function a3Preco(){var r=A3.precoDivisor(a3v('a3pC'),a3v('a3pI'),a3v('a3pF'),a3v('a3pL'),a3v('a3pV')),m=$('a3pMsg');m.className='nota';m.hidden=true;
-  if(r.erro){$('a3pPreco').textContent=$('a3pMult').textContent='—';$('a3pMk').textContent='';$('a3pBarra').innerHTML='';$('a3pLeg').textContent='';m.hidden=false;m.classList.add('bad');
+  if(r.erro){$('a3pPreco').textContent=$('a3pMult').textContent='—';$('a3pMk').textContent=$('a3pPrecoD').textContent=$('a3pProva').textContent='';$('a3pBarra').innerHTML='';$('a3pLeg').textContent='';m.hidden=false;m.classList.add('bad');
     m.innerHTML=r.erro==='soma'?'Imposto + fixas + lucro = '+a3pct(r.soma,1)+'. <b>Não existe preço que cubra tudo isso</b>: reveja os percentuais.':r.erro==='custo'?'Informe um custo maior que zero para calcular.':'Preencha imposto, fixas e lucro (imposto e fixas não podem ser negativos).';return}
-  $('a3pPreco').textContent=brl(r.preco);$('a3pMult').textContent='× '+r.multiplicador.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4});$('a3pMk').textContent='markup de '+a3pct(r.markupPct)+' sobre o custo';
+  $('a3pPreco').textContent=brl(r.preco);$('a3pMult').textContent=a3n(r.divisor,2,4);$('a3pMk').textContent='100% − ('+a3n(a3v('a3pI'),0,2)+'% + '+a3n(a3v('a3pF'),0,2)+'% + '+a3n(a3v('a3pL'),0,2)+'%) = '+a3n(100-r.soma,0,2)+'%';
+  $('a3pPrecoD').textContent=a3n(r.partes.custo)+' ÷ '+a3n(r.divisor,2,4);
   var pt=r.partes,lin=[['bC','Custo',pt.custo],['bI','Imposto',pt.imposto],['bF','Fixas',pt.fixas],['bL','Lucro',pt.lucro]];
   $('a3pBarra').innerHTML=lin.filter(function(x){return x[2]>0}).map(function(x){return '<span class="'+x[0]+'" style="width:'+(x[2]/r.preco*100)+'%"></span>'}).join('');
+  $('a3pProva').textContent='Prova: '+a3n(r.preco)+' − '+a3n(pt.imposto)+' − '+a3n(pt.fixas)+(pt.lucro<0?' + '+a3n(-pt.lucro):' − '+a3n(pt.lucro))+' = '+a3n(pt.custo)+' (o custo)';
   $('a3pLeg').innerHTML=lin.map(function(x){return '<span><i class="'+x[0]+'"></i>'+x[1]+' '+brl(x[2])+'</span>'}).join('');
   var t=[];if(r.lucroNegativo)t.push('Lucro negativo: esse preço dá prejuízo de propósito. Só faz sentido numa promoção curta.');
   if(r.concorrente){var q=r.concorrente;
@@ -2920,8 +2924,8 @@ function a3Preco(){var r=A3.precoDivisor(a3v('a3pC'),a3v('a3pI'),a3v('a3pF'),a3v
 ['a3pC','a3pI','a3pF','a3pL','a3pV'].forEach(function(x){$(x).addEventListener('input',a3Preco)});a3Preco();
 function a3Promo(){var d=a3v('a3dD'),r=A3.promocao(a3v('a3dP'),a3v('a3dC'),a3v('a3dI'),d),c=$('a3dResC');c.classList.remove('bad');c.classList.add('ok');
   if(r.erro){$('a3dPN').textContent=$('a3dMC').textContent=$('a3dRes').textContent='—';$('a3dPND').textContent=$('a3dMCD').textContent='';$('a3dResD').textContent=r.erro==='desconto'?'Informe um desconto de 0% a 100%.':'Preencha preço, custo e imposto.';return}
-  $('a3dPN').textContent=brl(r.precoNovo);$('a3dPND').textContent='imposto '+a3brlx(r.imposto);
-  $('a3dMC').textContent=a3brlx(r.mcNova);$('a3dMCD').textContent='antes: '+a3brlx(r.mcAntiga)+' · preço − custo − imposto';
+  $('a3dPN').textContent=brl(r.precoNovo);$('a3dPND').textContent=a3n(a3v('a3dP'))+' − '+a3n(a3v('a3dP')-r.precoNovo)+' de desconto · imposto '+a3brlx(r.imposto).replace('R$ ','');
+  $('a3dMC').textContent=a3brlx(r.mcNova);$('a3dMCD').textContent=a3n(r.precoNovo)+' − '+a3n(a3v('a3dC'))+' − '+a3brlx(r.imposto).replace('R$ ','')+' (antes: '+a3brlx(r.mcAntiga).replace('R$ ','')+')';
   var res=$('a3dRes'),rd=$('a3dResD');
   if(r.estado==='semMargem'){c.classList.replace('ok','bad');res.textContent='—';rd.textContent='Nem o preço cheio cobre custo e imposto: reveja o preço.'}
   else if(r.estado==='negativa'){c.classList.replace('ok','bad');res.textContent='Nenhum volume';rd.textContent='Cada venda tira '+a3brlx(-r.mcNova)+': nenhum volume compensa.'}
