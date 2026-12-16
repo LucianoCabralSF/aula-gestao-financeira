@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Planejando uma compra grande</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;color:#333;font-size:10.5pt;line-height:1.4}
+.pg{width:210mm;height:297mm;padding:13mm 14mm 11mm;position:relative;page-break-after:always;overflow:hidden;
+ background:#fff radial-gradient(#dfe3ee 0.7px,transparent 0.8px) 0 0/5mm 5mm}
+.pg:last-child{page-break-after:auto}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid #4A609D;padding-bottom:3mm}
+.top img{height:15mm}
+.top .tag{text-align:right;font-family:Oswald;text-transform:uppercase;color:#4A609D;font-size:10pt;letter-spacing:.06em;line-height:1.3}
+.top .tag small{display:block;font-family:Montserrat;text-transform:none;letter-spacing:0;color:#777;font-size:8pt}
+h1{font-family:Oswald;font-weight:600;text-transform:uppercase;color:#4A609D;font-size:25pt;letter-spacing:.02em;margin-top:5mm;line-height:1.1}
+.traco{width:16mm;height:3px;background:#D4C236;margin:4.5mm 0 2mm}
+h2{font-family:Oswald;font-weight:500;text-transform:uppercase;color:#4A609D;font-size:14pt;letter-spacing:.03em}
+.id{display:flex;gap:5mm;margin-top:4mm}
+.id div{flex:1;border-bottom:1px solid #999;padding-bottom:1mm;font-size:9pt;color:#555}
+.id div.n{flex:2.4}
+.intro{background:#fff;border-left:4px solid #D4C236;padding:2.6mm 4mm;margin-top:4mm;font-size:10pt}
+.intro b{color:#4A609D}
+.sub{font-size:9.5pt;color:#555;margin-bottom:3mm}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.card{background:#fff;border:1px solid #d5d9e4;border-top:4px solid #4A609D;border-radius:2mm;padding:2.6mm 3.5mm 2.8mm;display:flex;flex-direction:column}
+.card .q{display:flex;align-items:center;gap:2.5mm;font-weight:700;color:#333;font-size:10.5pt}
+.num{flex:none;width:6.5mm;height:6.5mm;border-radius:50%;background:#4A609D;color:#fff;font-family:Oswald;font-size:10pt;display:flex;align-items:center;justify-content:center}
+.card .dica{font-size:8pt;color:#777;margin:1mm 0 0 9mm;font-style:italic}
+.ln{border-bottom:1px solid #b9bfcc;height:6.4mm}
+.card .lns{margin-top:.5mm;flex:1}
+.custo{display:flex;align-items:center;gap:2.2mm;white-space:nowrap;margin-top:2.2mm;font-size:8.5pt;font-weight:600;color:#4A609D}
+.cx{display:inline-block;width:3.6mm;height:3.6mm;border:1.3px solid #4A609D;border-radius:.6mm;vertical-align:-.6mm;margin-right:1mm}
+.val{margin-left:auto;display:flex;align-items:flex-end;gap:1mm;white-space:nowrap}.val i{display:inline-block;width:20mm;border-bottom:1.2px solid #4A609D;height:4mm}
+.tot1{display:flex;align-items:flex-end;gap:2mm;margin-top:2.5mm;font-family:Oswald;font-size:15pt;color:#4A609D}.tot1 i{flex:1;border-bottom:2px solid #4A609D;height:9mm;background:#fff}
+.card.lembra{border-top-color:#D4C236;background:#fffdf0;justify-content:center}
+.card.lembra p{font-size:9.3pt;margin-top:1.5mm}
+.card.lembra b{color:#4A609D}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:9.5pt}
+th{background:#4A609D;color:#fff;font-weight:600;text-align:left;padding:2mm 2.5mm;font-size:9pt}
+th:last-child,td:last-child{text-align:right;width:32mm}
+td{border-bottom:1px solid #c9ceda;height:11.6mm;padding:0 2.5mm;vertical-align:middle}
+td.cat{font-weight:600;color:#4A609D;width:56mm}
+td.cat small{display:block;font-weight:400;color:#888;font-size:7.5pt;line-height:1.15}
+tr.tot td{background:#f5f2d6;font-weight:700;color:#333;border-bottom:none;height:10mm;font-size:10.5pt}
+.rs{color:#999;font-weight:500}
+.conta{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:end;gap:3mm;background:#fff;border:1px solid #d5d9e4;border-top:4px solid #D4C236;border-radius:2mm;padding:4mm 4mm 3.5mm;margin-top:3mm}
+.conta .b{text-align:center;font-size:8.5pt;color:#555}
+.conta .b .v{border-bottom:1.3px solid #4A609D;height:9mm;margin-bottom:1.3mm;display:flex;align-items:flex-end;padding-left:1mm;color:#999;font-size:10pt}
+.conta .op{font-family:Oswald;font-size:17pt;color:#4A609D;padding-bottom:5mm}
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm;margin-top:3mm}
+.ref .card{border-top-color:#D4C236}
+.rodape{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#888;border-top:1px solid #d5d9e4;padding-top:2mm}
+</style><style>
+.fx{display:flex;align-items:flex-end;gap:1.5mm;margin-top:2mm;font-size:9pt;font-weight:600;color:#4A609D;white-space:nowrap}
+.fx i{display:inline-block;border-bottom:1.2px solid #4A609D;height:4.5mm;flex:1}
+.fx i.s{flex:0 0 11mm}
+th.c,td.c{text-align:center}
+td.op{font-weight:600;color:#4A609D;width:22mm}
+.pg td{height:12.5mm}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;margin-top:2.5mm;font-size:9.3pt}
+.chk span{display:flex;gap:2mm;align-items:flex-start}
+</style></head><body>
+<section class="pg">
+ <div class="top"><img src="LOGO"><div class="tag">Educação Financeira para Jovens<small>Encontro 2 · Atividade para casa</small></div></div>
+ <h1>Planejando uma compra grande</h1>
+ <div class="id"><div class="n">Nome:</div><div>Turma:</div><div>Data:</div></div>
+ <div class="intro">Escolha algo que você quer muito comprar e planeje a compra como um consumidor esperto: pesquise o preço <b>à vista</b> e o <b>parcelado</b>, confira se a loja é <b>confiável</b> e descubra quanto você pagaria a mais. Traga a folha no próximo encontro.</div>
+ <div class="traco"></div>
+ <h2>Parte 1 · As decisões da compra</h2>
+ <p class="sub">Responda cada pergunta. Use preços reais: loja da cidade, site ou anúncio.</p>
+ <div class="grid"><div class="card"><div class="q"><span class="num">1</span>O que eu quero comprar?</div><div class="dica">Escolha uma das 3 coisas que você quer conquistar.</div><div class="lns"><div class="ln"></div><div class="ln"></div></div></div><div class="card"><div class="q"><span class="num">2</span>É necessidade ou desejo?</div><div class="dica">Por quê? Passaria no teste das 24 horas?</div><div class="lns"><div class="ln"></div><div class="ln"></div></div><div class="custo">Marque: <span><span class="cx"></span>Necessidade</span><span><span class="cx"></span>Desejo</span></div></div><div class="card"><div class="q"><span class="num">3</span>Quanto custa à vista?</div><div class="dica">Pesquise o preço em pelo menos 2 lugares.</div><div class="lns"><div class="ln"></div><div class="ln"></div></div><div class="fx">Menor preço à vista: R$<i></i></div></div><div class="card"><div class="q"><span class="num">4</span>Quanto custa parcelado?</div><div class="dica">Número de parcelas × valor da parcela = total.</div><div class="lns"><div class="ln"></div><div class="ln"></div></div><div class="fx"><i class="s"></i>x R$<i></i>= R$<i></i></div></div><div class="card"><div class="q"><span class="num">5</span>Onde vou comprar?</div><div class="dica">Loja, site ou rede social? É confiável? Tem algum sinal de golpe?</div><div class="lns"><div class="ln"></div><div class="ln"></div></div><div class="custo">Confiável? <span><span class="cx"></span>Sim</span><span><span class="cx"></span>Não sei</span><span><span class="cx"></span>Não</span></div></div><div class="card"><div class="q"><span class="num">6</span>Como vou pagar?</div><div class="dica">Dinheiro guardado, Pix, cartão, crediário? No nome de quem?</div><div class="lns"><div class="ln"></div><div class="ln"></div></div></div><div class="card"><div class="q"><span class="num">7</span>Quando vou comprar?</div><div class="dica">Agora, parcelando, ou depois de juntar o dinheiro?</div><div class="lns"><div class="ln"></div><div class="ln"></div></div></div><div class="card lembra"><h2 style="font-size:12pt">Quanto pago a mais?</h2><p>Total parcelado − preço à vista:</p><div class="tot1">R$<i></i></div><p style="font-size:8.5pt;color:#666">Esse é o preço de não esperar. Na página 2, você compara as opções.</p></div></div>
+ <div class="rodape"><span>Instituto Lótus · Educação Financeira para Jovens</span><span>1 / 2</span></div>
+</section>
+<section class="pg">
+ <div class="top"><img src="LOGO"><div class="tag">Educação Financeira para Jovens<small>Encontro 2 · Atividade para casa</small></div></div>
+ <div class="traco" style="margin-top:6mm"></div>
+ <h2>Parte 2 · Comparando as opções</h2>
+ <p class="sub">Anote até 4 lugares onde dá para comprar. Em cada um, compare o preço à vista com o total parcelado.</p>
+ <table>
+  <tr><th>Opção</th><th>Loja ou site</th><th class="c">À vista</th><th class="c">Parcelas</th><th class="c">Total parcelado</th><th>Paga a mais</th></tr>
+  <tr><td class="op">Opção 1</td><td></td><td class="c"><span class="rs">R$</span></td><td class="c"><span class="rs">___ x R$</span></td><td class="c"><span class="rs">R$</span></td><td><span class="rs">R$</span></td></tr><tr><td class="op">Opção 2</td><td></td><td class="c"><span class="rs">R$</span></td><td class="c"><span class="rs">___ x R$</span></td><td class="c"><span class="rs">R$</span></td><td><span class="rs">R$</span></td></tr><tr><td class="op">Opção 3</td><td></td><td class="c"><span class="rs">R$</span></td><td class="c"><span class="rs">___ x R$</span></td><td class="c"><span class="rs">R$</span></td><td><span class="rs">R$</span></td></tr><tr><td class="op">Opção 4</td><td></td><td class="c"><span class="rs">R$</span></td><td class="c"><span class="rs">___ x R$</span></td><td class="c"><span class="rs">R$</span></td><td><span class="rs">R$</span></td></tr>
+  <tr class="tot"><td colspan="5">MELHOR OPÇÃO: ______________________________</td><td><span class="rs">R$</span></td></tr>
+ </table>
+ <div class="traco"></div>
+ <h2>Parte 3 · Fechando a conta</h2>
+ <p class="sub">Quanto tempo você levaria para comprar à vista, sem pagar juros?</p>
+ <div class="conta">
+  <div class="b"><div class="v">R$</div>Preço à vista</div><div class="op">÷</div>
+  <div class="b"><div class="v">R$</div>Quanto consigo guardar por mês</div><div class="op">=</div>
+  <div class="b"><div class="v"></div>Meses até comprar</div>
+ </div>
+ <div class="ref">
+  <div class="card"><div class="q">Vale a pena esperar e comprar à vista? Por quê?</div><div class="lns"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+  <div class="card"><div class="q">Se parcelar, a parcela cabe no seu orçamento sem tirar das necessidades?</div><div class="lns"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>
+ </div>
+<div class="traco"></div>
+ <h2>Parte 4 · Antes de pagar: é golpe?</h2>
+ <p class="sub">Marque o que você conferiu na loja ou no anúncio escolhido.</p>
+ <div class="card" style="border-top-color:#4A609D"><div class="chk">
+  <span><span class="cx"></span>A loja tem CNPJ, endereço ou avaliações reais.</span>
+  <span><span class="cx"></span>O preço não está bom demais para ser verdade.</span>
+  <span><span class="cx"></span>Ninguém está me apressando (“só hoje”, “últimas unidades”).</span>
+  <span><span class="cx"></span>O Pix vai para a empresa, não para uma pessoa qualquer.</span>
+  <span><span class="cx"></span>Entrei pelo site ou app oficial, não por um link recebido.</span>
+  <span><span class="cx"></span>Ninguém pediu código, senha ou depósito antecipado.</span>
+ </div></div>
+ <div class="rodape"><span>Juntos, construímos histórias e transformações reais.</span><span>2 / 2</span></div>
+</section>
+</body></html>
