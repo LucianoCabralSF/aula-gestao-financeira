@@ -16,8 +16,9 @@
 // =====================================================================
 
 var TZ = 'America/Manaus';
+var AULAS_EXISTENTES = [1, 2, 3, 4, 5];
 var TURMA = 'GES2';
-var VERSAO_BACKEND = 'v1';
+var VERSAO_BACKEND = 'v2';
 var SESSAO_HORAS = 14;          // sessão do aluno: cobre uma noite de aula
 var SESSAO_PROF_HORAS = 14;
 var MAX_TENTATIVAS = 5;          // código errado: depois de 5, espera 10 minutos
@@ -61,7 +62,14 @@ var ATIVIDADES = {
   a1mov:    { aula: 1, titulo: 'A1·4 Livro-caixa', total: 13 },
   a1contas: { aula: 1, titulo: 'A1·5 Contas a pagar e receber', total: 9 },
   a1comp:   { aula: 1, titulo: 'A1·6 Compromisso de melhoria', total: 1 },
-  a1aval:   { aula: 1, titulo: 'A1·7 Avaliação final', total: 8 }
+  a1aval:   { aula: 1, titulo: 'A1·7 Avaliação final', total: 8 },
+  // Aula 02 · Fluxo de caixa (acrescentadas em 15/12/2026; as da Aula 01 não mudam)
+  a2mexe:   { aula: 2, titulo: 'A2·1 Mexe no caixa de janeiro?', total: 8 },
+  a2maq:    { aula: 2, titulo: 'A2·2 Maquininha e datas', total: 3 },
+  a2ciclo:  { aula: 2, titulo: 'A2·3 Ciclo financeiro e NCG', total: 3 },
+  a2livro:  { aula: 2, titulo: 'A2·4 Livro caixa da Oficina', total: 18 },
+  a2dec:    { aula: 2, titulo: 'A2·5 Mercadinho atrasou: decisão', total: 2 },
+  a2aval:   { aula: 2, titulo: 'A2·6 Avaliação final', total: 6 }
 };
 
 // ---------------------------------------------------------------------
@@ -124,6 +132,27 @@ var RET_LUCRO = ['sim', 'nao', 'metade'];
 var AVAL_CERTAS = [3, 0, 0, 0, 0, 1, 0, 0];
 var AVAL_NOPC = [4, 3, 3, 3, 3, 3, 4, 3];
 
+// ---- Aula 02 (gabaritos iguais aos do site)
+var A2_QUIZ = {
+  a2mexe: { certas: [0, 1, 0, 1, 0, 1, 1, 0], nopc: [2, 2, 2, 2, 2, 2, 2, 2] },
+  a2maq:  { certas: [1, 2, 1], nopc: [3, 3, 3] },
+  a2ciclo:{ certas: [1, 2, 0], nopc: [3, 3, 3] },
+  a2aval: { certas: [0, 1, 2, 1, 2, 1], nopc: [3, 3, 3, 3, 3, 3] }
+};
+// livro caixa da Oficina Duas Rodas (01 a 10/02): e = entrada, s = saída, r = retirada do dono, n = não mexe no caixa
+var A2_LIVRO = [
+  ['01/02 Serviços à vista (Pix e dinheiro)', 1450, 'e'], ['01/02 Peças à vista na Moto Peças', 980, 's'],
+  ['02/02 Aluguel da oficina', 1100, 's'], ['02/02 Motos da Pousada Rio Abacaxis (paga em 20/02)', 750, 'n'],
+  ['03/02 Serviços no Pix', 700, 'e'], ['03/02 Serviços no cartão de crédito (cai em 30 dias)', 600, 'n'],
+  ['03/02 Retirada para a casa', 500, 'r'], ['04/02 Energia', 390, 's'],
+  ['04/02 Compressor em 6x no cartão da oficina (1ª fatura 10/03)', 1800, 'n'], ['05/02 Serviços à vista', 1650, 'e'],
+  ['05/02 Ajudante da semana', 450, 's'], ['06/02 Serviços à vista', 900, 'e'],
+  ['06/02 Dona Ana paga o fiado de janeiro', 200, 'e'], ['08/02 Boleto da Moto Peças (compra de janeiro)', 2400, 's'],
+  ['09/02 Serviços à vista', 1100, 'e'], ['10/02 Ajudante da semana', 450, 's']
+];
+var A2_LIVRO_SALDO = 2030, A2_LIVRO_MENOR = 1380;
+var A2_DEC_ACOES = ['ant', 'nego', 'nada'], A2_DEC_IND = ['menor', 'vendas', 'atraso'];
+
 var COMP_ACOES = ['conta', 'prolabore', 'anotar', 'agenda', 'conferir', 'comprovantes', 'formalizar', 'cobrar'];
 var COMP_PRAZOS = ['semana', '15dias', 'curso', '30dias'];
 
@@ -135,7 +164,7 @@ function doGet(e) {
   try {
     if (p.acao === 'ping') return json({ ok: true, versao: VERSAO_BACKEND });
     var c = lerConfig();
-    return json({ ok: true, turma: TURMA, liberadas: c.liberadas, completo: c.completo, versao: VERSAO_BACKEND });
+    return json({ ok: true, turma: TURMA, liberadas: c.liberadas, completo: c.completo, aulas: c.aulas, versao: VERSAO_BACKEND });
   } catch (err) {
     return json({ ok: false, erro: 'Falha no servidor.' });
   }
@@ -312,7 +341,7 @@ function acaoEnviar(d) {
     return { ok: true, duplicado: true, versao: num(dup.versao), nota: num(dup.nota), total: num(dup.total) };
   }
   var cfg = lerConfig();
-  if (!cfg.completo && cfg.liberadas.indexOf(atv) < 0) return { ok: false, erro: 'Esta atividade ainda não foi liberada pelo professor.' };
+  if (cfg.liberadas.indexOf(atv) < 0 && cfg.aulas.indexOf(def.aula) < 0) return { ok: false, erro: 'Esta atividade ainda não foi liberada pelo professor.' };
   var al = acharAluno(s.aluno_id);
   if (!al || al.situacao !== 'ativo') return semSessao();
   var p = garantirProgresso(s.aluno_id, atv);
@@ -454,8 +483,48 @@ var CORRIGIR = {
       resp['q' + i] = String(v);
     }
     return { nota: nota, dados: { r: r }, respostas: resp, resultado: { acertos: nota } };
+  },
+  a2mexe: function (d) { return corrigirQuiz('a2mexe', d); },
+  a2maq: function (d) { return corrigirQuiz('a2maq', d); },
+  a2ciclo: function (d) { return corrigirQuiz('a2ciclo', d); },
+  a2aval: function (d) { return corrigirQuiz('a2aval', d); },
+  a2livro: function (d) {
+    var t = (d && d.t) || {}, nota = 0, resp = {}, lin = [];
+    for (var i = 0; i < A2_LIVRO.length; i++) {
+      var v = t['i' + i];
+      if (['e', 's', 'r', 'n'].indexOf(v) < 0) return { erro: 'Registre as 16 movimentações.' };
+      var ok = v === A2_LIVRO[i][2]; if (ok) nota++;
+      resp['i' + i] = v;
+      lin.push({ item: i + 1, descricao: A2_LIVRO[i][0], valor: A2_LIVRO[i][1], tipo_informado: NOME_MOV[v], tipo_correto: NOME_MOV[A2_LIVRO[i][2]],
+        acertou: ok ? 'SIM' : 'NÃO', afeta_caixa: v === 'n' ? 'NÃO' : 'SIM' });
+    }
+    var saldo = Number(d.saldo), menor = Number(d.menor);
+    if (!isFinite(saldo) || Math.abs(saldo) > 1e7 || !isFinite(menor) || Math.abs(menor) > 1e7) return { erro: 'Digite o saldo de 10/02 e o menor saldo.' };
+    var okS = Math.abs(saldo - A2_LIVRO_SALDO) < 0.005, okM = Math.abs(menor - A2_LIVRO_MENOR) < 0.005;
+    if (okS) nota++; if (okM) nota++;
+    resp.saldo = String(Math.round(saldo * 100) / 100); resp.menor = String(Math.round(menor * 100) / 100);
+    return { nota: nota, dados: { t: t, saldo: saldo, menor: menor }, respostas: resp, dominio: { aba: 'MOVIMENTACOES', linhas: lin },
+      resultado: { acertos: nota, saldoCerto: okS, menorCerto: okM } };
+  },
+  a2dec: function (d) {
+    if (!d || A2_DEC_ACOES.indexOf(d.acao) < 0 || A2_DEC_IND.indexOf(d.ind) < 0) return { erro: 'Escolha uma ação e um indicador.' };
+    var nota = (d.acao !== 'nada' ? 1 : 0) + (d.ind !== 'vendas' ? 1 : 0);
+    return { nota: nota, dados: { acao: d.acao, ind: d.ind }, respostas: { acao: d.acao, ind: d.ind },
+      dominio: { aba: 'FLUXO_CAIXA', linhas: [{ dados: JSON.stringify({ decisao: 'mercadinho_atrasou', acao: d.acao, indicador: d.ind }) }] },
+      resultado: { acertos: nota } };
   }
 };
+// questionário de múltipla escolha: vale a primeira resposta de cada questão
+function corrigirQuiz(id, d) {
+  var g = A2_QUIZ[id], r = (d && d.r) || {}, nota = 0, resp = {};
+  for (var i = 0; i < g.certas.length; i++) {
+    var v = r['q' + i];
+    if (!(typeof v === 'number' && v >= 0 && v < g.nopc[i] && Math.floor(v) === v)) return { erro: 'Responda as ' + g.certas.length + ' questões.' };
+    if (v === g.certas[i]) nota++;
+    resp['q' + i] = String(v);
+  }
+  return { nota: nota, dados: { r: r }, respostas: resp, resultado: { acertos: nota } };
+}
 var NOME_MOV = { e: 'Entrada', s: 'Saída da empresa', r: 'Retirada do dono', n: 'Não mexe no caixa agora' };
 
 function faixaRet(v) { return v === 0 ? 'zero' : v <= 300 ? 'ate300' : v <= 600 ? 'ate600' : v <= 1000 ? 'ate1000' : 'mais1000'; }
@@ -494,7 +563,7 @@ function acaoProfEntrar(d) {
   if (!ok) { Utilities.sleep(1500); log('prof_falhou', '', 'prof_entrar', '', ''); return { ok: false, erro: 'Senha incorreta.' }; }
   var s = novaSessao('PROFESSOR', 'prof', SESSAO_PROF_HORAS);
   log('prof_login', '', 'prof_entrar', '', '');
-  return { ok: true, token: s.token, expira: s.expira, liberadas: cfg.liberadas, completo: cfg.completo };
+  return { ok: true, token: s.token, expira: s.expira, liberadas: cfg.liberadas, completo: cfg.completo, aulas: cfg.aulas };
 }
 function comProf(d, f) {
   var s = sessao(d.token, 'prof');
@@ -504,11 +573,16 @@ function comProf(d, f) {
 function acaoConfig(d) {
   if (!Array.isArray(d.liberadas) || typeof d.completo !== 'boolean') return { ok: false, erro: 'Valores inválidos.' };
   var lib = Object.keys(ATIVIDADES).filter(function (a) { return d.liberadas.indexOf(a) >= 0; });
+  // aulas liberadas para os alunos estudarem (versão de estudo). "completo" continua = Aula 1 liberada (compatibilidade).
+  var aulas;
+  if (Array.isArray(d.aulas)) aulas = AULAS_EXISTENTES.filter(function (n) { return d.aulas.indexOf(n) >= 0; });
+  else aulas = lerConfig().aulas.filter(function (n) { return n !== 1; }).concat(d.completo ? [1] : []).sort();
   gravarConfig('liberadas', lib.length ? lib.join(',') : '-');
-  gravarConfig('completo', d.completo ? 'SIM' : 'NÃO');
-  log('prof', '', 'config', lib.join(',') + ' completo=' + d.completo, '');
+  gravarConfig('aulas_liberadas', aulas.length ? aulas.join(',') : '-');
+  gravarConfig('completo', aulas.indexOf(1) >= 0 ? 'SIM' : 'NÃO');
+  log('prof', '', 'config', lib.join(',') + ' aulas=' + aulas.join(','), '');
   var c = lerConfig();
-  return { ok: true, liberadas: c.liberadas, completo: c.completo };
+  return { ok: true, liberadas: c.liberadas, completo: c.completo, aulas: c.aulas };
 }
 function acaoNovoCodigo(d) {
   var a = acharAluno(String(d.alunoId || '').toUpperCase());
@@ -590,13 +664,18 @@ function lerConfig() {
   var m = {};
   linhas('CONFIG').forEach(function (l) { m[String(l.chave)] = l.valor; });
   var lib = String(m.liberadas || '').toLowerCase().split(/[\s,;]+/);
+  var completo = chave(m.completo) === 'sim';
+  // aulas_liberadas ausente (planilha antiga) => só a Aula 1, se "completo" = SIM
+  var temAulas = Object.prototype.hasOwnProperty.call(m, 'aulas_liberadas') && String(m.aulas_liberadas).trim() !== '';
+  var au = temAulas ? String(m.aulas_liberadas).split(/[\s,;]+/).map(Number) : (completo ? [1] : []);
   var c = {
     senha: String(m.senha_professor || '').trim(),
     codigoTurma: String(m.codigo_turma || '').trim(),
     liberadas: Object.keys(ATIVIDADES).filter(function (a) { return lib.indexOf(a) >= 0; }),
-    completo: chave(m.completo) === 'sim'
+    completo: completo,
+    aulas: AULAS_EXISTENTES.filter(function (n) { return au.indexOf(n) >= 0; })
   };
-  c.publico = { liberadas: c.liberadas, completo: c.completo };
+  c.publico = { liberadas: c.liberadas, completo: c.completo, aulas: c.aulas };
   return c;
 }
 function gravarConfig(k, v) {
