@@ -516,6 +516,29 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
 .seta{font-weight:700}.seta.ok{color:var(--live)}.seta.bad{color:var(--bad)}
 #a4dec textarea{width:100%;font:500 1rem var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 @media (max-width:760px){.a4ese{grid-template-columns:1fr}}
+/* ---------- Aula 5: simuladores, plano de ação e o caderno ---------- */
+.a5in{gap:.35em .7em}
+.a5in label{font-size:.85em}
+.stage select.n{width:auto;font-size:.8em;padding:.3em .5em;font-family:var(--body);text-align:left}
+#a5dec textarea{width:100%;font:500 1rem var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+#a5plano .card input{width:100%}
+.p5acao{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;align-items:end;margin-top:6px}
+.p5acao .k{grid-column:1/-1}
+#caderno{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:16px}
+.cad-barra{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.cad-folha{max-width:820px;margin:0 auto;background:#fff;color:#333;padding:28px 32px;border-radius:12px;font:15px/1.45 var(--body)}
+.cad-top{display:flex;gap:16px;align-items:center;border-bottom:3px solid #4A609D;padding-bottom:10px}
+.cad-top img{height:52px}.cad-top h1{font-size:28px;color:#4A609D}.cad-top p{color:#5E6472;font-size:13px}
+.cad-folha h2{font-size:19px;color:#4A609D;margin:16px 0 6px}
+.cad-folha ul{margin:0;padding-left:1.2em}.cad-folha table{width:100%;border-collapse:collapse;margin:6px 0;background:#fff}
+.cad-folha th,.cad-folha td{font-size:13px;padding:5px 8px;border:1px solid #c9cfdc;color:#333;text-transform:none;letter-spacing:0;vertical-align:top;text-align:left}
+.cad-folha th{background:#EEF1F7;width:30%}
+.cad-nome{margin-top:12px;overflow-wrap:anywhere}.cad-aviso{background:#FAF6D9;border-left:4px solid #D4C236;padding:6px 10px;margin-top:8px}
+.cad-vazio{color:#5E6472;font-style:italic}.cad-linha{display:inline-block;width:100%;min-height:1.2em}
+.cad-rod{font-size:12px;color:#5E6472;border-top:1px solid #dde1ea;margin-top:14px;padding-top:6px}
+.cad-sec{break-inside:avoid}
+@media print{body.imprCad #caderno{display:block!important;position:static;overflow:visible;padding:0;background:#fff}body.imprCad #qrPrint{display:none!important}body.imprCad .cad-barra{display:none}body.imprCad .cad-folha{max-width:none;padding:0;border-radius:0}}
+@media (max-width:760px){.p5acao{grid-template-columns:1fr}.cad-folha{padding:16px}.stage select.n{max-width:100%}}
 @media (max-width:760px){.a3sim{grid-template-columns:1fr}.campos{grid-template-columns:1fr 1fr}.formula{font-size:.95em}}
 @media (max-width:760px){
   .a2s,.a2d{grid-template-columns:1fr}
@@ -591,6 +614,10 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
     <button class="linkbtn" type="button" id="souProf" hidden>Sou o professor</button>
   </div>
 </div>
+
+<div id="caderno" hidden role="dialog" aria-modal="true" aria-label="Meu caderno">
+  <div class="cad-barra"><button type="button" class="btn on" id="cadImprimir">Imprimir ou salvar PDF</button><button type="button" class="btn" id="cadFechar">Fechar</button></div>
+  <div id="cadConteudo"></div></div>
 
 <div class="cbox" id="concBox" hidden role="dialog" aria-modal="true" aria-labelledby="concTit"><div class="cin">
   <span class="k">Conceito</span><h2 id="concTit"></h2><p id="concDef" style="margin:0"></p>
@@ -931,6 +958,69 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
   <p class="sync" data-sync></p>
 </div></section>
 
+<!-- ---------- AULA 5 ---------- -->
+<section class="atv" id="a5cred"><div class="atv-in">
+  <span class="addr">AULA 5 · ATIVIDADE 1 · JUROS E CRÉDITO</span>
+  <h2>Juros e crédito</h2>
+  <p>Vale a primeira resposta de cada questão. Errou? Leia a dica e tente de novo. <span class="fake">EXEMPLO FICTÍCIO</span></p>
+  <div class="qz" id="a5credQ"></div>
+  <p class="score" id="a5credS"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a5giro"><div class="atv-in">
+  <span class="addr">AULA 5 · ATIVIDADE 2 · ORÇAMENTO, RESERVA E SPLIT</span>
+  <h2>Orçamento, reserva e split payment</h2>
+  <p>Vale a primeira resposta de cada questão. Errou? Leia a dica e tente de novo.</p>
+  <div class="qz" id="a5giroQ"></div>
+  <p class="score" id="a5giroS"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a5dec"><div class="atv-in">
+  <span class="addr">AULA 5 · ATIVIDADE 3 · DECISÃO</span>
+  <h2>Compro ou não o expositor?</h2>
+  <p>Expositor de bebidas: R$ 6.000 (ou R$ 5.400 à vista), energia a mais de R$ 150 por mês, margem de contribuição de 34,5%. No cenário base, vende R$ 2.000 a mais por mês. Não há resposta única. <span class="fake">EXEMPLO FICTÍCIO</span></p>
+  <div class="card q"><b>1. O que a Dona Rita faz?</b><div class="opts" id="e5Esc"></div></div>
+  <div class="card q"><b>2. Que indicador ela acompanha?</b><div class="opts" id="e5Ind"></div></div>
+  <div class="card q"><label for="e5Mud"><b>3. Eu mudaria de ideia se…</b></label><textarea id="e5Mud" rows="2" maxlength="300"></textarea></div>
+  <div class="row"><button class="btn on" type="button" id="e5Enviar">Enviar a minha decisão</button></div>
+  <p class="toast" id="e5Err" role="alert"></p>
+  <div id="e5Res" aria-live="polite"></div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a5plano"><div class="atv-in">
+  <span class="addr">AULA 5 · ATIVIDADE 4 · PLANO DE AÇÃO</span>
+  <h2>Meu plano de ação</h2>
+  <p>Sobre o seu negócio, um negócio da família ou uma ideia. Ele entra no seu caderno do curso e <b>não aparece no telão</b>.</p>
+  <div class="card">
+    <b>A meta</b>
+    <label class="lbl" for="p5oque">O quê</label><input id="p5oque" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: juntar uma reserva de capital de giro">
+    <label class="lbl" for="p5quanto">Quanto</label><input id="p5quanto" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: R$ 3.250">
+    <label class="lbl" for="p5ate">Até quando</label><input id="p5ate" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: julho de 2027">
+    <label class="lbl" for="p5medir">Como medir</label><input id="p5medir" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: conferir o saldo toda segunda">
+  </div>
+  <div class="card" id="p5acoes"></div>
+  <div class="card">
+    <label class="lbl" for="p5ind"><b>Indicador para acompanhar</b></label><input id="p5ind" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: menor saldo previsto do mês">
+    <label class="lbl" for="p5rev">Dia da revisão</label><input id="p5rev" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: toda segunda-feira">
+  </div>
+  <div class="row"><button class="btn on" type="button" id="p5Enviar">Enviar o meu plano</button></div>
+  <p class="toast" id="p5Err" role="alert"></p>
+  <div id="p5Res" aria-live="polite"></div>
+  <p class="sync" data-sync></p>
+</div></section>
+
+<section class="atv" id="a5aval"><div class="atv-in">
+  <span class="addr">AULA 5 · ATIVIDADE 5 · AVALIAÇÃO FINAL</span>
+  <h2>O que ficou da Aula 5?</h2>
+  <p>Vale a primeira resposta de cada questão. Errou? Leia a dica e tente de novo para aprender.</p>
+  <div class="qz" id="a5avalQ"></div>
+  <p class="score" id="a5avalS"></p>
+  <p class="sync" data-sync></p>
+</div></section>
+
 </div>
 
 <div class="ctrl">
@@ -963,6 +1053,8 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
 <script src="aula-02-calculos.js"></script>
 <script src="aula-03-calculos.js"></script>
 <script src="aula-04-calculos.js"></script>
+<script src="aula-05-calculos.js"></script>
+<script src="aula-05-caderno.js"></script>
 <script>
 var AULA={
   chave:'ges2-gfpn',
@@ -1724,7 +1816,183 @@ var DECK=[
   ['<b>Liquidez corrente</b> × <b>imediata</b>?','Corrente: (caixa + a receber + estoque) ÷ dívidas de curto prazo. Imediata: só o caixa ÷ essas dívidas.'],
   ['O que é <b>endividamento</b>?','Passivo ÷ ativo: quanto do negócio é financiado por terceiros.']]},
 {b:'A4·4',t:'lista',id:'a4-encerra',k:'Encerramento · leve para casa',h:'Saúde financeira no seu negócio',itens:['Monte a <b>DRE</b> do seu mês (ou de um negócio da família).','Calcule o seu <b>ponto de equilíbrio</b>: fixas ÷ MC%.','Olhe a <b>liquidez imediata</b>: o caixa de hoje paga o que vence?','Amanhã, na Aula 5: <b>planejar fevereiro</b>.']},
-{b:'A4·4',t:'fim',id:'a4-fim',h:'Lucro, caixa e patrimônio: <u>os três contam a história</u>.',p:'Obrigado pela noite. Amanhã, às 18h: <b>Aula 5 · Planejamento</b>.'}
+{b:'A4·4',t:'fim',id:'a4-fim',h:'Lucro, caixa e patrimônio: <u>os três contam a história</u>.',p:'Obrigado pela noite. Amanhã, às 18h: <b>Aula 5 · Planejamento</b>.'},
+// =================== AULA 5 · PLANEJAMENTO (18/12) ===================
+{b:'Aula 5',t:'capaAula',id:'a5-capa',k:'Gestão Financeira para Pequenos Negócios · GES2 · Aula 5 · sexta, 18/12',h:'Planejamento',p:'Planejar não é adivinhar: é decidir antes, com números.',nota:'Última aula do curso. Todos os números do caso são fictícios. Juros, tarifas e preços inventados para ensinar têm o selo <span class="hip">exemplo fictício</span>.'},
+{b:'Aula 5',t:'agenda',id:'a5-agenda',k:'Aula 5 · sexta, 18/12 · 18h às 22h',h:'O caminho desta noite',itens:[
+  ['18h00','Onde estamos e para onde vamos','Diagnosticar'],
+  ['18h20','Metas, orçamento e cenários','Simular'],
+  ['19h00','Juros, CET e qual crédito escolher','Simular'],
+  ['20h15','Reserva, split payment e o expositor','Decidir'],
+  ['21h10','Três cenários, um plano','Decidir'],
+  ['21h35','Previsto × realizado e encerramento','Monitorar']],
+  nota:'Intervalo de 15 minutos às 20h00.'},
+{b:'Aula 5',t:'html',id:'a5-acesso',k:'Seu acesso',soProf:1,h:'As atividades de hoje, no celular',html:'<div class="grid g3">'+
+  '<div class="c"><b class="t">1 · Leia o QR</b><p>Quando o professor liberar, aponte a câmera do celular para o QR code do telão.</p></div>'+
+  '<div class="c gold"><b class="t">2 · Entre com o seu ID</b><p>Use o <b>ID</b> e o <b>código</b> que você anotou na Aula 1. Esqueceu o código? O professor gera um novo.</p></div>'+
+  '<div class="c ok"><b class="t">3 · Chegou hoje?</b><p>Faça o <b>primeiro acesso</b> com o seu nome completo e o código da turma.</p></div></div>'+
+  '<p class="nota rev">As respostas ficam no <b>seu</b> registro. No telão aparece só o total da turma, sem nomes. No fim, você baixa o <b>seu caderno do curso</b>.</p>'},
+{b:'Aula 5',t:'cards',id:'a5-dsdm',k:'Roteiro de hoje · método DSDM',h:'Diagnosticar, Simular, Decidir, Monitorar',cols:4,c:[
+  ['1 · Diagnosticar','Lucro de dezembro, ponto de equilíbrio e o caixa de janeiro.'],
+  ['2 · Simular','Orçamento de fevereiro, cenários, juros, CET e o split payment.','gold'],
+  ['3 · Decidir','Comprar ou não o expositor de bebidas? E o seu plano de ação.','ok'],
+  ['4 · Monitorar','Previsto × realizado: o desvio mostra onde agir.','bad']]},
+
+// ----- Bloco 1 · 18h00 -----
+{b:'A5·1',t:'bloco',id:'a5-b1',n:'Bloco 1',hora:'18h00 – 19h00',h:'Onde estamos e para onde vamos',p:'Dezembro foi bom. E fevereiro?',foto:{n:'04-registro-movimentacoes',alt:'Comerciante anota as movimentações do dia num caderno'}},
+{b:'A5·1',t:'html',id:'a5-diag',k:'Diagnosticar · o que as aulas anteriores mostraram',h:'Dezembro foi bom. E fevereiro?',html:'<div class="grid g4">'+
+  '<div class="c ok"><span class="k">Lucro de dezembro</span><b class="t num">R$ 3.450</b><p>Mês de Natal (Aula 4)</p></div>'+
+  '<div class="c"><span class="k">Ponto de equilíbrio</span><b class="t num">R$ 10.000</b><p>de vendas por mês (Aula 4)</p></div>'+
+  '<div class="c bad"><span class="k">Falta de capital de giro</span><b class="t num">R$ 3.250</b><p>8.750 − caixa 5.500 (Aula 2)</p></div>'+
+  '<div class="c gold"><span class="k">Menor saldo de janeiro</span><b class="t num">R$ 685</b><p>no dia 25 (Aula 2)</p></div></div>'+
+  '<p class="nota bad rev"><b>E o pró-labore de janeiro?</b> A agenda de janeiro não tinha os R$ 1.500 do dia 5. Se ela retirar no dia 5 e não entrar nenhuma venda nova, o dia 25 fica em <b>−R$ 815</b>. No negócio real, o valor do pró-labore e o INSS são definidos com o contador.</p>'+
+  '<p class="nota rev">Pergunta para a turma: <b>o que a Dona Rita precisa decidir antes de fevereiro?</b></p>'},
+{b:'A5·1',t:'html',id:'a5-metas',k:'Simular · metas',h:'Meta vaga × meta boa',html:'<div class="grid g2">'+
+  '<div class="c bad"><span class="k">Meta vaga</span><b class="t">“Vender mais.”</b><p>Mais quanto? Até quando? Como saber se cumpriu?</p></div>'+
+  '<div class="c ok"><span class="k">Meta boa</span><p>“Vender <b>R$ 16.000</b> em <b>fevereiro de 2027</b>, mantendo a margem de contribuição em <b>34,5%</b>, conferindo as vendas <b>toda segunda</b>.”</p></div></div>'+
+  '<p class="nota ok rev">Toda meta boa responde a quatro perguntas: <b>o quê · quanto · até quando · como medir</b>. Se faltar uma, a meta fica vaga.</p>'},
+{b:'A5·1',t:'html',id:'a5-orc',k:'Simular · orçamento',h:'Orçamento de fevereiro de 2027',html:'<p class="lead">Mesma estrutura de custos de dezembro: margem de contribuição 34,5% e despesas fixas de R$ 3.450.</p>'+
+  '<div class="tablewrap"><table class="ft"><thead><tr><th>Linha</th><th>Conta</th><th class="r">R$</th></tr></thead><tbody>'+
+  '<tr class="rev"><td>Vendas previstas</td><td>um mês comum</td><td class="r">15.000</td></tr>'+
+  '<tr class="rev"><td>(−) Custos e despesas variáveis</td><td>65,5% × 15.000</td><td class="r">9.825</td></tr>'+
+  '<tr class="rev tot"><td>(=) Margem de contribuição</td><td>15.000 − 9.825</td><td class="r">5.175</td></tr>'+
+  '<tr class="rev"><td>(−) Despesas fixas</td><td>aluguel, energia, internet, pró-labore</td><td class="r">3.450</td></tr>'+
+  '<tr class="rev tot"><td>(=) Lucro previsto</td><td>5.175 − 3.450</td><td class="r">1.725</td></tr></tbody></table></div>'+
+  '<p class="nota rev">Cada <b>R$ 1.000</b> a mais de vendas = <b>R$ 345</b> a mais de lucro. Orçamento é competência (o resultado do mês); o fluxo de caixa da Aula 2 mostra a data do dinheiro.</p>',conc:['orcamento']},
+{b:'A5·1',t:'html',id:'a5-cen',k:'Simular · cenários de fevereiro',h:'Pessimista, base, otimista',html:'<div class="row a5in"><label for="a5cP"><b>Pessimista</b></label><input class="n" id="a5cP" type="text" inputmode="decimal" value="12000">'+
+  '<label for="a5cB"><b>Base</b></label><input class="n" id="a5cB" type="text" inputmode="decimal" value="15000">'+
+  '<label for="a5cO"><b>Otimista</b></label><input class="n" id="a5cO" type="text" inputmode="decimal" value="18000">'+
+  '<label for="a5cM"><b>Meta</b></label><input class="n" id="a5cM" type="text" inputmode="decimal" value="16000"></div>'+
+  '<div class="grid g3"><div class="c bad rev"><span class="k">Lucro pessimista</span><b class="t num" id="a5cRP"></b><p id="a5cRPt"></p></div>'+
+  '<div class="c rev"><span class="k">Lucro base</span><b class="t num" id="a5cRB"></b><p id="a5cRBt"></p></div>'+
+  '<div class="c ok rev"><span class="k">Lucro otimista</span><b class="t num" id="a5cRO"></b><p id="a5cROt"></p></div></div>'+
+  '<p class="nota rev" id="a5cMeta"></p><p class="nota rev" id="a5cMsg"></p>'},
+{b:'A5·1',t:'frase',id:'a5-f1',h:'Planeje o caixa pelo pessimista. <u>Trabalhe para chegar à meta</u>.',p:'Fechamento do bloco 1'},
+
+// ----- Bloco 2 · 19h00 -----
+{b:'A5·2',t:'bloco',id:'a5-b2',n:'Bloco 2',hora:'19h00 – 20h00',h:'Juros, crédito e CET',p:'Vale a pena pegar dinheiro emprestado para crescer?',foto:{n:'05-compras-e-custos',alt:'Comerciante confere notas de compras e custos da loja'}},
+{b:'A5·2',t:'html',id:'a5-juros',k:'Simular · juros',h:'Juros simples × juros compostos',html:'<p class="lead">R$ 6.000 emprestados a 3% ao mês, sem pagar nada por 12 meses. <span class="hip">exemplo fictício</span></p>'+
+  '<div class="grid g2"><div class="c"><span class="k">Juros simples</span><p>Os juros são sempre sobre os R$ 6.000.</p><b class="t num">6.000 × 3% × 12 = R$ 2.160</b><p>Deve R$ 8.160 no fim.</p></div>'+
+  '<div class="c gold"><span class="k">Juros compostos</span><p>Os juros de cada mês entram na dívida.</p><b class="t num">6.000 × 1,03¹² = R$ 8.554,57</b><p>Juros de R$ 2.554,57.</p></div></div>'+
+  '<p class="nota rev"><b>Juros sobre juros:</b> no 2º mês, 3% de 6.180 = R$ 185,40 (e não R$ 180). A diferença cresce a cada mês.</p>'+
+  '<p class="nota bad rev"><b>3% ao mês não é 36% ao ano:</b> 1,03¹² − 1 = <b>42,58% ao ano</b>.</p>'},
+{b:'A5·2',t:'html',id:'a5-cet',k:'Simular · crédito',h:'Parcela, juros e CET',html:'<p class="lead">Os mesmos R$ 6.000 a 3% ao mês, pagos em 12 parcelas iguais. <span class="hip">exemplo fictício</span></p>'+
+  '<div class="tablewrap"><table class="ft"><thead><tr><th>O que olhar</th><th class="r">Valor</th></tr></thead><tbody>'+
+  '<tr class="rev"><td>12 parcelas iguais (tabela Price)</td><td class="r">R$ 602,77</td></tr>'+
+  '<tr class="rev"><td>Total pago · juros (menos que 2.554,57: a dívida cai a cada parcela)</td><td class="r">R$ 7.233,24 · R$ 1.233,24</td></tr>'+
+  '<tr class="rev"><td>Tarifa R$ 200 + IOF R$ 100 descontados na hora <span class="hip">exemplo fictício</span></td><td class="r">cai R$ 5.700</td></tr>'+
+  '<tr class="rev tot"><td>CET: custo efetivo total (a taxa sozinha dá 42,58% ao ano)</td><td class="r">58,29% ao ano</td></tr></tbody></table></div>'+
+  '<p class="nota ok rev">O banco tem de informar o <b>CET</b> antes de você assinar (Resolução CMN 4.881/2020). <b>Compare ofertas pelo CET</b>, não só pela taxa ou pela parcela.</p>',conc:['cet']},
+{b:'A5·2',t:'html',id:'a5-credsim',k:'Simular · crédito · exemplo fictício',h:'Simulador de crédito',html:'<div class="row a5in"><label for="a5kV"><b>Valor (R$)</b></label><input class="n" id="a5kV" type="text" inputmode="decimal" value="6000">'+
+  '<label for="a5kT"><b>Juros ao mês (%)</b></label><input class="n" id="a5kT" type="text" inputmode="decimal" value="3">'+
+  '<label for="a5kN"><b>Parcelas</b></label><input class="n" id="a5kN" type="text" inputmode="numeric" value="12">'+
+  '<label for="a5kC"><b>Tarifa + IOF (R$)</b></label><input class="n" id="a5kC" type="text" inputmode="decimal" value="300"></div>'+
+  '<div class="grid g3"><div class="c rev"><span class="k">Parcela</span><b class="t num" id="a5kP"></b><p id="a5kPt"></p></div>'+
+  '<div class="c gold rev"><span class="k">Total pago</span><b class="t num" id="a5kTot"></b><p id="a5kTott"></p></div>'+
+  '<div class="c bad rev"><span class="k">CET ao ano</span><b class="t num" id="a5kCet"></b><p id="a5kCett"></p></div></div>'+
+  '<p class="nota" id="a5kMsg" hidden></p>'+
+  '<p class="nota rev">Dinheiro na conta em 01/02/2027 e parcelas no dia 1º de cada mês. CET pela fórmula da Resolução CMN 4.881/2020 (dias corridos).</p>'},
+{b:'A5·2',t:'html',id:'a5-din1',k:'Dinâmica 1 · folha impressa',soProf:1,h:'Qual crédito escolher?',html:'<p class="lead">A Dona Rita precisa de R$ 6.000 para o expositor de bebidas. <span class="hip">exemplo fictício</span> <span class="chip-t din">DUPLAS OU TRIOS · 12 MIN</span></p>'+
+  '<div class="grid g3"><div class="c"><span class="k">Oferta 1 · Banco</span><p>12 × R$ 602,77; juros de 3% ao mês. Tarifa e IOF descontados: recebe R$ 5.700. CET 58,29% ao ano.</p></div>'+
+  '<div class="c gold"><span class="k">Oferta 2 · Loja</span><p>10 × R$ 600 “sem juros”, ou R$ 5.400 à vista.</p></div>'+
+  '<div class="c bad"><span class="k">Oferta 3 · Cheque especial</span><p>8% ao mês, pagar quando puder.</p></div></div>'+
+  '<ol class="passos"><li>Quanto ela paga no total em cada oferta? (Na 3, pagando tudo depois de 6 meses: 6.000 × 1,08⁶.)</li><li>Qual oferta tem juros escondidos? Qual vocês escolhem, e por quê?</li><li>“Nós mudaríamos de ideia se…”</li></ol>'+
+  '<div class="timer" data-s="720" style="flex-direction:row;gap:.6em;align-self:flex-start"><span class="tm" style="font-size:1.6em">12:00</span><button class="btn on" type="button" data-tm="go">Iniciar</button><button class="btn" type="button" data-tm="reset">Zerar</button><button class="btn mus" type="button" data-tm="mus" title="Música de fundo enquanto o cronômetro roda">♪ Música</button></div>'},
+{b:'A5·2',t:'atv',id:'a5cred',h:'Juros e crédito',p:'Três questões sobre juros compostos, CET e o “sem juros”.',passos:['Leia o QR e entre com o <b>seu ID e o seu código</b> (ou faça o primeiro acesso).','Responda as 3 questões. Faça a conta antes de escolher.','Errou? Leia a dica e tente de novo: vale a primeira resposta.'],min:6},
+{b:'A5·2',t:'gab',id:'a5-cred-cor',k:'Correção · atividade 1',h:'Juros, CET e o “sem juros”',cab:['Questão','Resposta'],itens:[
+  ['R$ 6.000 a 3% ao mês, compostos, 12 meses','R$ 8.554,57 (juros sobre juros)'],
+  ['Mesma parcela: qual número comparar?','O CET: juros, tarifas, impostos e seguros'],
+  ['R$ 5.400 à vista ou 10 × R$ 600 “sem juros”','O parcelado tem juros embutidos de cerca de 2% ao mês (1,96%)'],
+  ['Dinâmica: cheque especial por 6 meses','6.000 × 1,08⁶ = R$ 9.521,25: a oferta mais cara']]},
+{b:'A5·2',t:'frase',id:'a5-f2',h:'Compare crédito pelo <u>CET</u>, não pela parcela.',p:'Fechamento do bloco 2'},
+{b:'A5·2',t:'pausa',id:'a5-intervalo',soProf:1,min:15},
+
+// ----- Bloco 3 · 20h15 -----
+{b:'A5·3',t:'bloco',id:'a5-b3',n:'Bloco 3',hora:'20h15 – 21h35',h:'Reserva, split payment e o expositor',p:'Guardar antes de investir. E o imposto que vai sair na hora.',foto:{n:'07-fachada-recorte',alt:'Fachada de um pequeno comércio de bairro'}},
+{b:'A5·3',t:'html',id:'a5-reserva',k:'Simular · reserva de capital de giro',h:'Quanto tempo para juntar a reserva?',html:'<div class="row a5in"><label for="a5rM"><b>Meta (R$): a falta da Aula 2</b></label><input class="n" id="a5rM" type="text" inputmode="decimal" value="3250">'+
+  '<label for="a5rD"><b>Depósito no fim do mês (R$)</b></label><input class="n" id="a5rD" type="text" inputmode="decimal" value="500">'+
+  '<label for="a5rT"><b>Rendimento ao mês (%)</b></label><input class="n" id="a5rT" type="text" inputmode="decimal" value="0,6"></div>'+
+  '<div class="grid g2"><div class="c ok rev"><span class="k">Chega na meta no</span><b class="t num" id="a5rMes"></b><p id="a5rMest"></p></div>'+
+  '<div class="c gold rev"><span class="k">Saldo nesse mês</span><b class="t num" id="a5rSal"></b><p id="a5rSalt"></p></div></div>'+
+  '<p class="nota rev">Em prazo curto, quem faz a reserva crescer é o <b>depósito</b>. Guardar rende cerca de 0,6% ao mês; pegar emprestado custa 3% ao mês <span class="hip">exemplo fictício</span>.</p>'+
+  '<p class="nota rev">Poupança: 0,5% ao mês + TR enquanto a Selic passar de 8,5% ao ano (Lei 8.177/1991, art. 12). Selic: 13,75% ao ano (Banco Central, 14/12/2026). Valores antes de impostos.</p>',conc:['reserva']},
+{b:'A5·3',t:'html',id:'a5-split',k:'Simular · Reforma Tributária · capital de giro em 2027',h:'Split payment: o imposto sai na hora',html:'<div class="grid g3">'+
+  '<div class="c"><span class="k">Como funciona</span><p>Na venda por Pix, boleto ou cartão, o banco ou a maquininha separa o IBS e a CBS e manda ao governo. A empresa recebe o líquido.</p></div>'+
+  '<div class="c ok"><span class="k">Já é certo</span><p>Está na lei e entra aos poucos. 1ª etapa prevista: só entre empresas, por Pix, boleto e transferência, e opcional.</p></div>'+
+  '<div class="c bad"><span class="k">Em definição</span><p>Não há data oficial para valer para todos. Consumidor final e cartão ficam para uma etapa posterior.</p></div></div>'+
+  '<p class="nota rev"><b>Simples Nacional:</b> no Simples “puro”, IBS e CBS continuam no DAS. Quem optar pelo regime regular (híbrido) segue as regras gerais; próxima janela em março de 2027. Decida com o contador.</p>'+
+  '<p class="nota bad rev"><b>No caixa:</b> hoje o imposto da venda é pago no mês seguinte e, até lá, ajuda a pagar fornecedor. Com o split, essa folga some.</p>'+
+  '<p class="nota rev">Fontes: LC 214/2025 (arts. 31 a 35) · Res. CGIBS 6/2026 (art. 33) · manual preliminar do CGIBS · Receita Federal. Situação em 15/12/2026.</p>',conc:['split']},
+{b:'A5·3',t:'html',id:'a5-splitsim',k:'Simular · split payment · hipótese de ensino',h:'Quanto o split aperta o caixa?',html:'<p class="lead">Regime regular de IBS/CBS. Hoje o imposto é pago no dia 20 do mês seguinte.</p>'+
+  '<div class="row a5in"><label for="a5sV"><b>Vendas do mês (R$)</b></label><input class="n" id="a5sV" type="text" inputmode="decimal" value="15000">'+
+  '<label for="a5sA"><b>Imposto retido (%)</b></label><input class="n" id="a5sA" type="text" inputmode="decimal" value="10">'+
+  '<label for="a5sP"><b>Prazo para receber (dias)</b></label><input class="n" id="a5sP" type="text" inputmode="numeric" value="0"></div>'+
+  '<div class="grid g3"><div class="c rev"><span class="k">Cai na conta no mês</span><b class="t num" id="a5sLiq"></b><p id="a5sLiqt"></p></div>'+
+  '<div class="c bad rev" id="a5sCgC"><span class="k">Capital de giro a mais</span><b class="t num" id="a5sCg"></b><p id="a5sCgt"></p></div>'+
+  '<div class="c ok rev"><span class="k">Boleto do dia 20</span><b class="t num" id="a5sBol"></b><p id="a5sBolt"></p></div></div>'+
+  '<p class="nota rev" id="a5sMsg"></p>'+
+  '<p class="nota rev">10% é <span class="hip">hipótese</span>, não a alíquota real: o retido depende da alíquota, dos créditos e do procedimento. Confira com o contador.</p>'},
+{b:'A5·3',t:'atv',id:'a5giro',h:'Orçamento, reserva e split payment',p:'Quatro questões sobre o orçamento de fevereiro, a reserva e o split payment.',passos:['Leia o QR e entre com o seu ID e o seu código.','Responda as 4 questões.','Errou? Leia a dica e tente de novo: vale a primeira resposta.'],min:7},
+{b:'A5·3',t:'gab',id:'a5-giro-cor',k:'Correção · atividade 2',h:'Orçamento, reserva e split payment',cab:['Questão','Resposta'],itens:[
+  ['Lucro previsto de fevereiro','R$ 1.725 = 15.000 × 34,5% − 3.450'],
+  ['Vendeu 14.200 em vez de 15.000','O lucro fica R$ 276 abaixo (800 × 0,345)'],
+  ['R$ 500 por mês a 0,6%: quando passa de 3.250?','No 7º mês (R$ 3.563,63)'],
+  ['Split: por que o caixa aperta?','O imposto sai na hora e some a folga de R$ 1.750 que hoje ajuda no giro']]},
+{b:'A5·3',t:'html',id:'a5-expo',k:'Simular · investimento · exemplo fictício',h:'Expositor de bebidas: vale a pena?',html:'<p class="lead">Preço R$ 6.000 (ou R$ 5.400 à vista). Energia a mais: R$ 150 por mês. Margem de contribuição: 34,5%.</p>'+
+  '<div class="row a5in"><label for="a5eV"><b>Vendas a mais por mês (R$)</b></label><input class="n" id="a5eV" type="text" inputmode="decimal" value="2000">'+
+  '<span class="row" id="a5eBt" role="group" aria-label="Cenários"><button type="button" class="btn" data-ev="1000">Pessimista</button><button type="button" class="btn on" data-ev="2000">Base</button><button type="button" class="btn" data-ev="3000">Otimista</button></span></div>'+
+  '<div class="row a5in"><label for="a5eF"><b>Forma de pagar</b></label><select class="n" id="a5eF"><option value="emprestimo">Empréstimo: 12 × R$ 602,77</option><option value="loja">Loja: 10 × R$ 600</option><option value="avista">À vista: R$ 5.400 (juntar antes)</option></select></div>'+
+  '<div class="grid g3"><div class="c rev"><span class="k">Margem extra</span><b class="t num" id="a5eMc"></b><p id="a5eMct"></p></div>'+
+  '<div class="c gold rev"><span class="k">Sobra no caixa por mês</span><b class="t num" id="a5eSob"></b><p id="a5eSobt"></p></div>'+
+  '<div class="c ok rev"><span class="k">Retorno</span><b class="t num" id="a5eRet"></b><p id="a5eRett"></p></div></div>'+
+  '<p class="nota rev">Pedir o expositor emprestado à distribuidora (<b>comodato</b>) também é uma opção: depende do fornecedor.</p>'},
+{b:'A5·3',t:'atv',id:'a5dec',h:'Compro ou não o expositor?',p:'Não há resposta única. Escolha uma decisão, um indicador para acompanhar e complete a frase.',passos:['Leia o QR e entre com o seu ID e o seu código.','Escolha a <b>decisão</b> e o <b>indicador</b>.','Complete: “Eu mudaria de ideia se…” e envie.'],min:6},
+{b:'A5·3',t:'cards',id:'a5-dec-cor',k:'Decidir · o que cada escolha faz',h:'Expositor: não há resposta única',cols:2,c:[
+  ['Comprar agora com o empréstimo','Se paga em cerca de 13 meses, mas a parcela de R$ 602,77 deixa o caixa em −R$ 62,77 por mês durante 1 ano (−R$ 407,77 no pessimista). Precisa da reserva antes.','bad'],
+  ['Comprar agora com a loja (10 × R$ 600)','Juros embutidos de 1,96% ao mês, menores que os 3% do empréstimo. O caixa fica em −R$ 60 por mês no cenário base durante 10 meses.','gold'],
+  ['Juntar e comprar à vista','Sem juros e com desconto, mas leva cerca de 9 meses guardando R$ 600 por mês e adia o ganho extra.','ok'],
+  ['Não comprar e pedir em comodato','Sem custo de compra, mas depende da distribuidora e costuma exigir vender só a marca dela.']],
+  nota:'Indicador: a <b>sobra de caixa por mês</b> e as <b>vendas de bebidas geladas por semana</b> mostram se a decisão está dando certo. O total de juros, sozinho, não diz se o investimento se paga.'},
+{b:'A5·3',t:'html',id:'a5-din2',k:'Dinâmica 2 · folha impressa',soProf:1,h:'Três cenários, um plano',html:'<p class="lead">Cada grupo recebe um cenário para fevereiro. Com 2 grupos, todos fazem também o cenário base. <span class="chip-t din">DUPLAS OU TRIOS · 15 MIN</span></p>'+
+  '<div class="grid g3"><div class="c bad"><span class="k">Pessimista</span><p>Vendas de R$ 12.000. O Mercadinho atrasou de novo.</p></div>'+
+  '<div class="c"><span class="k">Base</span><p>Vendas de R$ 15.000. Tudo como planejado.</p></div>'+
+  '<div class="c ok"><span class="k">Otimista</span><p>Vendas de R$ 18.000. O expositor chegou em comodato.</p></div></div>'+
+  '<ol class="passos"><li>Calculem o lucro do cenário (MC 34,5%; fixas R$ 3.450).</li><li>Escrevam uma meta (o quê, quanto, até quando, como medir) e escolham duas ações, com data e custo.</li><li>Escolham um indicador para acompanhar toda semana e apresentem em 1 minuto.</li></ol>'+
+  '<div class="timer" data-s="900" style="flex-direction:row;gap:.6em;align-self:flex-start"><span class="tm" style="font-size:1.6em">15:00</span><button class="btn on" type="button" data-tm="go">Iniciar</button><button class="btn" type="button" data-tm="reset">Zerar</button><button class="btn mus" type="button" data-tm="mus" title="Música de fundo enquanto o cronômetro roda">♪ Música</button></div>'},
+{b:'A5·3',t:'atv',id:'a5plano',h:'Meu plano de ação',p:'Sobre o seu negócio, um negócio da família ou uma ideia: uma meta, até três ações e um indicador.',passos:['Leia o QR e entre com o seu ID e o seu código.','Escreva a meta (o quê, quanto, até quando, como medir) e pelo menos uma ação.','Envie. O plano entra no seu caderno do curso. Ele não aparece no telão.'],min:8},
+
+// ----- Bloco 4 · 21h35 -----
+{b:'A5·4',t:'bloco',id:'a5-b4',n:'Bloco 4',hora:'21h35 – 22h00',h:'Monitorar e encerrar',p:'Previsto × realizado: o desvio mostra onde agir.',foto:{n:'06-conferencia-caixa',alt:'Comerciante confere o dinheiro do caixa com uma calculadora'}},
+{b:'A5·4',t:'html',id:'a5-prev',k:'Monitorar · previsto × realizado',h:'Fevereiro: previsto × realizado',html:'<div class="tablewrap"><table class="ft"><thead><tr><th></th><th class="r">Vendas</th><th class="r">Margem (34,5%)</th><th class="r">Fixas</th><th class="r">Lucro</th></tr></thead><tbody>'+
+  '<tr><td>Orçado</td><td class="r">15.000</td><td class="r">5.175</td><td class="r">3.450</td><td class="r">1.725</td></tr>'+
+  '<tr class="rev"><td>Realizado <span class="hip">fictício</span></td><td class="r">14.200</td><td class="r">4.899</td><td class="r">3.450</td><td class="r">1.449</td></tr>'+
+  '<tr class="rev tot"><td>Desvio: 800 × 0,345</td><td class="r neg">−800</td><td class="r neg">−276</td><td class="r">0</td><td class="r neg">−276</td></tr></tbody></table></div>'+
+  '<p class="nota rev">Pergunta para a turma: <b>o que a Dona Rita faz na semana seguinte?</b></p>'+
+  '<p class="nota ok rev"><b>Rotina:</b> toda segunda, atualizar o fluxo de caixa; todo fim de mês, DRE, ponto de equilíbrio e indicadores.</p>'},
+{b:'A5·4',t:'atv',id:'a5aval',h:'Avaliação final da Aula 5',p:'Quatro questões. Se errar, leia a dica e tente de novo: vale a nota da primeira tentativa.',passos:['Responda as 4 questões.','Leia a explicação de cada uma.','Quem terminar, ajuda o colega sem dar a resposta.'],min:8},
+{b:'A5·4',t:'flash',id:'a5-flash',k:'Flashcards · revisão dos cinco encontros',h:'Revisão do curso',c:[
+  ['O que é o <b>DSDM</b>?','Diagnosticar, Simular, Decidir, Monitorar.'],
+  ['<b>Caixa × lucro</b>?','Caixa é o dinheiro disponível; lucro é o resultado do período.'],
+  ['Como se faz o <b>fluxo de caixa</b>?','Saldo anterior + entradas − saídas, por data. Olhe o menor saldo.'],
+  ['O que é <b>margem de contribuição</b>?','O que sobra de cada venda para pagar as fixas e formar o lucro.'],
+  ['Qual é a conta do <b>ponto de equilíbrio</b>?','Despesas fixas ÷ margem de contribuição %.'],
+  ['O que toda <b>meta</b> responde?','O quê, quanto, até quando e como medir.'],
+  ['O que é <b>orçamento</b>?','O resultado que se espera do mês, antes de ele acontecer.'],
+  ['O que são <b>juros compostos</b>?','Juros sobre juros.'],
+  ['O que é o <b>CET</b>?','O custo total do crédito, com juros, tarifas, impostos e seguros, em % ao ano.'],
+  ['Como desconfiar do <b>“sem juros”</b>?','Compare com o preço à vista.'],
+  ['Para que serve a <b>reserva</b>?','Dinheiro guardado para o capital de giro; cresce pelo depósito.'],
+  ['O que é o <b>split payment</b>?','O banco ou a maquininha separa o IBS e a CBS na hora do pagamento: entra o valor líquido e some a folga do imposto no caixa.'],
+  ['Para que serve o <b>previsto × realizado</b>?','O desvio mostra onde agir.']]},
+{b:'A5·4',t:'html',id:'a5-caderno',k:'Monitorar · encerramento do curso',h:'Meu caderno e próximos passos',html:'<div class="grid g2 a2d" style="align-items:start"><div class="col">'+
+  '<button type="button" class="btn on" id="a5cadPdf">Imprimir ou salvar PDF do meu caderno</button>'+
+  '<button type="button" class="btn" id="a5cadXlsx">Baixar a planilha do caderno (.xlsx)</button>'+
+  '<p class="nota" id="a5cadInfo">O caderno junta as suas atividades das cinco aulas, o seu plano de ação e os simuladores que você usou. A planilha traz as fórmulas do curso.</p></div>'+
+  '<div class="grid g2"><div class="c"><span class="k">1 · Diagnosticar</span><p>Olhe caixa, lucro e ponto de equilíbrio.</p></div>'+
+  '<div class="c gold"><span class="k">2 · Simular</span><p>Teste cenários antes de decidir.</p></div>'+
+  '<div class="c ok"><span class="k">3 · Decidir</span><p>Escolha com o CET, o caixa e o retorno na mão.</p></div>'+
+  '<div class="c bad"><span class="k">4 · Monitorar</span><p>Previsto × realizado toda semana.</p></div></div></div>'},
+{b:'A5·4',t:'fim',id:'a5-fim',h:'Diagnosticar, simular, decidir e <u>monitorar</u>: todo mês.',p:'Obrigado pelos cinco encontros. Que o seu negócio cresça com os números na mão.'}
 ];
 
 (function(){
@@ -1898,6 +2166,10 @@ var GLOS={
   'cmv':{t:'CMV',h:'Custo das Mercadorias Vendidas (CMV)',d:'Quanto custou a mercadoria que saiu da prateleira no mês. Conta: estoque do início + compras − estoque do fim.',ex:'Dona Rita: 8.000 + 12.200 − 9.115 = R$ 11.085. Ela comprou 12.200, mas vendeu mercadoria que custou 11.085.',q:'Por que comprar mais do que vendeu não aumenta o CMV?'},
   'mc':{t:'margem de contribuição',h:'Margem de contribuição (MC)',d:'O que sobra das vendas depois de tirar os custos e as despesas variáveis. É com ela que o negócio paga as despesas fixas e forma o lucro.',ex:'Dezembro: 20.000 − 13.100 = R$ 6.900 (34,5% das vendas).',q:'Se a MC for menor que as fixas, o que acontece?'},
   'markup':{t:'markup',h:'Markup × margem',d:'Markup é quanto se põe em cima do custo (divide pelo custo). Margem é quanto sobra em relação ao preço (divide pelo preço). Os mesmos reais, bases diferentes.',ex:'Custa R$ 6, vende por R$ 9: markup de 50% (3 ÷ 6), margem de 33,3% (3 ÷ 9).',q:'Por que um markup de 30% pode dar prejuízo?'},
+  'orcamento':{t:'orçamento',h:'Orçamento',d:'O resultado que se espera do mês, antes de ele acontecer: vendas previstas − variáveis − fixas = lucro previsto.',ex:'Fevereiro: 15.000 × 34,5% = 5.175; 5.175 − 3.450 = lucro previsto de R$ 1.725.',q:'Se vender R$ 1.000 a mais, quanto muda o lucro?'},
+  'cet':{t:'CET',h:'CET: Custo Efetivo Total',d:'O custo inteiro de um crédito em % ao ano: juros, tarifas, impostos e seguros. O banco tem de informar antes da assinatura.',ex:'R$ 6.000 a 3% ao mês em 12 parcelas, com R$ 300 de tarifa e IOF: a taxa dá 42,58% ao ano, o CET 58,29%.',q:'Por que comparar ofertas pelo CET, e não pela parcela?'},
+  'reserva':{t:'reserva',h:'Reserva de capital de giro',d:'Dinheiro guardado para os meses apertados. Em prazo curto, quem faz a reserva crescer é o depósito, não o rendimento.',ex:'R$ 500 por mês a 0,6%: passa dos R$ 3.250 no 7º mês (R$ 3.563,63).',q:'Quanto você conseguiria guardar por mês?'},
+  'split':{t:'split payment',h:'Split payment (Reforma Tributária)',d:'Na venda paga por Pix, boleto ou cartão, o banco ou a maquininha separa o IBS e a CBS e manda ao governo. A empresa recebe o valor líquido. Entra aos poucos; no Simples “puro”, os tributos continuam no DAS.',ex:'Hipótese de ensino: R$ 15.000 de vendas e 10% retido. O imposto (R$ 1.500) é o mesmo, mas some a folga de R$ 1.750 no caixa.',q:'Quem decide com você se vale optar pelo regime regular?'},
   'dre':{t:'DRE',h:'DRE: Demonstração do Resultado',d:'O relatório que mostra se o mês deu lucro ou prejuízo, por competência: vendas − variáveis = margem de contribuição; − fixas = lucro.',ex:'Dezembro: 20.000 − 13.100 = 6.900; 6.900 − 3.450 = lucro de R$ 3.450.',q:'Por que a compra de mercadorias não entra na DRE?'},
   'pe':{t:'ponto de equilíbrio',h:'Ponto de equilíbrio (PE)',d:'A venda do mês em que a margem de contribuição paga exatamente as despesas fixas: lucro zero. Conta: fixas ÷ MC%.',ex:'3.450 ÷ 0,345 = R$ 10.000 por mês. Vendendo 9.000, prejuízo de R$ 345.',q:'O que acontece com o PE se o aluguel subir?'},
   'liquidez':{t:'liquidez',h:'Liquidez corrente e imediata',d:'Mostra se o negócio consegue pagar as dívidas de curto prazo. Corrente: (caixa + a receber + estoque) ÷ dívidas. Imediata: só o caixa ÷ dívidas.',ex:'31/12: corrente 3,67 e imediata 0,89. O dinheiro estava no estoque e no a receber, não no caixa.',q:'Por que a liquidez corrente alta não garante dinheiro no dia 25?'},
@@ -2783,6 +3055,203 @@ function a4Ficha(f){var p=A4.PERSONAS[f],n=function(v){return v.toLocaleString('
   document.querySelectorAll('#a4fichaBt button').forEach(function(b){var on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 document.querySelectorAll('#a4fichaBt button').forEach(function(b){b.addEventListener('click',function(){a4Ficha(b.dataset.f)})});a4Ficha('A');
 
+
+// =============== AULA 5 · ATIVIDADES ===============
+// questões no formato {t, c (posição da certa), o:[[alternativa, comentário]]}
+function qzC(l){return l.map(function(q){return {t:q.t,o:q.o.map(function(x){return x[0]}),c:q.c,e:'Isso. '+q.o[q.c][1],fs:q.o.map(function(x){return x[1]})}})}
+quizAtv('a5cred',qzC([
+ {t:'R$ 6.000 a 3% ao mês, juros compostos, sem pagar nada por 12 meses. Quanto se deve no fim?',c:1,o:[
+  ['R$ 8.160,00','Isso é juros simples (6.000 × 0,03 × 12). Nos compostos, os juros de cada mês também rendem juros.'],
+  ['R$ 8.554,57','6.000 × 1,03¹²: juros sobre juros.'],
+  ['R$ 6.180,00','Isso é um mês só de juros. Foram 12 meses.']]},
+ {t:'Duas ofertas de empréstimo com a mesma parcela. Qual número comparar?',c:2,o:[
+  ['Só a taxa de juros','Tarifas e IOF ficam fora da taxa: o CET mostra o custo inteiro.'],
+  ['Só a parcela','Parcela igual com prazo maior custa mais no total.'],
+  ['O CET','O CET soma juros, tarifas, impostos e seguros. O banco tem de informar antes de você contratar.']]},
+ {t:'Expositor: R$ 5.400 à vista ou 10 × R$ 600 “sem juros”. O que é verdade?',c:0,o:[
+  ['O parcelado tem juros embutidos de cerca de 2% ao mês','Quem parcela paga R$ 600 a mais; a taxa que iguala as contas é 1,96% ao mês.'],
+  ['Tanto faz, é sem juros','Se o à vista tem desconto, o “sem juros” tem juros.'],
+  ['À vista é sempre melhor','Só se o dinheiro existir sem faltar para o capital de giro.']]}]));
+quizAtv('a5giro',qzC([
+ {t:'Orçamento de fevereiro: vendas de R$ 15.000, margem de contribuição de 34,5% e fixas de R$ 3.450. Qual o lucro previsto?',c:2,o:[
+  ['R$ 5.175','Essa é a margem de contribuição: ainda faltam as despesas fixas.'],
+  ['R$ 11.550','Isso tira só as fixas das vendas; os custos variáveis também saem.'],
+  ['R$ 1.725','15.000 × 34,5% = 5.175; 5.175 − 3.450 = 1.725.']]},
+ {t:'Fevereiro vendeu R$ 14.200 em vez de R$ 15.000. Quanto o lucro fica abaixo do orçado?',c:1,o:[
+  ['R$ 800','As vendas caíram 800; o lucro cai só a margem de contribuição dessas vendas.'],
+  ['R$ 276','800 × 0,345 = 276.'],
+  ['R$ 1.449','1.449 é o lucro realizado, não a diferença.']]},
+ {t:'Guardando R$ 500 por mês a 0,6% ao mês, em que mês a reserva passa de R$ 3.250?',c:0,o:[
+  ['No 7º','No 6º mês: R$ 3.045,36; no 7º: R$ 3.563,63.'],
+  ['No 2º','Rendimento de 0,6% não multiplica o dinheiro: quem faz a reserva crescer é o depósito.'],
+  ['No 12º','Some os depósitos: 7 × 500 já passa de 3.250.']]},
+ {t:'Split payment, hipótese de ensino: R$ 15.000 de vendas por mês, 10% retido, tudo recebido na hora. O imposto do mês continua R$ 1.500. Por que o caixa aperta?',c:2,o:[
+  ['Não aperta: o imposto é o mesmo, então o caixa fica igual','O total é o mesmo, mas a data muda. Hoje os R$ 1.500 ficam, em média, 35 dias no caixa e ajudam a pagar fornecedores.'],
+  ['Porque o banco passa a cobrar uma tarifa para separar o imposto','O split não é tarifa: o banco ou a maquininha só separa o IBS e a CBS e repassa ao governo.'],
+  ['Porque o imposto sai na hora e some a folga de R$ 1.750 que hoje ajuda no giro','1.500 × 35 dias ÷ 30 = 1.750. Imposto igual, data diferente: a falta de R$ 3.250 iria para R$ 5.000.']]}]));
+quizAtv('a5aval',qzC([
+ {t:'Com margem de contribuição de 34,5%, cada R$ 1.000 a mais de vendas aumenta o lucro em…',c:1,o:[
+  ['R$ 1.000','Os custos variáveis também sobem com a venda.'],
+  ['R$ 345','1.000 × 34,5% = 345. O resto paga os custos variáveis dessa venda.'],
+  ['R$ 655','655 é o custo variável (65,5%).']]},
+ {t:'No cenário base, comprar o expositor com o empréstimo deixa o caixa em −R$ 62,77 por mês durante 12 meses. O que isso indica?',c:2,o:[
+  ['Que o expositor dá prejuízo','O lucro extra é positivo (R$ 540 por mês antes da parcela); o problema é o caixa.'],
+  ['Nada: é só uma conta','Caixa negativo todo mês exige planejamento.'],
+  ['O investimento pode se pagar, mas aperta o caixa: precisa de reserva ou prazo maior','540 de sobra − 602,77 de parcela = −62,77 por mês. Depois das 12 parcelas, sobram 540 por mês.']]},
+ {t:'Qual destas é uma meta bem escrita?',c:0,o:[
+  ['“Juntar R$ 3.250 de reserva até julho de 2027, guardando R$ 500 todo dia 5 e conferindo o saldo toda segunda”','Tem o quê, quanto, até quando e como medir.'],
+  ['“Ganhar mais dinheiro”','Falta quanto, até quando e como medir.'],
+  ['“Vender bem no ano que vem”','Vaga: não dá para saber se cumpriu.']]},
+ {t:'Com a Selic acima de 8,5% ao ano, quanto rende a poupança por mês, pela regra da lei?',c:1,o:[
+  ['100% da Selic','Esse não é o rendimento da poupança.'],
+  ['0,5% ao mês mais a TR','Lei 8.177/1991, art. 12 (redação da Lei 12.703/2012).'],
+  ['70% da Selic','Os 70% valem quando a Selic está em 8,5% ao ano ou menos.']]}]));
+
+// decisão do expositor (sem resposta única; vale ponto o indicador que mede o resultado)
+var E5_ESC=[['emp','Comprar agora com o empréstimo','No cenário base, se paga em cerca de 13 meses (R$ 7.233,24 ÷ R$ 540 de sobra por mês), mas a parcela de R$ 602,77 deixa o caixa em −R$ 62,77 por mês durante 1 ano. No pessimista, −R$ 407,77. Precisa da reserva antes.'],
+  ['loja','Comprar agora com a loja (10 × R$ 600)','Juros embutidos de 1,96% ao mês, menores que os 3% do empréstimo do exemplo. O caixa fica em −R$ 60 por mês no cenário base durante 10 meses.'],
+  ['vista','Juntar e comprar à vista','Sem juros e com desconto, mas leva cerca de 9 meses guardando R$ 600 por mês e adia o ganho extra.'],
+  ['comodato','Não comprar e pedir em comodato','Sem custo de compra, mas depende da distribuidora e costuma exigir vender só a marca dela.']];
+var E5_IND=[['sobra','Sobra de caixa por mês',1,'Bom indicador: mostra o aperto no caixa mês a mês.'],
+  ['geladas','Vendas de bebidas geladas por semana',1,'Bom indicador: confere se o cenário de vendas está acontecendo.'],
+  ['juros','Total de juros pagos',0,'Útil, mas sozinho não diz se o investimento se paga. Junte com a sobra de caixa ou com as vendas.']];
+var e5={esc:'',ind:'',mud:'',fb:false};
+function e5Desenhar(){
+  $('e5Esc').innerHTML=E5_ESC.map(function(o){var on=e5.esc===o[0];return '<button type="button" class="btn'+(on?' on':'')+'" data-e5="esc" data-v="'+o[0]+'" aria-pressed="'+on+'">'+esc(o[1])+'</button>'}).join('');
+  $('e5Ind').innerHTML=E5_IND.map(function(o){var on=e5.ind===o[0];return '<button type="button" class="btn'+(on?(e5.fb?(o[2]?' right':' wrong'):' on'):'')+'" data-e5="ind" data-v="'+o[0]+'" aria-pressed="'+on+'">'+esc(o[1])+'</button>'}).join('');
+  if(!e5.fb||!e5.esc||!e5.ind){$('e5Res').innerHTML='';return}
+  var a=E5_ESC.filter(function(o){return o[0]===e5.esc})[0],n=E5_IND.filter(function(o){return o[0]===e5.ind})[0];
+  $('e5Res').innerHTML='<div class="card"><p class="okbox"><b>Decisão:</b> '+esc(a[2])+'</p><p class="'+(n[2]?'okbox':'warn')+'"><b>Indicador:</b> '+esc(n[3])+'</p><p class="hint">Pode mudar e enviar de novo: a versão anterior fica guardada.</p></div>'}
+registrar('a5dec',{
+  montar:function(){e5Desenhar();
+    $('a5dec').addEventListener('click',function(e){var b=e.target.closest('[data-e5]');if(!b)return;e5[b.dataset.e5]=b.dataset.v;e5.fb=false;e5Desenhar();rascunho('a5dec',{esc:e5.esc,ind:e5.ind,mud:e5.mud})});
+    $('e5Mud').addEventListener('input',function(){e5.mud=this.value.slice(0,300);rascunho('a5dec',{esc:e5.esc,ind:e5.ind,mud:e5.mud})});
+    $('e5Enviar').addEventListener('click',function(){if(!e5.esc||!e5.ind){$('e5Err').textContent='Escolha uma decisão e um indicador.';return}
+      if(String(e5.mud).trim().length<5){$('e5Err').textContent='Complete a frase: eu mudaria de ideia se…';return}
+      $('e5Err').textContent='';e5.fb=true;e5Desenhar();enviarAtv('a5dec',{esc:e5.esc,ind:e5.ind,mud:e5.mud},$('a5dec').querySelector('[data-sync]'))})},
+  carregar:function(d,orig){if(!d)return;e5={esc:d.esc||'',ind:d.ind||'',mud:d.mud||'',fb:orig==='enviada'};$('e5Mud').value=e5.mud;e5Desenhar()}});
+
+// plano de ação (texto livre do aluno: vai para o caderno e para a planilha, nunca para o telão)
+var P5_CAMPOS=['oque','quanto','ate','medir','ind','rev'],P5={};
+function p5Acoes(){$('p5acoes').innerHTML='<b>Até três ações</b>'+[1,2,3].map(function(k){return '<div class="p5acao"><span class="k">Ação '+k+(k===1?' (obrigatória)':'')+'</span>'+
+  '<input id="p5a'+k+'" type="text" maxlength="120" autocomplete="off" aria-label="Ação '+k+': o quê" placeholder="O quê">'+
+  '<input id="p5q'+k+'" type="text" maxlength="60" autocomplete="off" aria-label="Ação '+k+': quando" placeholder="Quando">'+
+  '<input id="p5c'+k+'" type="text" maxlength="40" autocomplete="off" aria-label="Ação '+k+': quanto custa" placeholder="Quanto custa"></div>'}).join('')}
+function p5Ids(){var l=P5_CAMPOS.slice();[1,2,3].forEach(function(k){l.push('a'+k,'q'+k,'c'+k)});return l}
+function p5Ler(){var o={};p5Ids().forEach(function(k){o[k]=String($('p5'+k).value||'').slice(0,120)});return o}
+registrar('a5plano',{
+  montar:function(){p5Acoes();
+    $('a5plano').addEventListener('input',function(e){if(!/^p5/.test(e.target.id))return;P5=p5Ler();rascunho('a5plano',P5)});
+    $('p5Enviar').addEventListener('click',function(){P5=p5Ler();
+      var falta=['oque','quanto','ate','medir'].filter(function(k){return P5[k].trim().length<2});
+      if(falta.length){$('p5Err').textContent='Complete a meta: o quê, quanto, até quando e como medir.';return}
+      if(P5.a1.trim().length<3){$('p5Err').textContent='Escreva pelo menos a ação 1.';return}
+      if(P5.ind.trim().length<3){$('p5Err').textContent='Escreva o indicador que você vai acompanhar.';return}
+      $('p5Err').textContent='';
+      $('p5Res').innerHTML='<div class="card"><p class="okbox">Plano enviado. Ele aparece no seu caderno do curso (último slide da Aula 5).</p><p class="hint">Pode mudar e enviar de novo: a versão anterior fica guardada.</p></div>';
+      enviarAtv('a5plano',P5,$('a5plano').querySelector('[data-sync]'))})},
+  carregar:function(d){if(!d)return;P5={};p5Ids().forEach(function(k){P5[k]=String(d[k]||'');$('p5'+k).value=P5[k]})}});
+
+// =============== AULA 5 · SIMULAÇÕES DOS SLIDES ===============
+var A5S={};   // textos dos simuladores para o caderno (só deste aparelho)
+function a5n(id){var s=String($(id).value==null?'':$(id).value).replace(/R\$|\s|%/g,'');if(!s)return NaN;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');var x=Number(s);return isFinite(x)?x:NaN}
+function a5p(x){return (x*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'}
+function a5i(x){return x.toLocaleString('pt-BR',{maximumFractionDigits:2})}
+function a5t(id,t,neg){var el=$(id);el.textContent=t;if(neg!==undefined)el.style.color=neg?'var(--bad)':''}
+function a5liga(ids,fn){ids.forEach(function(x){$(x).addEventListener('input',fn);$(x).addEventListener('change',fn)});fn()}
+function a5Cen(){var r=A5.cenarios(a5n('a5cP'),a5n('a5cB'),a5n('a5cO'),a5n('a5cM'));
+  [['pess','a5cRP'],['base','a5cRB'],['otim','a5cRO']].forEach(function(p){var o=r[p[0]];
+    a5t(p[1],o?brl(o.lucro):'—',o&&o.lucro<0);a5t(p[1]+'t',o?a5i(o.vendas)+' × 34,5% − 3.450'+(o.lucro<0?' (prejuízo)':''):'Preencha as vendas.')});
+  var m='Preencha a meta e o cenário base.';
+  if(r.meta&&r.base)m='Vender R$ '+a5i(r.meta.vendas)+' dá lucro de <b>'+brl(r.meta.lucro)+'</b>. '+(r.faltaVendas>0?'Falta vender <b>'+brl(r.faltaVendas)+'</b> a mais que o orçado (+'+brl(r.faltaLucro)+' de lucro).':r.faltaVendas===0?'A meta é igual ao orçado.':'A meta está abaixo do orçado: confira.');
+  $('a5cMeta').innerHTML=m;
+  var n=[],bad=false,nomes={pess:'pessimista',base:'base',otim:'otimista',meta:'meta'};
+  if(r.vazio.length){n.push('Preencha todos os campos com números.');bad=true}
+  if(r.ordemTrocada){n.push('Atenção: o pessimista deve ser o menor valor e o otimista o maior. Confira a ordem.');bad=true}
+  if(r.abaixoPE.length){n.push('Abaixo de R$ 10.000 de vendas (ponto de equilíbrio) o mês dá prejuízo: veja '+r.abaixoPE.map(function(k){return nomes[k]}).join(', ')+'.');bad=true}
+  if(!bad)n.push('Os três cenários ficam acima do ponto de equilíbrio (R$ 10.000). Planeje o caixa pelo pessimista e trabalhe para chegar à meta.');
+  $('a5cMsg').textContent=n.join(' ');$('a5cMsg').classList.toggle('bad',bad);$('a5cMsg').classList.toggle('ok',!bad);
+  A5S.cen=r.pess&&r.base&&r.otim?'pessimista R$ '+a5i(r.pess.vendas)+' → lucro '+brl(r.pess.lucro)+'; base R$ '+a5i(r.base.vendas)+' → '+brl(r.base.lucro)+'; otimista R$ '+a5i(r.otim.vendas)+' → '+brl(r.otim.lucro)+(r.meta?'; meta R$ '+a5i(r.meta.vendas)+' → '+brl(r.meta.lucro):''):null}
+function a5Cred(){var V=a5n('a5kV'),t=a5n('a5kT')/100,n=a5n('a5kN'),c=String($('a5kC').value).trim()===''?0:a5n('a5kC'),msg='',el=$('a5kMsg');
+  if(!(V>0))msg='Informe o valor do crédito.';else if(!(t>=0&&t<=0.2))msg='Use juros de 0% a 20% ao mês.';else if(!(n>=1&&n<=60&&Math.round(n)===n))msg='Use de 1 a 60 parcelas (número inteiro).';else if(!(c>=0))msg='Tarifa + IOF: use 0 ou mais.';
+  if(msg){['a5kP','a5kTot','a5kCet'].forEach(function(x){a5t(x,'—');a5t(x+'t','')});el.textContent=msg;el.className='nota bad';el.hidden=false;A5S.cred=null;return}
+  var r=A5.cet(V,t,n,c);
+  a5t('a5kP',n+' × '+brl(r.parcela));a5t('a5kPt',t===0?'sem juros: valor ÷ parcelas':'tabela Price: parcelas iguais');
+  a5t('a5kTot',brl(r.total));a5t('a5kTott','juros: '+brl(r.juros));
+  if(r.aviso){a5t('a5kCet','—');a5t('a5kCett','não sobra dinheiro')}
+  else{a5t('a5kCet',a5p(r.cetPct/100));a5t('a5kCett','só os juros: '+a5p(r.taxaAno)+' ao ano · cai na conta '+brl(r.liberado))}
+  msg=r.aviso?'Tarifa e IOF iguais ou maiores que o crédito: não sobra dinheiro. Não faz sentido contratar.':t===0&&c>0?'Juros zero: o CET vem só da tarifa e do IOF.':n===1?'Uma parcela só: com prazo curto, tarifa e IOF pesam muito no CET ao ano.':'';
+  el.textContent=msg;el.className='nota'+(r.aviso?' bad':'');el.hidden=!msg;
+  A5S.cred=r.aviso?null:brl(V)+' a '+a5i(t*100)+'% ao mês em '+n+' parcelas de '+brl(r.parcela)+'; total '+brl(r.total)+'; CET '+a5p(r.cetPct/100)+' ao ano'}
+function a5Res(){var m=a5n('a5rM'),d=a5n('a5rD'),x=a5n('a5rT')/100;
+  if(!(m>=0)||!(d>=0)||!(x>=0&&x<=0.1)){a5t('a5rMes','—');a5t('a5rSal','—');a5t('a5rMest','Preencha meta, depósito (0 ou mais) e rendimento de 0% a 10%.');a5t('a5rSalt','');A5S.res=null;return}
+  var r=A5.reserva(d,x,m);
+  if(r.jaChegou){a5t('a5rMes','Já chegou',false);a5t('a5rMest','A meta é zero.');a5t('a5rSal',brl(0));a5t('a5rSalt','');A5S.res=null;return}
+  if(r.nunca){a5t('a5rMes','Nunca chega',true);a5t('a5rMest',d>0?'Mais de 50 anos guardando '+brl(d)+'.':'Sem depósito, a reserva não cresce: o rendimento é sobre zero.');a5t('a5rSal','—');a5t('a5rSalt','');A5S.res=null;return}
+  a5t('a5rMes',r.mes+'º mês',false);a5t('a5rMest','guardando '+brl(d)+' no fim de cada mês'+(r.mes>12?' (cerca de '+(r.mes/12).toLocaleString('pt-BR',{maximumFractionDigits:1})+' anos)':''));
+  a5t('a5rSal',brl(r.saldo));a5t('a5rSalt','depósitos '+brl(r.depositos)+' + rendimentos '+brl(r.rendimentos)+(r.mes>1?' · no '+(r.mes-1)+'º mês: '+brl(r.saldoAnterior):''));
+  A5S.res='meta '+brl(m)+' guardando '+brl(d)+' por mês a '+a5i(x*100)+'% ao mês: chega no '+r.mes+'º mês com '+brl(r.saldo)}
+function a5Split(){var a=a5n('a5sA'),r=A5.split(a5n('a5sV'),a/100,a5n('a5sP')),n=$('a5sMsg');
+  if(r.erro){['a5sLiq','a5sCg','a5sBol'].forEach(function(x){a5t(x,'—');a5t(x+'t','')});
+    n.textContent={vendas:'Informe as vendas do mês: de R$ 0 a R$ 1 bilhão.',aliq:'Imposto retido: use de 0% a 50%.',prazo:'Prazo para receber: de 0 a 180 dias (número inteiro).'}[r.erro];n.classList.add('bad');n.classList.remove('ok');A5S.split=null;return}
+  a5t('a5sLiq',brl(r.liquido));a5t('a5sLiqt','hoje: '+brl(r.vendas)+'; '+brl(r.imposto)+' saem na hora');
+  a5t('a5sCg',brl(r.cgMais));$('a5sCgC').classList.toggle('bad',r.cgMais>0);$('a5sCgC').classList.toggle('ok',r.cgMais<0);
+  a5t('a5sCgt',r.imposto===0?'não há imposto retido':r.folga>0?a5i(r.imposto)+' × '+r.folga+' dias ÷ 30: hoje o imposto fica, em média, '+r.folga+' dias no caixa':
+    r.folga<0?'alívio: hoje o imposto sai '+(-r.folga)+' dias antes de você receber':'hoje o imposto já sai perto do dia em que o dinheiro entra');
+  a5t('a5sBol',brl(0));a5t('a5sBolt',r.imposto>0?'hoje: '+brl(r.imposto)+' no dia 20; com o split, já saiu':'sem imposto a pagar');
+  var m,bad=false;
+  if(r.vendas===0)m='Sem vendas, não há imposto a reter: nada muda.';
+  else if(r.imposto===0)m='Sem imposto retido (0%), nada muda no caixa.';
+  else if(r.folga>0){m='O imposto continua '+brl(r.imposto)+': muda só a data. Com a falta da Aula 2 (R$ 3.250), a necessidade vai para <b>'+brl(r.faltaComSplit)+'</b>: a reserva precisa crescer.';bad=true}
+  else if(r.folga<0)m='Venda a prazo longo: hoje você paga o imposto antes de receber. Com o split, ele só sai quando o cliente paga: o caixa melhora, em média, <b>'+brl(-r.cgMais)+'</b>.';
+  else m='Recebendo em 35 dias, nada muda na média: hoje o imposto já sai perto do dia em que o dinheiro entra.';
+  n.innerHTML=m;n.classList.toggle('bad',bad);n.classList.toggle('ok',!bad&&r.folga<0);
+  A5S.split='vendas '+brl(r.vendas)+', '+a5i(a)+'% retido (hipótese), recebendo em '+a5i(a5n('a5sP'))+' dias: entra '+brl(r.liquido)+' no mês; capital de giro a mais '+brl(r.cgMais)}
+function a5Expo(){var v=a5n('a5eV'),f=$('a5eF').value;
+  document.querySelectorAll('#a5eBt [data-ev]').forEach(function(b){var on=+b.dataset.ev===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  if(!(v>=0)){['a5eMc','a5eSob','a5eRet'].forEach(function(x){a5t(x,'—');a5t(x+'t','')});a5t('a5eMct','Informe as vendas a mais por mês.');A5S.exp=null;return}
+  var r=A5.expositor(v,f),sob=f==='avista'?r.sobraSemParcela:r.sobraComParcela;
+  a5t('a5eMc',brl(r.mcExtra));a5t('a5eMct',a5i(v)+' × 34,5%');
+  a5t('a5eSob',brl(sob),sob<0);
+  a5t('a5eSobt',f==='avista'?'depois de juntar R$ 600 por mês durante '+r.juntar.mes+' meses (sem o ganho extra enquanto junta)':
+    a5i(r.mcExtra)+' − 150 de energia − '+a5i(r.parcela)+' de parcela, durante '+r.meses+' meses'+(f==='loja'?' · juros embutidos: '+a5p(r.embutidos.mes)+' ao mês':''));
+  if(r.sePaga){a5t('a5eRet',r.retorno.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' meses',false);a5t('a5eRett',brl(r.total)+' ÷ '+brl(r.sobraSemParcela)+' por mês'+(f==='avista'?', contados depois da compra':''))}
+  else{a5t('a5eRet','Não se paga',true);a5t('a5eRett','A margem extra não cobre nem a energia.')}
+  A5S.exp='vendas a mais '+brl(v)+' por mês, '+r.nome+': sobra '+brl(sob)+' por mês; '+(r.sePaga?'retorno em '+r.retorno.toLocaleString('pt-BR',{maximumFractionDigits:1})+' meses':'não se paga')}
+a5liga(['a5cP','a5cB','a5cO','a5cM'],a5Cen);a5liga(['a5kV','a5kT','a5kN','a5kC'],a5Cred);a5liga(['a5rM','a5rD','a5rT'],a5Res);
+a5liga(['a5sV','a5sA','a5sP'],a5Split);a5liga(['a5eV','a5eF'],a5Expo);
+document.querySelectorAll('#a5eBt [data-ev]').forEach(function(b){b.addEventListener('click',function(){$('a5eV').value=b.dataset.ev;a5Expo()})});
+
+// =============== AULA 5 · MEU CADERNO (PDF e planilha) ===============
+// Junta: notas das atividades das cinco aulas (servidor, se o aluno entrou neste aparelho), o plano de ação e a decisão
+// do expositor (servidor ou rascunho deste aparelho) e os simuladores usados nesta aba. Nada é enviado.
+function a5Titulos(){var o={};DECK.forEach(function(s){if(s.t==='atv')o[s.id]={aula:aulaDe(s.b),h:String(s.h).replace(/<[^>]+>/g,'')}});return o}
+function a5Dados(cb){
+  var tit=a5Titulos(),fim=function(prog,plano,dec){var flash=[];DECK.forEach(function(s){if(s.id==='a5-flash')flash=s.c.map(function(c){return [c[0].replace(/<[^>]+>/g,''),c[1]]})});
+    var ativ=(prog||[]).filter(function(p){return tit[p.atv]&&p.versao>0&&p.nota!==null}).map(function(p){return {aula:tit[p.atv].aula,titulo:tit[p.atv].h,nota:p.nota,total:p.total}})
+      .sort(function(a,b){return a.aula-b.aula});
+    var de=dec||{},esc0=E5_ESC.filter(function(o){return o[0]===de.esc})[0],ind0=E5_IND.filter(function(o){return o[0]===de.ind})[0],sims=[];
+    if(A5S.cen)sims.push(['Meus cenários de fevereiro',A5S.cen]);if(A5S.cred)sims.push(['Meu crédito simulado',A5S.cred]);if(A5S.res)sims.push(['Minha reserva',A5S.res]);
+    if(A5S.split)sims.push(['Meu split payment (hipótese de ensino)',A5S.split]);if(A5S.exp)sims.push(['Meu expositor',A5S.exp]);
+    var p=plano||{},pl={oque:p.oque,quanto:p.quanto,ate:p.ate,medir:p.medir,a1:p.a1,q1:p.q1,c1:p.c1,a2:p.a2,q2:p.q2,c2:p.c2,a3:p.a3,q3:p.q3,c3:p.c3,ind:p.ind,rev:p.rev};
+    cb({logado:!!SES,data:new Date().toLocaleDateString('pt-BR',{timeZone:'America/Manaus'}),atividades:ativ,
+      a05:{quizzes:[],dec:{escolha:esc0?esc0[1]:'',ind:ind0?ind0[1]:'',mudaria:de.mud||''},plano:pl,sims:sims},flash:flash})};
+  var localPl=Object.keys(P5).length?P5:null,localDec=e5.esc?{esc:e5.esc,ind:e5.ind,mud:e5.mud}:null;
+  if(!SES||!SES.token)return fim(null,localPl,localDec);
+  var est=function(a){return api({acao:'estado',token:SES.token,atv:a}).then(function(j){return j&&j.ok?(j.rascunho||(j.ultimo&&j.ultimo.dados)||null):null}).catch(function(){return null})};
+  Promise.all([api({acao:'eu',token:SES.token}).then(function(j){return j&&j.ok?j.progresso:null}).catch(function(){return null}),est('a5plano'),est('a5dec')])
+    .then(function(r){fim(r[0],localPl||r[1],localDec||r[2])})}
+function a5Caderno(imprimir){var b=$('a5cadPdf');b.disabled=true;
+  a5Dados(function(d){b.disabled=false;$('cadConteudo').innerHTML=Caderno.montarHTML(d);$('caderno').hidden=false;document.body.classList.add('imprCad');$('cadFechar').focus();
+    if(imprimir)setTimeout(function(){window.print()},300)})}
+function a5FechaCad(){$('caderno').hidden=true;document.body.classList.remove('imprCad')}
+$('a5cadPdf').addEventListener('click',function(){a5Caderno(true)});
+$('cadImprimir').addEventListener('click',function(){window.print()});$('cadFechar').addEventListener('click',a5FechaCad);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('caderno').hidden)a5FechaCad()});
+$('a5cadXlsx').addEventListener('click',function(){var b=Caderno.gerarXlsx(),u=URL.createObjectURL(new Blob([b],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');
+  a.href=u;a.download=Caderno.NOME_ARQUIVO;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},2000)});
+
 // =============== SIMULAÇÕES DOS SLIDES ===============
 // Fim de semana da Dona Rita: vender muito e faltar dinheiro na terça
 function zFds(){var v=+$('zFdsV').value,r=+$('zFdsR').value,tem=800+v-r,falta=2400-tem;
@@ -2937,7 +3406,8 @@ var PAINEL={
   a1aval:function(){return [{t:'Acertos de primeira, por questão',tipo:'acerto',itens:AV.map(function(q,i){var nm={};q.o.forEach(function(op,k){nm[String(k)]=op});return ['q'+i,(i+1)+'. '+q.t,String(q.c),nm]})}]}
 };
 function painelQuiz(id){return function(){var Q=QZ[id];return [{t:'Acertos de primeira, por questão',tipo:'acerto',itens:Q.map(function(q,i){var nm={};q.o.forEach(function(op,k){nm[String(k)]=op});return ['q'+i,(i+1)+'. '+q.t,String(q.c),nm]})}]}}
-['a2mexe','a2maq','a2ciclo','a2aval','a3cmv','a3preco','a3aval','a4luc','a4ind','a4aval'].forEach(function(id){PAINEL[id]=painelQuiz(id)});
+['a2mexe','a2maq','a2ciclo','a2aval','a3cmv','a3preco','a3aval','a4luc','a4ind','a4aval','a5cred','a5giro','a5aval'].forEach(function(id){PAINEL[id]=painelQuiz(id)});
+PAINEL.a5dec=function(){var ne={},ni={};E5_ESC.forEach(function(o){ne[o[0]]=o[1]});E5_IND.forEach(function(o){ni[o[0]]=o[1]});return [{t:'Decisão escolhida',tipo:'barras',k:'esc',nomes:ne},{t:'Indicador escolhido',tipo:'barras',k:'ind',nomes:ni}]};
 PAINEL.a4dre=function(){return [{t:'A DRE: acertos por ficha',tipo:'acerto',nomes:{d:'Entra na DRE',f:'Fica fora'},itens:DR.map(function(m,i){return ['i'+i,m[0],m[2]]}).concat([['mc','Margem de contribuição (certo: R$ 6.900)','6900'],['luc','Lucro (certo: R$ 3.450)','3450']])}]};
 PAINEL.a4dec=function(){var na={},ni={};D4_ACAO.forEach(function(o){na[o[0]]=o[1]});D4_IND.forEach(function(o){ni[o[0]]=o[1]});return [{t:'Ação escolhida',tipo:'barras',k:'acao',nomes:na},{t:'Indicador escolhido',tipo:'barras',k:'ind',nomes:ni}]};
 PAINEL.a3class=function(){var nm={};CC_OP.forEach(function(o){nm[o[0]]=o[1]});return [{t:'Custos de dezembro: acertos por ficha',tipo:'acerto',nomes:nm,itens:CC.map(function(m,i){return ['i'+i,m[0],m[2]]}).concat([['tv','Total dos variáveis (certo: R$ 13.100)','13100'],['tf','Total dos fixos (certo: R$ 3.450)','3450']])}]};

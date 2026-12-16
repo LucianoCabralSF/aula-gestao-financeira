@@ -6,7 +6,10 @@ import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const A = require('../aula-05-calculos.js');
 const K = require('../aula-05-caderno.js');
-const html = readFileSync(new URL('../aula-05.html', import.meta.url), 'utf8');
+const idx = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const redir = readFileSync(new URL('../aula-05.html', import.meta.url), 'utf8');
+// a Aula 5 no index.html: o trecho do DECK e o JavaScript da Aula 5
+const html = idx.slice(idx.indexOf('AULA 5 · PLANEJAMENTO'), idx.indexOf("id:'a5-fim'")) + idx.slice(idx.indexOf('// =============== AULA 5 · ATIVIDADES'), idx.indexOf('// =============== SIMULAÇÕES DOS SLIDES'));
 let ok = 0, falhas = 0;
 function t(nome, atual, esperado) {
   const bom = JSON.stringify(atual) === JSON.stringify(esperado);
@@ -84,37 +87,33 @@ t('split: limites (vendas > 1 bi, alíquota > 50%, prazo > 180, prazo quebrado, 
   ['vendas', 'aliq', 'prazo', 'prazo', 'vendas', 'aliq', 'vendas', 'prazo']);
 t('split: R$ 1 bilhão a 50%, 180 dias (sem estouro)', [A.split(1e9, 0.5, 180).imposto, A.split(1e9, 0.5, 180).cgMais], [5e8, -2416666666.67]);
 
-// ===== 5. Estrutura da página
-const slides = [...html.matchAll(/<section class="slide" id="(a5-s\d+)"([^>]*)>/g)];
-t('25 slides na versão do professor', slides.length, 25);
-t('ids a5-s1 … a5-s25 em ordem', slides.map((m) => m[1]), Array.from({ length: 25 }, (_, k) => 'a5-s' + (k + 1)));
-t('só do professor: acesso (2), dinâmicas (11, 20) e intervalo (13)', slides.filter((m) => /data-soprof/.test(m[2])).map((m) => m[1]), ['a5-s2', 'a5-s11', 'a5-s13', 'a5-s20']);
-t('versão liberada: 21 slides', slides.length - slides.filter((m) => /data-soprof/.test(m[2])).length, 21);
-const blocos = html.split(/<section class="slide"/).slice(1).map((b) => b.split('</section>')[0]);
-t('cliques por slide (.rev)', blocos.map((b) => (b.match(/class="[^"]*\brev\b[^"]*"/g) || []).length), [0, 0, 4, 6, 3, 6, 3, 4, 5, 3, 0, 0, 1, 3, 5, 4, 4, 3, 0, 0, 0, 4, 0, 0, 4]);
-t('QR e cronômetros só em slides do professor', blocos.map((b, k) => /id="qr"|class="crono"/.test(b) ? k + 1 : 0).filter(Boolean), [2, 11, 20]);
-t('quizzes a5q1, a5q2, a5aval', [...html.matchAll(/data-quiz="(\w+)"/g)].map((m) => m[1]), ['a5q1', 'a5q2', 'a5aval']);
-t('progresso na chave ges2-a05-progresso-<id>', /'ges2-a05-progresso-'\+ALUNO\.id/.test(html), true);
-t('lê a liberação de aulas-liberadas.json sem cache e com id a05', /fetch\('aulas-liberadas\.json\?v='\+Date\.now\(\),\{cache:'no-store'\}\)/.test(html) && /indexOf\('a05'\)/.test(html), true);
-t('espera no máximo 1,5 s e cai na versão da aula', /setTimeout\(function\(\)\{fim\('aula'\)\},1500\)/.test(html) && /catch\(function\(\)\{fim\('aula'\)\}\)/.test(html), true);
-t('?prof sem senha (nenhum campo de senha)', /type="password"|senha/i.test(html), false);
-t('modo liberado: remove data-soprof, sem transição', /querySelectorAll\('\[data-soprof\]'\)\)\.forEach\(function\(s\)\{s\.remove\(\)\}\)/.test(html) && /\.modo-aluno \.slide,\.modo-aluno \.slide\.on,\.modo-aluno \.rev\{transition:none!important/.test(html), true);
-t('sessão da Aula 01 só leitura (nunca grava ges2-gfpn)', /setItem\('ges2-gfpn/.test(html), false);
-t('feedback em todas as alternativas dos quizzes', [...html.slice(html.indexOf('var Q={'), html.indexOf('var LETRA')).matchAll(/\['([^']+)','([^']*)'\]/g)].every((m) => m[2].length > 10), true);
-t('alternativa certa varia de posição', (html.match(/,c:(\d),o:\[/g) || []).map((s) => s[3]).join(''), '12021021201');
-t('identidade Lótus (#4A609D, #D4C236, #333333; Oswald/Montserrat)', ['#4A609D', '#D4C236', '#333333', 'Oswald', 'Montserrat'].every((x) => html.includes(x)), true);
-t('imagens com alt', [...html.matchAll(/<img [^>]*>/g)].every((m) => /alt="/.test(m[0])), true);
-t('selo "exemplo fictício" nos slides de crédito e expositor', ['a5-s8', 'a5-s9', 'a5-s10', 'a5-s11', 'a5-s14', 'a5-s17'].every((id) => blocos[+id.split('s')[1] - 1].includes('exemplo fictício')), true);
-t('split: slide 15 cita LC 214/2025, Res. CGIBS 6/2026, o DAS do Simples e o contador; data da situação', ['LC 214/2025', 'Res. CGIBS 6/2026', 'DAS', 'contador', '15/12/2026'].every((x) => blocos[14].includes(x)), true);
-t('split: simulador rotulado como hipótese (não é alíquota real) e manda conferir com o contador', blocos[15].includes('hipótese') && blocos[15].includes('não a alíquota real') && blocos[15].includes('contador'), true);
-t('split: nenhuma data inventada de obrigatoriedade', /obrigat[óo]ri[oa] (a partir|desde|em) |a partir de (janeiro|julho|\d)/i.test(blocos[14] + blocos[15]), false);
-t('flashcards: 13 cartões, com split payment', (html.slice(html.indexOf('var FL='), html.indexOf('var fi=')).match(/\['[^']+','/g) || []).length === 13 && html.includes("['Split payment',") && html.includes('13 cartões'), true);
+// ===== 5. Estrutura: desde 16/12/2026 a Aula 05 vive dentro do index.html (site único); aula-05.html só redireciona
+const deck = [...idx.matchAll(/\{b:'(?:Aula 5|A5·\d)',t:'(\w+)',id:'([\w-]+)'(.*)/g)].map((m) => ({ t: m[1], id: m[2], soProf: /soProf:1/.test(m[3]) || m[1] === 'din' }));
+const bloco = (id) => { const i = idx.indexOf("id:'" + id + "'"), j = idx.indexOf('\n{b:', i); return idx.slice(i, j < 0 ? idx.indexOf('\n];', i) : j); };
+t('36 slides da Aula 5 na versão do professor', deck.length, 36);
+t('atividades com QR na ordem', deck.filter((s) => s.t === 'atv').map((s) => s.id), ['a5cred', 'a5giro', 'a5dec', 'a5plano', 'a5aval']);
+t('só do professor: acesso, dinâmica 1, intervalo, dinâmica 2', deck.filter((s) => s.soProf).map((s) => s.id), ['a5-acesso', 'a5-din1', 'a5-intervalo', 'a5-din2']);
+t('versão de estudo: 27 slides', deck.filter((s) => !s.soProf && s.t !== 'atv').length, 27);
+t('seções das atividades existem', ['a5cred', 'a5giro', 'a5dec', 'a5plano', 'a5aval'].every((id) => idx.includes('<section class="atv" id="' + id + '">')), true);
+t('aula-05.html redireciona para #a5', /location\.replace\('index\.html'\+location\.search\+'#'\+alvo\)/.test(redir) && /'a5'/.test(redir), true);
+t('scripts da Aula 5 (cálculos e caderno) carregados', idx.includes('<script src="aula-05-calculos.js"></script>') && idx.includes('<script src="aula-05-caderno.js"></script>'), true);
+t('cronômetros só em slides do professor', deck.filter((s) => /data-tm="go"/.test(bloco(s.id))).map((s) => s.id), ['a5-din1', 'a5-din2']);
+t('feedback em todas as alternativas dos quizzes', [...html.slice(html.indexOf("quizAtv('a5cred'"), html.indexOf('var E5_ESC')).matchAll(/\['([^']+)','([^']*)'\]/g)].every((m) => m[2].length > 10), true);
+t('alternativa certa varia de posição', (html.slice(html.indexOf("quizAtv('a5cred'"), html.indexOf('var E5_ESC')).match(/,c:(\d),o:\[/g) || []).map((s) => s[3]).join(''), '12021021201');
+t('imagens com alt', [...idx.matchAll(/<img [^>]*>/g)].every((m) => /alt="/.test(m[0])), true);
+t('selo "exemplo fictício" nos slides de crédito, reserva e expositor', ['a5-juros', 'a5-cet', 'a5-credsim', 'a5-din1', 'a5-reserva', 'a5-expo'].every((id) => bloco(id).includes('exemplo fictício')), true);
+t('split: slide cita LC 214/2025, Res. CGIBS 6/2026, o DAS do Simples e o contador; data da situação', ['LC 214/2025', 'Res. CGIBS 6/2026', 'DAS', 'contador', '15/12/2026'].every((x) => bloco('a5-split').includes(x)), true);
+t('split: simulador rotulado como hipótese (não é alíquota real) e manda conferir com o contador', bloco('a5-splitsim').includes('hipótese') && bloco('a5-splitsim').includes('não a alíquota real') && bloco('a5-splitsim').includes('contador'), true);
+t('split: nenhuma data inventada de obrigatoriedade', /obrigat[óo]ri[oa] (a partir|desde|em) |a partir de (janeiro|julho|\d)/i.test(bloco('a5-split') + bloco('a5-splitsim')), false);
+t('flashcards: 13 cartões, com split payment', (bloco('a5-flash').match(/\['/g) || []).length === 13 && bloco('a5-flash').includes('<b>split payment</b>'), true);
 t('sem alíquota de IOF ou de IR', /IOF (de )?\d+([,.]\d+)?\s?%|\d+([,.]\d+)?\s?% de IOF|imposto de renda de \d/i.test(html), false);
 t('CET cita a Res. CMN 4.881/2020; poupança cita a Lei 8.177/1991', html.includes('4.881/2020') && html.includes('Lei 8.177/1991'), true);
 t('frase do contador sobre pró-labore e INSS', html.includes('o valor do pró-labore e o INSS são definidos com o contador'), true);
 t('gancho do pró-labore de janeiro: −815', html.includes('−R$ 815'), true);
-t('sem e-mail, CPF ou telefone no código', /[\w.]+@[\w-]+\.\w+|\d{3}\.\d{3}\.\d{3}-\d{2}|\(\d{2}\)\s?\d{4,5}-\d{4}/.test(html + readFileSync(new URL('../aula-05-caderno.js', import.meta.url), 'utf8')), false);
-t('nenhuma biblioteca nova de CDN (só a qrcodejs com integrity, igual à Aula 02)', [...html.matchAll(/<script src="(https?:[^"]+)"([^>]*)>/g)].map((m) => [m[1].includes('qrcodejs/1.0.0'), /integrity=/.test(m[2])]), [[true, true]]);
+t('cheque especial da dinâmica 1 igual ao gabarito (9.521,25)', bloco('a5-cred-cor').includes('9.521,25'), true);
+t('encerramento do curso no fim (caderno + fim)', deck.slice(-2).map((s) => s.id), ['a5-caderno', 'a5-fim']);
+t('plano de ação não vai ao telão (sem painel parcial)', /PAINEL\.a5plano/.test(idx), false);
+t('sem e-mail, CPF ou telefone na Aula 5 e no caderno', /[\w.]+@[\w-]+\.\w+|\d{3}\.\d{3}\.\d{3}-\d{2}|\(\d{2}\)\s?\d{4,5}-\d{4}/.test(html + readFileSync(new URL('../aula-05-caderno.js', import.meta.url), 'utf8')), false);
 // gancho do pró-labore: agenda de janeiro da Aula 02 com −1.500 no dia 5
 { let s = 5500; const ag = [[5, -3200 - 1500], [7, 3000], [10, -1200], [12, -450], [20, -965], [25, -2000]]; let menor = Infinity, dia = 0;
   ag.forEach(([d, v]) => { s += v; if (s < menor) { menor = s; dia = d; } }); t('pró-labore de janeiro no dia 5: dia 25 fica em −815', [menor, dia], [-815, 25]); }
@@ -157,6 +156,9 @@ t('caderno: Aula 02 com acertos reais (2 de 3)', h.includes('2 de 3</b> certas')
 t('caderno: Aula 03 ausente tratada', h.includes('Nada salvo neste aparelho'), true);
 t('caderno: Aula 04 genérica', h.includes('Atividade 1: 1 questão respondida'), true);
 t('caderno: texto do aluno escapado (sem HTML injetado)', !h.includes('<script>x') && h.includes('&lt;script&gt;') && h.includes('Meta &lt;b&gt;'), true);
+const hn = K.montarHTML({ logado: true, data: '18/12/2026', atividades: [{ aula: 1, titulo: 'Diagnóstico <i>', nota: 12, total: 16 }, { aula: 5, titulo: 'Meu plano de ação', nota: 1, total: 1 }], a05: { dec: {}, plano: {}, sims: [] }, flash: [] });
+t('caderno (site único): notas das atividades por aula, escapadas', hn.includes('<b>Aula 1:</b> Diagnóstico &lt;i&gt; (12 de 16)') && hn.includes('<b>Aula 5:</b> Meu plano de ação (1 de 1)') && hn.includes('Aulas 1 a 5'), true);
+t('caderno (site único) sem login avisa', K.montarHTML({ logado: false, data: 'x', atividades: [], a05: {}, flash: [] }).includes('Você não entrou com o seu ID'), true);
 t('caderno sem login avisa', K.montarHTML({ logado: false, data: 'x', a05: {}, flash: [] }).includes('Sem login da Aula 01'), true);
 
 console.log(`\n${ok} ok, ${falhas} falha(s)`);

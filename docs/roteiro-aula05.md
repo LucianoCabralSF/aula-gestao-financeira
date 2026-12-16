@@ -1,33 +1,32 @@
 # Roteiro do professor · Aula 05 · Planejamento (18/12/2026, 18h–22h, horário de Manaus)
 
-Apresentação: `aula-05.html` (16:9, 1280×720). Última aula do curso. Setas ou botões para navegar; botão **Tema** alterna claro/escuro. Todos os números do caso são fictícios; juros, tarifa, IOF, rendimentos e preço do expositor têm o selo **exemplo fictício**; o percentual retido no split payment tem o selo **hipótese**.
+**Onde fica:** no mesmo site das Aulas 1 a 4 (`index.html`), mesmo endereço. Abra `index.html?prof#a5` (ou `?prof` e escolha **Aula 5 · Planejamento** no seletor ao lado do logo). O endereço antigo `aula-05.html` só redireciona para cá. São **36 slides** na versão do professor (a numeração do rodapé é da Aula 5) e **27** na versão de estudo. Todos os valores do caso são fictícios; juros, tarifas e preços inventados para ensinar têm o selo **exemplo fictício**. Gabarito: `docs/gabarito-aulas-03-05.md` (seção 4).
 
-**Qual versão abre:**
-- No telão, abra `aula-05.html?prof` (aparece a etiqueta **Professor**). Sem senha.
-- Sem `?prof`, a página mostra a mesma versão da aula enquanto a Aula 05 **não** estiver em `aulas-liberadas.json`. Depois que ela entrar na lista, quem abre sem `?prof` vê a **Versão de estudo** (21 slides, ver o fim deste roteiro).
-- Se a lista não carregar (sem internet), abre a versão da aula. Uma falha nunca esconde slide no meio da aula.
-- Cada slide tem endereço próprio: `aula-05.html?prof#a5-s14` abre direto no slide 14.
-
-**Como avançar (igual às Aulas 01 e 02):** cada clique em **Próximo** (ou seta para a direita) mostra o próximo cartão, linha ou nota. Só depois de mostrar tudo o Próximo passa de slide. **Anterior** volta ao slide anterior já todo aberto. Nas perguntas para a turma: pergunte, espere a resposta e só então clique.
+**Como avançar (igual às outras aulas):** cada Próximo mostra o próximo cartão, linha ou nota; só depois de mostrar tudo o Próximo passa de slide. Anterior volta com o slide todo aberto. Pergunte, espere a turma e só então clique para a resposta. Nos simuladores, peça um palpite antes de cada clique. Os slides param na tela de QR de cada atividade até você clicar em **Liberar esta atividade**; marque **Ver tudo** no Painel para navegar sem liberar.
 
 **Antes da aula:** imprima a folha das dinâmicas (`GES2-Aula05-Folha-das-dinamicas.pdf`, 2 páginas, uma cópia por dupla ou trio). O gabarito das dinâmicas está em `docs/gabarito-aulas-03-05.md` (seções 4.4b e 4.1), só para o professor.
 
-| Horário | Slides | Fase DSDM | O que fazer |
+| Horário | Slides | Bloco | O que fazer |
 |---|---|---|---|
-| 18h00–18h20 | 1–4 | Diagnosticar | **Slide 1** (capa, 0 cliques). **Slide 2** (acesso, 0 cliques): os alunos apontam a câmera para o QR; quem quiser salvar o progresso entra antes pela Aula 01. **Slide 3** (DSDM, 4 cliques): um cartão por etapa. **Slide 4** (6 cliques): lucro de dezembro R$ 3.450, PE R$ 10.000, falta de capital de giro R$ 3.250 e menor saldo de janeiro R$ 685, um por clique; o 5º clique traz o gancho “e o pró-labore de janeiro?” (−R$ 815 no dia 25; o valor real do pró-labore e o INSS se definem com o contador); o 6º, a pergunta “o que a Dona Rita precisa decidir antes de fevereiro?”. Ouça 2 ou 3 respostas. |
-| 18h20–19h00 | 5–7 | Simular | **Slide 5** (3 cliques): meta vaga, meta boa e o checklist (o quê, quanto, até quando, como medir). **Slide 6** (6 cliques): o orçamento linha a linha; antes de cada linha pergunte a conta (9.825; 5.175; 1.725). A nota final: cada R$ 1.000 a mais de vendas = R$ 345 de lucro; orçamento é competência, fluxo de caixa é data. **Slide 7** (3 cliques): leia os cenários (12.000 / 15.000 / 18.000 e meta 16.000), peça o palpite do lucro e mostre os três lucros (690 / 1.725 / 2.760), depois a meta (2.070; falta vender 1.000) e a leitura. Teste com a turma: pessimista 8.000 mostra prejuízo (abaixo do PE). |
-| 19h00–19h40 | 8–10 | Simular | **Slide 8** (4 cliques): juros simples R$ 2.160; compostos R$ 8.554,57; “juros sobre juros” (185,40 no 2º mês); 3% ao mês = 42,58% ao ano, não 36%. **Slide 9** (5 cliques): parcela 602,77; total 7.233,24 e juros 1.233,24; tarifa + IOF (exemplo) e cai R$ 5.700; CET 58,29% ao ano; nota da Res. CMN 4.881/2020 (compare pelo CET). **Slide 10** (3 cliques): simulador de crédito; mostre parcela, total e CET. Depois mude: juros 0 (o CET vem só dos custos), 1 parcela (CET dispara), tarifa + IOF 6.000 (aviso). |
-| 19h40–20h00 | 11–12 | Decidir | **Slide 11** (0 cliques): Dinâmica 1 “Qual crédito escolher?”, duplas ou trios, folha impressa (frente). Clique **Iniciar** no cronômetro de 12 minutos. No fim, cada grupo diz a escolha e o “mudaríamos de ideia se…”. **Slide 12** (0 cliques): Atividade 1, quiz de 3 questões (botões Questão 1/2/3; errou, aparece a dica e pode tentar de novo; o placar conta só a primeira tentativa). |
-| 20h00–20h15 | 13 | — | **Slide 13** (1 clique): intervalo; o clique mostra a pergunta para levar ao intervalo. |
-| 20h15–21h10 | 14–19 | Simular e Decidir | **Slide 14** (3 cliques): reserva de R$ 3.250 guardando R$ 500 a 0,6%: chega no 7º mês, saldo R$ 3.563,63 (6º mês: 3.045,36); a nota: quem faz a reserva crescer é o depósito. A nota de rodapé (sem clique) traz a regra da poupança e a Selic de 13,75% (BCB, 14/12/2026): **confira a Selic no dia**. **Slide 15** (5 cliques, cerca de 5 min): split payment, um cartão por clique (como funciona; já é certo; em definição), depois a nota do Simples e a nota do caixa. Fala sugerida na seção **Bloco do split payment** abaixo. **Slide 16** (4 cliques, cerca de 5 min): simulador do split com a hipótese de 10%: cai na conta 13.500; capital de giro a mais 1.750 (1.500 × 35 ÷ 30); some o boleto de 1.500 do dia 20; a falta de 3.250 vai para 5.000. Depois mude o prazo para 30 (+250), 35 (nada muda) e 60 (alívio de 1.250). **Slide 17** (4 cliques): expositor; margem extra 690, sobra −62,77 com o empréstimo, retorno 13,4 meses; depois a nota do comodato. Use os botões Pessimista/Base/Otimista e a forma de pagar (loja: −60 e juros embutidos de 1,96% ao mês; à vista: juntar 9 meses, retorno 10 meses). **Slide 18** (3 cliques): as 4 decisões, os 3 indicadores e o campo “Eu mudaria de ideia se…”. Cada aluno escolhe no celular; peça 2 justificativas diferentes. **Slide 19** (0 cliques): Atividade 2, quiz de 4 questões (a 4ª é a do split payment). |
-| 21h10–21h35 | 20–21 | Decidir | **Slide 20** (0 cliques): Dinâmica 2 “Três cenários, um plano”, folha impressa (verso), cronômetro de 15 minutos. Com 2 grupos, todos fazem também o cenário base. Cada grupo apresenta em 1 minuto. **Slide 21** (0 cliques): plano de ação individual no celular (meta, 3 ações, indicador, dia da revisão). **Ver como vai sair impresso** mostra o caderno. Se faltar tempo, o plano pode ser terminado em casa (fica no aparelho). |
-| 21h35–21h45 | 22 | Monitorar | **Slide 22** (4 cliques): realizado de fevereiro 14.200 → 1.449; desvio −276 (= 800 × 0,345); pergunta “o que a Dona Rita faz na semana seguinte?” (espere respostas: olhar o fluxo, cobrar, rever compras); a rotina (toda segunda o fluxo; todo fim de mês DRE, PE e indicadores). |
-| 21h45–22h00 | 23–25 | Monitorar | **Slide 23** (0 cliques): avaliação final, 4 questões. **Slide 24** (0 cliques): 13 flashcards dos cinco encontros (o 12º é o do split payment); toque no cartão para virar, **Cartão ▶** para o próximo. Se o tempo apertar, passe 4 ou 5 cartões e diga que todos ficam na versão de estudo. **Slide 25** (4 cliques): mostre os botões **Imprimir ou salvar PDF do meu caderno** e **Baixar a planilha do caderno (.xlsx)**; os 4 passos do DSDM um a um. Encerramento do curso. |
+| 18h00–18h20 | 1–6 | Abertura e A5·1 · Diagnosticar | 1 capa · 2 agenda · 3 QR de acesso (só professor) · 4 DSDM (4 cliques) · 5 abertura do bloco · 6 **dezembro foi bom; e fevereiro?** (lucro 3.450, PE 10.000, falta de capital de giro 3.250, menor saldo 685; o pró-labore de janeiro leva o dia 25 a −815; pergunte o que ela precisa decidir antes de fevereiro). |
+| 18h20–19h00 | 7–10 | A5·1 · Simular | 7 meta vaga × meta boa (o quê, quanto, até quando, como medir) · 8 **orçamento de fevereiro** linha a linha (pergunte cada conta: 9.825; 5.175; 1.725) · 9 simulador de cenários (12.000 → 690; 15.000 → 1.725; 18.000 → 2.760; meta 16.000 → 2.070; teste 9.000 no pessimista: prejuízo) · 10 frase. |
+| 19h00–20h00 | 11–18 | A5·2 · Juros e crédito | 12 juros simples × compostos (2.160 × 8.554,57; 3% ao mês = 42,58% ao ano) · 13 parcela, juros e CET (602,77; 7.233,24; CET 58,29%) · 14 simulador de crédito (teste 0% de juros com tarifa e 1 parcela) · 15 **Dinâmica 1 · Qual crédito escolher?**, 12 min (folha, frente; ofertas e cronômetro no slide; só professor) · 16 **QR da Atividade A5·1 `a5cred`** (3 questões) · 17 correção (inclui o cheque especial da dinâmica: R$ 9.521,25) · 18 frase. |
+| 20h00–20h15 | 19 | Intervalo | Cronômetro de 15 min (só professor). Pergunta para levar: vale a pena pegar dinheiro emprestado para crescer? |
+| 20h15–21h10 | 20–28 | A5·3 · Reserva, split e expositor | 21 simulador da **reserva** (R$ 500 a 0,6%: 7º mês, R$ 3.563,63) · 22 **split payment** (5 cliques; fala abaixo) · 23 simulador do split (fala abaixo) · 24 **QR da Atividade A5·2 `a5giro`** (4 questões: orçamento, desvio, reserva, split) · 25 correção · 26 simulador do **expositor** (pessimista, base, otimista; forma de pagar) · 27 **QR da Atividade A5·3 `a5dec`**: compro ou não o expositor (decisão + indicador + “eu mudaria de ideia se…”) · 28 o que cada escolha faz (não há resposta única). |
+| 21h10–21h35 | 29–30 | A5·3 · Decidir | 29 **Dinâmica 2 · Três cenários, um plano**, 15 min (folha, verso; cronômetro no slide; com 2 grupos, todos fazem também o cenário base; só professor) · 30 **QR da Atividade A5·4 `a5plano`**: cada aluno escreve o **seu** plano de ação (meta, até 3 ações, indicador). O plano não aparece no telão. |
+| 21h35–22h00 | 31–36 | A5·4 · Monitorar e encerrar | 32 previsto × realizado (14.200 → 1.449; desvio −276 = 800 × 0,345; pergunte o que ela faz na semana seguinte) · 33 **QR da Atividade A5·5 `a5aval`** (avaliação final, 4 questões) · 34 flashcards dos cinco encontros (13 cartas; se o tempo apertar, passe 4 ou 5) · 35 **Meu caderno**: mostre os dois botões (PDF do caderno e planilha .xlsx) e os quatro passos do DSDM · 36 fim do curso. |
 
-**De onde saiu o tempo do split payment (cerca de 12 minutos):** o bloco depois do intervalo ganhou 10 minutos (20h15–21h10); a Dinâmica 2 e o plano passaram de 30 para 25 minutos (o cronômetro continua de 15) e o fechamento de 20 para 15 minutos (flashcards mais rápidos). A questão 4 da Atividade 2 leva cerca de 2 minutos.
+## Atividades da Aula 5 (QR na tela, nota corrigida no servidor, parcial anônimo no Painel)
+| Slide | Id | O que pede | Gabarito |
+|---|---|---|---|
+| 16 | a5cred | 3 questões: juros compostos, CET, “sem juros” | R$ 8.554,57 · o CET · juros embutidos de cerca de 2% ao mês (1,96%) |
+| 24 | a5giro | 4 questões: lucro previsto, desvio, reserva, split | R$ 1.725 · R$ 276 · no 7º mês · o imposto sai na hora e some a folga de R$ 1.750 |
+| 27 | a5dec | decisão + indicador + frase (1 ponto) | Sem resposta única. Ganha o ponto quem acompanha a sobra de caixa ou as vendas de geladas; o total de juros, sozinho, não diz se o investimento se paga. A frase livre não vai ao telão. |
+| 30 | a5plano | meta (o quê, quanto, até quando, como medir), 1 a 3 ações, indicador e dia da revisão (1 ponto ao enviar completo) | Não há gabarito. O plano vai para a aba PLANO_ACAO da planilha e para o caderno do aluno. **Não há painel parcial** desta atividade (texto livre não vai ao telão). |
+| 33 | a5aval | 4 questões de revisão | R$ 345 · aperta o caixa, precisa de reserva ou prazo maior · a meta com o quê, quanto, até quando e como medir · 0,5% ao mês + TR |
 
-## Bloco do split payment (slides 15 e 16): fala do professor
-**Antes do 1º clique do slide 15:** “Em 2027 a CBS passa a valer e, com a reforma, vem um jeito novo de pagar o imposto: o *split payment*. Quem já ouviu falar?”
+## Bloco do split payment (slides 22 e 23): fala do professor
+**Antes do 1º clique do slide 22:** “Em 2027 a CBS passa a valer e, com a reforma, vem um jeito novo de pagar o imposto: o *split payment*. Quem já ouviu falar?”
 
 - **Clique 1 · Como funciona:** “Hoje você vende, recebe o valor inteiro e paga o imposto depois. Com o split, quem faz o dinheiro chegar até você (o banco, a maquininha, o Pix) separa o IBS e a CBS no momento do pagamento e manda direto ao governo. Na sua conta cai o valor líquido.”
 - **Clique 2 · Já é certo:** “Está na lei (Lei Complementar 214/2025) e vai entrar aos poucos, em pelo menos duas etapas (Resolução CGIBS nº 6/2026). A 1ª etapa prevista no manual preliminar do Comitê Gestor (junho de 2026) é só entre empresas, por Pix, boleto e transferência, e de uso opcional.”
@@ -35,11 +34,11 @@ Apresentação: `aula-05.html` (16:9, 1280×720). Última aula do curso. Setas o
 - **Clique 4 · Simples Nacional:** “Quem fica no Simples ‘puro’ continua pagando IBS e CBS dentro do DAS. Quem optar pelo regime regular de IBS e CBS (o híbrido), por exemplo para dar crédito do imposto a clientes que são empresas, segue as regras gerais, com o split. A próxima janela para essa opção é março de 2027, para valer no 2º semestre. É decisão para tomar com o contador, com números.”
 - **Clique 5 · No caixa:** “Este é o ponto da aula. Lembram da Aula 04? O DAS de dezembro, R$ 965, só foi pago em 20/01. Até lá, esse dinheiro ajudou a pagar fornecedor: é capital de giro emprestado sem perceber. Com o split, essa folga some.”
 
-**Slide 16 (simulador):** antes de clicar, pergunte: “Se a Dona Rita estivesse no regime regular e 10% de cada venda ficasse retido, quanto cai na conta num mês de R$ 15.000? O imposto aumentou?”
+**Slide 23 (simulador):** antes de clicar, pergunte: “Se a Dona Rita estivesse no regime regular e 10% de cada venda ficasse retido, quanto cai na conta num mês de R$ 15.000? O imposto aumentou?”
 - **Clique 1:** cai R$ 13.500; R$ 1.500 saem na hora. O imposto **não** aumentou: é o mesmo R$ 1.500, só que sai antes.
 - **Clique 2:** capital de giro a mais R$ 1.750. “Com vendas o mês todo, a venda média é no dia 15; o imposto vencia no dia 20 do mês seguinte: 35 dias de folga. 1.500 × 35 ÷ 30 = 1.750.”
 - **Clique 3:** o lado bom: some o boleto de R$ 1.500 do dia 20 e a chance de se enrolar com ele (fica só o acerto do mês, se houver).
-- **Clique 4:** a falta de capital de giro da Aula 02 (R$ 3.250) iria para R$ 5.000: a reserva do slide 14 precisa ser maior.
+- **Clique 4:** a falta de capital de giro da Aula 02 (R$ 3.250) iria para R$ 5.000: a reserva do slide 21 precisa ser maior.
 - **Depois, mude o prazo:** 30 dias (cartão de crédito) → +R$ 250; 35 → nada muda na média; 60 dias (fiado no boleto) → **alívio** de R$ 1.250, porque hoje ela paga o imposto 25 dias antes de receber. Imposto retido 0% → nada muda.
 - **Fecho:** “O que fazer desde já: conhecer o próprio prazo médio de recebimento, reforçar a reserva, conversar com o contador antes da janela de março e acompanhar as notícias oficiais (Receita Federal e Comitê Gestor do IBS).”
 
@@ -50,21 +49,20 @@ Apresentação: `aula-05.html` (16:9, 1280×720). Última aula do curso. Setas o
 - *“E em dinheiro vivo?”* O split acontece nos pagamentos eletrônicos; no dinheiro vivo o imposto continua sendo pago na apuração. Não é jeito de pagar menos: o imposto é o mesmo.
 - *“Por que 10%?”* É **hipótese de ensino**. O valor retido de verdade vai depender da alíquota, dos créditos das compras e do procedimento (o padrão ou o simplificado, que usa um percentual fixo). Não diga alíquota real nem data de início.
 
+## Meu caderno (slide 35)
+- **Imprimir ou salvar PDF do meu caderno:** abre uma página com as notas das atividades das cinco aulas (do registro do aluno no curso, se ele entrou com o ID naquele celular), a decisão do expositor, o plano de ação, os simuladores usados naquela aba e o resumo do curso. No celular, “Imprimir” permite salvar em PDF.
+- **Baixar a planilha do caderno (.xlsx):** a planilha `caderno-ges2.xlsx`, com os números do caso e as fórmulas do curso (sem nenhum dado do aluno). Funciona no Excel, no LibreOffice e no Google Planilhas.
+- No telão (modo professor) o caderno sai sem notas: o professor não entra como aluno.
 
 ## Cuidados
 - Taxas reais (Selic, poupança) e as regras do split payment têm fonte em `docs/fontes-oficiais.md`; confira no dia. O split é tema em definição: diga “previsto” e “em definição”, nunca uma data que não esteja na fonte. Juros de 3%, tarifa, IOF de R$ 100, cheque especial de 8% e o expositor são exemplos fictícios. A aula **não** ensina alíquota de IOF nem de imposto de renda.
 - Pró-labore de R$ 1.500: vem do caso. No negócio real, o valor do pró-labore e o INSS são definidos com o contador.
-- O progresso (quizzes, decisões, simuladores e plano) fica só no aparelho do aluno, na chave `ges2-a05-progresso-<id>`, e só com o login da Aula 01. Nada vai para a planilha da turma.
-- “Meu caderno”: a página de impressão junta o que está salvo **naquele aparelho** nas Aulas 02 a 05; a planilha `caderno-ges2.xlsx` tem os números do caso e as fórmulas do curso (sem nenhum dado do aluno). Funciona no Excel, no LibreOffice e no Google Planilhas.
 - Na decisão do expositor, o retorno com o empréstimo é de cerca de **13 meses** (7.233,24 ÷ 540), e não 11: os 11 meses valem para o preço cheio de R$ 6.000 sem juros (loja).
+- As respostas vão para a planilha da turma (aba ATIVIDADES; a decisão do expositor também em SIMULACOES e o plano em PLANO_ACAO). No telão aparece só o total da turma, sem nomes.
 
-## Versão liberada aos alunos (depois da aula)
-Quando `a05` entrar em `aulas-liberadas.json`, quem abre sem `?prof` vê **21 slides**, cada um completo (sem cliques e sem transição). Saem o slide 2 (acesso/QR), o 11 (dinâmica 1), o 13 (intervalo) e o 20 (dinâmica 2). Ficam os quizzes, simuladores (com o do split payment), a decisão, o plano, os flashcards e o caderno.
+## Liberar a Aula 5 para os alunos estudarem (depois da aula)
+`?prof` → **Painel** → em "Liberar para os alunos estudarem", marque **Aula 5 · Planejamento** → confirme. Pelo mesmo link, os alunos passam a ver a Aula 5 (sem QR, sem dinâmicas, sem intervalo; tudo aberto sem clique; simuladores, flashcards e o caderno ficam) e escolhem a aula no seletor. As atividades da Aula 5 também ficam abertas para quem ainda não respondeu. O arquivo `aulas-liberadas.json` não é mais usado.
 
-| Versão de estudo | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Slide da aula | 1 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 14 | 15 | 16 | 17 | 18 | 19 | 21 | 22 | 23 | 24 | 25 |
-
-## Nova versão do site
-- 18/12/2026 (planejada): primeira versão, 23 slides na aula e 19 na versão de estudo (branch `aula-05`).
-- 15/12/2026: bloco do split payment (Reforma Tributária): slides 15 (explicação) e 16 (simulador), questão 4 da Atividade 2 e o flashcard 12. Os slides 15 a 23 antigos viraram 17 a 25. Agora são 25 slides na aula e 21 na versão de estudo (branch `aula-05-split-payment`).
+## Histórico
+- 15/12/2026: bloco do split payment (Reforma Tributária) na página separada `aula-05.html`.
+- 16/12/2026: a Aula 5 passou para o site único (`index.html`), com 5 atividades por QR (inclusive o plano de ação e a avaliação final), o caderno do curso lendo as notas do registro do aluno e o encerramento do curso no fim.

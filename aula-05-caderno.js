@@ -422,17 +422,29 @@
   // dados = {logado, data, a02, a03, a04 (objetos salvos ou null), a05: {quizzes:[{titulo,total,primeira,respondidas}], dec:{escolha,ind,mudaria,fb}, plano:{...}, sims:[[rótulo, texto]]}, flash:[[frente, verso]]}
   function montarHTML(d) {
     var h = '<div class="cad-folha"><header class="cad-top"><img src="logo-lotus.png" alt="Instituto Lótus"><div><h1>Meu caderno · GES2</h1>' +
-      '<p>Gestão Financeira para Pequenos Negócios · Aulas 02 a 05 · gerado em ' + esc(d.data) + ' com o que está salvo neste aparelho</p></div></header>' +
+      '<p>Gestão Financeira para Pequenos Negócios · ' + (Array.isArray(d.atividades) ? 'Aulas 1 a 5 · gerado em ' + esc(d.data) : 'Aulas 02 a 05 · gerado em ' + esc(d.data) + ' com o que está salvo neste aparelho') + '</p></div></header>' +
       '<p class="cad-nome">Nome: ______________________________________________ &nbsp; Turma: ____________</p>';
-    if (!d.logado) h += '<p class="cad-aviso">Sem login da Aula 01 neste aparelho: aparece só o que você fez nesta aba, na Aula 05.</p>';
-    h += blocoAula('Aula 02 · Fluxo de caixa', d.a02, aula02);
-    h += blocoAula('Aula 03 · Custos e preços', d.a03, generica);
-    h += blocoAula('Aula 04 · Saúde financeira', d.a04, generica);
+    if (Array.isArray(d.atividades)) {
+      // site único (desde 16/12/2026): notas das atividades vêm do registro do aluno no servidor
+      if (!d.logado) h += '<p class="cad-aviso">Você não entrou com o seu ID neste aparelho: aparecem só os simuladores que você usou nesta aba.</p>';
+      var porAula = {};
+      d.atividades.forEach(function (x) { (porAula[x.aula] = porAula[x.aula] || []).push(x); });
+      var aulas = Object.keys(porAula).map(Number).sort(function (x, y) { return x - y; });
+      h += '<section class="cad-sec"><h2>Minhas atividades no curso</h2>' + (aulas.length ? '<ul>' + aulas.map(function (n) {
+        return '<li><b>Aula ' + n + ':</b> ' + porAula[n].map(function (x) { return esc(x.titulo) + ' (' + esc(x.nota) + ' de ' + esc(x.total) + ')'; }).join(' · ') + '</li>';
+      }).join('') + '</ul>' : '<p class="cad-vazio">Nenhuma atividade enviada encontrada.</p>') + '</section>';
+    } else {
+      if (!d.logado) h += '<p class="cad-aviso">Sem login da Aula 01 neste aparelho: aparece só o que você fez nesta aba, na Aula 05.</p>';
+      h += blocoAula('Aula 02 · Fluxo de caixa', d.a02, aula02);
+      h += blocoAula('Aula 03 · Custos e preços', d.a03, generica);
+      h += blocoAula('Aula 04 · Saúde financeira', d.a04, generica);
+    }
     var a = d.a05 || {}, l = [];
     (a.quizzes || []).forEach(function (q) { if (q.respondidas) l.push('<li>' + esc(q.titulo) + ': <b>' + q.primeira + ' de ' + q.total + '</b> certas de primeira' + (q.respondidas < q.total ? ' (' + q.respondidas + (q.respondidas === 1 ? ' respondida)' : ' respondidas)') : '') + '</li>'); });
     if (a.dec && a.dec.escolha) l.push('<li>Decisão do expositor: <b>' + esc(a.dec.escolha) + '</b>' + (a.dec.ind ? ' · indicador: ' + esc(a.dec.ind) : '') + (a.dec.mudaria ? ' · eu mudaria de ideia se ' + esc(a.dec.mudaria) : '') + '</li>');
     (a.sims || []).forEach(function (s) { l.push('<li>' + esc(s[0]) + ': ' + esc(s[1]) + '</li>'); });
-    h += '<section class="cad-sec"><h2>Aula 05 · Planejamento</h2>' + (l.length ? '<ul>' + l.join('') + '</ul>' : '<p class="cad-vazio">Nenhuma atividade respondida ainda.</p>') + '</section>';
+    var novo = Array.isArray(d.atividades);
+    h += '<section class="cad-sec"><h2>' + (novo ? 'Aula 5 · minha decisão e os meus simuladores' : 'Aula 05 · Planejamento') + '</h2>' + (l.length ? '<ul>' + l.join('') + '</ul>' : '<p class="cad-vazio">' + (novo ? 'Nenhuma decisão ou simulador nesta aba.' : 'Nenhuma atividade respondida ainda.') + '</p>') + '</section>';
     var p = a.plano || {};
     function c(x) { return x && String(x).trim() ? esc(x) : '<span class="cad-linha"></span>'; }
     h += '<section class="cad-sec cad-plano"><h2>Meu plano de ação</h2><table><tr><th>Meta: o quê</th><td>' + c(p.oque) + '</td></tr><tr><th>Quanto</th><td>' + c(p.quanto) + '</td></tr>' +
@@ -440,8 +452,8 @@
       '<table><tr><th>Ação</th><th>O quê</th><th>Quando</th><th>Quanto custa</th></tr>' + [1, 2, 3].map(function (k) { return '<tr><td>' + k + '</td><td>' + c(p['a' + k]) + '</td><td>' + c(p['q' + k]) + '</td><td>' + c(p['c' + k]) + '</td></tr>'; }).join('') + '</table>' +
       '<table><tr><th>Indicador para acompanhar</th><td>' + c(p.ind) + '</td></tr><tr><th>Dia da revisão</th><td>' + c(p.rev) + '</td></tr></table></section>';
     h += '<section class="cad-sec"><h2>Resumo do curso</h2><table class="cad-flash">' + (d.flash || []).map(function (f) { return '<tr><th>' + esc(f[0]) + '</th><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</table></section>';
-    h += '<p class="cad-rod">Comércio Nova Olinda é uma empresa fictícia; os números do caso são de ensino. Este caderno foi montado neste aparelho e nada foi enviado pela internet. ' +
-      'Planilha com as fórmulas do curso: botão "Baixar a planilha do caderno" no último slide da Aula 05.</p></div>';
+    h += '<p class="cad-rod">Comércio Nova Olinda é uma empresa fictícia; os números do caso são de ensino. Este caderno foi montado neste aparelho' + (Array.isArray(d.atividades) ? ', com as suas respostas guardadas no curso. ' : ' e nada foi enviado pela internet. ') +
+      'Planilha com as fórmulas do curso: botão "Baixar a planilha do caderno" ' + (Array.isArray(d.atividades) ? 'no slide "Meu caderno" da Aula 5' : 'no último slide da Aula 05') + '.</p></div>';
     return h;
   }
 

@@ -86,6 +86,7 @@ Os testes de navegador estão em `testes/e2e-aula01.js`, `e2e-aula02.js`, `e2e-a
 
 ## 9. Situação em 16/12/2026
 
-- Aulas 1, 2, 3 e 4 estão no site único. As Aulas 1 e 2 já estão liberadas aos alunos.
-- A Aula 5 está sendo levada para o site único (inclui o split payment).
+- As 5 aulas estão no site único (`index.html`). As Aulas 1 e 2 já estão liberadas aos alunos; as Aulas 3, 4 e 5 o professor libera pelo Painel depois de cada encontro.
+- A Aula 5 (18/12) fecha o curso: inclui o split payment (slides 22 e 23), 5 atividades por QR (a5cred, a5giro, a5dec, a5plano e a avaliação final a5aval) e o slide "Meu caderno" (35), que gera o PDF do caderno do aluno, com as notas das cinco aulas e o plano de ação, e a planilha `caderno-ges2.xlsx`. O plano de ação vai para a aba PLANO_ACAO e não tem painel no telão.
+- O backend está na versão v5 (mesmo endereço de sempre). Roteiro de cada aula: `docs/roteiro-aula0N.md`.
 - As folhas de impressão, com os gabaritos do professor, ficam no computador do Luciano (`Documentos\GES2-impressao`). As folhas dos alunos que já estão no site ficam em `assets/atividades-aula/`.

@@ -18,7 +18,7 @@
 var TZ = 'America/Manaus';
 var AULAS_EXISTENTES = [1, 2, 3, 4, 5];
 var TURMA = 'GES2';
-var VERSAO_BACKEND = 'v4';
+var VERSAO_BACKEND = 'v5';
 var SESSAO_HORAS = 14;          // sessão do aluno: cobre uma noite de aula
 var SESSAO_PROF_HORAS = 14;
 var MAX_TENTATIVAS = 5;          // código errado: depois de 5, espera 10 minutos
@@ -80,7 +80,13 @@ var ATIVIDADES = {
   a4luc:    { aula: 4, titulo: 'A4·2 DRE, caixa e ponto de equilíbrio', total: 3 },
   a4ind:    { aula: 4, titulo: 'A4·3 Indicadores', total: 3 },
   a4dec:    { aula: 4, titulo: 'A4·4 Mercadinho a prazo: decisão', total: 2 },
-  a4aval:   { aula: 4, titulo: 'A4·5 Avaliação final', total: 4 }
+  a4aval:   { aula: 4, titulo: 'A4·5 Avaliação final', total: 4 },
+  // Aula 05 · Planejamento (acrescentadas em 16/12/2026)
+  a5cred:   { aula: 5, titulo: 'A5·1 Juros e crédito', total: 3 },
+  a5giro:   { aula: 5, titulo: 'A5·2 Orçamento, reserva e split payment', total: 4 },
+  a5dec:    { aula: 5, titulo: 'A5·3 Expositor: decisão', total: 1 },
+  a5plano:  { aula: 5, titulo: 'A5·4 Meu plano de ação', total: 1 },
+  a5aval:   { aula: 5, titulo: 'A5·5 Avaliação final', total: 4 }
 };
 
 // ---------------------------------------------------------------------
@@ -187,6 +193,14 @@ var A4_DRE = [
   ['Estoque em 31/12', 9115, 'f']];
 var A4_MC = 6900, A4_LUCRO = 3450;
 var A4_DEC_ACOES = ['prazo', 'vista', 'limite'], A4_DEC_IND = ['menor', 'total', 'atraso'];
+// Aula 05: gabaritos (iguais aos do site)
+var A5_QUIZ = {
+  a5cred: { certas: [1, 2, 0], nopc: [3, 3, 3] },
+  a5giro: { certas: [2, 1, 0, 2], nopc: [3, 3, 3, 3] },
+  a5aval: { certas: [1, 2, 0, 1], nopc: [3, 3, 3, 3] }
+};
+var A5_ESC = ['emp', 'loja', 'vista', 'comodato'], A5_IND = ['sobra', 'geladas', 'juros'];
+var A5_PLANO = ['oque', 'quanto', 'ate', 'medir', 'ind', 'rev', 'a1', 'q1', 'c1', 'a2', 'q2', 'c2', 'a3', 'q3', 'c3'];
 var A2_LIVRO = [
   ['01/02 Serviços à vista (Pix e dinheiro)', 1450, 'e'], ['01/02 Peças à vista na Moto Peças', 980, 's'],
   ['02/02 Aluguel da oficina', 1100, 's'], ['02/02 Motos da Pousada Rio Abacaxis (paga em 20/02)', 750, 'n'],
@@ -573,6 +587,28 @@ var CORRIGIR = {
       dominio: { aba: 'CUSTOS', linhas: [{ dados: JSON.stringify({ mes: 'dezembro', classificacao: cls, variaveis: tv, fixas: tf }) }] },
       resultado: { acertos: nota, variaveisCerto: okV, fixasCerto: okF } };
   },
+  a5cred: function (d) { return corrigirQuiz('a5cred', d); },
+  a5giro: function (d) { return corrigirQuiz('a5giro', d); },
+  a5aval: function (d) { return corrigirQuiz('a5aval', d); },
+  a5dec: function (d) {
+    if (!d || A5_ESC.indexOf(d.esc) < 0 || A5_IND.indexOf(d.ind) < 0) return { erro: 'Escolha uma decisão e um indicador.' };
+    var mud = limpar(d.mud, 300);
+    if (mud.length < 5) return { erro: 'Complete a frase: eu mudaria de ideia se…' };
+    var nota = d.ind !== 'juros' ? 1 : 0;
+    return { nota: nota, dados: { esc: d.esc, ind: d.ind, mud: mud }, respostas: { esc: d.esc, ind: d.ind },
+      dominio: { aba: 'SIMULACOES', linhas: [{ simulador: 'expositor_decisao', parametros: JSON.stringify({ decisao: d.esc, indicador: d.ind }), resultado: JSON.stringify({ mudaria_se: mud }) }] },
+      resultado: { acertos: nota } };
+  },
+  a5plano: function (d) {
+    var p = {};
+    A5_PLANO.forEach(function (k) { p[k] = limpar(d && d[k], k.charAt(0) === 'c' && k.length === 2 ? 40 : 120); });
+    if (['oque', 'quanto', 'ate', 'medir'].some(function (k) { return p[k].length < 2; })) return { erro: 'Complete a meta: o quê, quanto, até quando e como medir.' };
+    if (p.a1.length < 3) return { erro: 'Escreva pelo menos a ação 1.' };
+    if (p.ind.length < 3) return { erro: 'Escreva o indicador que você vai acompanhar.' };
+    var meta = 'Meta: ' + p.oque + ' · ' + p.quanto + ' · até ' + p.ate + ' · medir: ' + p.medir + (p.rev ? ' · revisão: ' + p.rev : ''), lin = [];
+    [1, 2, 3].forEach(function (k) { if (p['a' + k]) lin.push({ acao: p['a' + k], prazo: p['q' + k], indicador: p.ind, observacao: (meta + (p['c' + k] ? ' · custo: ' + p['c' + k] : '')).slice(0, 300) }); });
+    return { nota: 1, dados: p, respostas: { acoes: String(lin.length) }, dominio: { aba: 'PLANO_ACAO', linhas: lin }, resultado: { acoes: lin.length } };
+  },
   a4luc: function (d) { return corrigirQuiz('a4luc', d); },
   a4ind: function (d) { return corrigirQuiz('a4ind', d); },
   a4aval: function (d) { return corrigirQuiz('a4aval', d); },
@@ -612,7 +648,7 @@ var CORRIGIR = {
 };
 // questionário de múltipla escolha: vale a primeira resposta de cada questão
 function corrigirQuiz(id, d) {
-  var g = A2_QUIZ[id] || A3_QUIZ[id] || A4_QUIZ[id], r = (d && d.r) || {}, nota = 0, resp = {};
+  var g = A2_QUIZ[id] || A3_QUIZ[id] || A4_QUIZ[id] || A5_QUIZ[id], r = (d && d.r) || {}, nota = 0, resp = {};
   for (var i = 0; i < g.certas.length; i++) {
     var v = r['q' + i];
     if (!(typeof v === 'number' && v >= 0 && v < g.nopc[i] && Math.floor(v) === v)) return { erro: 'Responda as ' + g.certas.length + ' questões.' };

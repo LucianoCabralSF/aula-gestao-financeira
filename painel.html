@@ -55,7 +55,7 @@ td.c{text-align:center;white-space:nowrap}
 (function(){
 var AULA={chave:'ges2-gfpn',api:'https://script.google.com/macros/s/AKfycbyIG7pbnjZRRa4yJ0v_s0EVjXezybIA_Mj-igYX0N1VTZmWG_79ygvlBfInywWefJG1SQ/exec'};
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))AULA.api=location.origin+'/api';
-var NOMES={a1diag:'Diagnóstico',a1class:'PF ou PJ',a1ret:'Retirada',a1mov:'Livro-caixa',a1contas:'Agenda de contas',a1comp:'Compromisso',a1aval:'Avaliação',a2mexe:'A2 Mexe no caixa?',a2maq:'A2 Três datas',a2ciclo:'A2 Ciclo e NCG',a2livro:'A2 Livro caixa',a2dec:'A2 Decisão',a2aval:'A2 Avaliação',a3class:'A3 Custos classificados',a3cmv:'A3 CMV e margem',a3preco:'A3 Preço e promoção',a3aval:'A3 Avaliação',a4dre:'A4 DRE',a4luc:'A4 DRE, caixa e PE',a4ind:'A4 Indicadores',a4dec:'A4 Decisão',a4aval:'A4 Avaliação'};
+var NOMES={a1diag:'Diagnóstico',a1class:'PF ou PJ',a1ret:'Retirada',a1mov:'Livro-caixa',a1contas:'Agenda de contas',a1comp:'Compromisso',a1aval:'Avaliação',a2mexe:'A2 Mexe no caixa?',a2maq:'A2 Três datas',a2ciclo:'A2 Ciclo e NCG',a2livro:'A2 Livro caixa',a2dec:'A2 Decisão',a2aval:'A2 Avaliação',a3class:'A3 Custos classificados',a3cmv:'A3 CMV e margem',a3preco:'A3 Preço e promoção',a3aval:'A3 Avaliação',a4dre:'A4 DRE',a4luc:'A4 DRE, caixa e PE',a4ind:'A4 Indicadores',a4dec:'A4 Decisão',a4aval:'A4 Avaliação',a5cred:'A5 Juros e crédito',a5giro:'A5 Orçamento e reserva',a5dec:'A5 Decisão',a5plano:'A5 Plano de ação',a5aval:'A5 Avaliação'};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function api(d){return fetch(AULA.api,{method:'POST',body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
@@ -70,7 +70,7 @@ function carregar(){$('msg').textContent='Carregando…';
   api({acao:'prof_painel',token:tok.token}).then(function(j){
     if(j.semSessao||!j.ok){pedirSenha(j.erro||'Entre de novo.');return}
     $('conteudo').hidden=false;$('atualizar').hidden=$('sair').hidden=false;$('msg').textContent='Atualizado às '+esc(j.geradoEm)+'.';
-    var atv=j.atividades.filter(function(a){return +a.aula>=1&&+a.aula<=4});
+    var atv=j.atividades.filter(function(a){return +a.aula>=1&&+a.aula<=5});
     $('cab').innerHTML='<tr><th>Aluno</th><th>ID</th><th>Último acesso</th>'+atv.map(function(a){return '<th>'+esc(NOMES[a.id]||a.id)+'</th>'}).join('')+'</tr>';
     var conc={};atv.forEach(function(a){conc[a.id]=0});
     $('corpo').innerHTML=j.alunos.map(function(al){return '<tr><td>'+esc(al.nome)+(al.situacao&&al.situacao!=='ativo'?' <small>('+esc(al.situacao)+')</small>':'')+'</td><td class="mono">'+esc(al.id)+'</td><td>'+esc(al.ultimo||al.criado)+'</td>'+
