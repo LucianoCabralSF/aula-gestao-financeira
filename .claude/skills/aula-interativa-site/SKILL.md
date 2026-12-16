@@ -106,4 +106,5 @@ Use a do **Instituto Lótus**, que não é a DEL: azul #4A609D, dourado #D4C236,
   - feedback com classe `hint` fica pequeno demais no telão;
   - números longos com `white-space:nowrap`;
   - caixa de vídeo dentro de flex precisa de `width`.
+- Slide `html` com cronômetro: `timerLinha(15)` dentro do `DECK` quebra a página inteira ("timerLinha is not defined", tudo fica em "Carregando…"), porque o `DECK` é montado antes de o motor definir as funções. Escreva o HTML do `.timer` direto na string (copie de um slide que já tem cronômetro).
 - **Teste e publicação:** siga a skill `aula-interativa-testar-publicar`. Todo slide precisa caber em 24px a 1366x768 com tudo revelado, e o console precisa ficar limpo (só o 404 do favicon é aceitável).
