@@ -168,6 +168,19 @@ body.estudo .fc-a{transition:none}
   .hl.rev:not(.vis){display:inline}.doc .tag.rev:not(.vis){display:none}
   .doc{transform:none!important}.big-q{font-size:1.5em}.tm{font-size:2.4em}.logo-capa{height:64px}
   .fc-q{font-size:1.2em}
+  /* celular: barra do topo compacta (o aviso de login vira uma linha pequena) */
+  .bar{gap:6px;padding:4px 8px}.bar img{height:24px}
+  .bar .tit{font-size:13px;white-space:nowrap}
+  .bar #quem{order:9;flex:1 1 100%!important;max-width:none!important;font:600 11px/1.25 var(--body);white-space:normal}
+  .bar .modo{font-size:12px;padding:2px 8px}
+  .bar button,.bar .btn{font-size:13px;min-height:30px;padding:3px 10px}
+  /* celular: tabelas não quebram números nem datas; se não couber, rolam de lado */
+  .stage table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:12.5px}
+  .stage table,.stage table *{font-family:var(--body)!important;letter-spacing:0!important;font-variant-numeric:tabular-nums}
+  .stage th,.stage td{padding:4px 3px;overflow-wrap:normal;word-break:normal;min-width:0!important;width:auto!important}
+  .stage th,.stage td{white-space:normal}
+  .stage th{font-size:11px!important;letter-spacing:0!important;overflow-wrap:anywhere}
+  .stage td:first-child{padding-left:2px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -465,6 +478,7 @@ body.estudo .fc-a{transition:none}
 <!-- 39 Dilema 1 -->
 <section class="slide" id="s-dil1"><div class="stage"><div class="split top"><div class="col"><span class="chip-t dil">Dilema 1 de 4 · hoje é 10/02</span><h2>Desconto para pagar antes</h2>
   <p>A Moto Peças dá <b>6% de desconto</b> se ele pagar <b>hoje</b> o boleto de <b>R$ 1.200</b> que vence em 18/02: paga <b>R$ 1.128</b>.</p>
+  <p class="nota">Hoje ele tem <b>R$ 2.030</b> em caixa, e a regra dele é <b>nunca ficar com menos de R$ 1.000</b>. <b>A pergunta:</b> vale pagar 8 dias antes para ganhar R$ 72? Ou o caixa fica baixo demais? Escolham A, B ou C.</p>
   <div class="c rev"><p><b>A</b> · Paga hoje e economiza R$ 72.</p></div>
   <div class="c rev"><p><b>B</b> · Paga no dia 18, sem desconto.</p></div>
   <div class="c rev"><p><b>C</b> · Tenta pagar no dia 13, com o desconto.</p></div></div>
