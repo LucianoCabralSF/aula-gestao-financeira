@@ -75,7 +75,7 @@ Como começar:
 node testes/servidor-local.mjs 8790     # imita o backend; senha de teste Teste-Prof-123, código da turma LOTUS7 (só no computador)
 node testes/teste-backend.mjs           # backend
 ```
-Os testes de navegador estão em `testes/e2e-aula01.js`, `e2e-aula02.js`, `e2e-aula03.js` etc. Eles rodam pelo Playwright com o servidor local ligado. Confira também no telão (1280×720 e 1024×600) e no celular (375 px de largura, sem rolagem para o lado).
+Os testes de navegador estão em `testes/e2e-aula01.js`, `e2e-aula02.js`, `e2e-aula03.js`, `e2e-aula04.js` etc. Eles rodam pelo Playwright com o servidor local ligado. A pasta `testes/antigos/` guarda testes das páginas separadas de antes do site único: não rodam mais. Confira também no telão (1280×720 e 1024×600) e no celular (375 px de largura, sem rolagem para o lado).
 
 ## 8. Regras que não mudam
 
@@ -86,6 +86,6 @@ Os testes de navegador estão em `testes/e2e-aula01.js`, `e2e-aula02.js`, `e2e-a
 
 ## 9. Situação em 16/12/2026
 
-- Aulas 1, 2 e 3 estão no site único. As Aulas 1 e 2 já estão liberadas aos alunos.
-- Aulas 4 e 5 estão sendo levadas para o site único (a Aula 5 inclui o split payment).
+- Aulas 1, 2, 3 e 4 estão no site único. As Aulas 1 e 2 já estão liberadas aos alunos.
+- A Aula 5 está sendo levada para o site único (inclui o split payment).
 - As folhas de impressão, com os gabaritos do professor, ficam no computador do Luciano (`Documentos\GES2-impressao`). As folhas dos alunos que já estão no site ficam em `assets/atividades-aula/`.
