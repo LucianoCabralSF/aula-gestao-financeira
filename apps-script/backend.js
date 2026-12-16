@@ -18,7 +18,7 @@
 var TZ = 'America/Manaus';
 var AULAS_EXISTENTES = [1, 2, 3, 4, 5];
 var TURMA = 'GES2';
-var VERSAO_BACKEND = 'v5';
+var VERSAO_BACKEND = 'v6';
 var SESSAO_HORAS = 14;          // sessão do aluno: cobre uma noite de aula
 var SESSAO_PROF_HORAS = 14;
 var MAX_TENTATIVAS = 5;          // código errado: depois de 5, espera 10 minutos
@@ -48,6 +48,8 @@ var ABAS = {
   INDICADORES: BASE_REG.concat(['dados']),
   SIMULACOES: BASE_REG.concat(['simulador', 'parametros', 'resultado']),
   PLANO_ACAO: BASE_REG.concat(['acao', 'prazo', 'indicador', 'observacao']),
+  // v6 (16/12/2026): preços da atividade em folha Bazar Estrela (a3ficha)
+  PRECOS: BASE_REG.concat(['item', 'custo_informado', 'preco_informado', 'custo_correto', 'preco_correto', 'acertou', 'observacao']),
   EXPORTACOES: BASE_REG.concat(['tipo', 'arquivo', 'dados']),
   LOG: ['data_hora', 'tipo', 'aluno_id', 'acao', 'detalhe', 'req_id']
 };
@@ -75,6 +77,8 @@ var ATIVIDADES = {
   a3cmv:    { aula: 3, titulo: 'A3·2 CMV e margem', total: 3 },
   a3preco:  { aula: 3, titulo: 'A3·3 Markup, preço e promoção', total: 3 },
   a3aval:   { aula: 3, titulo: 'A3·4 Avaliação final', total: 4 },
+  // v6 (16/12/2026): atividade em folha do Bazar Estrela, no lugar da a3preco (que continua aqui)
+  a3ficha:  { aula: 3, titulo: 'A3·3 Bazar Estrela: preços de Natal', total: 12 },
   // Aula 04 · Saúde financeira (acrescentadas em 16/12/2026)
   a4dre:    { aula: 4, titulo: 'A4·1 A DRE de dezembro', total: 15 },
   a4luc:    { aula: 4, titulo: 'A4·2 DRE, caixa e ponto de equilíbrio', total: 3 },
@@ -158,6 +162,7 @@ var A2_QUIZ = {
 };
 // livro caixa da Oficina Duas Rodas (01 a 10/02): e = entrada, s = saída, r = retirada do dono, n = não mexe no caixa
 // Aula 03: gabaritos (iguais aos do site)
+var A3_FICHA = [['A', 15, 30, 'caneca personalizada'], ['B', 18, 36, 'kit de sabonetes'], ['C', 24, 48, 'panetone trufado'], ['D', 75, 150, 'cesta de Natal']];
 var A3_QUIZ = {
   a3cmv:  { certas: [1, 2, 0], nopc: [3, 3, 3] },
   a3preco:{ certas: [2, 0, 1], nopc: [3, 3, 3] },
@@ -568,6 +573,36 @@ var CORRIGIR = {
       resultado: { acertos: nota, saldoCerto: okS, menorCerto: okM } };
   },
   a3cmv: function (d) { return corrigirQuiz('a3cmv', d); },
+  // Bazar Estrela: cartão 4%, imposto 6%, fixas 20%, lucro 20% → divisor 0,50. 12 pontos, tolerância ±0,05.
+  a3ficha: function (d) {
+    d = d || {};
+    var c = d.c || {}, p = d.p || {}, nota = 0, resp = {}, lin = [], cc = {}, pp = {};
+    function lido(v) { if (v === '' || v === null || v === undefined) return NaN; var n = Number(v); return isFinite(n) && Math.abs(n) <= 1e6 ? n : NaN; }
+    function certo(v, g) { return Math.abs(v - g) <= 0.05 + 1e-9; }
+    var campos = [];
+    for (var i = 0; i < A3_FICHA.length; i++) { var k = A3_FICHA[i][0]; campos.push(lido(c[k]), lido(p[k])); }
+    var div = lido(d.div), d1 = lido(d.d1), d2 = lido(d.d2), d3 = lido(d.d3);
+    if (campos.some(function (x) { return isNaN(x); }) || [div, d1, d2, d3].some(function (x) { return isNaN(x); }))
+      return { erro: 'Preencha custo e preço de A a D, o divisor e os valores de D1, D2 e D3.' };
+    if (div > 1) div = div / 100;   // quem digitou 50 (%) também acertou o divisor
+    for (var j = 0; j < A3_FICHA.length; j++) {
+      var it = A3_FICHA[j], ci = campos[2 * j], pi = campos[2 * j + 1], okC = certo(ci, it[1]), okP = certo(pi, it[2]);
+      if (okC) nota++; if (okP) nota++; cc[it[0]] = ci; pp[it[0]] = pi;
+      resp['c' + it[0]] = String(ci); resp['p' + it[0]] = String(pi);
+      lin.push({ item: it[0] + ' · ' + it[3], custo_informado: ci, preco_informado: pi, custo_correto: it[1], preco_correto: it[2], acertou: okC && okP ? 'SIM' : 'NÃO', observacao: '' });
+    }
+    var j1 = limpar(d.j1, 300), j3 = limpar(d.j3, 300), jl = limpar(d.jl, 300);
+    var okDiv = certo(div, 0.5), ok1 = certo(d1, 5.40), ok2 = certo(d2, 107.14), ok3 = certo(d3, 14.25);
+    nota += (okDiv ? 1 : 0) + (ok1 ? 1 : 0) + (ok2 ? 1 : 0) + (ok3 ? 1 : 0);
+    resp.div = String(div); resp.d1 = String(d1); resp.d2 = String(d2); resp.d3 = String(d3);
+    lin.push({ item: 'divisor', custo_informado: '', preco_informado: div, custo_correto: '', preco_correto: 0.5, acertou: okDiv ? 'SIM' : 'NÃO', observacao: '' });
+    lin.push({ item: 'D1 · lucro do panetone a 42,00', custo_informado: '', preco_informado: d1, custo_correto: '', preco_correto: 5.40, acertou: ok1 ? 'SIM' : 'NÃO', observacao: j1 });
+    lin.push({ item: 'D2 · preço mínimo da cesta', custo_informado: '', preco_informado: d2, custo_correto: '', preco_correto: 107.14, acertou: ok2 ? 'SIM' : 'NÃO', observacao: '' });
+    lin.push({ item: 'D3 · lucro por cesta com 15% de desconto', custo_informado: '', preco_informado: d3, custo_correto: '', preco_correto: 14.25, acertou: ok3 ? 'SIM' : 'NÃO', observacao: j3 });
+    if (jl) lin.push({ item: 'extra · custo × 2 da Dona Lúcia', custo_informado: '', preco_informado: '', custo_correto: '', preco_correto: '', acertou: '', observacao: jl });
+    return { nota: nota, dados: { c: cc, p: pp, div: div, d1: d1, d2: d2, d3: d3, j1: j1, j3: j3, jl: jl }, respostas: resp,
+      dominio: { aba: 'PRECOS', linhas: lin }, resultado: { acertos: nota } };
+  },
   a3preco: function (d) { return corrigirQuiz('a3preco', d); },
   a3aval: function (d) { return corrigirQuiz('a3aval', d); },
   a3class: function (d) {

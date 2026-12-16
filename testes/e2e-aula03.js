@@ -16,7 +16,7 @@ async (page) => {
 
   await p.goto(U + '/?a=a3class'); await p.waitForTimeout(600);
   ok(/não foi liberada/.test(await p.$eval('#lockTit', e => e.textContent)), 'a3class bloqueada antes de liberar');
-  const A3 = ['a3class', 'a3cmv', 'a3preco', 'a3aval'];
+  const A3 = ['a3class', 'a3cmv', 'a3ficha', 'a3aval'];
   const cfg = await api({ acao: 'prof_config', token: prof.token, liberadas: A3, completo: false, aulas: [] });
   ok(cfg.ok && cfg.liberadas.length === 4, 'professor libera as 4 atividades da Aula 3');
 
@@ -43,7 +43,21 @@ async (page) => {
   await p.click('#a3cmvQ [data-q="0"][data-k="0"]');
   ok(/Pagar é caixa/.test(await p.textContent('#a3cmvQ .card:nth-child(1) .fb')), 'a3cmv: errou, aparece o comentário daquela alternativa');
   r = await quiz('a3cmv', [1, 2, 0]); ok(r && +r.nota === 2, 'a3cmv: 2 de 3 (vale a primeira) → ' + (r && r.nota));
-  r = await quiz('a3preco', [2, 0, 1]); ok(r && +r.nota === 3, 'a3preco: 3 de 3 → ' + (r && r.nota));
+  // a3ficha (Bazar Estrela, folha passada para o celular): 12 pontos, tolerância ±0,05
+  await p.goto(U + '/?a=a3ficha'); await p.waitForTimeout(700); await larg('a3ficha');
+  await p.fill('#fiCA', '15'); await p.click('#fiEnviar');
+  ok(/Preencha custo e preço/.test(await p.textContent('#fiErr')), 'a3ficha: avisa o que falta');
+  const FICHA = { fiCA: '15,00', fiPA: '30,00', fiCB: '18', fiPB: '36', fiCC: '24', fiPC: '48', fiCD: '75', fiPD: '135', fiDiv: '0,5', fiD1: '5,40', fiD2: '107,14', fiD3: '14,27' };
+  for (const k in FICHA) await p.fill('#' + k, FICHA[k]);
+  await p.fill('#fiJ1', '=Não acompanha: o lucro cai para 12,9%'); await p.fill('#fiJ3', 'Aceita, ainda sobra lucro');
+  await p.click('#fiEnviar'); await p.waitForTimeout(1200);
+  const fr = await p.textContent('#fiRes');
+  ok(/Preço certo: R\$ 150,00/.test(fr) && /75,00 ÷ 0,50 = 150,00/.test(fr), 'a3ficha: no erro do preço da cesta, mostra a conta montada');
+  r = await nota('a3ficha'); ok(r && +r.nota === 11 && +r.total === 12, 'a3ficha: servidor corrige 11 de 12 (D3 = 14,27 está na tolerância) → ' + (r && r.nota));
+  const pr = (await banco()).PRECOS || [];
+  ok(pr.length >= 8 && pr.some(x => /cesta/.test(x.item) && x.acertou === 'NÃO') && pr.every(x => !String(x.observacao).startsWith('=')), 'a3ficha: grava em PRECOS, sem fórmula no texto');
+  await p.goto(U + '/?a=a3ficha&r=1'); await p.waitForTimeout(900);
+  ok(await p.$eval('#fiPD', e => e.value) !== '', 'a3ficha: ao voltar, a resposta enviada aparece de novo');
   r = await quiz('a3aval', [1, 0, 2, 1]); ok(r && +r.nota === 4, 'a3aval: 4 de 4 → ' + (r && r.nota));
 
   await p.goto(U + '/?a=a3class&r=1'); await p.waitForTimeout(900);
