@@ -18,7 +18,7 @@
 var TZ = 'America/Manaus';
 var AULAS_EXISTENTES = [1, 2, 3, 4, 5];
 var TURMA = 'GES2';
-var VERSAO_BACKEND = 'v6';
+var VERSAO_BACKEND = 'v7';
 var SESSAO_HORAS = 14;          // sessão do aluno: cobre uma noite de aula
 var SESSAO_PROF_HORAS = 14;
 var MAX_TENTATIVAS = 5;          // código errado: depois de 5, espera 10 minutos
@@ -745,7 +745,8 @@ function acaoConfig(d) {
   if (Array.isArray(d.aulas)) aulas = AULAS_EXISTENTES.filter(function (n) { return d.aulas.indexOf(n) >= 0; });
   else aulas = lerConfig().aulas.filter(function (n) { return n !== 1; }).concat(d.completo ? [1] : []).sort();
   gravarConfig('liberadas', lib.length ? lib.join(',') : '-');
-  gravarConfig('aulas_liberadas', aulas.length ? aulas.join(',') : '-');
+  // separador '; ' para a planilha (pt-BR) não transformar "2,3" no número 2,3
+  gravarConfig('aulas_liberadas', aulas.length ? aulas.join('; ') : '-');
   gravarConfig('completo', aulas.indexOf(1) >= 0 ? 'SIM' : 'NÃO');
   log('prof', '', 'config', lib.join(',') + ' aulas=' + aulas.join(','), '');
   var c = lerConfig();
@@ -832,9 +833,10 @@ function lerConfig() {
   linhas('CONFIG').forEach(function (l) { m[String(l.chave)] = l.valor; });
   var lib = String(m.liberadas || '').toLowerCase().split(/[\s,;]+/);
   var completo = chave(m.completo) === 'sim';
+  // "2,3" gravado como texto pode ter virado o número 2.3 na planilha: o ponto também separa
   // aulas_liberadas ausente (planilha antiga) => só a Aula 1, se "completo" = SIM
   var temAulas = Object.prototype.hasOwnProperty.call(m, 'aulas_liberadas') && String(m.aulas_liberadas).trim() !== '';
-  var au = temAulas ? String(m.aulas_liberadas).split(/[\s,;]+/).map(Number) : (completo ? [1] : []);
+  var au = temAulas ? String(m.aulas_liberadas).split(/[\s,;.]+/).filter(Boolean).map(Number) : (completo ? [1] : []);
   var c = {
     senha: String(m.senha_professor || '').trim(),
     codigoTurma: String(m.codigo_turma || '').trim(),

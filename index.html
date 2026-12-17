@@ -3422,8 +3422,10 @@ function desenharAulasProf(){$('pAulas').innerHTML='<b style="font-size:.85rem">
 $('pAulas').addEventListener('change',function(e){var c=e.target.closest('[data-aulalib]');if(!c)return;var n=+c.dataset.aulalib,on=c.checked;
   if(on&&!confirm('Liberar a Aula '+n+' para os alunos? Pelo mesmo link, eles vão ver os slides dessa aula para estudar (sem as telas de QR e sem as dinâmicas).')){c.checked=false;return}
   if(!on&&!confirm('Fechar a Aula '+n+' para os alunos?')){c.checked=true;return}
-  var nova=CFG.aulas.filter(function(x){return x!==n});if(on)nova.push(n);nova.sort();
-  salvarCfg({liberadas:CFG.liberadas,completo:nova.indexOf(1)>=0,aulas:nova}).then(function(){deckProf()})});
+  var antes=CFG.aulas.slice(),nova=antes.filter(function(x){return x!==n});if(on)nova.push(n);nova.sort();
+  // guarda já a escolha (cliques seguidos somam) e trava as caixas até o servidor responder
+  CFG.aulas=nova;$('pAulas').querySelectorAll('input').forEach(function(i){i.disabled=true});
+  salvarCfg({liberadas:CFG.liberadas,completo:nova.indexOf(1)>=0,aulas:nova}).then(function(ok){if(!ok)CFG.aulas=antes;desenharAulasProf();deckProf()})});
 function atualizarProf(){
   var s=slides[atual],id=s&&s.dataset.atv,lib=id&&liberada(id);
   $('pEstado').hidden=$('pLiberar').hidden=$('pQr').hidden=!id;
