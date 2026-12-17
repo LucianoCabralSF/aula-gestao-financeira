@@ -95,3 +95,5 @@ Use `exemplos/edfin-ler-aval.mjs`, que lê Avaliações, Registro e Respostas. E
 
 ## Banco na VPS?
 Ele perguntou se valia usar um banco na VPS. Para turmas pequenas, a planilha basta. A VPS fica para quando houver muitas turmas ou alunos; é uma decisão dele, depois do curso.
+
+- **Lista de números na planilha (pt-BR):** um valor como "2,3" gravado numa célula vira o NÚMERO 2,3, e a lista some. Aconteceu no GES2 em 16/12/2026: a liberação de aulas "se desfazia". Grave a lista com "; " como separador e, ao ler, separe também por ponto (`/[\s,;.]+/`).
