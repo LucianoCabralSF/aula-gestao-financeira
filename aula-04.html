@@ -8,7 +8,7 @@
 <script>
 // A Aula 4 agora fica no mesmo site das outras aulas (index.html). Este endereço antigo só redireciona.
 (function(){
-  var M=['','a4-capa','a4-acesso','a4-dsdm','a4-agora','a4-dre','a4-ponte','a4-din1','a4-balanco','a4-pe','a4-pesim','c-a4luc','a4-intervalo','a4-sinais','a4-liq','a4-ese','c-a4ind','a4-din2','c-a4dec','a4-painel','c-a4aval','a4-flash','a4-encerra'];
+  var M=['','a4-capa','a4-acesso','a4-dsdm','a4-agora','a4-dre','a4-ponte','c-a4dre','a4-balanco','a4-pe','a4-pesim','c-a4luc','a4-intervalo','a4-sinais','a4-liq','a4-ese','c-a4ind','a4-din2','c-a4dec','a4-painel','c-a4aval','a4-flash','a4-encerra'];
   var m=/^#a4-s(\d+)$/.exec(location.hash),alvo=(m&&M[+m[1]])||'a4';
   location.replace('index.html'+location.search+'#'+alvo);
 })();
