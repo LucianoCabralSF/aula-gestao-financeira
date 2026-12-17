@@ -1733,19 +1733,11 @@ var DECK=[
 {b:'A4·1',t:'html',id:'a4-cc5',k:'Caixa × competência · lucro não é caixa',h:'Lucro de 650. Quanto sobrou no caixa?',html:'<div class="grid g2 qq" data-g="q"><div class="quadro"><ol class="conta"><li class="rev f"><span class="k"></span><span class="cx">DRE: ganhei?</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">3.000</b></span><span class="cn">vendeu</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">150</b></span><span class="cn">imposto e taxa</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">1.800</b></span><span class="cn">CMV</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">400</b></span><span class="cn">despesas</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">R$ 650</b></span><span class="cn">lucro</span></li></ol></div><div class="quadro"><ol class="conta"><li class="rev f"><span class="k"></span><span class="cx">Caixa: tenho dinheiro?</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">1.800</b></span><span class="cn">entrou (Pix e dinheiro)</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">1.350</b></span><span class="cn">perfumes pagos</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">400</b></span><span class="cn">despesas pagas</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">R$ 50</b></span><span class="cn">sobrou no caixa</span></li></ol></div></div>'+
   '<p class="nota rev">Mesmo mês, dois números. Os 1.200 do cartão ainda vão entrar; os 150 de imposto e taxa ainda vão sair; perfume: na DRE 1.800 (os vendidos), no caixa 1.350 (o que foi pago).</p>'+
   '<p class="nota ok rev">Agora o caso da Dona Rita: primeiro a DRE (ganhou?), depois o caixa (tem dinheiro?).</p>',conc:['lucro','caixa']},
-{b:'A4·1',t:'html',id:'a4-agora',k:'Diagnosticar · a pergunta que ficou desde a Aula 1',h:'Agora dá: quanto a Dona Rita lucrou em dezembro?',html:'<div class="grid g4">'+
-  '<div class="c"><span class="k">Vendeu</span><b class="t num">R$ 20.000</b></div><div class="c ok"><span class="k">Recebeu</span><b class="t num">R$ 12.000</b></div>'+
-  '<div class="c bad"><span class="k">Pagou</span><b class="t num">R$ 10.000</b></div><div class="c gold"><span class="k">A receber</span><b class="t num">R$ 8.000</b></div></div>'+
-  '<p class="nota rev">Nas Aulas 1 e 2 <b>não dava</b>: faltava saber quanto custou a mercadoria <b>vendida</b>, as compras a prazo, o DAS de dezembro e o pró-labore. Na Aula 3 esses dados chegaram: <b>margem de contribuição R$ 6.900</b> e <b>despesas fixas R$ 3.450</b>.</p>'+
+{b:'A4·1',t:'html',id:'a4-agora',k:'Diagnosticar · o caso da Dona Rita',h:'Quanto a Dona Rita lucrou em dezembro?',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">A regra</span><span class="cx">DRE: o que aconteceu em dezembro · Caixa: o dinheiro que entrou ou saiu</span></li><li class="rev n"><span class="k">Vendeu</span><span class="cx">R$ 20.000</span><span class="cn">→ DRE: entra inteiro (competência)</span></li><li class="rev n"><span class="k">Recebeu</span><span class="cx">R$ 12.000</span><span class="cn">→ caixa: entrou de verdade em dezembro</span></li><li class="rev n"><span class="k">A receber</span><span class="cx">R$ 8.000</span><span class="cn">→ caixa de janeiro; na DRE já está nos 20.000</span></li><li class="rev n"><span class="k">Pagou</span><span class="cx">R$ 10.000</span><span class="cn">→ caixa: saiu. Na DRE entra o custo do que foi vendido</span></li><li class="rev n"><span class="k">Custou o vendido</span><span class="cx">R$ 11.085</span><span class="cn">→ DRE: é o CMV (Aula 3)</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">Para o lucro, só a coluna DRE: as vendas de dezembro menos o que foi gasto para vender.</span></li></ol></div>'+
+  '<p class="nota rev">Nas Aulas 1 e 2 <b>não dava</b>: faltava o custo do que foi vendido (CMV), que chegou na Aula 3.</p>'+
   '<p class="nota ok rev"><b>Qual é o seu palpite para o lucro?</b> Anote um número antes do próximo slide.</p>'},
-{b:'A4·1',t:'html',id:'a4-dre',k:'Diagnosticar · DRE gerencial (competência)',h:'DRE de dezembro, linha a linha',html:'<div class="tablewrap"><table class="ft"><thead><tr><th>Linha</th><th class="r">R$</th><th class="r">% vendas</th></tr></thead><tbody>'+
-  '<tr class="rev"><td>Vendas de dezembro</td><td class="r">20.000</td><td class="r">100%</td></tr>'+
-  '<tr class="rev"><td>(−) Custos e despesas variáveis<span class="det">mercadoria vendida 11.085 · frete 900 · embalagens 150 · DAS 965</span></td><td class="r">13.100</td><td class="r">65,5%</td></tr>'+
-  '<tr class="rev tot"><td>(=) Margem de contribuição</td><td class="r">6.900</td><td class="r">34,5%</td></tr>'+
-  '<tr class="rev"><td>(−) Despesas fixas<span class="det">aluguel 1.200 · energia e água 450 · internet 300 · pró-labore 1.500</span></td><td class="r">3.450</td><td class="r">17,25%</td></tr>'+
-  '<tr class="rev tot"><td>(=) Lucro de dezembro</td><td class="r">3.450</td><td class="r">17,25%</td></tr></tbody></table></div>'+
-  '<p class="nota rev">Simplificações: sem desgaste dos equipamentos e sem juros. Os impostos do Simples já estão no DAS.</p>'+
-  '<p class="nota bad rev">Esquecer o pró-labore daria R$ 4.950: lucro de mentira. No negócio real, o valor do pró-labore e o INSS são definidos com o contador.</p>',conc:['dre']},
+{b:'A4·1',t:'html',id:'a4-dre',k:'Diagnosticar · DRE gerencial (competência)',h:'DRE de dezembro, linha a linha',html:'<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">Lucro = vendas − variáveis − fixas</span><span class="cn">tudo de dezembro (competência)</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">20.000</b></span><span class="cn">vendas: entram inteiras, mesmo os 8.000 que chegam em janeiro</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">13.100</b></span><span class="cn">variáveis: CMV 11.085, frete 900, embalagens 150, DAS 965 (de dezembro, pago em 20/01)</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">6.900</b></span><span class="cn">margem de contribuição: 34,5% das vendas</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">3.450</b></span><span class="cn">fixas: aluguel 1.200, energia e água 450, internet 300, pró-labore 1.500</span></li><li class="rev arm tot res"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">R$ 3.450</b></span><span class="cn">← lucro de dezembro: 17,25% das vendas</span></li><li class="rev ler"><span class="k">O que quer dizer</span><span class="cx">De cada R$ 100 vendidos, sobraram R$ 17,25. O caixa é outra conta: próximo slide.</span></li></ol></div>'+
+  '<p class="nota bad rev">Esquecer o pró-labore daria R$ 4.950: lucro de mentira. O valor do pró-labore e o INSS são definidos com o contador.</p>',conc:['dre']},
 {b:'A4·1',t:'html',id:'a4-ponte',k:'Diagnosticar · lucro × caixa',h:'Lucrou 3.450. Por que o caixa só subiu 500?',html:'<div class="tablewrap"><table class="ft"><thead><tr><th>Do lucro ao caixa</th><th class="r">R$</th></tr></thead><tbody>'+
   '<tr class="rev"><td>Lucro de dezembro (DRE)</td><td class="r">3.450</td></tr>'+
   '<tr class="rev"><td>(−) Vendas que ainda não entraram (Mercadinho e maquininha)</td><td class="r neg">− 8.000</td></tr>'+
@@ -3024,19 +3016,19 @@ quizAtv('a4aval',qzPos([
 
 // a DRE no celular (gabarito igual ao do servidor): d = entra na DRE · f = fica fora
 var DR=[
-  ['Vendas de dezembro',20000,'d','Entra: é a primeira linha da DRE.'],
-  ['Mercadorias vendidas (CMV)',11085,'d','Entra como variável: é o custo do que foi vendido (Aula 3).'],
-  ['Frete do barco das compras',900,'d','Entra como variável.'],
-  ['Sacolas e embalagens',150,'d','Entra como variável.'],
-  ['DAS de dezembro (pago em 20/01)',965,'d','Entra como variável: a DRE é por competência, mesmo que o pagamento seja em janeiro.'],
-  ['Aluguel do ponto',1200,'d','Entra como despesa fixa.'],
-  ['Energia e água',450,'d','Entra como despesa fixa.'],
-  ['Internet e maquininha',300,'d','Entra como despesa fixa.'],
-  ['Pró-labore da Dona Rita',1500,'d','Entra como despesa fixa. Esquecer dá um lucro de mentira.'],
-  ['Mercadinho paga em 07/01 a venda de dezembro',3000,'f','Fica fora: é caixa de janeiro. A venda já está nas vendas de dezembro.'],
-  ['Pagamento do boleto do Rio Negro em 05/01',3200,'f','Fica fora: é caixa de janeiro. A mercadoria entra no custo quando é vendida.'],
-  ['Saldo do caixa em 31/12',5500,'f','Fica fora: está no balanço.'],
-  ['Estoque em 31/12',9115,'f','Fica fora: está no balanço (o que a loja tem).']];
+  ['Vendas de dezembro',20000,'d','Entra: a venda é de dezembro (competência). Entra inteira, mesmo a parte que só chega no caixa em janeiro.'],
+  ['Mercadorias vendidas (CMV)',11085,'d','Entra como variável: na DRE entra o custo só do que foi vendido (CMV), não tudo o que foi comprado.'],
+  ['Frete do barco das compras',900,'d','Entra como variável: é gasto para vender em dezembro.'],
+  ['Sacolas e embalagens',150,'d','Entra como variável: é gasto para vender em dezembro.'],
+  ['DAS de dezembro (pago em 20/01)',965,'d','Entra como variável: o imposto é das vendas de dezembro (competência). No caixa, ele só sai em 20/01.'],
+  ['Aluguel do ponto',1200,'d','Entra como despesa fixa: é o aluguel de dezembro (competência).'],
+  ['Energia e água',450,'d','Entra como despesa fixa: é o consumo de dezembro (competência).'],
+  ['Internet e maquininha',300,'d','Entra como despesa fixa: é o serviço de dezembro (competência).'],
+  ['Pró-labore da Dona Rita',1500,'d','Entra como despesa fixa: é o trabalho da dona em dezembro. Esquecer dá um lucro de mentira.'],
+  ['Mercadinho paga em 07/01 a venda de dezembro',3000,'f','Fica fora: é caixa de janeiro, o dinheiro chegando. A venda já entrou na DRE de dezembro; lançar de novo contaria duas vezes.'],
+  ['Pagamento do boleto do Rio Negro em 05/01',3200,'f','Fica fora: é caixa de janeiro, pagar boleto é dinheiro saindo. Na DRE, a mercadoria só vira custo quando é vendida (CMV).'],
+  ['Saldo do caixa em 31/12',5500,'f','Fica fora: saldo é quanto dinheiro a loja tem, não é venda nem gasto. Está no balanço.'],
+  ['Estoque em 31/12',9115,'f','Fica fora: mercadoria parada ainda não foi vendida, então não é custo. Está no balanço (o que a loja tem).']];
 var DR_MC=6900,DR_LUC=3450,dr={t:{},mc:'',luc:''};
 var DR_OP=[['d','Entra na DRE'],['f','Fica fora']];
 function drDesenhar(fb){
