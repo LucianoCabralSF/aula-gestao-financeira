@@ -122,6 +122,7 @@ ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:
 .chip-t{display:inline-block;align-self:flex-start;font:700 .66em var(--body);border-radius:6px;padding:.25em .7em;background:var(--gold);color:#333;letter-spacing:.08em}
 .chip-t.din{background:var(--livesoft);color:var(--live)}
 .qrpanel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.8em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;color:#4A609D;text-align:center;min-height:15em}
+.qrcod{font:700 1.15em var(--body);color:var(--navy);margin:.2em 0;cursor:pointer}.qrcod b{font-family:var(--mono);letter-spacing:.08em;background:var(--goldsoft);padding:.05em .35em;border-radius:6px}
 .qrpanel .qrurl{font:500 .55em var(--mono);color:#5B6578;word-break:break-all}
 .qrpanel .blq{font:700 .9em var(--mono);color:#B4372B}
 .qrpanel a{color:#4A609D;font-size:.7em}
@@ -676,6 +677,7 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
     <h2 id="qrTit"></h2>
     <div id="qrImg"></div>
     <p class="num" id="qrUrl"></p>
+    <p class="qrcod" id="qrCod" hidden></p>
     <p>Aponte a câmera do celular para o código e faça a atividade.</p>
     <button class="btn" type="button" id="qrFechar">Fechar</button>
   </div>
@@ -3404,11 +3406,18 @@ function urlAtv(id){return BASE+'?a='+id}
 function capaAtv(id){return $('c-'+id)}
 function tituloAtv(id){var c=capaAtv(id),h=c&&c.querySelector('h2');return h?h.textContent:id}
 
+// código da turma ao lado do QR: o professor digita uma vez e fica guardado só neste computador (não vai para o site público)
+var codTurma=ler('codTurma','');
+function linhaCodTurma(){return codTurma?'<p class="qrcod" data-codturma title="Clique para trocar">Código da turma: <b>'+esc(codTurma)+'</b></p>'
+  :'<button type="button" class="btn sm" data-codturma>Mostrar aqui o código da turma</button>'}
+document.addEventListener('click',function(e){if(!e.target.closest('[data-codturma]')||modo!=='prof')return;
+  var v=prompt('Código da turma (o mesmo da planilha). Fica guardado só neste computador:',codTurma||'');if(v===null)return;
+  codTurma=v.trim().toUpperCase();gravar('codTurma',codTurma);var s=slides[atual];if(s&&s.dataset.atv)painelQr(s)});
 // painel do QR dentro do slide de atividade
 function painelQr(s){
   var p=s.querySelector('[data-qr]'),id=s.dataset.atv;if(!p)return;
   if(modo==='prof'){
-    if(liberada(id)){p.innerHTML='<div class="qrslot"></div><span class="qrurl">'+esc(urlAtv(id))+'</span><a href="'+esc(urlAtv(id))+'&demo=1" target="_blank" rel="noopener">Abrir para demonstrar (não grava)</a>';desenharQr(p.querySelector('.qrslot'),urlAtv(id),280)}
+    if(liberada(id)){p.innerHTML=linhaCodTurma()+'<div class="qrslot"></div><span class="qrurl">'+esc(urlAtv(id))+'</span><a href="'+esc(urlAtv(id))+'&demo=1" target="_blank" rel="noopener">Abrir para demonstrar (não grava)</a>';desenharQr(p.querySelector('.qrslot'),urlAtv(id),280)}
     else p.innerHTML='<span class="blq">BLOQUEADA</span><p style="font-size:.8em">Os alunos ainda não conseguem abrir.<br>Clique em <b>Liberar esta atividade</b>, lá embaixo, para mostrar o QR code.</p>';
   }else{
     p.innerHTML='<p style="font-size:.85em">Faça esta atividade no celular ou aqui mesmo.</p><a class="btn on" href="'+esc(urlAtv(id))+'" style="color:#fff;font-size:.8em">Fazer esta atividade</a>';
@@ -3523,7 +3532,7 @@ $('pParcial').addEventListener('click',function(){var s=slides[atual];if(s&&s.da
 $('parcialFechar').addEventListener('click',fecharParcial);
 function desenharQr(el,texto,tam){el.innerHTML='';if(typeof QRCode==='undefined'){el.textContent='(Não consegui gerar o QR code: confira a internet.)';return}
   new QRCode(el,{text:texto,width:tam,height:tam,colorDark:'#2F3F70',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
-function mostrarQr(id){var c=capaAtv(id);$('qrRot').textContent=(c?c.dataset.b:'').toUpperCase();$('qrTit').textContent=tituloAtv(id);$('qrUrl').textContent=urlAtv(id);
+function mostrarQr(id){$('qrCod').innerHTML=codTurma?'Código da turma: <b>'+esc(codTurma)+'</b>':'';$('qrCod').hidden=!codTurma;var c=capaAtv(id);$('qrRot').textContent=(c?c.dataset.b:'').toUpperCase();$('qrTit').textContent=tituloAtv(id);$('qrUrl').textContent=urlAtv(id);
   $('qrBox').hidden=false;desenharQr($('qrImg'),urlAtv(id),Math.max(200,Math.min(innerHeight-260,innerWidth-80,560)));$('qrFechar').focus()}
 $('qrFechar').addEventListener('click',function(){$('qrBox').hidden=true});
 $('qrBox').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
