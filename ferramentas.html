@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadoras · Gestão Financeira · GES2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Calculadoras do curso para o aluno usar no dia a dia. Usa as mesmas funções de cálculo das aulas (aula-0X-calculos.js).
+   Nada é enviado: tudo é calculado no próprio celular. */
+:root{--bg:#F5F6FA;--card:#fff;--fg:#333;--muted:#5E6472;--line:#DCE0EA;--navy:#4A609D;--gold:#D4C236;--goldsoft:#FAF6D9;--bad:#B4372B;--badsoft:#FCE9E6;--ok:#2E7D4F;--oksoft:#E3F2E9;
+  --head:'Oswald','Arial Narrow',sans-serif;--body:'Montserrat',Arial,sans-serif;--mono:'JetBrains Mono',monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141826;--card:#1C2133;--fg:#ECEEF4;--muted:#A9B0C2;--line:#2E3550;--navy:#A9BAEB;--goldsoft:#2C2A14;--bad:#F38B7F;--badsoft:#3A1C19;--ok:#5ED39A;--oksoft:#123024}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--body)}
+header{background:#4A609D;color:#fff;padding:14px max(16px,5vw)}
+header a{color:#fff;font-size:14px}
+header h1{font:700 28px/1.1 var(--head);margin:6px 0 2px;text-transform:uppercase;letter-spacing:.02em}
+header p{margin:0;font-size:14px;opacity:.9}
+main{padding:16px max(16px,5vw) 40px;max-width:1100px;margin:0 auto}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:16px}
+.menu button{text-align:left;min-height:56px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:600 15px var(--body);cursor:pointer}
+.menu button small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.menu button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.menu button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+section h2{font:600 22px/1.2 var(--head);color:var(--navy);margin:0 0 4px;text-transform:uppercase}
+section .intro{margin:0 0 12px;color:var(--muted);font-size:15px}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input{font:16px var(--mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.c{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:10px 12px}
+.c.ok{border-top-color:var(--ok)}.c.bad{border-top-color:var(--bad)}.c.gold{border-top-color:var(--gold)}
+.c span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.c b{display:block;font:700 22px var(--mono);margin:2px 0}
+.c p{margin:0;font-size:13px;color:var(--muted)}
+.conta{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--goldsoft);font:14px/1.7 var(--mono);overflow-x:auto}
+.aviso{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--badsoft);font-size:14px}
+.aviso.ok{background:var(--oksoft)}
+footer{max-width:1100px;margin:0 auto;padding:0 max(16px,5vw) 30px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← Voltar para as aulas</a>
+  <h1>Calculadoras do curso</h1>
+  <p>As mesmas contas das aulas, para você usar no seu negócio. Escolha uma ferramenta. Nada é enviado: tudo fica no seu celular.</p>
+</header>
+<main>
+  <div class="menu" id="menu" role="group" aria-label="Escolha a calculadora"></div>
+  <section id="painel" aria-live="polite"></section>
+</main>
+<footer>Use vírgula ou ponto nos centavos (ex.: 1.500,50). Os resultados são estimativas para planejar; impostos e taxas reais confira com o contador e o banco.</footer>
+
+<script src="aula-02-calculos.js"></script>
+<script src="aula-03-calculos.js"></script>
+<script src="aula-04-calculos.js"></script>
+<script src="aula-05-calculos.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function num(id){var v=String(($(id)||{}).value||'').trim().replace(/\s|R\$|%/g,'');if(!v)return NaN;if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return Number(v)}
+function brl(n){return isFinite(n)?(n<0?'−':'')+'R$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}
+function n2(n){return isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}
+function pct(n,d){return isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:d===undefined?1:d,maximumFractionDigits:d===undefined?1:d})+'%':'—'}
+function card(t,v,p,cls){return '<div class="c '+(cls||'')+'"><span>'+t+'</span><b>'+v+'</b>'+(p?'<p>'+p+'</p>':'')+'</div>'}
+function hoje(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+// Cada ferramenta: id, nome, para quê, campos [id, rótulo, valor inicial], conta(): html dos resultados
+var F=[
+{id:'preco',n:'Preço de venda',s:'pelo divisor (Aula 3)',intro:'Quanto cobrar para pagar o custo, o imposto, as despesas fixas e ainda ter lucro. O lucro é uma parte do preço de venda.',
+ c:[['pC','Custo do produto (R$)','6,00'],['pI','Imposto (% do preço)','5'],['pF','Despesas fixas (% do preço)','23'],['pL','Lucro desejado (% do preço)','12']],
+ f:function(){var r=A3.precoDivisor(num('pC'),num('pI'),num('pF'),num('pL'));
+  if(r.erro==='soma')return '<p class="aviso">Imposto + fixas + lucro somam '+pct(r.soma,0)+'. Precisa ficar abaixo de 100%: sobra nada para pagar o custo.</p>';
+  if(r.erro)return '<p class="aviso">Preencha o custo e os percentuais.</p>';
+  return '<div class="res">'+card('Preço de venda',brl(r.preco),n2(r.multiplicador)+' × o custo','ok')+card('Divisor',n2(r.divisor),'o que sobra do preço para o custo')+card('Lucro por unidade',brl(r.partes.lucro),'','gold')+'</div>'+
+   '<div class="conta">Divisor = 100% − ('+n2(num('pI'))+'% + '+n2(num('pF'))+'% + '+n2(num('pL'))+'%) = '+n2(r.divisor)+'<br>Preço = '+n2(num('pC'))+' ÷ '+n2(r.divisor)+' = '+brl(r.preco)+'<br>Prova real: '+n2(r.preco)+' − '+n2(r.partes.imposto)+' (imposto) − '+n2(r.partes.fixas)+' (fixas) − '+n2(r.partes.lucro)+' (lucro) = '+n2(r.partes.custo)+' (custo)</div>'}},
+{id:'markup',n:'Markup × margem',s:'pôr % em cima do custo (Aula 3)',intro:'Pôr uma porcentagem em cima do custo não é ganhar essa porcentagem. Veja quanto sobra de verdade.',
+ c:[['mC','Custo do produto (R$)','6,00'],['mM','Markup sobre o custo (%)','50'],['mI','Imposto (% do preço)','5'],['mF','Despesas fixas (% do preço)','23']],
+ f:function(){var r=A3.markup(num('mC'),num('mM'),num('mI'),num('mF'));if(r.erro)return '<p class="aviso">Preencha o custo e o markup.</p>';
+  return '<div class="res">'+card('Preço',brl(r.preco))+card('Margem sobre o preço',pct(r.margemPct),'markup é sobre o custo; margem é sobre o preço','gold')+card('Lucro por unidade',brl(r.lucro),pct(r.lucroPct)+' do preço',r.lucro<0?'bad':'ok')+'</div>'+
+   '<div class="conta">Preço = '+n2(num('mC'))+' + '+n2(num('mM'))+'% × '+n2(num('mC'))+' = '+brl(r.preco)+'<br>Lucro = '+n2(r.preco)+' − '+n2(num('mC'))+' (custo) − '+n2(r.imposto)+' (imposto) − '+n2(r.fixas)+' (fixas) = '+brl(r.lucro)+'</div>'+
+   (r.lucro<0?'<p class="aviso">Com esse markup você tem <b>prejuízo</b> em cada unidade. Use a calculadora de preço pelo divisor.</p>':'')}},
+{id:'mc',n:'Margem de contribuição',s:'quanto cada venda deixa (Aula 3)',intro:'O que sobra de cada venda para pagar as despesas fixas e formar o lucro.',
+ c:[['cP','Preço de venda (R$)','10,00'],['cC','Custo do produto (R$)','6,00'],['cI','Imposto e outras despesas variáveis (% do preço)','5']],
+ f:function(){var p=num('cP'),c=num('cC'),i=num('cI');if(!(p>0)||!isFinite(c)||!isFinite(i))return '<p class="aviso">Preencha preço, custo e imposto.</p>';
+  var imp=p*i/100,r=A3.margemContribuicao(p,c+imp);
+  return '<div class="res">'+card('Margem por unidade',brl(r.mc),'',r.mc<0?'bad':'ok')+card('Margem %',pct(r.pct),'de cada R$ 100 vendidos','gold')+'</div>'+
+   '<div class="conta">MC = '+n2(p)+' (preço) − '+n2(c)+' (custo) − '+n2(imp)+' (imposto) = '+brl(r.mc)+'<br>MC % = '+n2(r.mc)+' ÷ '+n2(p)+' × 100 = '+pct(r.pct)+'</div>'}},
+{id:'pe',n:'Ponto de equilíbrio',s:'quanto vender para não perder (Aula 4)',intro:'O mínimo de vendas do mês para pagar todas as despesas fixas. Abaixo disso, o mês dá prejuízo.',
+ c:[['eF','Despesas fixas do mês (R$)','3.450'],['eM','Margem de contribuição (%)','34,5'],['eV','Vendas do mês (R$)','15.000']],
+ f:function(){var r=A4.pontoEquilibrio(num('eV'),num('eM'),num('eF'));if(r.erro)return '<p class="aviso">Preencha os três campos.</p>';
+  if(r.semPE)return '<p class="aviso">Com margem zero ou negativa, nenhuma venda paga as fixas.</p>';
+  return '<div class="res">'+card('Ponto de equilíbrio',brl(r.pe),'de vendas por mês','gold')+card('Lucro com essas vendas',brl(r.lucro),'',r.lucro<0?'bad':'ok')+card('Margem de segurança',r.margemSeg===null?'—':pct(r.margemSeg),'quanto as vendas podem cair até o PE')+'</div>'+
+   '<div class="conta">PE = '+n2(num('eF'))+' ÷ '+n2(num('eM'))+'% = '+brl(r.pe)+'<br>Lucro = '+n2(num('eV'))+' × '+n2(num('eM'))+'% − '+n2(num('eF'))+' = '+brl(r.lucro)+'</div>'}},
+{id:'cen',n:'Cenários do mês',s:'pessimista, base e otimista (Aula 5)',intro:'O lucro do mês em três cenários. Planeje o caixa pelo pessimista e trabalhe para chegar à meta.',
+ c:[['sP','Vendas no pessimista (R$)','12.000'],['sB','Vendas no base (R$)','15.000'],['sO','Vendas no otimista (R$)','18.000'],['sM','Margem de contribuição (%)','34,5'],['sF','Despesas fixas (R$)','3.450']],
+ f:function(){var m=num('sM')/100,fx=num('sF');if(!isFinite(m)||!isFinite(fx))return '<p class="aviso">Preencha a margem e as fixas.</p>';
+  var h='',t='';[['Pessimista','sP','bad'],['Base','sB',''],['Otimista','sO','ok']].forEach(function(x){var v=num(x[1]);if(!isFinite(v))return;var r=A5.resultado(v,m,fx);
+   h+=card('Lucro '+x[0].toLowerCase(),brl(r.lucro),'vendas '+brl(v),r.lucro<0?'bad':x[2]);t+=x[0]+': '+n2(v)+' × '+pct(m*100)+' = '+n2(r.mc)+' → '+n2(r.mc)+' − '+n2(fx)+' = '+brl(r.lucro)+'<br>'});
+  return '<div class="res">'+h+'</div><div class="conta">'+t+'</div>'}},
+{id:'credito',n:'Empréstimo e CET',s:'parcela e custo total (Aula 5)',intro:'Parcela, total pago e o CET: o custo efetivo total, com juros, tarifas e IOF. Compare ofertas pelo CET.',
+ c:[['kV','Valor emprestado (R$)','6.000'],['kT','Juros ao mês (%)','3'],['kN','Número de parcelas','12'],['kC','Tarifas + IOF descontados (R$)','300']],
+ f:function(){var v=num('kV'),t=num('kT')/100,n=Math.round(num('kN')),c=num('kC')||0;if(!(v>0)||!isFinite(t)||t<0||!(n>0))return '<p class="aviso">Preencha valor, juros e parcelas.</p>';
+  var r=A5.cet(v,t,n,c,hoje());
+  return '<div class="res">'+card('Parcela',brl(r.parcela),n+' parcelas iguais')+card('Total pago',brl(r.total),'juros de '+brl(r.juros),'gold')+card('CET ao ano',r.cetPct===null?'—':pct(r.cetPct),'só os juros: '+pct(r.taxaAno*100)+' ao ano · cai na conta '+brl(r.liberado),'bad')+'</div>'+
+   (r.aviso?'<p class="aviso">Os custos são maiores que o valor emprestado.</p>':'')}},
+{id:'semjuros',n:'O “sem juros” tem juros?',s:'parcelado × à vista (Aula 5)',intro:'Se o preço à vista é menor que a soma das parcelas, há juros escondidos no parcelado.',
+ c:[['jA','Preço à vista (R$)','5.400'],['jP','Valor de cada parcela (R$)','600'],['jN','Número de parcelas','10']],
+ f:function(){var a=num('jA'),p=num('jP'),n=Math.round(num('jN'));if(!(a>0)||!(p>0)||!(n>0))return '<p class="aviso">Preencha os três campos.</p>';
+  var r=A5.embutidos(p,n,a);
+  return '<div class="res">'+card('Paga a mais no parcelado',brl(r.aMais),n+' × '+brl(p)+' = '+brl(p*n),r.aMais>0?'bad':'ok')+card('Juros escondidos',r.mes>0?pct(r.mes*100,2)+' ao mês':'sem juros',r.mes>0?pct(r.ano*100)+' ao ano':'o parcelado não custa mais','gold')+'</div>'}},
+{id:'juros',n:'Juros simples × compostos',s:'dívida que cresce (Aula 5)',intro:'Quanto uma dívida cresce sem pagar nada. Nos juros compostos, os juros de cada mês entram na dívida.',
+ c:[['uV','Valor (R$)','6.000'],['uT','Juros ao mês (%)','3'],['uN','Meses','12']],
+ f:function(){var v=num('uV'),t=num('uT')/100,n=Math.round(num('uN'));if(!(v>0)||!isFinite(t)||!(n>0))return '<p class="aviso">Preencha os três campos.</p>';
+  var r=A5.juros(v,t,n);
+  return '<div class="res">'+card('Juros simples',brl(r.simples),'deve '+brl(r.montanteSimples))+card('Juros compostos',brl(r.compostos),'deve '+brl(r.montante),'bad')+card('Taxa ao ano',pct(r.taxaAno*100),'não é '+pct(t*1200,0)+': é juros sobre juros','gold')+'</div>'}},
+{id:'reserva',n:'Reserva',s:'quanto tempo para juntar (Aula 5)',intro:'Depositando todo mês, em quantos meses você chega na reserva. Em prazo curto, quem faz a reserva crescer é o depósito.',
+ c:[['rM','Quanto quero guardar (R$)','3.250'],['rD','Depósito por mês (R$)','500'],['rT','Rendimento ao mês (%)','0,6']],
+ f:function(){var m=num('rM'),d=num('rD'),t=num('rT')/100;if(!(m>0)||!(d>0)||!isFinite(t))return '<p class="aviso">Preencha os três campos.</p>';
+  var r=A5.reserva(d,t,m);if(r.nunca)return '<p class="aviso">Com esses valores, a reserva não chega na meta em 50 anos.</p>';
+  return '<div class="res">'+card('Chega na meta no',r.mes+'º mês','','ok')+card('Saldo nesse mês',brl(r.saldo),'depósitos '+brl(r.depositos)+' + rendimentos '+brl(r.rendimentos),'gold')+'</div>'}},
+{id:'giro',n:'Capital de giro (NCG)',s:'dinheiro preso no ciclo (Aula 2)',intro:'Quantos dias o dinheiro fica preso entre pagar o fornecedor e receber do cliente, e quanto isso custa em capital de giro.',
+ c:[['gG','Gasto por dia (R$)','250'],['gE','Dias que a mercadoria fica no estoque','20'],['gR','Dias para receber do cliente','30'],['gP','Dias para pagar o fornecedor','15'],['gX','Dinheiro em caixa hoje (R$)','5.500']],
+ f:function(){var g=num('gG'),e=num('gE'),r=num('gR'),p=num('gP'),x=num('gX');if(!(g>=0)||!isFinite(e)||!isFinite(r)||!isFinite(p))return '<p class="aviso">Preencha o gasto e os prazos.</p>';
+  var c=A2.ciclo(e,r,p),n=A2.ncg(g,Math.max(0,c.financeiro)),falta=isFinite(x)?n-x:NaN;
+  return '<div class="res">'+card('Ciclo financeiro',c.financeiro+' dias',e+' + '+r+' − '+p)+card('Capital de giro necessário',brl(n),n2(g)+' × '+Math.max(0,c.financeiro)+' dias','gold')+
+   (isFinite(falta)?card(falta>0?'Falta de capital de giro':'Folga de capital de giro',brl(Math.abs(falta)),'comparando com o caixa de hoje',falta>0?'bad':'ok'):'')+'</div>'}},
+{id:'cartao',n:'Venda no cartão',s:'quanto cai e quando (Aula 2)',intro:'Quanto realmente cai na conta depois da taxa da maquininha, e em que dia.',
+ c:[['tV','Valor da venda (R$)','1.000'],['tT','Taxa da maquininha (%)','3,5'],['tP','Dias até o dinheiro cair','30']],
+ f:function(){var v=num('tV'),t=num('tT'),p=Math.round(num('tP'));if(!(v>0)||!isFinite(t)||!(p>=0))return '<p class="aviso">Preencha os três campos.</p>';
+  var r=A2.liquidacao(v,'Credito',hoje(),t,p);
+  return '<div class="res">'+card('Cai na conta',brl(r.liquido),'taxa de '+brl(r.taxa),'ok')+card('Quando cai',A2.formatarData?A2.formatarData(r.dataRecebimento):r.dataRecebimento,'venda hoje, '+p+' dias depois','gold')+'</div>'}}
+];
+
+var atual=null;
+$('menu').innerHTML=F.map(function(f){return '<button type="button" data-f="'+f.id+'" aria-pressed="false">'+f.n+'<small>'+f.s+'</small></button>'}).join('');
+function abrir(id){var f=F.filter(function(x){return x.id===id})[0]||F[0];atual=f;
+  document.querySelectorAll('#menu button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f.id?'true':'false')});
+  $('painel').innerHTML='<h2>'+f.n+'</h2><p class="intro">'+f.intro+'</p><div class="campos">'+f.c.map(function(c){return '<label for="'+c[0]+'">'+c[1]+'<input id="'+c[0]+'" type="text" inputmode="decimal" value="'+c[2]+'" autocomplete="off"></label>'}).join('')+'</div><div id="saida"></div>';
+  calc();try{history.replaceState(null,'','#'+f.id)}catch(e){}}
+function calc(){try{$('saida').innerHTML=atual.f()}catch(e){$('saida').innerHTML='<p class="aviso">Confira os números digitados.</p>'}}
+$('menu').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){abrir(b.dataset.f);$('painel').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('painel').addEventListener('input',calc);
+abrir(location.hash.replace('#',''));
+})();
+</script>
+</body>
+</html>
