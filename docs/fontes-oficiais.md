@@ -87,3 +87,16 @@ Consultas feitas em **15/12/2026, por volta das 21h (horário de Manaus, UTC−4
 - **Imposto de renda** sobre rendimentos de aplicações e da poupança de pessoa jurídica: não consultado. O simulador mostra valores "antes de impostos".
 - **Pró-labore abaixo do salário mínimo** (R$ 1.500 < R$ 1.621) e a base mínima de contribuição ao INSS: não conferido na lei. Ver `plano-aulas-03-05.md`, seção 7.
 - Se a **Res. CMN 4.881/2020** teve alteração posterior: não verificado (lido o texto publicado pelo BCB).
+
+## Crédito real e Reforma Tributária · Aula 05 (telas a5-credreal, a5-cet e a5-ibscbs) · consultas de 18/12/2026
+
+| # | Fonte oficial | O que confirma | Onde entra |
+|---|---|---|---|
+| 18 | Banco Central, taxas de juros por instituição (API olinda, TaxasJurosDiariaPorInicioPeriodo), modalidade "Capital de giro com prazo até 365 dias - Prefixado", PJ, período de 30/11 a 04/12/2026: https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/TaxasJurosDiariaPorInicioPeriodo | Itaú 1,82% a.m. (24,20% a.a.); Santander 2,06% (27,69%); Bradesco 2,33% (31,82%); Caixa 2,52% (34,78%); BB 2,63% (36,61%). São médias; a taxa de cada cliente depende da análise de crédito. | a5-credreal (tabela) e a5-cet (Itaú, linha a linha) |
+| 19 | Lei 13.999/2020 (Pronampe), texto compilado: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l13999compilado.htm | Art. 3º, I, b: juros anuais máximos = Selic + 6%; art. 3º caput: prazo de até 72 meses; IV: carência de até 12 meses; art. 2º § 2º: quem pode operar (BB, Caixa, Banco da Amazônia, agências de fomento, cooperativas etc.). Com a Selic de 13,75%: teto de 19,75% a.a. | a5-credreal |
+| 20 | AFEAM, +Crédito Amazonas MEI: https://www.afeam.am.gov.br/credito-amazonas-mei/ | Para MEI: juros de 7% a 9% ao ano conforme o cliente (cliente novo: 9% a.a.; 6,75% pagando em dia, bônus de 25%); sem IOF; investimento fixo em até 60 meses. A página avisa que as condições podem mudar sem aviso. | a5-credreal |
+| 21 | Agência Sebrae, 22/04/2024: https://agenciasebrae.com.br/economia-e-politica/sebrae-capitaliza-r-2-bilhoes-por-meio-do-seu-fundo-de-aval-para-os-pequenos-negocios | O Fampe avaliza operações de crédito nas instituições financeiras: quem empresta é o banco. | a5-credreal (nota "Sebrae não empresta") |
+| 22 | EC 132/2023: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | CF art. 156-A (IBS, estados e municípios); art. 195, V (CBS, federal); ADCT art. 126 (a partir de 2027: CBS e fim da Cofins; IPI zerado, exceto produtos com industrialização incentivada na Zona Franca de Manaus); art. 128 (ICMS e ISS a 9/10 em 2029 … 6/10 em 2032); art. 129 (fim do ICMS e do ISS em 2033). | a5-ibscbs |
+| 23 | LC 214/2025 (texto atualizado): https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html | Arts. 343 e 346: 2026 com IBS de 0,1% e CBS de 0,9%; art. 348: compensados com PIS/Cofins e não aplicados ao Simples; art. 542 c/c 544: PIS e Cofins revogados a partir de 01/01/2027. | a5-ibscbs |
+
+**Não confirmado (não usar no site):** lista de bancos que operam o Pronampe hoje na prática; limite e percentual de garantia do Fampe.
