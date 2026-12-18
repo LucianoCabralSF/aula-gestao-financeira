@@ -76,6 +76,18 @@ h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;t
 .rev{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .rev.vis{opacity:1;transform:none}
 .stage{position:relative}
+.tj{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1em;align-items:start}
+.tj .col{display:flex;flex-direction:column;align-items:center;gap:.3em}
+.tj .pilha{position:relative;width:7.2em;height:calc(6 * 1.6em);display:flex;flex-direction:column-reverse}
+.tj .pl{background:var(--navy)}.tj .ps{background:var(--bad)}
+.tj .pilha i{display:block;width:100%}
+.tj .grade{position:absolute;inset:auto 0 0 0;background:repeating-linear-gradient(to top,transparent 0 calc(1.6em - 3px),var(--bg) calc(1.6em - 3px) 1.6em);pointer-events:none}
+.tj .tjl{font-size:.62em;line-height:1.3;text-align:center}
+.tj .tjl b{font-size:1.15em}
+.tj h3{margin:0;font-size:.8em;text-align:center}
+.tjleg{display:flex;gap:1em;font-size:.62em;justify-content:center}
+.tjleg span::before{content:'';display:inline-block;width:.9em;height:.9em;border-radius:2px;margin-right:.35em;vertical-align:-.1em;background:var(--c)}
+
 .marca{position:absolute;right:-70px;bottom:-90px;width:440px;opacity:.07;pointer-events:none}
 .logo-capa{height:96px;width:auto;align-self:flex-start}
 @media (max-width:760px){.rev:not(.vis){display:none}.marca{display:none}}
@@ -104,7 +116,7 @@ body.modo-atv .musbox,body.modo-atv #btnMus{display:none}
 .icone:hover{border-color:var(--gold)}
 ol.passos{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:.45em}
 ol.passos li{counter-increment:p;position:relative;padding-left:2.2em;min-height:1.6em;font-size:.95em}
-ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:700 .8em/1.9em var(--mono);background:var(--navy);color:var(--onnavy);border-radius:50%;width:1.9em;height:1.9em;text-align:center}
+ol.passos li::before{content:counter(p);position:absolute;left:0;top:.05em;font:700 .8em/1.9em var(--mono);background:var(--navy);color:var(--onnavy);border-radius:50%;width:1.75em;height:1.75em;text-align:center}
 .split{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4em;align-items:center}
 .col{display:flex;flex-direction:column;gap:.6em;min-width:0}
 .chip-t{display:inline-block;align-self:flex-start;font:700 .66em var(--body);border-radius:6px;padding:.25em .7em;background:var(--gold);color:#333;letter-spacing:.08em}
@@ -1103,6 +1115,15 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
 <script src="aula-05-calculos.js"></script>
 <script src="aula-05-caderno.js"></script>
 <script>
+// tijolos: 1 tijolo = 1/5 do ativo de 31/12 (R$ 6.323). Azul = patrimônio líquido (do dono); vermelho = passivo (de terceiros)
+function tijolos(cols){var T=31615/5,f=function(n){return n.toLocaleString('pt-BR')};
+  return '<div class="tj">'+cols.map(function(c){var at=c.ps+c.pl;
+    return '<div class="col'+(c.rev?' rev':'')+'"><h3>'+c.t+'</h3><div class="tjl">Ativo <b>R$ '+f(at)+'</b> · '+(at/T).toFixed(1).replace('.',',')+' tijolos</div>'+
+      '<div class="pilha"><i class="pl" style="height:calc('+(c.pl/T).toFixed(3)+' * 1.6em)"></i><i class="ps" style="height:calc('+(c.ps/T).toFixed(3)+' * 1.6em)"></i>'+
+      '<span class="grade" style="height:calc('+(at/T).toFixed(3)+' * 1.6em)"></span></div>'+
+      '<div class="tjl"><span style="color:var(--bad)">Passivo <b>R$ '+f(c.ps)+'</b></span> · endividamento <b>'+(c.ps/at*100).toFixed(1).replace('.',',')+'%</b><br><span style="color:var(--navy)">Patrimônio líquido <b>R$ '+f(c.pl)+'</b></span></div>'+
+      (c.p?'<div class="tjl">'+c.p+'</div>':'')+'</div>'}).join('')+'</div>'+
+    '<div class="tjleg"><span style="--c:var(--navy)">do dono (patrimônio líquido)</span><span style="--c:var(--bad)">de terceiros (passivo)</span><span>1 tijolo ≈ R$ 6.300</span></div>'}
 var AULA={
   chave:'ges2-gfpn',
   api:'https://script.google.com/macros/s/AKfycbyIG7pbnjZRRa4yJ0v_s0EVjXezybIA_Mj-igYX0N1VTZmWG_79ygvlBfInywWefJG1SQ/exec'   // URL /exec do Apps Script (preencher depois do deploy). Em localhost, usa o servidor local de teste.
@@ -1967,6 +1988,11 @@ var DECK=[
   '<div class="c gold rev"><span class="k">Sobra no caixa por mês</span><b class="t num" id="a5eSob"></b><p id="a5eSobt"></p></div>'+
   '<div class="c ok rev"><span class="k">Retorno</span><b class="t num" id="a5eRet"></b><p id="a5eRett"></p></div></div>'+
   '<p class="nota rev">Pedir o expositor emprestado à distribuidora (<b>comodato</b>) também é uma opção: depende do fornecedor.</p>'},
+{b:'A5·3',t:'html',id:'a5-tijolos',k:'Decidir · o expositor no balanço · exemplo fictício',h:'Em tijolos: quem paga o expositor?',html:'<p class="lead" style="font-size:.8em">O balanço de 31/12 da Aula 4 tem 5 tijolos. Quase 1 deles é de terceiros: endividamento de 19,5%.</p>'+
+  tijolos([{t:'Hoje (31/12)',ps:6165,pl:25450},
+    {t:'Compra com empréstimo',ps:12165,pl:25450,rev:1,p:'+6.000 no ativo e +6.000 de dívida. O do dono não muda.'},
+    {t:'Junta e compra à vista',ps:6165,pl:25450,rev:1,p:'O caixa vira expositor. A dívida não muda.'}])+
+  '<p class="nota rev" style="font-size:.6em;padding:.3em .6em;margin-top:-.3em">Simplificado: sem tarifa, IOF e juros. Juros são despesa e diminuem o lucro; o lucro que fica no negócio aumenta o patrimônio líquido (mais tijolos azuis).</p>'},
 {b:'A5·3',t:'atv',id:'a5dec',h:'Compro ou não o expositor?',p:'Não há resposta única. Escolha uma decisão, um indicador para acompanhar e complete a frase.',passos:['Leia o QR e entre com o seu <b>nome</b> e o <b>código da turma</b>.','Escolha a <b>decisão</b> e o <b>indicador</b>.','Complete: “Eu mudaria de ideia se…” e envie.'],min:6},
 {b:'A5·3',t:'cards',id:'a5-dec-cor',k:'Decidir · o que cada escolha faz',h:'Expositor: não há resposta única',cols:2,c:[
   ['Comprar agora com o empréstimo','Se paga em cerca de 13 meses, mas a parcela de R$ 602,77 deixa o caixa em −R$ 62,77 por mês durante 1 ano (−R$ 407,77 no pessimista). Precisa da reserva antes.','bad'],
