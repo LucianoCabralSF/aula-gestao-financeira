@@ -76,6 +76,10 @@ h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;line-height:1.1;t
 .rev{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .rev.vis{opacity:1;transform:none}
 .stage{position:relative}
+.balst{display:flex;flex-direction:column;gap:.25em;height:13em}
+.balst .bl{display:flex;flex-direction:column;justify-content:center;padding:.3em .6em;border-radius:8px;color:#fff;font-size:.7em;line-height:1.25;min-height:3.4em}
+.balst .bl span{font-size:.92em;opacity:.95}
+.balst .ac{background:#4A609D}.balst .anc{background:#34467A}.balst .pc{background:var(--bad)}.balst .plp{background:var(--badsoft);color:var(--fg);flex:0 0 auto}.balst .pl{background:var(--live)}
 .tj{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1em;align-items:start}
 .tj .col{display:flex;flex-direction:column;align-items:center;gap:.3em}
 .tj .pilha{position:relative;width:7.2em;height:calc(6 * 1.6em);display:flex;flex-direction:column-reverse}
@@ -2018,6 +2022,35 @@ var DECK=[
   '<tr class="rev tot"><td>Desvio: 800 × 0,345</td><td class="r neg">−800</td><td class="r neg">−276</td><td class="r">0</td><td class="r neg">−276</td></tr></tbody></table></div>'+
   '<p class="nota rev">Pergunta para a turma: <b>o que a Dona Rita faz na semana seguinte?</b></p>'+
   '<p class="nota ok rev"><b>Rotina:</b> toda segunda, atualizar o fluxo de caixa; todo fim de mês, DRE, ponto de equilíbrio e indicadores.</p>'},
+{b:'A5·4',t:'cards',id:'a5-rev1',k:'Revisão · Aula 1 · organização financeira',h:'O que é da empresa e o que é meu?',cols:3,c:[
+  ['O negócio dá prejuízo para a pessoa','A loja não se paga, e o dono cobre a diferença com o dinheiro da casa. Sem separar, ele nem percebe.','bad'],
+  ['A pessoa dá prejuízo para o negócio','O dono tira da gaveta para as contas de casa, e a loja parece fraca sem ser.','gold'],
+  ['Separando, você enxerga','Conta e caixa da empresa separados. O dono recebe o pró-labore: um valor combinado e planejado.','ok']],
+  nota:'Quem mistura fica <b>no escuro</b>: não sabe se é o negócio que vai mal ou se é a retirada que está alta.'},
+{b:'A5·4',t:'cards',id:'a5-rev2',k:'Revisão · Aula 2 · fluxo de caixa',h:'Sem registro, não há fluxo de caixa',cols:3,c:[
+  ['Livro caixa','Só o que <b>entrou ou saiu de verdade</b>, com data. É daqui que sai o saldo.'],
+  ['Contas a pagar','O que <b>vai sair</b>: fornecedor, aluguel, DAS. Cada conta com o seu vencimento.','bad'],
+  ['Contas a receber','O que <b>vai entrar</b>: venda a prazo, cartão. Cada uma com a data em que cai.','ok']],
+  nota:'Venda de R$ 3.000 a prazo em dezembro: vai para <b>contas a receber</b> e só entra no <b>livro caixa</b> em 07/01, quando o dinheiro cai. Sem registro, não dá para saber se um pagamento foi do negócio ou de casa.'},
+{b:'A5·4',t:'html',id:'a5-rev3',k:'Revisão · Aula 3 · precificação',h:'Markup é sobre o custo. Lucro é sobre o preço.',html:'<div class="grid g2 a2d" style="align-items:start"><div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Pensou</span><span class="cx">“50% de lucro” = 50% <b>sobre o custo</b></span></li><li class="rev n"><span class="k">Conta</span><span class="cx">6,00 × 1,50 = 9,00</span><span class="cn">refrigerante, custo R$ 6,00</span></li><li class="rev ler"><span class="k">Sobra</span><span class="cx">9,00 − 6,00 − 0,45 − 2,07 = <b>0,48</b></span><span class="cn">imposto 5% e fixas 23% do preço</span></li></ol></div>'+
+  '<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Queria</span><span class="cx">50% de lucro <b>no preço final</b></span></li><li class="rev n"><span class="k">Divisor</span><span class="cx">100% − (5% + 23% + 50%) = 22%</span></li><li class="rev res"><span class="k">Preço</span><span class="cx">6,00 ÷ 0,22 = <b>R$ 27,27</b></span><span class="cn">4,5 vezes o custo</span></li></ol></div></div>'+
+  '<p class="nota bad rev">O susto da turma: o percentual de lucro que a gente quer é sobre o <b>preço de venda</b>, não sobre o valor da compra. Por isso o preço fica 2, 3, 4 vezes o custo.</p>'},
+{b:'A5·4',t:'html',id:'a5-rev4',k:'Revisão · Aula 3 · margem de contribuição',h:'Quanto cada produto deixa?',html:'<div class="grid g2 a2d" style="align-items:start"><div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Fórmula</span><span class="cx">MC = preço − custos variáveis</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">10,00</b></span><span class="cn">preço do refrigerante</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">6,00</b></span><span class="cn">custo da mercadoria</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">0,50</b></span><span class="cn">imposto: 5% do preço</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">3,50</b></span><span class="cn">fica para o negócio</span></li></ol></div>'+
+  '<div class="col"><p class="lead">Cada refrigerante vendido deixa <b>R$ 3,50</b> para pagar as despesas fixas. Depois que as fixas estão pagas, o que sobra é lucro.</p>'+
+  '<p class="nota rev">3,50 ÷ 10,00 = 0,35 → <b>35%</b> de margem de contribuição. Na loja toda, em dezembro, a margem foi de <b>34,5%</b>.</p></div></div>'},
+{b:'A5·4',t:'html',id:'a5-rev5',k:'Revisão · Aula 4 · DRE × fluxo de caixa',h:'Lucro no mês não é dinheiro no caixa',html:'<div class="grid g2 a2d" style="align-items:start"><div class="col"><div class="c ok"><span class="k">DRE · competência</span><b class="t num">Lucro de R$ 3.450</b><p>O resultado de dezembro: as vendas do mês, recebidas ou não, menos os custos e despesas do mês.</p></div>'+
+  '<div class="c gold"><span class="k">Fluxo de caixa · data do dinheiro</span><b class="t num">Caixa subiu R$ 500</b><p>De 5.000 para 5.500: só o que entrou e saiu de verdade.</p></div></div>'+
+  '<div class="quadro"><ol class="conta"><li class="rev f"><span class="k">Por quê?</span><span class="cx">Do lucro até o caixa</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op"></b><b class="v">3.450</b></span><span class="cn">lucro de dezembro</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">8.000</b></span><span class="cn">vendido a prazo: cai em janeiro</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">−</b><b class="v">1.115</b></span><span class="cn">ficou no estoque</span></li><li class="rev arm"><span class="k"></span><span class="cx"><b class="op">+</b><b class="v">6.165</b></span><span class="cn">fornecedor e DAS: ainda a pagar</span></li><li class="rev arm tot"><span class="k"></span><span class="cx"><b class="op">=</b><b class="v">500</b></span><span class="cn">o que o caixa subiu</span></li></ol></div></div>'},
+{b:'A5·4',t:'html',id:'a5-rev6',k:'Revisão · Aula 4 · balanço patrimonial · 31/12',h:'O balanço da Dona Rita, por prazo',html:'<div class="grid g2" style="gap:1em;align-items:stretch">'+
+  '<div class="col"><h3 style="margin:0">Ativo · o que a loja tem · R$ 31.615</h3><div class="balst"><div class="bl ac" style="flex:22615"><b>Circulante: vira dinheiro em até 12 meses</b><span>R$ 22.615 · caixa 5.500, a receber 8.000, estoque 9.115</span></div><div class="bl anc" style="flex:9000"><b>Não circulante (imobilizado): fica na loja</b><span>R$ 9.000 · equipamentos</span></div></div></div>'+
+  '<div class="col rev"><h3 style="margin:0">Passivo e patrimônio líquido · R$ 31.615</h3><div class="balst"><div class="bl pc" style="flex:6165"><b>Passivo circulante: paga em até 12 meses</b><span>R$ 6.165 · fornecedores 5.200, DAS 965</span></div><div class="bl plp"><b>Passivo de longo prazo: depois de 12 meses</b><span>R$ 0 · a loja não tem dívida longa</span></div><div class="bl pl" style="flex:25450"><b>Patrimônio líquido: o que é do dono</b><span>R$ 25.450 = 31.615 − 6.165</span></div></div></div></div>'+
+  '<p class="nota rev">Os dois lados sempre fecham: <b>ativo = passivo + patrimônio líquido</b>. Um empréstimo de 12 parcelas entraria todo no circulante; um financiamento de 3 anos teria parte no longo prazo.</p>'},
+{b:'A5·4',t:'cards',id:'a5-rev7',k:'Revisão · Aula 5 · planejamento',h:'E agora: planejar todo mês',cols:4,c:[
+  ['1 · Diagnosticar','Caixa, lucro, ponto de equilíbrio e o dia mais apertado do mês.'],
+  ['2 · Simular','Três cenários: o caixa se planeja pelo pessimista.','gold'],
+  ['3 · Decidir','Uma meta boa e crédito comparado pelo CET.','ok'],
+  ['4 · Monitorar','Previsto × realizado toda semana: o desvio mostra onde agir.','bad']],
+  nota:'Organizar, registrar, precificar, medir e planejar: os cinco encontros num caminho só.'},
 {b:'A5·4',t:'flash',id:'a5-flash',k:'Flashcards · revisão dos cinco encontros',h:'Revisão do curso',c:[
   ['O que é o <b>DSDM</b>?','Diagnosticar, Simular, Decidir, Monitorar.'],
   ['<b>Caixa × lucro</b>?','Caixa é o dinheiro disponível; lucro é o resultado do período.'],
