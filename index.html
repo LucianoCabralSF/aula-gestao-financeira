@@ -587,18 +587,19 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
   <div class="card gatecard">
     <img class="logo-gate" src="logo-lotus.png" alt="Instituto Lótus" width="117" height="56">
     <span class="addr">GESTÃO FINANCEIRA · TURMA GES2</span>
-    <div class="abas" role="tablist">
+    <div class="abas" role="tablist" hidden>
       <button type="button" role="tab" id="abaNovo" aria-selected="true" class="on">Primeiro acesso</button>
       <button type="button" role="tab" id="abaVolta" aria-selected="false">Já tenho meu ID</button>
     </div>
     <form id="formNovo" novalidate>
-      <h2>Bem-vindo! Vamos criar o seu acesso.</h2>
+      <h2>Entre na aula</h2>
       <label class="lbl" for="gNome">Seu nome completo</label>
       <input id="gNome" type="text" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome">
       <label class="lbl" for="gTurma">Código da turma <span class="hint">(está no telão)</span></label>
       <input id="gTurma" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="Ex.: ABC123">
       <label class="check"><input type="checkbox" id="gComp1"> <span>Este celular é de outra pessoa ou é compartilhado (não guardar meu acesso)</span></label>
-      <button class="btn big" type="submit">Criar meu acesso</button>
+      <button class="btn big" type="submit">Entrar</button>
+      <p class="hint">Já entrou antes? Digite o mesmo nome: você volta para as suas respostas. Neste celular, o acesso fica guardado até o fim do curso.</p>
       <p class="hint">Pedimos só o seu nome, para o registro e o certificado. Nada de CPF, telefone ou endereço.</p>
       <p class="err" id="gErr1" role="alert"></p>
     </form>
@@ -2128,7 +2129,7 @@ function prepararAtv(id){
 
 // ---------- entrada do aluno: primeiro acesso, volta com ID + código, sair ----------
 var depoisLogin=null;
-function pedirLogin(){gravarSes(null);$('gate').hidden=false;mostrarAluno();aba(fila().length?'volta':'novo')}
+function pedirLogin(){gravarSes(null);$('gate').hidden=false;mostrarAluno();aba('novo')}
 function aba(q){var novo=q==='novo';$('abaNovo').classList.toggle('on',novo);$('abaVolta').classList.toggle('on',!novo);$('abaNovo').setAttribute('aria-selected',novo);$('abaVolta').setAttribute('aria-selected',!novo);
   $('formNovo').hidden=!novo;$('formVolta').hidden=novo;$('credencial').hidden=true;(novo?$('gNome'):$('gId')).focus()}
 $('abaNovo').addEventListener('click',function(){aba('novo')});
@@ -2139,14 +2140,14 @@ $('formNovo').addEventListener('submit',function(e){e.preventDefault();
   if(nome.length<5||nome.indexOf(' ')<0){er.textContent='Digite o seu nome completo (nome e sobrenome).';return}
   if(!/^[A-Za-zÀ-ÿ' .-]+$/.test(nome)){er.textContent='Use só letras no nome.';return}
   if(t.length<3){er.textContent='Digite o código da turma que está no telão.';return}
-  var b=this.querySelector('button');b.disabled=true;er.textContent='Criando o seu acesso…';
+  var b=this.querySelector('button');b.disabled=true;er.textContent='Entrando…';
   cadReq=cadReq||uuid();
   api({acao:'cadastrar',nome:nome,codigoTurma:t,req:cadReq}).then(function(j){b.disabled=false;
-    if(!j.ok){er.textContent=j.erro||'Não consegui criar o acesso.';if(/turma/i.test(j.erro||''))cadReq=null;return}
+    if(!j.ok){er.textContent=j.erro||'Não consegui entrar.';if(/turma/i.test(j.erro||''))cadReq=null;return}
     cadReq=null;er.textContent='';
     gravarSes({token:j.token,expira:j.expira,aluno:j.aluno,comp:$('gComp1').checked});
-    $('formNovo').hidden=true;$('credencial').hidden=false;$('credId').textContent=j.aluno.id;$('credCod').textContent=j.codigo;$('credConf').value='';$('credConf').focus();
-    $('credencial').dataset.c=j.codigo;
+    // entra direto: não precisa mais anotar ID e código (na próxima vez, basta o mesmo nome)
+    $('gate').hidden=true;logado();
   }).catch(function(){b.disabled=false;er.textContent='Sem internet. Confira a conexão e toque de novo: o seu cadastro não será duplicado.'})});
 $('credOk').addEventListener('click',function(){var c=$('credencial').dataset.c||'';
   if($('credConf').value.toUpperCase().replace(/[\s-]/g,'')!==c){$('credErr').textContent='O código não confere. Olhe de novo e digite as 6 letras/números.';return}

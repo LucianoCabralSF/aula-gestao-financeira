@@ -19,7 +19,7 @@ var TZ = 'America/Manaus';
 var AULAS_EXISTENTES = [1, 2, 3, 4, 5];
 var TURMA = 'GES2';
 var VERSAO_BACKEND = 'v7';
-var SESSAO_HORAS = 14;          // sessão do aluno: cobre uma noite de aula
+var SESSAO_HORAS = 24 * 21;     // sessão do aluno: o celular fica logado o curso todo (só sai em "sair")
 var SESSAO_PROF_HORAS = 14;
 var MAX_TENTATIVAS = 5;          // código errado: depois de 5, espera 10 minutos
 var MIN_PARCIAL = 3;             // parcial anônimo só com 3 ou mais respostas
@@ -296,6 +296,16 @@ function acaoCadastrar(d) {
   if (!cfg.codigoTurma || chave(d.codigoTurma) !== chave(cfg.codigoTurma)) {
     Utilities.sleep(1200);
     return { ok: false, erro: 'Código da turma incorreto. Confira no telão ou com o professor.' };
+  }
+  // Já entrou antes com este nome? Entra de novo na mesma conta, sem ID nem código.
+  var ja = acharAlunoPorNome(nome);
+  if (ja) {
+    atualizarCampos('ALUNOS', ja._linha, { ultimo_acesso: agoraTxt() });
+    var sj = novaSessao(ja.aluno_id, 'aluno', SESSAO_HORAS);
+    log('login', ja.aluno_id, 'cadastrar', 'entrou pelo nome', req);
+    var rj = { ok: true, aluno: { id: ja.aluno_id, nome: ja.nome, negocio: ja.negocio_id }, token: sj.token, expira: sj.expira, voltou: true };
+    cache.put('cad_' + req, JSON.stringify(rj), 600);
+    return rj;
   }
   var ids = coluna('ALUNOS', 'aluno_id');
   var id = '';
@@ -909,6 +919,18 @@ function atualizarCampos(nome, linha, mud) {
 function marcarSubstituidas(nome, alunoId, atv) {
   linhas(nome).filter(function (l) { return l.aluno_id === alunoId && l.atividade_id === atv && l.situacao === 'atual'; })
     .forEach(function (l) { atualizarCampos(nome, l._linha, { situacao: 'substituida' }); });
+}
+// aluno ativo com o mesmo nome (sem diferença de maiúsculas, acentos e espaços); se houver mais de um, o de acesso mais recente
+function acharAlunoPorNome(nome) {
+  var k = chave(nome);
+  var achados = linhas('ALUNOS').filter(function (a) { return a.situacao === 'ativo' && chave(a.nome) === k; });
+  function quando(v) {
+    if (v instanceof Date) return Utilities.formatDate(v, TZ, 'yyyyMMddHHmmss');
+    var m = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2}):(\d{2})/.exec(String(v || ''));
+    return m ? m[3] + m[2] + m[1] + m[4] + m[5] + m[6] : '';
+  }
+  achados.sort(function (a, b) { return quando(b.ultimo_acesso).localeCompare(quando(a.ultimo_acesso)); });
+  return achados[0] || null;
 }
 function acharAluno(id) { return linhas('ALUNOS').filter(function (a) { return a.aluno_id === id; })[0] || null; }
 function acharProgresso(alunoId, atv) { return linhas('PROGRESSO').filter(function (p) { return p.aluno_id === alunoId && p.atividade_id === atv; })[0] || null; }

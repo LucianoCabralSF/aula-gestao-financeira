@@ -24,8 +24,13 @@ const A = await post({ acao: 'cadastrar', nome: 'Maria Silva', codigoTurma: 'lot
 ok(A.ok && /^G2-[A-Z0-9]{4}$/.test(A.aluno.id) && /^[A-Z0-9]{6}$/.test(A.codigo) && /^[a-f0-9]{64}$/.test(A.token), 'cadastro devolve ID, código e token');
 const A2 = await post({ acao: 'cadastrar', nome: 'Maria Silva', codigoTurma: 'LOTUS7', req: rq });
 ok(A2.ok && A2.aluno.id === A.aluno.id, 'reenvio do mesmo cadastro não cria aluno duplicado');
-const B = await post({ acao: 'cadastrar', nome: 'Maria Silva', codigoTurma: 'LOTUS7', req: req() });
-ok(B.ok && B.aluno.id !== A.aluno.id, 'outra pessoa com o MESMO nome recebe outro ID');
+const V = await post({ acao: 'cadastrar', nome: '  maria   SÍLVA ', codigoTurma: 'LOTUS7', req: req() });
+ok(V.ok && V.voltou && V.aluno.id === A.aluno.id && !V.codigo && /^[a-f0-9]{64}$/.test(V.token), 'voltar com o MESMO nome (sem ligar para maiúsculas, acentos e espaços) entra na mesma conta, sem ID nem código');
+const V2 = await post({ acao: 'cadastrar', nome: 'Maria Silva', codigoTurma: 'ERRADO', req: req() });
+ok(!V2.ok && /turma/i.test(V2.erro), 'voltar pelo nome ainda exige o código da turma');
+ok(V.expira - Date.now() > 20 * 24 * 3600 * 1000, 'o acesso no celular dura o curso todo (mais de 20 dias)');
+const B = await post({ acao: 'cadastrar', nome: 'Maria Souza', codigoTurma: 'LOTUS7', req: req() });
+ok(B.ok && B.aluno.id !== A.aluno.id && !B.voltou, 'nome diferente cria outro aluno');
 let b = await banco();
 ok(tab(b, 'ALUNOS').length === 2, 'planilha tem 2 alunos (não 3)');
 ok(tab(b, 'ALUNOS').every(a => a.codigo_hash && !JSON.stringify(a).includes(A.codigo)), 'código de acesso NÃO fica gravado em texto na planilha');
