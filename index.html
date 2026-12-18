@@ -1117,15 +1117,15 @@ input[type=date]{font:600 1rem var(--body);padding:8px 10px;border:1px solid var
 <script src="aula-05-calculos.js"></script>
 <script src="aula-05-caderno.js"></script>
 <script>
-// tijolos: 1 tijolo = 1/5 do ativo de 31/12 (R$ 6.323). Azul = patrimônio líquido (do dono); vermelho = passivo (de terceiros)
+// partes: 1 parte = 1/5 do ativo de 31/12 (R$ 6.323). Azul = patrimônio líquido (do dono); vermelho = passivo (de terceiros)
 function tijolos(cols){var T=31615/5,f=function(n){return n.toLocaleString('pt-BR')};
   return '<div class="tj">'+cols.map(function(c){var at=c.ps+c.pl;
-    return '<div class="col'+(c.rev?' rev':'')+'"><h3>'+c.t+'</h3><div class="tjl">Ativo <b>R$ '+f(at)+'</b> · '+(at/T).toFixed(1).replace('.',',')+' tijolos</div>'+
+    return '<div class="col'+(c.rev?' rev':'')+'"><h3>'+c.t+'</h3><div class="tjl">Ativo <b>R$ '+f(at)+'</b> · '+(at/T).toFixed(1).replace('.',',')+' partes</div>'+
       '<div class="pilha"><i class="pl" style="height:calc('+(c.pl/T).toFixed(3)+' * 1.6em)"></i><i class="ps" style="height:calc('+(c.ps/T).toFixed(3)+' * 1.6em)"></i>'+
       '<span class="grade" style="height:calc('+(at/T).toFixed(3)+' * 1.6em)"></span></div>'+
       '<div class="tjl"><span style="color:var(--bad)">Passivo <b>R$ '+f(c.ps)+'</b></span> · endividamento <b>'+(c.ps/at*100).toFixed(1).replace('.',',')+'%</b><br><span style="color:var(--navy)">Patrimônio líquido <b>R$ '+f(c.pl)+'</b></span></div>'+
       (c.p?'<div class="tjl">'+c.p+'</div>':'')+'</div>'}).join('')+'</div>'+
-    '<div class="tjleg"><span style="--c:var(--navy)">do dono (patrimônio líquido)</span><span style="--c:var(--bad)">de terceiros (passivo)</span><span>1 tijolo ≈ R$ 6.300</span></div>'}
+    '<div class="tjleg"><span style="--c:var(--navy)">do dono (patrimônio líquido)</span><span style="--c:var(--bad)">de terceiros (passivo)</span><span>1 parte ≈ R$ 6.300</span></div>'}
 var AULA={
   chave:'ges2-gfpn',
   api:'https://script.google.com/macros/s/AKfycbyIG7pbnjZRRa4yJ0v_s0EVjXezybIA_Mj-igYX0N1VTZmWG_79ygvlBfInywWefJG1SQ/exec'   // URL /exec do Apps Script (preencher depois do deploy). Em localhost, usa o servidor local de teste.
@@ -1990,11 +1990,11 @@ var DECK=[
   '<div class="c gold rev"><span class="k">Sobra no caixa por mês</span><b class="t num" id="a5eSob"></b><p id="a5eSobt"></p></div>'+
   '<div class="c ok rev"><span class="k">Retorno</span><b class="t num" id="a5eRet"></b><p id="a5eRett"></p></div></div>'+
   '<p class="nota rev">Pedir o expositor emprestado à distribuidora (<b>comodato</b>) também é uma opção: depende do fornecedor.</p>'},
-{b:'A5·3',t:'html',id:'a5-tijolos',k:'Decidir · o expositor no balanço · exemplo fictício',h:'Em tijolos: quem paga o expositor?',html:'<p class="lead" style="font-size:.8em">O balanço de 31/12 da Aula 4 tem 5 tijolos. Quase 1 deles é de terceiros: endividamento de 19,5%.</p>'+
+{b:'A5·3',t:'html',id:'a5-tijolos',k:'Decidir · o expositor no balanço · exemplo fictício',h:'O balanço em partes: quem paga o expositor?',html:'<p class="lead" style="font-size:.8em">O balanço de 31/12 da Aula 4 tem 5 partes iguais. Quase 1 delas é de terceiros: endividamento de 19,5%.</p>'+
   tijolos([{t:'Hoje (31/12)',ps:6165,pl:25450},
     {t:'Compra com empréstimo',ps:12165,pl:25450,rev:1,p:'+6.000 no ativo e +6.000 de dívida. O do dono não muda.'},
     {t:'Junta e compra à vista',ps:6165,pl:25450,rev:1,p:'O caixa vira expositor. A dívida não muda.'}])+
-  '<p class="nota rev" style="font-size:.6em;padding:.3em .6em;margin-top:-.3em">Simplificado: sem tarifa, IOF e juros. Juros são despesa e diminuem o lucro; o lucro que fica no negócio aumenta o patrimônio líquido (mais tijolos azuis).</p>'},
+  '<p class="nota rev" style="font-size:.6em;padding:.3em .6em;margin-top:-.3em">Simplificado: sem tarifa, IOF e juros. Juros são despesa e diminuem o lucro; o lucro que fica no negócio aumenta o patrimônio líquido (mais partes azuis).</p>'},
 {b:'A5·3',t:'atv',id:'a5dec',h:'Compro ou não o expositor?',p:'Não há resposta única. Escolha uma decisão, um indicador para acompanhar e complete a frase.',passos:['Leia o QR e entre com o seu <b>nome</b> e o <b>código da turma</b>.','Escolha a <b>decisão</b> e o <b>indicador</b>.','Complete: “Eu mudaria de ideia se…” e envie.'],min:6},
 {b:'A5·3',t:'cards',id:'a5-dec-cor',k:'Decidir · o que cada escolha faz',h:'Expositor: não há resposta única',cols:2,c:[
   ['Comprar agora com o empréstimo','Se paga em cerca de 13 meses, mas a parcela de R$ 602,77 deixa o caixa em −R$ 62,77 por mês durante 1 ano (−R$ 407,77 no pessimista). Precisa da reserva antes.','bad'],
